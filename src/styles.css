@@ -583,3 +583,7 @@ main.app-main.wide { display: block; }
 .book-text strong { display: block; font-size: 1.05rem; }
 .book-text small { color: var(--muted); }
 .book-go { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+
+/* Giữ cột nội dung đúng chỗ khi menu bung phủ lên (sidebar rời khỏi lưới) */
+@media (min-width: 768px) { .app-shell .app-col { grid-column: 2; grid-row: 1; } .app-shell.has-right .app-right { grid-column: 3; grid-row: 1; } }
+@media (min-width: 768px) and (max-width: 1279px) { .app-shell.has-right .app-right { grid-column: 2; grid-row: 2; } }
