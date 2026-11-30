@@ -11,6 +11,33 @@ media:
   - kind: video
     title: Video tóm tắt Tuần 16
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 16 trong một câu"
+    points:
+      - "Không có kiến thức mới: dùng mọi thứ đã học cho **một bài phân tích của riêng bạn**."
+      - "Kết thúc bằng việc làm lại 12 tình huống Tuần 0 để thấy mình đã thay đổi thế nào."
+    takeaway: "Chia capstone thành 3 đến 4 buổi, mỗi buổi một bước."
+  - title: "Bước 0: thu hẹp đề bài"
+    points:
+      - "Một **câu hỏi gắn quyết định**, một **giả thuyết có thể sai**, một bộ dữ liệu chính."
+      - "Ghi lại phần dữ liệu không trả lời được để xử lý bằng kịch bản."
+    takeaway: "\"Phân tích mạng đường bay\" quá rộng; \"có nên giảm tần suất đường bay X mùa thấp điểm?\" vừa đủ."
+  - title: "Bước 1–2: mô tả và chẩn đoán"
+    points:
+      - "Mô tả: grain, data quality, đối soát tổng, metric định nghĩa đủ 4 phần."
+      - "Chẩn đoán: phân rã (driver tree hoặc PVM), `assert` tổng các phần; tách nhóm theo confounder."
+    takeaway: "Mỗi con số phải đối soát được với số gốc."
+  - title: "Bước 3–4: dự báo và đề xuất"
+    points:
+      - "Dự báo: baseline kèm khoảng trung thực có giá trị hơn model phức tạp không kiểm chứng được."
+      - "Đề xuất: kịch bản, độ nhạy, điểm hoà vốn, rồi **so-what 3 dòng**."
+    takeaway: "Kết luận đứng vững với mọi giả định hợp lý là đề xuất mạnh nhất."
+  - title: "Trình bày và nhìn lại"
+    points:
+      - "6 slide: so-what → bằng chứng → phân rã → dự báo → kịch bản → giới hạn và bước tiếp."
+      - "Chuẩn bị trả lời: **\"Vì sao tin con số này?\"**"
+      - "Làm lại Tuần 0: câu nào đã đổi cách nghĩ, câu nào vẫn mắc cùng một bẫy?"
+    takeaway: "Ba câu hỏi mang theo: mẫu số là gì? so với cái gì? có confounder không?"
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Checklist from '../../components/Checklist.tsx';
@@ -21,7 +48,7 @@ Tuần cuối không có kiến thức mới. Bạn dùng mọi thứ đã học
 
 ## Cách học tuần này
 
-Các khối dưới đây không dạy khái niệm mới. Mỗi khối là **hướng dẫn cho một bước** của capstone: cần làm gì, thế nào là đạt, và nhắc lại tuần nào đã học công cụ đó. Mở từng khối khi bạn bắt đầu bước tương ứng, không cần đọc hết trước.
+Các khối dưới đây không dạy khái niệm mới. Mỗi khối là **hướng dẫn cho một bước** của capstone: cần làm gì, thế nào là đạt, và nhắc lại tuần nào đã học công cụ đó. Mở từng khối khi bạn bắt đầu bước tương ứng, không cần đọc hết trước. Lật **slide tóm tắt 80/20** ở đầu trang để thấy cả lộ trình capstone trong vài phút. Phần Review của tuần này chính là **làm lại 12 tình huống Tuần 0** ở cuối trang.
 
 Mẹo học: **chia capstone thành nhiều buổi**, mỗi buổi một bước, và giữ một câu hỏi chính xuyên suốt. Làm đủ sâu từng bước quan trọng hơn mở rộng thêm câu hỏi phụ. Nếu dùng dữ liệu công việc thật, hãy ẩn thông tin nhạy cảm trước.
 
@@ -61,11 +88,7 @@ Chọn **một** trong ba hướng, hoặc dùng dữ liệu công việc của 
 
 #### Mô tả
 
-Ba dòng cần viết trước khi chạy dòng code đầu tiên:
-
-1. **Câu hỏi:** "Có nên giới hạn chiết khấu tối đa ở 20% không?"
-2. **Giả thuyết:** "Các dòng chiết khấu từ 30% trở lên đang lỗ; giới hạn ở 20% sẽ tăng lợi nhuận dù mất một phần doanh thu."
-3. **Bằng chứng cần tìm:** lợi nhuận theo mức chiết khấu; lỗ tập trung ở đâu; lợi nhuận dự kiến dưới các kịch bản giữ khách.
+Ba dòng cần viết trước khi chạy dòng code đầu tiên: **câu hỏi** gắn với một quyết định, **giả thuyết** có thể sai, và **bằng chứng cần tìm** để xác nhận hoặc bác bỏ nó. Ba dòng mẫu cho đề bài chiết khấu nằm trong khung Ví dụ bên dưới.
 
 Ô code khung đã có sẵn câu hỏi và giả thuyết cho đề bài chiết khấu. Nếu chọn đề bài khác, viết lại hai biến `cau_hoi` và `gia_thuyet` trước tiên.
 
@@ -75,6 +98,12 @@ Ba dòng cần viết trước khi chạy dòng code đầu tiên:
 - **Giả thuyết có thể sai:** nếu không có kết quả nào bác bỏ được, giả thuyết quá chung chung.
 - **Ghi phần dữ liệu không trả lời được** (khách có mua ở mức chiết khấu thấp hơn không?) để xử lý bằng kịch bản ở bước 4.
 - **Thời gian:** bước này khoảng 30 phút. Đừng bỏ qua dù vội.
+
+#### Ví dụ minh hoạ
+
+1. **Câu hỏi:** "Có nên giới hạn chiết khấu tối đa ở 20% không?"
+2. **Giả thuyết:** "Các dòng chiết khấu từ 30% trở lên đang lỗ; giới hạn ở 20% sẽ tăng lợi nhuận dù mất một phần doanh thu."
+3. **Bằng chứng cần tìm:** lợi nhuận theo mức chiết khấu; lỗ tập trung ở đâu; lợi nhuận dự kiến dưới các kịch bản giữ khách.
 
 #### Ví dụ nghiệp vụ
 
@@ -187,14 +216,16 @@ Việc cần làm:
 2. **Độ nhạy:** giả định nào làm kết luận đổi chiều? Có điểm hoà vốn không?
 3. **So-what 3 dòng:** điền vào biến `so_what` bằng số của bạn (test cuối kiểm tra bạn đã điền).
 
-So-what mẫu: "Kết luận: chiết khấu từ 30% làm lỗ khoảng 47 nghìn USD trong 3 năm. Đề xuất: giới hạn ở 20%, thử ở một vùng trong 1 quý. Tác động: lợi nhuận tăng 13–19% tuỳ số khách giữ lại."
-
 #### Đặc điểm
 
 - **Kịch bản xấu phải thật sự xấu.** Đề xuất mạnh nhất là đề xuất vẫn tốt trong kịch bản xấu.
 - **Đề xuất kèm cách đo:** thử ở một vùng, có nhóm so sánh (Tuần 9, 10).
 - **Tiêu chí đạt:** dòng 5 của checklist tự chấm.
 - **Thời gian:** 1 giờ 30 phút.
+
+#### Ví dụ minh hoạ
+
+So-what mẫu: "Kết luận: chiết khấu từ 30% làm lỗ khoảng 47 nghìn USD trong 3 năm. Đề xuất: giới hạn ở 20%, thử ở một vùng trong 1 quý. Tác động: lợi nhuận tăng 13–19% tuỳ số khách giữ lại."
 
 #### Ví dụ nghiệp vụ
 
