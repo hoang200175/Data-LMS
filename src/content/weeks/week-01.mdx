@@ -1,7 +1,7 @@
 ---
 week: 1
 title: Dữ liệu là gì
-minutes: 180
+minutes: 200
 review: da-duyet
 goals:
   - "Phân biệt dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc, mỗi loại kể được 2 ví dụ trong công việc."
@@ -21,6 +21,41 @@ media:
     lang: Tiếng Việt
     minutes: 20
     note: Hai người dẫn trò chuyện về khái niệm Tuần 1 và các bẫy hay gặp. Nghe khi đi đường hoặc khi ôn.
+slides:
+  - title: "Tuần 1 trong một câu"
+    points:
+      - "Dữ liệu có ba dạng; chỉ dạng **có cấu trúc** là phân tích được ngay."
+      - "Trước khi tính, hỏi: **ai ghi, ghi khi nào, cái gì không được ghi?**"
+      - "Loại biến quyết định **phép tính nào có nghĩa**."
+    takeaway: "Hiểu dữ liệu sinh ra thế nào trước, rồi mới tính."
+  - lesson: "Bài 1.1"
+    title: "Ba loại dữ liệu"
+    points:
+      - "Có cấu trúc: bảng cột cố định (CSV, Excel). Dùng ngay."
+      - "Bán cấu trúc: có tên trường, lồng nhau (JSON). Phải **làm phẳng** trước."
+      - "Phi cấu trúc: văn bản, ảnh, ghi âm. Phải **trích xuất** thông tin trước."
+    takeaway: "Câu hỏi nghề: phải làm gì trước khi cộng được con số mình cần?"
+  - lesson: "Bài 1.2"
+    title: "Dữ liệu sinh ra từ đâu"
+    points:
+      - "DGP: chuỗi bước nghiệp vụ tạo ra từng dòng dữ liệu."
+      - "Dữ liệu chỉ nói về những gì **đã đi qua quy trình ghi nhận**; kết luận không được vượt phạm vi đó."
+      - "Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau."
+    takeaway: "Hai nguồn số liệu lệch nhau? Kiểm tra định nghĩa trước khi kiểm tra phép tính."
+  - lesson: "Bài 1.3"
+    title: "Kiểu biến và thang đo"
+    points:
+      - "Categorical để chia nhóm, numerical để tính. **Mã số không phải con số.**"
+      - "Bốn thang đo: nominal → ordinal → interval → ratio, mỗi bậc cho phép thêm phép tính."
+      - "Có thứ tự **chưa chắc** khoảng cách đều: cẩn thận khi lấy trung bình điểm hài lòng."
+    takeaway: "Phân loại cột bằng câu hỏi: có thứ tự? khoảng cách đều? số 0 có nghĩa thật?"
+  - lesson: "Python"
+    title: "Python cơ bản"
+    points:
+      - "Biến và kiểu: int, float, str, bool."
+      - "List theo vị trí (đếm từ 0), dict theo tên (giống JSON)."
+      - "`for` để lặp, `if` để rẽ nhánh, `def` để tự tạo hàm."
+    takeaway: "List giống một cột Excel, dict giống bảng tra hai cột."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -36,7 +71,10 @@ Tuần này gồm 3 bài lý thuyết và 1 phần Python. Mỗi bài chia thàn
 - **Khái niệm:** nó là gì, định nghĩa ngắn gọn.
 - **Mô tả:** nó nghĩa là gì trong thực tế, trông ra sao.
 - **Đặc điểm:** các tính chất giúp nhận ra nó và phân biệt với thứ khác.
+- **Ví dụ minh hoạ:** một ví dụ nhỏ có số liệu để thấy khái niệm chạy thế nào (không phải khối nào cũng có).
 - **Ví dụ nghiệp vụ:** gặp nó ở đâu trong công việc hằng ngày.
+
+Trước khi đọc, lật qua **slide tóm tắt 80/20** ngay dưới video. Cuối tuần có phần **Review**: tóm tắt và bài test 10 câu.
 
 Đọc xong một khối thì tích **"Đã đọc xong phần này"**. Khối sẽ tự thu lại, mở khối kế tiếp và thanh tiến độ ở mục lục tăng lên. Tiến độ được lưu trên máy bạn, lần sau mở lại vẫn còn. Không cần học một mạch: chia làm 3 đến 4 buổi, mỗi buổi khoảng 45 đến 60 phút là vừa.
 
@@ -44,14 +82,15 @@ Tuần này gồm 3 bài lý thuyết và 1 phần Python. Mỗi bài chia thàn
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Xem video tóm tắt (đầu trang) | 10 phút |
+| Xem video và slide tóm tắt (đầu trang) | 15 phút |
 | Đọc 3 bài lý thuyết (15 khối) | 35 đến 45 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
-| Thẻ ghi nhớ và tóm tắt | 15 phút |
+| Thẻ ghi nhớ | 10 phút |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 45 phút, cộng podcast là khoảng 3 giờ** |
+| **Tổng** | **khoảng 3 giờ 5 phút, cộng podcast là khoảng 3 giờ 25 phút** |
 
 </div>
 
@@ -99,7 +138,20 @@ Dữ liệu bán cấu trúc là dữ liệu **có tên trường đi kèm từn
 
 #### Mô tả
 
-Thay vì kẻ sẵn bảng, mỗi bản ghi tự mang theo "nhãn" của mình. Một đơn hàng dạng JSON trông như sau:
+Thay vì kẻ sẵn bảng, mỗi bản ghi tự mang theo "nhãn" của mình (tên trường). Các trường có thể lồng nhau, và bản ghi này có thể có nhiều hoặc ít trường hơn bản ghi kia.
+
+Cái giá của sự linh hoạt: bạn **không cộng hay lọc trực tiếp được**. Muốn tính tổng số lượng theo sản phẩm, phải **làm phẳng** (flatten) JSON thành bảng trước. Khi làm phẳng, thông tin cấp trên (mã đơn, khách hàng) sẽ lặp lại trên mỗi dòng con.
+
+#### Đặc điểm
+
+- **Tự mô tả:** tên trường đi cùng giá trị, đọc bằng mắt vẫn hiểu.
+- **Linh hoạt:** bản ghi có thể thiếu trường hoặc có thêm trường. Khi làm phẳng, trường bị thiếu thành ô trống.
+- **Có thể lồng nhau:** một trường chứa một nhóm trường con, hoặc một danh sách.
+- **Phải làm phẳng trước khi phân tích,** và khi làm phẳng phải để ý số dòng tăng lên (một đơn thành nhiều dòng).
+
+#### Ví dụ minh hoạ
+
+Một đơn hàng dạng JSON:
 
 ```json
 {"order_id": "OR-01", "customer": {"id": "CU-7", "segment": "Corporate"},
@@ -108,7 +160,7 @@ Thay vì kẻ sẵn bảng, mỗi bản ghi tự mang theo "nhãn" của mình. 
 
 Đọc từ trái sang: đơn `OR-01`, khách hàng là một nhóm thông tin con (`id`, `segment`), và `items` là một **danh sách** gồm 2 sản phẩm. Đơn khác có thể có 1 hay 10 sản phẩm, có thể có thêm trường `voucher` mà đơn này không có. Khuôn vì thế linh hoạt: hệ thống thêm thông tin mới mà không phải sửa cả bảng.
 
-Cái giá của sự linh hoạt: bạn **không cộng hay lọc trực tiếp được**. Muốn tính tổng số lượng theo sản phẩm, phải **làm phẳng** (flatten) JSON thành bảng trước. Đơn ở trên khi làm phẳng thành 2 dòng:
+Làm phẳng đơn trên thành 2 dòng:
 
 | order_id | customer.id | customer.segment | product | qty |
 | --- | --- | --- | --- | --- |
@@ -116,13 +168,6 @@ Cái giá của sự linh hoạt: bạn **không cộng hay lọc trực tiếp 
 | OR-01 | CU-7 | Corporate | Paper | 5 |
 
 Thông tin của đơn (mã đơn, khách hàng) bị **lặp lại** trên mỗi dòng sản phẩm. Đây chính là lý do một Order ID xuất hiện nhiều lần trong file CSV. Bạn sẽ gặp lại hiện tượng này ở Tuần 2 với tên gọi *grain*.
-
-#### Đặc điểm
-
-- **Tự mô tả:** tên trường đi cùng giá trị, đọc bằng mắt vẫn hiểu.
-- **Linh hoạt:** bản ghi có thể thiếu trường hoặc có thêm trường. Khi làm phẳng, trường bị thiếu thành ô trống.
-- **Có thể lồng nhau:** một trường chứa một nhóm trường con, hoặc một danh sách.
-- **Phải làm phẳng trước khi phân tích,** và khi làm phẳng phải để ý số dòng tăng lên (một đơn thành nhiều dòng).
 
 #### Ví dụ nghiệp vụ
 
@@ -140,9 +185,7 @@ Dữ liệu phi cấu trúc là dữ liệu **không có khuôn hay trường đ
 
 #### Mô tả
 
-Một bình luận "Giao hàng chậm 3 ngày, nhưng nhân viên rất nhiệt tình" chứa ít nhất hai thông tin: chê tốc độ giao, khen thái độ. Nhưng không có cột "tốc độ giao" hay cột "thái độ" nào cả. Muốn đếm "bao nhiêu khách phàn nàn về giao hàng", phải có người (hoặc công cụ) đọc từng bình luận rồi **gắn nhãn**, tức là biến nó thành dữ liệu có cấu trúc. Bước đó gọi là **trích xuất thông tin**, và nằm ngoài phạm vi lộ trình này.
-
-Phần lớn dữ liệu trên thế giới là phi cấu trúc. Nhưng phần lớn phân tích kinh doanh hằng ngày dựa trên dữ liệu có cấu trúc, vì nó rẻ và nhanh để xử lý.
+Thông tin nằm trong nội dung chứ không nằm trong cột, nên muốn đếm hay cộng phải trích xuất nó ra trước. Phần lớn dữ liệu trên thế giới là phi cấu trúc. Nhưng phần lớn phân tích kinh doanh hằng ngày dựa trên dữ liệu có cấu trúc, vì nó rẻ và nhanh để xử lý.
 
 #### Đặc điểm
 
@@ -150,6 +193,10 @@ Phần lớn dữ liệu trên thế giới là phi cấu trúc. Nhưng phần l
 - **Giàu thông tin nhưng khó đếm:** một đoạn văn có thể chứa nhiều ý, nhiều cảm xúc.
 - **Phải chuyển thành có cấu trúc** (gắn nhãn, trích số liệu) trước khi tổng hợp.
 - **Thường kèm một ít thông tin có cấu trúc** gọi là metadata: ngày tạo, người tạo, kích thước file. Metadata thì phân tích được ngay.
+
+#### Ví dụ minh hoạ
+
+Một bình luận "Giao hàng chậm 3 ngày, nhưng nhân viên rất nhiệt tình" chứa ít nhất hai thông tin: chê tốc độ giao, khen thái độ. Nhưng không có cột "tốc độ giao" hay cột "thái độ" nào cả. Muốn đếm "bao nhiêu khách phàn nàn về giao hàng", phải có người (hoặc công cụ) đọc từng bình luận rồi **gắn nhãn**, tức là biến nó thành dữ liệu có cấu trúc. Bước đó gọi là **trích xuất thông tin**, và nằm ngoài phạm vi lộ trình này.
 
 #### Ví dụ nghiệp vụ
 
@@ -216,6 +263,17 @@ Mỗi con số trong file đều được **một ai đó hoặc một hệ th�
 
 #### Mô tả
 
+Mỗi dòng dữ liệu là dấu vết của một chuỗi bước nghiệp vụ. Hiểu chuỗi đó, bạn biết dòng dữ liệu nói gì và không nói gì. Cách tìm hiểu DGP trong thực tế: hỏi người vận hành quy trình (nhân viên bán hàng, kế toán, IT), xem màn hình nhập liệu của phần mềm, đọc tài liệu mô tả trường dữ liệu nếu có, và tự xem thử vài chục dòng đầu.
+
+#### Đặc điểm
+
+- **DGP quyết định một dòng là gì.** Một giao dịch, một sản phẩm, một khách, hay một ngày.
+- **DGP quyết định cái gì bị bỏ sót.** Thứ không đi qua quy trình thì không có trong file.
+- **DGP có thể thay đổi theo thời gian.** Đổi phần mềm, đổi quy định nhập liệu, đổi cách tính làm số liệu trước và sau "gãy" dù kinh doanh không đổi.
+- **DGP không nằm trong file.** Phải hỏi, quan sát, hoặc suy luận từ nghiệp vụ.
+
+#### Ví dụ minh hoạ
+
 Lấy dữ liệu bán hàng Superstore làm ví dụ. Một dòng trong file ra đời qua các bước:
 
 1. Khách đặt hàng → hệ thống tạo **Order ID** và ghi **Order Date**.
@@ -224,15 +282,6 @@ Lấy dữ liệu bán hàng Superstore làm ví dụ. Một dòng trong file ra
 4. Cuối kỳ, kế toán tính **Profit** theo quy tắc phân bổ chi phí.
 
 Đọc chuỗi này, bạn rút ra được những điều *không ghi trong file nhưng rất quan trọng*: một dòng là một sản phẩm chứ không phải một đơn; Ship Date có thể trống với đơn chưa giao; Profit phụ thuộc quy tắc kế toán.
-
-Cách tìm hiểu DGP trong thực tế: hỏi người vận hành quy trình (nhân viên bán hàng, kế toán, IT), xem màn hình nhập liệu của phần mềm, đọc tài liệu mô tả trường dữ liệu nếu có, và tự xem thử vài chục dòng đầu.
-
-#### Đặc điểm
-
-- **DGP quyết định một dòng là gì.** Một giao dịch, một sản phẩm, một khách, hay một ngày.
-- **DGP quyết định cái gì bị bỏ sót.** Thứ không đi qua quy trình thì không có trong file.
-- **DGP có thể thay đổi theo thời gian.** Đổi phần mềm, đổi quy định nhập liệu, đổi cách tính làm số liệu trước và sau "gãy" dù kinh doanh không đổi.
-- **DGP không nằm trong file.** Phải hỏi, quan sát, hoặc suy luận từ nghiệp vụ.
 
 #### Ví dụ nghiệp vụ
 
@@ -248,12 +297,6 @@ Mỗi bộ dữ liệu chỉ **đại diện** cho nhóm đối tượng mà quy
 
 #### Mô tả
 
-Từ DGP của Superstore, ta thấy:
-
-- Khách **xem mà không mua** không có trong dữ liệu. File bán hàng không cho biết tỷ lệ chuyển đổi, cũng không cho biết vì sao khách bỏ đi.
-- Đơn **bị huỷ trước khi xác nhận** có thể không được ghi. Tỷ lệ huỷ tính từ file này có thể thấp hơn thực tế.
-- Khách đã **ngừng mua** từ năm ngoái chỉ có dữ liệu cũ. Nhìn riêng năm nay, bạn chỉ thấy những khách "sống sót".
-
 Không có dữ liệu nào đại diện cho tất cả. Vấn đề không phải là dữ liệu bỏ sót, mà là **kết luận vượt quá phạm vi** dữ liệu. Câu "khách hàng hài lòng 90%" nghe khác hẳn câu "90% khách trả lời khảo sát (chỉ gửi cho khách mua từ 3 lần) hài lòng".
 
 #### Đặc điểm
@@ -262,6 +305,14 @@ Không có dữ liệu nào đại diện cho tất cả. Vấn đề không ph�
 - **Phần bị bỏ sót thường khác phần được ghi** theo một cách có hệ thống: khách không mua khác khách đã mua; khách không trả lời khảo sát khác khách trả lời.
 - **Cách xử lý đơn giản nhất:** nói rõ phạm vi trong kết luận. "Trong số khách đã mua…", "Trong số đơn đã xác nhận…".
 - Tuần 9 sẽ quay lại chủ đề này với các loại sai lệch cụ thể. Tuần này chỉ cần tập thói quen đặt câu hỏi.
+
+#### Ví dụ minh hoạ
+
+Từ DGP của Superstore, ta thấy:
+
+- Khách **xem mà không mua** không có trong dữ liệu. File bán hàng không cho biết tỷ lệ chuyển đổi, cũng không cho biết vì sao khách bỏ đi.
+- Đơn **bị huỷ trước khi xác nhận** có thể không được ghi. Tỷ lệ huỷ tính từ file này có thể thấp hơn thực tế.
+- Khách đã **ngừng mua** từ năm ngoái chỉ có dữ liệu cũ. Nhìn riêng năm nay, bạn chỉ thấy những khách "sống sót".
 
 #### Ví dụ nghiệp vụ
 
@@ -282,14 +333,16 @@ Trong một bảng thường có hai loại cột:
 
 Cột ghi trực tiếp vẫn có thể sai (nhập nhầm), nhưng ý nghĩa của nó rõ ràng: số lượng là số lượng. Cột tính ra thì **ý nghĩa phụ thuộc vào quy tắc**. Profit của một dòng phụ thuộc cách kế toán phân bổ chi phí vận chuyển, kho bãi, marketing. Đổi quy tắc phân bổ thì Profit đổi, dù không có thêm đơn hàng nào.
 
-Tương tự, "khách VIP" có thể là khách mua trên 50 triệu một năm, hoặc khách mua trên 10 đơn. Hai định nghĩa cho hai danh sách khác nhau và hai bức tranh khác nhau.
-
 #### Đặc điểm
 
 - Cột tính ra **luôn có một định nghĩa đằng sau.** Trước khi dùng, hãy hỏi định nghĩa đó và ai đặt ra nó.
 - Định nghĩa có thể **thay đổi theo thời gian,** làm số liệu giữa các kỳ không so sánh được.
 - Hai phòng ban có thể dùng **cùng tên nhưng khác định nghĩa** (doanh thu trước hay sau chiết khấu, trước hay sau thuế).
 - Khi so sánh con số từ hai nguồn lệch nhau, điều đầu tiên cần kiểm tra là **định nghĩa** có giống nhau không.
+
+#### Ví dụ minh hoạ
+
+Tương tự, "khách VIP" có thể là khách mua trên 50 triệu một năm, hoặc khách mua trên 10 đơn. Hai định nghĩa cho hai danh sách khác nhau và hai bức tranh khác nhau.
 
 #### Ví dụ nghiệp vụ
 
@@ -305,6 +358,16 @@ Báo cáo của phòng Kinh doanh ghi doanh thu quý là 12,5 tỷ, báo cáo c�
 
 #### Mô tả
 
+Bạn thường chỉ nhìn thấy giai đoạn "sử dụng". Nhưng con số bạn cầm trên tay đã đi qua cả chuỗi phía trước.
+
+#### Đặc điểm
+
+- **Lỗi tích luỹ theo chuỗi:** lỗi ở giai đoạn đầu đi tiếp tới báo cáo nếu không ai phát hiện.
+- **Giai đoạn xử lý là nơi dễ mất hoặc nhân đôi dữ liệu nhất:** lọc, ghép bảng, làm phẳng. Tuần 5 sẽ học cách đối soát.
+- **Biết dữ liệu đang ở giai đoạn nào** giúp bạn biết hỏi ai khi số liệu bất thường: hỏi nhân viên nhập liệu, hỏi IT, hay hỏi người làm báo cáo.
+
+#### Ví dụ minh hoạ
+
 Cùng theo một đơn hàng:
 
 | Giai đoạn | Chuyện gì xảy ra | Lỗi có thể xảy ra |
@@ -315,14 +378,6 @@ Cùng theo một đơn hàng:
 | Xử lý/biến đổi | IT xuất dữ liệu, ghép với bảng khách hàng, tính Profit | Ghép sai làm nhân đôi dòng; lọc mất đơn trả hàng |
 | Sử dụng | Bạn làm báo cáo doanh thu theo vùng | Hiểu sai một dòng là một đơn |
 | Lưu trữ dài hạn/xoá | Dữ liệu cũ hơn 5 năm được chuyển kho hoặc xoá | So sánh dài hạn thiếu năm cũ |
-
-Bạn thường chỉ nhìn thấy giai đoạn "sử dụng". Nhưng con số bạn cầm trên tay đã đi qua cả chuỗi phía trước.
-
-#### Đặc điểm
-
-- **Lỗi tích luỹ theo chuỗi:** lỗi ở giai đoạn đầu đi tiếp tới báo cáo nếu không ai phát hiện.
-- **Giai đoạn xử lý là nơi dễ mất hoặc nhân đôi dữ liệu nhất:** lọc, ghép bảng, làm phẳng. Tuần 5 sẽ học cách đối soát.
-- **Biết dữ liệu đang ở giai đoạn nào** giúp bạn biết hỏi ai khi số liệu bất thường: hỏi nhân viên nhập liệu, hỏi IT, hay hỏi người làm báo cáo.
 
 #### Ví dụ nghiệp vụ
 
@@ -351,8 +406,6 @@ Mỗi cột trong bảng là một **biến**. Trước khi tính toán, hãy x�
 
 #### Mô tả
 
-Trong Superstore, "Region" là một biến vì nó thay đổi giữa các dòng: dòng này là East, dòng kia là West. "Sales" là một biến. Một dòng (một sản phẩm trong một đơn) là một quan sát. Ô giao giữa dòng thứ 5 và cột Region có giá trị "Central".
-
 Gọi là "biến" vì giá trị **biến đổi**. Nếu một cột có cùng một giá trị ở mọi dòng (ví dụ cột Country toàn là "United States"), nó gần như không giúp gì cho phân tích trong bảng đó, dù vẫn là thông tin hữu ích về phạm vi.
 
 #### Đặc điểm
@@ -360,6 +413,10 @@ Gọi là "biến" vì giá trị **biến đổi**. Nếu một cột có cùng
 - Mỗi biến có một **tên** (tên cột) và một **tập giá trị có thể có** (ví dụ Region chỉ có 4 giá trị; Sales là bất kỳ số không âm nào).
 - Mỗi biến thuộc một **loại** (categorical hay numerical) và một **thang đo** (nominal, ordinal, interval, ratio). Hai khối tiếp theo giải thích.
 - Loại biến là **tính chất của ý nghĩa,** không phải của cách viết. Cột chứa chữ số chưa chắc là biến định lượng.
+
+#### Ví dụ minh hoạ
+
+Trong Superstore, "Region" là một biến vì nó thay đổi giữa các dòng: dòng này là East, dòng kia là West. "Sales" là một biến. Một dòng (một sản phẩm trong một đơn) là một quan sát. Ô giao giữa dòng thứ 5 và cột Region có giá trị "Central".
 
 #### Ví dụ nghiệp vụ
 
@@ -411,9 +468,7 @@ Bảng khảo sát nhân viên có cột "Số năm làm việc" (numerical, r�
 
 #### Mô tả
 
-Region gồm East, West, Central, South. Không vùng nào "lớn hơn" vùng nào theo nghĩa của biến; sắp theo bảng chữ cái chỉ là để dễ nhìn. Category gồm Furniture, Office Supplies, Technology cũng vậy.
-
-Mã số cũng thuộc nhóm này: Customer ID, mã sản phẩm, mã bưu điện, số điện thoại. Chữ số trong mã chỉ là cách đặt tên. Customer ID 1024 không "lớn hơn" Customer ID 512, và trung bình của mã bưu điện là vô nghĩa.
+Mã số thuộc nhóm này: Customer ID, mã sản phẩm, mã bưu điện, số điện thoại. Chữ số trong mã chỉ là cách đặt tên. Customer ID 1024 không "lớn hơn" Customer ID 512, và trung bình của mã bưu điện là vô nghĩa.
 
 #### Đặc điểm
 
@@ -421,6 +476,10 @@ Mã số cũng thuộc nhóm này: Customer ID, mã sản phẩm, mã bưu đi�
 - **Không được làm:** sắp thứ tự có ý nghĩa, tính trung bình, median, cộng trừ.
 - Hai nhãn chỉ có thể **giống nhau hoặc khác nhau,** không thể so "hơn kém".
 - Cẩn thận lỗi chính tả: "Ha Noi", "Hà Nội", "HN" là ba nhãn khác nhau với máy tính. Phải chuẩn hoá trước khi đếm.
+
+#### Ví dụ minh hoạ
+
+Region gồm East, West, Central, South. Không vùng nào "lớn hơn" vùng nào theo nghĩa của biến; sắp theo bảng chữ cái chỉ là để dễ nhìn. Category gồm Furniture, Office Supplies, Technology cũng vậy.
 
 #### Ví dụ nghiệp vụ
 
@@ -436,9 +495,7 @@ Báo cáo "cơ cấu doanh thu theo kênh bán: cửa hàng 45%, online 35%, đ�
 
 #### Mô tả
 
-Hạng trong cuộc thi: hạng 1 hơn hạng 2, hạng 2 hơn hạng 3. Nhưng hạng 1 và hạng 2 có thể cách nhau 1 giây, còn hạng 2 và hạng 3 cách nhau 10 phút. Biết thứ tự, không biết khoảng cách.
-
-Mức hài lòng "rất tệ, tệ, bình thường, tốt, rất tốt" cũng vậy. Người ta hay mã hoá thành 1 đến 5 rồi tính trung bình 3,8. Cách này phổ biến, nhưng có giả định ngầm: khoảng cách từ "tệ" lên "bình thường" bằng khoảng cách từ "tốt" lên "rất tốt". Giả định đó thường không được kiểm chứng. Cách an toàn hơn là báo **median** và **tỷ lệ theo mức**, ví dụ "68% chọn tốt hoặc rất tốt".
+Biết thứ tự nhưng không biết khoảng cách là điểm mấu chốt. Mức hài lòng "rất tệ, tệ, bình thường, tốt, rất tốt" là ví dụ điển hình. Người ta hay mã hoá thành 1 đến 5 rồi tính trung bình 3,8. Cách này phổ biến, nhưng có giả định ngầm: khoảng cách từ "tệ" lên "bình thường" bằng khoảng cách từ "tốt" lên "rất tốt". Giả định đó thường không được kiểm chứng. Cách an toàn hơn là báo **median** và **tỷ lệ theo mức**, ví dụ "68% chọn tốt hoặc rất tốt".
 
 #### Đặc điểm
 
@@ -446,6 +503,10 @@ Mức hài lòng "rất tệ, tệ, bình thường, tốt, rất tốt" cũng v
 - **Cẩn thận:** tính trung bình như số thật. Nếu dùng, nói rõ đó là điểm quy ước và xem kèm phân bố từng mức.
 - Mức ordinal thường do **con người đặt ra:** bậc lương, xếp loại A/B/C, mức ưu tiên cao/vừa/thấp.
 - Một biến numerical chia thành các khoảng có thứ tự sẽ thành ordinal: tuổi thành nhóm "dưới 25, 25–40, trên 40".
+
+#### Ví dụ minh hoạ
+
+Hạng trong cuộc thi: hạng 1 hơn hạng 2, hạng 2 hơn hạng 3. Nhưng hạng 1 và hạng 2 có thể cách nhau 1 giây, còn hạng 2 và hạng 3 cách nhau 10 phút. Biết thứ tự, không biết khoảng cách.
 
 #### Ví dụ nghiệp vụ
 
@@ -461,9 +522,7 @@ Hai cửa hàng cùng có điểm hài lòng trung bình 3,0. Cửa hàng A: m�
 
 #### Mô tả
 
-Nhiệt độ °C: từ 10 °C lên 20 °C và từ 20 °C lên 30 °C đều tăng đúng 10 độ, nên phép trừ có nghĩa. Nhưng 0 °C không phải "không có nhiệt độ", chỉ là mốc nước đóng băng. Vì vậy 20 °C **không** "nóng gấp đôi" 10 °C.
-
-Ngày tháng cũng là interval. Ngày 20/3 trừ ngày 10/3 là 10 ngày: có nghĩa. Nhưng "ngày 20 gấp đôi ngày 10" vô nghĩa, vì mốc tính ngày (đầu tháng, Công nguyên) là quy ước.
+Ngày tháng là interval. Ngày 20/3 trừ ngày 10/3 là 10 ngày: có nghĩa. Nhưng "ngày 20 gấp đôi ngày 10" vô nghĩa, vì mốc tính ngày (đầu tháng, Công nguyên) là quy ước.
 
 #### Đặc điểm
 
@@ -471,6 +530,10 @@ Ngày tháng cũng là interval. Ngày 20/3 trừ ngày 10/3 là 10 ngày: có n
 - **Không được làm:** chia để nói "gấp mấy lần", tính tỷ lệ phần trăm tăng trên chính giá trị đó.
 - **Mẹo thực hành:** lấy hiệu của hai giá trị interval sẽ ra một đại lượng ratio. Ship Date trừ Order Date ra "số ngày giao hàng", và 4 ngày đúng là gấp đôi 2 ngày.
 - Trong công việc kinh doanh, interval chủ yếu gặp ở **ngày giờ**. Chỉ cần nhận biết, không cần học sâu.
+
+#### Ví dụ minh hoạ
+
+Nhiệt độ °C: từ 10 °C lên 20 °C và từ 20 °C lên 30 °C đều tăng đúng 10 độ, nên phép trừ có nghĩa. Nhưng 0 °C không phải "không có nhiệt độ", chỉ là mốc nước đóng băng. Vì vậy 20 °C **không** "nóng gấp đôi" 10 °C.
 
 #### Ví dụ nghiệp vụ
 
@@ -486,8 +549,6 @@ Bạn không nói "đơn đặt ngày 30 muộn gấp 3 lần đơn đặt ngày
 
 #### Mô tả
 
-Doanh thu 0 là không bán được gì. Vì thế 200 triệu đúng là gấp đôi 100 triệu, và tăng từ 100 lên 150 triệu là tăng 50%. Số lượng, cân nặng, thời gian (đo bằng số ngày, số phút), khoảng cách, số khách đều là ratio.
-
 Phần lớn các **measure** (đại lượng để cộng) trong báo cáo kinh doanh là ratio: doanh thu, chi phí, số đơn, số lượng, thời gian xử lý.
 
 #### Đặc điểm
@@ -502,6 +563,10 @@ Phần lớn các **measure** (đại lượng để cộng) trong báo cáo kin
 | Ordinal | Có | Không | Không | + Sắp xếp, median | Hạng, mức hài lòng |
 | Interval | Có | Có | Không | + Cộng trừ, trung bình | °C, ngày tháng |
 | Ratio | Có | Có | Có | + Gấp mấy lần, % thay đổi | Doanh thu, số lượng |
+
+#### Ví dụ minh hoạ
+
+Doanh thu 0 là không bán được gì. Vì thế 200 triệu đúng là gấp đôi 100 triệu, và tăng từ 100 lên 150 triệu là tăng 50%. Số lượng, cân nặng, thời gian (đo bằng số ngày, số phút), khoảng cách, số khách đều là ratio.
 
 #### Ví dụ nghiệp vụ
 
@@ -854,14 +919,37 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 
 <Flashcards deck="tuan-01" />
 
-## Tóm tắt tuần
+## Review cuối tuần
 
-- Dữ liệu có 3 dạng; chỉ dạng có cấu trúc là phân tích ngay được.
-- Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**.
-- Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
-- Phân loại một cột bằng 4 câu hỏi: có thứ tự không, khoảng cách đều không, số 0 có nghĩa thật không.
+<div class="review">
+
+### Tóm tắt
+
+- Dữ liệu có 3 dạng; chỉ dạng có cấu trúc là phân tích ngay được. Bán cấu trúc phải làm phẳng, phi cấu trúc phải trích xuất.
+- Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
 - Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau; hai nguồn lệch nhau thì kiểm tra định nghĩa trước.
+- Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
+- Phân loại một cột bằng các câu hỏi: có thứ tự không, khoảng cách đều không, số 0 có nghĩa thật không.
 - Python tuần này: biến và kiểu, list (theo vị trí, từ 0), dict (theo tên, giống JSON), `for`/`if` và function.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 2; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w01-review" title="Bài test review Tuần 1 (10 câu)" questions={[
+  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "JSON có tên trường và lồng nhau: bán cấu trúc. Làm phẳng để mỗi sản phẩm thành một dòng rồi mới cộng." },
+  { q: "Phòng CSKH muốn biết bao nhiêu khách phàn nàn về giao hàng từ 5.000 bình luận tự do. Việc đầu tiên cần làm là gì?", options: ["Đếm số dòng của file bình luận", "Trích xuất chủ đề của từng bình luận thành một cột rồi mới đếm", "Tính độ dài trung bình của bình luận"], answer: 1, explain: "Dữ liệu phi cấu trúc: thông tin nằm trong nội dung, phải trích xuất ra cột trước khi đếm." },
+  { q: "File bán hàng chỉ ghi các đơn đã thanh toán. Câu kết luận nào vượt quá phạm vi dữ liệu?", options: ["Doanh thu tháng này tăng 8% so với tháng trước", "Tỷ lệ khách vào web rồi bỏ đi đã giảm", "Sản phẩm A bán nhiều nhất tháng này"], answer: 1, explain: "Khách xem mà không mua không đi qua quy trình ghi nhận, nên file bán hàng không nói gì về họ." },
+  { q: "Hai báo cáo cùng tháng cho hai con số Profit khác nhau. Bước kiểm tra đầu tiên hợp lý nhất?", options: ["Kiểm tra định nghĩa và quy tắc phân bổ chi phí của mỗi bên", "Lấy trung bình hai con số", "Tin báo cáo có con số lớn hơn"], answer: 0, explain: "Profit là cột tính ra theo quy tắc. Đổi quy tắc phân bổ là đổi con số, nên kiểm tra định nghĩa trước." },
+  { q: "Nhân viên nhập 20 thay vì 2 cái ghế. Lỗi này xảy ra ở giai đoạn nào của vòng đời dữ liệu?", options: ["Phát sinh", "Ghi nhận", "Sử dụng"], answer: 1, explain: "Sự việc thật là 2 cái ghế; sai sót xảy ra khi ghi vào hệ thống." },
+  { q: "Cột Customer ID chỉ gồm chữ số (1024, 512…). Phép tính nào có nghĩa với cột này?", options: ["Tính trung bình Customer ID", "Đếm số khách khác nhau", "Cộng tổng Customer ID"], answer: 1, explain: "Mã số không phải con số: thang nominal, chỉ đếm và tính tỷ trọng." },
+  { q: "Mức hài lòng 'rất tệ' đến 'rất tốt' được mã hoá 1 đến 5. Vì sao cần cẩn thận khi báo 'điểm trung bình 3,8'?", options: ["Vì đây là thang ordinal, khoảng cách giữa các mức chưa chắc đều", "Vì số 0 không có nghĩa", "Vì không đếm được"], answer: 0, explain: "Có thứ tự chưa chắc có khoảng cách đều. Nên báo thêm median và tỷ lệ theo từng mức." },
+  { q: "Câu nào đúng về nhiệt độ °C?", options: ["20 °C nóng gấp đôi 10 °C", "Từ 10 lên 20 °C tăng đúng 10 độ, nhưng không nói được 'gấp đôi'", "Nhiệt độ là thang ordinal"], answer: 1, explain: "Interval: khoảng cách đều nên phép trừ có nghĩa, nhưng 0 °C chỉ là mốc quy ước nên không nói được 'gấp đôi'." },
+  { q: "Doanh thu tăng từ 100 lên 150 triệu. Vì sao nói được 'tăng 50%'?", options: ["Vì doanh thu là thang ratio, số 0 nghĩa là không bán được gì", "Vì doanh thu là categorical", "Vì mọi cột số đều tính phần trăm được"], answer: 0, explain: "Ratio có điểm 0 thật, nên phép chia và phần trăm thay đổi có nghĩa." },
+  { q: "Với doanh_thu = [120, 95, 130, 0, 150], doanh_thu[1] trả về gì?", options: ["120", "95", "150"], answer: 1, explain: "List đếm vị trí từ 0: doanh_thu[0] là 120, doanh_thu[1] là 95." },
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 
