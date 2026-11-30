@@ -23,3 +23,6 @@ export function update(fn: (p: Progress) => void) {
   saveProgress(p);
   window.dispatchEvent(new CustomEvent('data-lms:progress'));
 }
+
+// Tuần mở gần nhất, để thẻ "Tiếp tục học" ở trang chủ đưa người học về đúng chỗ.
+export const LAST_WEEK_KEY = 'data-lms:last-week';

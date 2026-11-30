@@ -2,38 +2,158 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { WEEKS, PHASES, pad } from '../lib/curriculum';
-const ready = new Set((await getCollection('weeks')).map((e) => e.data.week));
+
+const entries = await getCollection('weeks');
+const ready = new Set(entries.map((e) => e.data.week));
+// Danh sách khối khái niệm (id, tiêu đề) của từng tuần, lấy từ MDX lúc build, để trang chủ
+// tính % đã đọc và gợi ý "Tiếp theo" mà không phải tải trang tuần.
+const concepts: Record<number, { id: string; t: string }[]> = {};
+for (const e of entries) {
+  concepts[e.data.week] = [...(e.body || '').matchAll(/<Concept\s([^>]*)>/g)].map((m) => ({
+    id: /\bid="([^"]+)"/.exec(m[1])?.[1] || '',
+    t: /\btitle="([^"]+)"/.exec(m[1])?.[1] || '',
+  })).filter((c) => c.id);
+}
+const minutes = Object.fromEntries(entries.map((e) => [e.data.week, e.data.minutes || 0]));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const phases = [...new Set(WEEKS.map((w) => w.phase))];
+const span = (ph: number) => {
+  const ws = WEEKS.filter((w) => w.phase === ph).map((w) => w.week);
+  return ws.length > 1 ? `Tuần ${ws[0]}–${ws[ws.length - 1]}` : `Tuần ${ws[0]}`;
+};
+const data = {
+  base,
+  weeks: WEEKS.map((w) => ({ week: w.week, phase: w.phase, title: w.title, ready: ready.has(w.week), concepts: concepts[w.week] || [] })),
+};
 ---
 <Base title="Lộ trình">
-  <h1>Lộ trình Data 16 tuần</h1>
-  <p>Mỗi tuần học lý thuyết và thực hành Python cùng một chủ đề. Code chạy ngay trên trình duyệt, không cần cài đặt. Tiến độ lưu trên máy của bạn.</p>
-  <p class="muted" id="summary"></p>
-  {phases.map((ph) => (
-    <section class="phase">
-      <h2>{ph === 0 ? '' : `Phase ${ph}: `}{PHASES[ph].name} <span class="muted">· {PHASES[ph].kind}</span></h2>
-      <div class="weeks">
-        {WEEKS.filter((w) => w.phase === ph).map((w) => {
-          const inner = (
-            <>
-              <div class="num"><span>Tuần {w.week}</span>{w.checkpoint && <span class="badge">Checkpoint</span>}{!ready.has(w.week) && <span class="badge">Sắp có</span>}</div>
-              <div class="t">{w.title}</div>
-              <div class="d">{w.theory}</div>
-            </>
-          );
-          return ready.has(w.week)
-            ? <a class="week" href={`${base}tuan/${pad(w.week)}/`} data-week={w.week}>{inner}</a>
-            : <div class="week soon">{inner}</div>;
-        })}
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Chương trình nội bộ</p>
+      <h1>Lộ trình Data 16 tuần</h1>
+      <p class="hero-sub">Học lý thuyết và thực hành Python trên trình duyệt, không cần cài đặt. Tiến độ lưu trên máy của bạn.</p>
+      <p class="hero-meta"><span>17 tuần</span><span>6 phase</span><span>Dành cho người mới</span></p>
+    </div>
+  </section>
+
+  <div class="dash">
+    <div class="dash-card resume" id="resume">
+      <p class="dash-label">Tiếp tục học</p>
+      <p class="muted small" data-r-phase>Bắt đầu từ đây</p>
+      <p class="resume-title" data-r-title>Tuần 0: Kiểm tra đầu vào</p>
+      <p class="muted small" data-r-next></p>
+      <div class="resume-row">
+        <div class="resume-bar"><div class="bar"><span data-r-bar></span></div><span class="small" data-r-pct></span></div>
+        <a class="btn" href={`${base}tuan/00/`} data-r-link>Bắt đầu học</a>
       </div>
-    </section>
-  ))}
+    </div>
+    <div class="dash-card stats">
+      <div><strong data-s-weeks>0<small>/17</small></strong><span>tuần hoàn thành</span></div>
+      <div><strong data-s-pct>0<small>%</small></strong><span>toàn lộ trình</span></div>
+      <div><strong data-s-phase>0<small>/6</small></strong><span>phase hoàn thành</span></div>
+    </div>
+  </div>
+
+  <section class="modules">
+    <h2>Lộ trình học tập</h2>
+    {phases.map((ph) => (
+      <details class="module" id={`phase-${ph}`} data-phase={ph} open={ph <= 1}>
+        <summary>
+          <span class="m-head">
+            <span class="m-kicker">{ph === 0 ? 'Bắt đầu' : `Phase ${ph}`} · {span(ph)}</span>
+            <span class="m-title">{PHASES[ph].name}{PHASES[ph].kind !== '—' && <span class="muted"> · {PHASES[ph].kind}</span>}</span>
+          </span>
+          <span class="m-stat muted small" data-m-stat></span>
+          <span class="m-chev" aria-hidden="true"></span>
+        </summary>
+        <ol class="m-list">
+          {WEEKS.filter((w) => w.phase === ph).map((w) => {
+            const inner = (
+              <>
+                <span class="w-num">Tuần {w.week}</span>
+                <span class="w-main">
+                  <span class="w-title">{w.title}</span>
+                  <span class="w-desc">{w.theory}</span>
+                </span>
+                <span class="w-side">
+                  {w.checkpoint && <span class="badge gold">Checkpoint</span>}
+                  {!ready.has(w.week) && <span class="badge">Sắp có</span>}
+                  {ready.has(w.week) && minutes[w.week] ? <span class="w-min muted small">{minutes[w.week]} phút</span> : null}
+                  <span class="w-status small" data-w-status></span>
+                </span>
+              </>
+            );
+            return (
+              <li>
+                {ready.has(w.week)
+                  ? <a class="w-row" href={`${base}tuan/${pad(w.week)}/`} data-week={w.week}>{inner}</a>
+                  : <div class="w-row soon">{inner}</div>}
+              </li>
+            );
+          })}
+        </ol>
+      </details>
+    ))}
+  </section>
+  <script type="application/json" id="lms-data" set:html={JSON.stringify(data)}></script>
   <script>
-    import { loadProgress } from '../lib/progress';
-    const p = loadProgress();
-    const n = Object.values(p.done).filter(Boolean).length;
-    const el = document.getElementById('summary');
-    if (el) el.textContent = n ? `Bạn đã đạt ${n} bài kiểm tra trên máy này.` : 'Bắt đầu từ Tuần 0 hoặc mở bài mẫu Tuần 2.';
+    import { loadProgress, LAST_WEEK_KEY } from '../lib/progress';
+    type W = { week: number; phase: number; title: string; ready: boolean; concepts: { id: string; t: string }[] };
+    const { base, weeks } = JSON.parse(document.getElementById('lms-data')!.textContent!) as { base: string; weeks: W[] };
+    const done = loadProgress().done;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const readOf = (w: W) => w.concepts.filter((c) => done[`read:w${pad(w.week)}:${c.id}`]).length;
+    const pct = (w: W) => (w.concepts.length ? Math.round((100 * readOf(w)) / w.concepts.length) : 0);
+    const complete = (w: W) => w.concepts.length > 0 && readOf(w) === w.concepts.length;
+
+    // Trạng thái từng tuần
+    for (const w of weeks) {
+      const el = document.querySelector(`[data-week="${w.week}"] [data-w-status]`);
+      if (!el) continue;
+      const n = readOf(w);
+      if (complete(w)) { el.textContent = '✓ Đã hoàn thành'; el.className += ' good'; }
+      else if (n > 0) { el.textContent = `Đang học · ${pct(w)}%`; el.className += ' doing'; }
+    }
+    // Trạng thái từng phase
+    let phasesDone = 0;
+    const phaseIds = [...new Set(weeks.map((w) => w.phase))];
+    for (const ph of phaseIds) {
+      const ws = weeks.filter((w) => w.phase === ph && w.concepts.length);
+      const nDone = ws.filter(complete).length;
+      if (ph > 0 && ws.length && nDone === ws.length) phasesDone++;
+      const el = document.querySelector(`[data-phase="${ph}"] [data-m-stat]`);
+      if (el && ws.length) el.textContent = `${nDone}/${ws.length} tuần xong`;
+    }
+    // Tổng quan
+    const all = weeks.flatMap((w) => w.concepts.map((c) => `read:w${pad(w.week)}:${c.id}`));
+    const allPct = all.length ? Math.round((100 * all.filter((k) => done[k]).length) / all.length) : 0;
+    const weeksDone = weeks.filter(complete).length;
+    document.querySelector('[data-s-weeks]')!.innerHTML = `${weeksDone}<small>/${weeks.length}</small>`;
+    document.querySelector('[data-s-pct]')!.innerHTML = `${allPct}<small>%</small>`;
+    document.querySelector('[data-s-phase]')!.innerHTML = `${phasesDone}<small>/${phaseIds.length - 1}</small>`;
+
+    // Thẻ "Tiếp tục học": tuần mở gần nhất nếu chưa xong, nếu không thì tuần đầu tiên chưa xong.
+    let last = NaN;
+    try { const v = localStorage.getItem(LAST_WEEK_KEY); if (v !== null) last = Number(v); } catch {}
+    const open = weeks.filter((w) => w.ready);
+    const cur = open.find((w) => w.week === last && !complete(w))
+      ?? (all.some((k) => done[k]) ? open.find((w) => w.concepts.length && !complete(w)) : undefined);
+    if (cur) {
+      const next = cur.concepts.find((c) => !done[`read:w${pad(cur.week)}:${c.id}`]);
+      const r = document.getElementById('resume')!;
+      r.querySelector('[data-r-phase]')!.textContent = cur.phase ? `Phase ${cur.phase} · Tuần ${cur.week}` : `Tuần ${cur.week}`;
+      r.querySelector('[data-r-title]')!.textContent = cur.title;
+      r.querySelector('[data-r-next]')!.textContent = next ? `Tiếp theo: ${next.t}` : '';
+      (r.querySelector('[data-r-bar]') as HTMLElement).style.width = `${pct(cur)}%`;
+      r.querySelector('[data-r-pct]')!.textContent = `${pct(cur)}%`;
+      const a = r.querySelector<HTMLAnchorElement>('[data-r-link]')!;
+      a.href = `${base}tuan/${pad(cur.week)}/${next ? `#${next.id}` : ''}`;
+      a.textContent = 'Tiếp tục học';
+      document.querySelector<HTMLDetailsElement>(`[data-phase="${cur.phase}"]`)?.setAttribute('open', '');
+    } else {
+      const r = document.getElementById('resume')!;
+      r.querySelector('[data-r-next]')!.textContent = 'Làm bài kiểm tra đầu vào để biết mức xuất phát, rồi sang Tuần 1.';
+      r.querySelector('.resume-bar')?.remove();
+    }
   </script>
 </Base>
