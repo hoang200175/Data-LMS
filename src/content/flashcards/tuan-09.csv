@@ -1,0 +1,18 @@
+front,back,tag
+"Hai biến đi cùng nhau. Có những cách giải thích nào?","Bốn cách: A gây ra B; B gây ra A (đảo chiều); một biến C gây ra cả hai (confounder); hoặc tình cờ. Nhân quả chỉ là một trong bốn.",tuan-09
+"Confounder là gì? Câu hỏi để phát hiện nó?","Biến thứ ba C ảnh hưởng cả A và B, làm A và B trông như có quan hệ nhân quả. Hỏi: nhóm có A khác nhóm không có A ở điểm nào khác nữa?",tuan-09
+"Nhân quả đảo chiều là gì? Ví dụ?","B gây ra A chứ không phải A gây ra B. Ví dụ người bệnh được khuyên bỏ cà phê, nên nhóm ""không uống cà phê"" có nhiều người bệnh hơn. Hỏi: cái nào xảy ra trước, ai quyết định A?",tuan-09
+"""Sau khi ra mắt tính năng, doanh thu tăng 15%."" Đã chứng minh tính năng hiệu quả chưa?","Chưa. Mùa vụ, khuyến mãi, đối thủ cũng thay đổi cùng lúc. Cần nhóm so sánh không có tính năng trong cùng giai đoạn.",tuan-09
+"Sampling bias là gì? Mẫu lớn hơn có sửa được không?","Mẫu lệch có hệ thống so với tổng thể, do cách chọn mẫu. Mẫu lớn không sửa được: chỉ cho ra con số sai một cách chắc chắn hơn.",tuan-09
+"Selection bias khác survivorship bias thế nào?","Selection: cách chọn đối tượng làm kết quả lệch. Survivorship: chỉ nhìn những gì ""sống sót"" còn trong dữ liệu, bỏ qua những gì đã biến mất (khách đã rời, sản phẩm đã ngừng bán).",tuan-09
+"Khảo sát chỉ gửi khách đã quay lại mua lần hai: 95% hài lòng. Vấn đề gì?","Survivorship/selection bias: khách không hài lòng đã rời đi nên không có trong mẫu. Nên khảo sát mẫu ngẫu nhiên từ mọi khách đã mua, kèm dữ liệu hành vi (tỷ lệ quay lại, khiếu nại).",tuan-09
+"Confirmation bias là gì?","Chỉ tìm và tin bằng chứng ủng hộ điều mình đã tin. Là bias của người phân tích, không phải của dữ liệu. Chống lại bằng cách viết giả thuyết trước và chủ động tìm bằng chứng ngược.",tuan-09
+"Dữ liệu thiếu không ngẫu nhiên nguy hiểm thế nào?","Khi việc thiếu liên quan đến chính giá trị bị thiếu (ví dụ người thu nhập cao hay bỏ trống câu thu nhập), phần còn lại bị lệch. Bỏ dòng thiếu không phải cách ""trung lập"".",tuan-09
+"Regression to the mean là gì?","Chọn ra nhóm cực đoan là chọn trúng cả may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên nhóm đó tự quay về gần trung bình, dù không làm gì.",tuan-09
+"Đào tạo lại 10 cửa hàng tệ nhất tháng 3, tháng 4 cả 10 đều tăng trung bình 18%. Kết luận đào tạo hiệu quả có đúng?","Chưa. Một phần là regression to the mean (chọn trúng tháng xui). Thiết kế lại: lấy 20 cửa hàng tệ nhất, chia ngẫu nhiên 10 đào tạo, 10 không; hiệu quả = chênh lệch mức tăng giữa hai nhóm.",tuan-09
+"Nhóm control là gì?","Nhóm giống nhóm được can thiệp (treatment) ở mọi mặt trừ can thiệp. Nó cho biết ""nếu không làm gì thì chuyện gì xảy ra"".",tuan-09
+"Vì sao chia ngẫu nhiên (randomization) mạnh như vậy?","Tung đồng xu quyết định ai vào treatment, ai vào control, nên mọi confounder, kể cả thứ không đo được, chia đều giữa hai nhóm. Chênh lệch kết quả khi đó là do can thiệp.",tuan-09
+"Không thể thí nghiệm thì kết luận từ dữ liệu quan sát thế nào?","Tách nhóm theo confounder đã biết, so với nhóm tương tự, và viết kết luận ở mức ""tương quan"", nêu rõ các confounder chưa loại được.",tuan-09
+"""400.000 người uống 2–3 tách cà phê/ngày có tỷ lệ tử vong thấp hơn 12%."" Có kết luận cà phê giúp sống thọ?","Không. Đây là dữ liệu quan sát: có thể do thu nhập, lối sống, hoặc đảo chiều (người bệnh bỏ cà phê). Mẫu lớn không sửa được confounder.",tuan-09
+"4 bước của quy trình EDA có kỷ luật?","Câu hỏi → giả thuyết (viết trước) → bằng chứng (bảng, biểu đồ, tách nhóm) → kết luận ghi rõ là tương quan hay nhân quả.",tuan-09
+"Python/pandas: kiểm tra confounder bằng bảng hai chiều?","df.pivot_table(index='Sex', columns='Pclass', values='Survived', aggfunc='mean'): tỷ lệ sống theo giới trong từng hạng vé, xem chênh lệch còn không khi giữ cố định biến thứ ba.",tuan-09

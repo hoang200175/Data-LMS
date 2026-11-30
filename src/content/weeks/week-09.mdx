@@ -13,13 +13,17 @@ media:
     title: Video tóm tắt Tuần 9
     lang: Tiếng Việt
   - kind: audio
-    title: Podcast Tuần 9
+    title: "Podcast: Tương quan, nhân quả, bias và randomization"
+    src: audio/tuan-09.mp3
     lang: Tiếng Việt
+    minutes: 6
+    note: Podcast ngắn về tương quan khác nhân quả, các loại bias khi lấy mẫu, regression to the mean và vì sao cần nhóm control. Nghe trước hoặc sau khi đọc bài.
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 import DatasetCard from '../../components/DatasetCard.astro';
 
 Phase 4 chuyển từ "chuyện gì đã xảy ra" sang "**vì sao** nó xảy ra" và "**có thật** không". Đây là phase quan trọng nhất cho người làm business: phần lớn quyết định sai đến từ một kết luận nhân quả không có cơ sở.
@@ -38,8 +42,10 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | 3 tình huống | 35 phút |
+| Nghe podcast | 6 phút |
+| Ôn 17 thẻ ghi nhớ | 10 phút |
 | Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 45 phút đến 3 giờ** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -634,6 +640,12 @@ Muốn biết khách dùng app có mua nhiều hơn thật không, bạn chạy 
 - Mẫu 400.000 người lớn **không** sửa được confounder.
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+17 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-09" />
 
 ## Tóm tắt tuần
 

@@ -1,0 +1,16 @@
+front,back,tag
+"Xác suất có điều kiện P(A | B) là gì?","Xác suất A khi đã biết B: chỉ nhìn trong nhóm B, rồi hỏi bao nhiêu phần là A. Mẫu số là nhóm B.",tuan-08
+"P(A | B) và P(B | A) có bằng nhau không?","Không. Đổi chỗ điều kiện là đổi mẫu số, đổi hẳn câu hỏi. ""Phần lớn cầu thủ bóng rổ cao"" không có nghĩa ""phần lớn người cao là cầu thủ"".",tuan-08
+"""80% khách rời bỏ đã từng gọi tổng đài"". Có kết luận được ""gọi tổng đài thì 80% sẽ rời bỏ"" không?","Không. Câu đầu là P(đã gọi | rời bỏ), câu sau là P(rời bỏ | đã gọi). Cần biết trong số khách đã gọi có bao nhiêu người rời bỏ.",tuan-08
+"Base rate (tỷ lệ nền) là gì?","Tỷ lệ của một hiện tượng trong toàn bộ tổng thể, trước khi có thêm thông tin. Ví dụ 0,1% giao dịch là gian lận. Bỏ qua base rate khi đọc kết quả test là lỗi rất phổ biến.",tuan-08
+"4 bước lập bảng tần suất trên 1.000 người?","(1) Chọn quy mô (1.000 hoặc 100.000). (2) Chia theo tỷ lệ nền. (3) Áp độ nhạy và tỷ lệ dương tính giả vào từng hàng. (4) Đọc trong cột ""dương tính"".",tuan-08
+"Bệnh 1%, test bắt đúng 90% người bệnh, báo nhầm 9% người khoẻ. Dương tính thì khả năng mắc bệnh?","Trên 1.000 người: 10 bệnh → 9 dương tính; 990 khoẻ → 89 dương tính. P(bệnh | dương) = 9 / 98 ≈ 9%.",tuan-08
+"Test ""chính xác 99%"" (độ nhạy 99%, dương tính giả 1%), bệnh chỉ 1/1.000 người. Dương tính thì có chắc mắc bệnh?","Không. Trên 100.000 người: 100 bệnh → 99 dương; 99.900 khoẻ → 999 dương. P(bệnh | dương) = 99 / 1.098 ≈ 9%. Hiện tượng càng hiếm, báo nhầm càng chiếm đa số.",tuan-08
+"Trong bảng tần suất, hàng và cột nghĩa là gì?","Hàng là tình trạng thật (bệnh/khoẻ), cột là kết quả test (dương/âm). Đọc theo hàng ra độ nhạy và dương tính giả; đọc theo cột ra câu trả lời người dùng cần.",tuan-08
+"Luật số lớn (LLN) nói gì?","Càng lặp lại nhiều lần, tỷ lệ quan sát được càng tiến gần xác suất thật. Mẫu lớn ổn định, mẫu nhỏ dao động mạnh.",tuan-08
+"Vì sao cửa hàng nhỏ hay đứng cả đầu lẫn cuối bảng xếp hạng tỷ lệ?","Mẫu nhỏ dao động mạnh do ngẫu nhiên, nên dễ ra tỷ lệ cực cao hoặc cực thấp. Bảng xếp hạng phải kèm cỡ mẫu.",tuan-08
+"Gambler's fallacy là gì?","Tin rằng kết quả ngẫu nhiên sẽ ""cân bằng lại"" sau một chuỗi. Các lần độc lập không nhớ gì: sau 5 lần ngửa, lần sau vẫn 50% ngửa.",tuan-08
+"""5 quý liền chiến dịch không hiệu quả, quý này chắc chắn sẽ ăn"". Sai ở đâu?","Gambler's fallacy: nếu các quý độc lập, kết quả trước không làm quý sau dễ thành công hơn. Cần lý do thật (đổi cách làm, đổi thị trường).",tuan-08
+"Định lý giới hạn trung tâm (CLT) nói gì?","Trung bình của nhiều mẫu có phân phối gần normal, kể cả khi dữ liệu gốc lệch. Độ phân tán của trung bình mẫu là sd / √n: mẫu càng lớn, trung bình càng ổn định.",tuan-08
+"Python: lập bảng P(cột | hàng) bằng pandas?","pd.crosstab(df['hang'], df['cot'], normalize='index'): mỗi hàng cộng 100%. normalize='columns' cho mỗi cột cộng 100%, tức P(hàng | cột).",tuan-08
+"Python: minh hoạ CLT bằng mô phỏng?","Lặp k lần: lấy một mẫu ngẫu nhiên cỡ n, tính trung bình, lưu vào list; vẽ histogram của list. Thử nhiều cỡ n để thấy trung bình mẫu hẹp dần (LLN).",tuan-08
