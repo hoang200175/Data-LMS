@@ -11,7 +11,9 @@ goals:
 media:
   - kind: video
     title: Video tóm tắt Tuần 7
+    src: https://youtu.be/nAHT1_mtkNM
     lang: Tiếng Việt
+    note: Video tóm tắt cả tuần (tạo bằng NotebookLM). Xem trước khi đọc để nắm bức tranh chung.
   - kind: audio
     title: Podcast Tuần 7
     lang: Tiếng Việt
@@ -20,6 +22,7 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 
 ## Cách học tuần này
 
@@ -35,8 +38,10 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code | 50 đến 60 phút |
 | 3 tình huống | 35 phút |
+| Xem video tóm tắt | 10 phút |
+| Ôn 17 thẻ ghi nhớ | 10 phút |
 | Tóm tắt và ôn | 15 phút |
-| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 50 phút đến 3 giờ 5 phút** (podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -594,6 +599,12 @@ Doanh thu theo khách là dữ liệu **long tail**, nên hỏi:
 Nếu vài khách lớn kéo mean lên, đặt mục tiêu theo mean sẽ không thực tế với phần lớn nhân viên.
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+17 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-07" />
 
 ## Tóm tắt tuần
 
