@@ -1,7 +1,7 @@
 ---
 week: 3
 title: Number sense
-minutes: 240
+minutes: 170
 goals:
   - "Ước lượng nhanh một con số bằng phương pháp Fermi, ghi rõ chuỗi giả định."
   - "Phân biệt % thay đổi và điểm phần trăm (pp); không nhầm khi đọc báo cáo."
@@ -25,49 +25,294 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Flashcards from '../../components/Flashcards.astro';
+import Concept from '../../components/Concept.astro';
 
-**Number sense** là phản xạ thấy một con số "có lý" hay "có gì đó sai" trước khi tính toán kỹ. Đây là kỹ năng người làm data dùng hằng ngày, và luyện được bằng vài thói quen đơn giản trong tuần này.
+## Cách học tuần này
+
+**Number sense** là phản xạ thấy một con số "có lý" hay "có gì đó sai" trước khi tính toán kỹ. Đây là kỹ năng người làm data dùng hằng ngày, và luyện được bằng vài thói quen đơn giản trong tuần này. Tuần này cũng là tuần **Checkpoint 1**, tổng kết Phase 1.
+
+Cách học giống các tuần trước: lướt tiêu đề các khối, mở từng khối đọc kỹ, tích "Đã đọc xong" khi xong. Tuần này có nhiều phép tính nhỏ: hãy cầm giấy bút hoặc máy tính và **tự tính lại** mọi con số trong ví dụ, đó là cách luyện number sense nhanh nhất.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Xem video tóm tắt (đầu trang) | 10 phút |
+| Đọc 4 bài lý thuyết (10 khối), tự tính lại ví dụ | 35 đến 45 phút |
+| Câu hỏi nhanh | 10 phút |
+| Đọc phần nền JSON (2 khối) và làm 2 ô code | 30 phút |
+| 2 tình huống | 25 phút |
+| Thẻ ghi nhớ, tóm tắt, ôn cho Checkpoint 1 | 30 phút |
+| Podcast (không bắt buộc) | 6 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút, cộng thời gian ôn checkpoint** |
+
+</div>
 
 ## Bài 3.1. Ước lượng Fermi <span class="badge lvl7">[7]</span>
 
-Khi chưa có số liệu, hãy **chia con số khó đoán thành tích của các con số dễ đoán**. Đây gọi là ước lượng Fermi.
+Khi chưa có số liệu, hoặc khi cần kiểm tra nhanh một con số trong báo cáo, bạn vẫn có thể ước lượng khá tốt bằng một kỹ thuật đơn giản mang tên nhà vật lý Enrico Fermi.
+
+<Concept id="c-fermi" title="Ước lượng Fermi" summary="Chia con số khó đoán thành tích của các con số dễ đoán, ghi rõ từng giả định, rồi nhân lại.">
+
+#### Khái niệm
+
+**Ước lượng Fermi** là cách ước tính một con số chưa biết bằng cách **tách nó thành tích (hoặc tổng) của các thành phần nhỏ hơn**, mỗi thành phần dễ đoán hoặc dễ tra, rồi nhân lại. Mục tiêu là có một con số **đúng bậc độ lớn** trong vài phút.
+
+#### Mô tả
 
 Ví dụ: doanh thu tháng của một cửa hàng khi chưa có báo cáo.
 
-| Yếu tố | Giả định |
-| --- | --- |
-| Số ngày mở cửa | 30 |
-| Số đơn mỗi ngày | 80 |
-| Số dòng sản phẩm mỗi đơn | 2,5 |
-| Doanh thu trung bình mỗi dòng | 40 USD |
-| **Doanh thu tháng** | 30 × 80 × 2,5 × 40 = **240.000 USD** |
+| Yếu tố | Giả định | Căn cứ |
+| --- | --- | --- |
+| Số ngày mở cửa | 30 | Mở cả tuần |
+| Số đơn mỗi ngày | 80 | Quan sát quầy thu ngân giờ cao điểm, nhân lên |
+| Số dòng sản phẩm mỗi đơn | 2,5 | Kinh nghiệm ngành |
+| Doanh thu trung bình mỗi dòng | 40 USD | Giá bán phổ biến |
+| **Doanh thu tháng** | 30 × 80 × 2,5 × 40 = **240.000 USD** | |
 
-Ba nguyên tắc:
+Cách chia thường đi theo **cấu trúc của nghiệp vụ**: doanh thu = số khách × số đơn mỗi khách × giá trị mỗi đơn; hoặc = số ngày × số đơn mỗi ngày × giá trị mỗi đơn. Chọn cách chia mà bạn có căn cứ tốt nhất cho từng thành phần.
 
-1. **Ghi rõ từng giả định**, để người khác thấy chỗ nào cần sửa.
+#### Đặc điểm
+
+1. **Ghi rõ từng giả định**, để người khác thấy chỗ nào cần sửa. Một bảng giả định quan trọng hơn con số cuối.
 2. **Mục tiêu là đúng bậc độ lớn** (hàng chục nghìn hay hàng trăm nghìn), không phải đúng từng đồng.
-3. **Dùng Fermi để kiểm tra báo cáo**: nếu báo cáo ghi 2,4 triệu USD mà Fermi ra 240 nghìn, chắc chắn có chỗ sai (ví dụ cộng trùng, sai đơn vị).
+3. **Sai số của các thành phần thường bù trừ nhau một phần**: đoán thừa chỗ này, thiếu chỗ kia, nên kết quả hay tốt hơn bạn nghĩ.
+4. **Làm tròn số cho dễ nhân:** 28 ngày thành 30, 2,4 dòng thành 2,5. Độ chính xác giả tạo không giúp gì.
+5. **Thử hai cách chia khác nhau.** Nếu hai cách cho kết quả cùng bậc, bạn yên tâm hơn nhiều.
+
+#### Ví dụ nghiệp vụ
+
+Sếp hỏi trong cuộc họp: "Thị trường văn phòng phẩm cho doanh nghiệp ở thành phố mình khoảng bao nhiêu?". Không có số liệu, bạn chia: số doanh nghiệp (khoảng 50.000) × số nhân viên văn phòng trung bình (10) × chi văn phòng phẩm mỗi người mỗi năm (khoảng 1 triệu đồng) = khoảng **500 tỷ đồng mỗi năm**. Con số này đủ để quyết định có nên nghiên cứu kỹ hơn không.
+
+</Concept>
+
+<Concept id="c-magnitude" title="Bậc độ lớn và dùng Fermi để soát báo cáo" summary="So con số trong báo cáo với ước lượng Fermi. Lệch gấp 10 lần trở lên gần như chắc chắn có lỗi: cộng trùng, sai đơn vị, sai grain.">
+
+#### Khái niệm
+
+**Bậc độ lớn** (order of magnitude) là "cỡ" của một con số tính theo lũy thừa của 10: hàng chục, hàng trăm, hàng nghìn, hàng triệu. Hai con số **cùng bậc** khi chúng chênh nhau dưới khoảng 3 lần; chênh **10 lần** là lệch **một bậc**.
+
+#### Mô tả
+
+Ứng dụng quan trọng nhất của Fermi trong công việc không phải là đoán số mới, mà là **soát số cũ**. Nếu báo cáo ghi doanh thu tháng của cửa hàng là 2,4 triệu USD mà Fermi ra 240 nghìn, lệch đúng 10 lần, chắc chắn có chỗ sai.
+
+Những lỗi hay làm con số lệch cả bậc:
+
+| Lỗi | Hệ quả thường gặp |
+| --- | --- |
+| Sai đơn vị (nghìn đồng và đồng, triệu và tỷ) | Lệch 1.000 lần |
+| Cộng trùng do sai grain hoặc fan-out (Tuần 2) | Lệch 2 đến 10 lần |
+| Thiếu hoặc thừa một số 0 khi nhập tay | Lệch 10 lần |
+| Gộp nhầm kỳ (năm thay vì tháng) | Lệch 12 lần |
+| Nhầm phần trăm và số thập phân (15 và 0,15) | Lệch 100 lần |
+
+#### Đặc điểm
+
+- **Nhanh:** soát bằng Fermi mất vài phút, rẻ hơn rất nhiều so với một báo cáo sai bị phát hiện trong cuộc họp.
+- **Không chứng minh con số đúng:** Fermi chỉ bắt được lỗi lớn. Báo cáo lệch 15% so với Fermi vẫn có thể đúng hoặc sai.
+- **Có ngưỡng hành động rõ ràng:** lệch dưới 2 đến 3 lần thì chấp nhận được; lệch từ 10 lần trở lên thì dừng lại kiểm tra.
+- **Thói quen tốt:** trước khi gửi bất kỳ con số nào, hỏi một câu "con số này có hợp lý với quy mô công ty mình không?".
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo ghi "chi phí điện thoại bình quân mỗi nhân viên: 45 triệu đồng/tháng". Fermi: gói cước doanh nghiệp vài trăm nghìn đồng mỗi tháng. Lệch hơn 100 lần. Kiểm tra lại thì người làm báo cáo đã cộng chi phí cả năm của cả phòng rồi chia cho số tháng, quên chia số người.
+
+</Concept>
 
 ## Bài 3.2. % và điểm phần trăm (pp) <span class="badge lvl7">[7]</span>
 
-Tỷ lệ chuyển đổi tăng từ **2% lên 3%**. Tăng bao nhiêu?
+Tỷ lệ chuyển đổi tăng từ **2% lên 3%**. Tăng bao nhiêu? Có hai câu trả lời đều đúng, nhưng nghe khác nhau rất xa. Bài này giúp bạn nói và đọc thay đổi tỷ lệ cho chính xác.
 
-- Tính theo **điểm phần trăm (pp)**: 3% − 2% = **+1 pp**. Đây là chênh lệch tuyệt đối giữa hai tỷ lệ.
-- Tính theo **% thay đổi**: (3 − 2) / 2 = **+50%**. Đây là thay đổi tương đối so với mức cũ.
+<Concept id="c-pct-change" title="Phần trăm thay đổi (% thay đổi tương đối)" summary="(Mới − Cũ) / Cũ. Cho biết thay đổi lớn cỡ nào so với mức cũ. Dùng được cho mọi đại lượng ratio.">
 
-Cả hai đều đúng, nhưng nói khác nhau rất nhiều. "Tăng 50%" nghe ấn tượng hơn "tăng 1 pp". Quy tắc: **khi so hai tỷ lệ, luôn ghi rõ pp hay %**, và nên báo cả hai.
+#### Khái niệm
+
+**Phần trăm thay đổi** (thay đổi tương đối) đo mức thay đổi **so với giá trị cũ**:
+
+> % thay đổi = (Mới − Cũ) / Cũ × 100%
+
+#### Mô tả
+
+Doanh thu từ 200 lên 250 triệu: (250 − 200) / 200 = **+25%**. Từ 250 về 200: (200 − 250) / 250 = **−20%**. Chú ý: tăng rồi giảm cùng một khoảng tuyệt đối (50 triệu) cho hai tỷ lệ khác nhau, vì **mẫu số là giá trị cũ**, và giá trị cũ ở hai lần khác nhau.
+
+Hệ quả hay gây bất ngờ: giảm 50% rồi tăng 50% **không** về chỗ cũ. 100 giảm 50% còn 50; 50 tăng 50% thành 75. Muốn từ 50 về lại 100 phải tăng 100%.
+
+#### Đặc điểm
+
+- **Chỉ dùng cho đại lượng ratio** (Tuần 1): doanh thu, số khách, chi phí. Không dùng cho nhiệt độ °C hay ngày tháng.
+- **Không xác định khi giá trị cũ bằng 0** (chia cho 0), và **gây hiểu lầm khi giá trị cũ rất nhỏ** (xem base effect ở Bài 3.3) hoặc khi đổi dấu (từ lỗ sang lãi).
+- **Tăng có thể vượt 100%, giảm thì không quá 100%** (giảm 100% là về 0).
+- **Thay đổi nhiều kỳ không cộng được:** tăng 10% rồi tăng 10% là tăng 21%, không phải 20%, vì kỳ hai tính trên nền đã tăng.
+
+#### Ví dụ nghiệp vụ
+
+Giá nhập một mặt hàng tăng 25% (từ 80 lên 100 nghìn). Nhà cung cấp sau đó "giảm 25%" để giữ khách: giá còn 75 nghìn, **thấp hơn** giá ban đầu. Muốn về đúng 80 nghìn, chỉ cần giảm 20%. Hiểu mẫu số giúp bạn đàm phán chính xác.
+
+</Concept>
+
+<Concept id="c-pp" title="Điểm phần trăm (pp)" summary="Hiệu số giữa hai tỷ lệ: 3% − 2% = +1 pp. Khác hẳn % thay đổi (+50%). Khi so hai tỷ lệ, luôn ghi rõ pp hay %.">
+
+#### Khái niệm
+
+**Điểm phần trăm** (percentage point, viết tắt **pp**, đôi khi gọi là "điểm %") là **hiệu số trực tiếp giữa hai tỷ lệ phần trăm**:
+
+> Thay đổi (pp) = Tỷ lệ mới − Tỷ lệ cũ
+
+#### Mô tả
+
+Tỷ lệ chuyển đổi từ 2% lên 3%:
+
+- Theo **pp**: 3% − 2% = **+1 pp**. Đây là chênh lệch tuyệt đối giữa hai tỷ lệ.
+- Theo **% thay đổi**: (3 − 2) / 2 = **+50%**. Đây là thay đổi tương đối so với mức cũ.
+
+Cả hai đều đúng, nhưng "tăng 50%" nghe ấn tượng hơn "tăng 1 pp" rất nhiều. Câu "tỷ lệ chuyển đổi tăng 1%" thì **mơ hồ**: người đọc không biết là lên 3% hay lên 2,02%.
+
+| Tỷ lệ cũ → mới | Thay đổi (pp) | % thay đổi |
+| --- | --- | --- |
+| 2% → 3% | +1 pp | +50% |
+| 40% → 30% | −10 pp | −25% |
+| 10% → 15% | +5 pp | +50% |
+| 50% → 51% | +1 pp | +2% |
+
+#### Đặc điểm
+
+- **pp chỉ dùng cho tỷ lệ** (thứ vốn đã là phần trăm): tỷ lệ chuyển đổi, tỷ suất lợi nhuận, thị phần, lãi suất, tỷ lệ thất nghiệp. Không nói "doanh thu tăng 5 pp".
+- **Cùng +1 pp nhưng ý nghĩa khác nhau tuỳ mức nền:** từ 2% lên 3% là thay đổi lớn, từ 50% lên 51% là nhỏ.
+- **Quy tắc viết báo cáo:** khi so hai tỷ lệ, **luôn ghi rõ pp hay %**, và nên báo cả hai: "tăng 1 pp (từ 2% lên 3%, tức +50%)".
+- Lãi suất ngân hàng thường dùng thêm **điểm cơ bản** (basis point): 1 pp = 100 điểm cơ bản.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo quý: "Tỷ suất lợi nhuận gộp giảm 2%". Giám đốc tài chính hỏi lại ngay: "Từ 30% xuống 28%, hay từ 30% xuống 29,4%?". Hai cách hiểu chênh nhau hàng tỷ đồng lợi nhuận. Viết "giảm 2 pp, từ 30% xuống 28%" thì không ai phải hỏi lại.
+
+</Concept>
+
+<Concept id="c-pct-read" title="Đọc và viết thay đổi tỷ lệ cho đúng" summary="Bốn thói quen: nêu mức cũ và mức mới, ghi rõ pp hay %, kèm số tuyệt đối, và cẩn thận với 'phần trăm của phần trăm'.">
+
+#### Khái niệm
+
+Đây là bộ **quy tắc trình bày** giúp một con số tỷ lệ không bị hiểu sai, dù người đọc lướt nhanh. Nó gom kiến thức của hai khối trước thành thói quen viết báo cáo.
+
+#### Mô tả
+
+Bốn thói quen:
+
+1. **Nêu mức cũ và mức mới.** "Từ 2% lên 3%" luôn rõ hơn bất kỳ con số thay đổi nào.
+2. **Ghi rõ đơn vị thay đổi:** pp cho chênh lệch tỷ lệ, % cho thay đổi tương đối.
+3. **Kèm số tuyệt đối khi có thể.** "Tỷ lệ chuyển đổi tăng 1 pp, tương ứng thêm 1.200 đơn mỗi tháng" giúp người đọc thấy tầm quan trọng.
+4. **Cẩn thận với "phần trăm của phần trăm".** "Tỷ lệ huỷ giảm 20%" có thể là từ 10% xuống 8% (−2 pp). Người đọc dễ hiểu nhầm thành từ 10% xuống −10%, hoặc xuống 8%, hoặc xuống 2%.
+
+#### Đặc điểm
+
+- Câu càng ngắn càng dễ mơ hồ. "Tăng 1%" là câu ngắn nhất và mơ hồ nhất.
+- **Biểu đồ cũng cần rõ:** trục tỷ lệ bắt đầu từ bao nhiêu, nhãn ghi % hay pp (Tuần 4 sẽ học kỹ).
+- Khi **đọc** báo cáo của người khác, hãy tự quy đổi về "mức cũ, mức mới" trước khi kết luận. Nếu không quy đổi được, hỏi lại.
+- Thông cáo, quảng cáo hay chọn cách nói nghe ấn tượng hơn ("tăng 50%" thay vì "tăng 1 pp"). Biết điều này giúp bạn đọc tin tức tỉnh táo hơn.
+
+#### Ví dụ nghiệp vụ
+
+Viết lại câu "Tỷ lệ khách quay lại giảm 10%" thành: "Tỷ lệ khách quay lại giảm từ 40% xuống 30% (−10 pp, tức giảm 25% so với trước), tương ứng khoảng 500 khách mỗi tháng không quay lại." Một câu, đủ thông tin, không thể hiểu sai.
+
+</Concept>
 
 ## Bài 3.3. Base effect <span class="badge lvl7">[7]</span>
 
-Base effect (hiệu ứng kỳ gốc): **mức tăng trưởng cao hay thấp phụ thuộc vào kỳ gốc**. Kỳ gốc thấp bất thường thì kỳ sau tăng mạnh mà không có gì tốt lên.
+Mức tăng trưởng là con số được nhắc nhiều nhất trong mọi cuộc họp. Nhưng một mức tăng trưởng ấn tượng có thể chẳng nói lên điều gì tốt, nếu điểm xuất phát của nó bất thường. Bài này giúp bạn khen và chê đúng chỗ.
 
-Ví dụ: doanh thu tháng 2 tăng 100% so với tháng 1. Trước khi khen, hãy hỏi:
+<Concept id="c-base-effect" title="Base effect (hiệu ứng kỳ gốc)" summary="Mức tăng trưởng phụ thuộc vào kỳ gốc. Kỳ gốc thấp bất thường thì kỳ sau tăng mạnh mà không có gì tốt lên, và ngược lại.">
 
-- Tháng 1 có **thấp bất thường** không? (Tết, sự cố hệ thống, ít ngày mở cửa)
+#### Khái niệm
+
+**Base effect** (hiệu ứng kỳ gốc) là hiện tượng **mức tăng trưởng cao hay thấp bị chi phối bởi giá trị của kỳ dùng để so sánh** (kỳ gốc), chứ không chỉ bởi kết quả của kỳ hiện tại.
+
+#### Mô tả
+
+Doanh thu tháng 2 tăng 100% so với tháng 1. Nghe rất tốt. Nhưng nếu tháng 1 rơi vào Tết, cửa hàng đóng cửa 15 ngày, thì doanh thu mỗi ngày mở cửa không thay đổi gì. Mức tăng 100% chỉ phản ánh **kỳ gốc thấp bất thường**.
+
+Chiều ngược lại cũng vậy: tháng 3 năm nay "giảm 30% so với cùng kỳ" có thể vì tháng 3 năm ngoái có một hợp đồng lớn bất thường. Kinh doanh năm nay không tệ đi.
+
+Câu hỏi cần đặt trước khi khen hay chê một mức tăng trưởng:
+
+- Kỳ gốc có **thấp hoặc cao bất thường** không? (Tết, sự cố hệ thống, khuyến mãi lớn, ít ngày mở cửa, đơn hàng đột biến)
 - So với **cùng kỳ năm trước** thì sao?
-- Quy về **mỗi ngày** hoặc **mỗi cửa hàng** thì còn tăng không?
+- Quy về **mỗi ngày**, **mỗi cửa hàng**, **mỗi nhân viên** thì còn tăng không?
 
-Tương tự, sản phẩm A tăng 200% và sản phẩm B tăng 10% **chưa chắc** A đóng góp nhiều hơn: nếu A tăng từ 10 lên 30 (+20) còn B từ 1.000 lên 1.100 (+100), thì B đóng góp gấp 5 lần A. **Luôn nhìn cả số tuyệt đối, không chỉ %.**
+#### Đặc điểm
+
+- **Kỳ gốc càng nhỏ, % thay đổi càng "nhạy":** từ 10 lên 30 là +200%, nghe lớn hơn hẳn từ 1.000 lên 1.100 (+10%).
+- **Base effect hay xuất hiện ngay sau sự kiện bất thường:** năm sau dịch bệnh, tháng sau Tết, tuần sau sự cố hệ thống.
+- **Thường đi kèm mùa vụ:** so tháng 1 với tháng 12 (mùa mua sắm) gần như luôn "giảm". Vì thế người ta hay so **cùng kỳ năm trước** (YoY).
+- **Không làm con số sai,** chỉ làm **cách hiểu** sai. Phép tính 100% vẫn đúng; kết luận "bán hàng tốt gấp đôi" mới sai.
+
+#### Ví dụ nghiệp vụ
+
+Một chi nhánh mới mở tháng trước báo "doanh thu tăng 300% so với tháng trước". Tháng trước chi nhánh chỉ mở 7 ngày. Quy về doanh thu mỗi ngày, tháng này thực ra gần như bằng tháng trước. Đánh giá đúng là "chi nhánh đã ổn định", không phải "tăng trưởng đột phá".
+
+</Concept>
+
+<Concept id="c-normalize" title="Quy chuẩn để so sánh công bằng" summary="So cùng kỳ năm trước, quy về mỗi ngày hoặc mỗi đơn vị, loại sự kiện bất thường. Ba cách gỡ base effect.">
+
+#### Khái niệm
+
+**Quy chuẩn** (normalize) là việc **đưa hai con số về cùng một nền** trước khi so sánh, để chênh lệch phản ánh đúng hiệu quả kinh doanh chứ không phải khác biệt về điều kiện.
+
+#### Mô tả
+
+Ba cách quy chuẩn hay dùng nhất:
+
+| Cách | Làm gì | Gỡ được vấn đề gì |
+| --- | --- | --- |
+| So **cùng kỳ năm trước** (YoY) | Tháng 2 năm nay so tháng 2 năm ngoái | Mùa vụ, Tết, ngày lễ |
+| Quy về **mỗi đơn vị** | Doanh thu mỗi ngày mở cửa, mỗi cửa hàng, mỗi nhân viên | Khác số ngày, số cửa hàng, quy mô |
+| **Loại sự kiện bất thường** | Tách riêng hợp đồng đột biến, ngày sự cố | Kỳ gốc bị "méo" bởi một sự kiện |
+
+Ví dụ ở Tình huống 5: tháng 4/2025 mở 15 ngày, Sales 120.000 USD; tháng 4/2026 mở 30 ngày, Sales 240.000 USD. Tăng 100%. Quy về mỗi ngày: 8.000 USD/ngày ở cả hai năm. **Không có tăng trưởng hiệu quả**, chỉ có thêm ngày bán.
+
+#### Đặc điểm
+
+- **Chọn nền phù hợp với câu hỏi:** muốn đánh giá hiệu quả bán hàng thì quy về mỗi ngày mở cửa; muốn đánh giá mở rộng mạng lưới thì để nguyên tổng.
+- **So cùng kỳ** không gỡ được mọi thứ: nếu Tết năm nay rơi vào tháng 1 mà năm ngoái rơi vào tháng 2, so tháng 2 cùng kỳ vẫn méo. Cần ghi chú.
+- **Nên báo cả số gốc và số đã quy chuẩn,** để người đọc thấy cả hai mặt.
+- Quy chuẩn là bước chuẩn bị cho phân rã tăng trưởng ở Tuần 11 (giá, sản lượng, cơ cấu).
+
+#### Ví dụ nghiệp vụ
+
+Chuỗi mở thêm 5 cửa hàng, tổng doanh thu năm tăng 25%. Ban giám đốc cần biết: tăng do cửa hàng mới, hay cửa hàng cũ cũng bán tốt hơn? Bạn quy chuẩn bằng **doanh thu cùng cửa hàng** (chỉ tính các cửa hàng mở đủ cả hai năm): tăng 3%. Phần lớn mức tăng 25% đến từ mở rộng, không phải từ hiệu quả.
+
+</Concept>
+
+<Concept id="c-contribution" title="Đóng góp vào tăng trưởng: nhìn số tuyệt đối" summary="Nhóm tăng % cao chưa chắc đóng góp nhiều. Đóng góp = Mới − Cũ của từng nhóm; tổng các đóng góp bằng mức tăng chung.">
+
+#### Khái niệm
+
+**Đóng góp vào tăng trưởng** của một nhóm (sản phẩm, vùng, kênh) là **mức thay đổi tuyệt đối** của nhóm đó: Mới − Cũ. Tổng đóng góp của mọi nhóm bằng mức thay đổi của tổng.
+
+#### Mô tả
+
+Sản phẩm A tăng 200%, sản phẩm B tăng 10%. Ai đóng góp nhiều hơn?
+
+| Sản phẩm | Cũ | Mới | % thay đổi | Đóng góp (Mới − Cũ) | Tỷ trọng đóng góp |
+| --- | --- | --- | --- | --- | --- |
+| A | 10 | 30 | +200% | +20 | 17% |
+| B | 1.000 | 1.100 | +10% | +100 | 83% |
+| **Tổng** | 1.010 | 1.130 | +11,9% | +120 | 100% |
+
+B đóng góp gấp 5 lần A, dù % tăng chỉ bằng 1/20. **% cho biết tốc độ, số tuyệt đối cho biết tầm quan trọng.**
+
+#### Đặc điểm
+
+- **Cộng được:** đóng góp tuyệt đối của các nhóm cộng lại bằng mức tăng chung (20 + 100 = 120). % thay đổi của các nhóm thì không cộng được.
+- **Tỷ trọng đóng góp** = đóng góp của nhóm / mức tăng chung. Dùng để trả lời "mức tăng đến từ đâu?".
+- **Nhóm nhỏ tăng nhanh** đáng theo dõi như tín hiệu sớm (có thể là sản phẩm tiềm năng), nhưng chưa phải động lực chính.
+- Khi tổng **giảm** mà một nhóm vẫn tăng, tỷ trọng đóng góp có thể âm hoặc lớn hơn 100%. Đọc cẩn thận, ưu tiên nhìn số tuyệt đối.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo marketing khoe "kênh TikTok tăng 400%". Bạn bổ sung: từ 5 lên 25 triệu, đóng góp 20 triệu trong tổng mức tăng 300 triệu của công ty (7%). Kênh cửa hàng tăng 8% nhưng đóng góp 220 triệu (73%). Cả hai thông tin đều đúng và cần thiết để phân bổ ngân sách.
+
+</Concept>
+
+### Tự tính % và pp
 
 <PythonCell client:visible id="w03-py-pp" title="Tự tính % và pp" code={`def thay_doi(cu, moi):
     """cu, moi là tỷ lệ dạng số thập phân (0.02 nghĩa là 2%).
@@ -97,6 +342,45 @@ tests={[
 
 ## Bài 3.4. Cross-sectional và time series <span class="badge">[6]</span>
 
+Cùng một bảng dữ liệu bán hàng có thể được "cắt" theo hai hướng: cắt ngang tại một thời điểm, hoặc theo dõi dọc theo thời gian. Mỗi hướng trả lời một loại câu hỏi khác nhau, và có một bẫy riêng.
+
+<Concept id="c-cross" title="Dữ liệu cross-sectional (cắt ngang)" summary="Nhiều đối tượng tại cùng một thời điểm hoặc cùng một kỳ. Trả lời câu 'ai tốt hơn ai?'.">
+
+#### Khái niệm
+
+**Dữ liệu cross-sectional** (dữ liệu chéo, cắt ngang) là dữ liệu về **nhiều đối tượng** (vùng, cửa hàng, khách hàng, sản phẩm) được quan sát **tại cùng một thời điểm hoặc trong cùng một kỳ**.
+
+#### Mô tả
+
+"Sales tháng 6/2026 theo vùng: East 140.000, West 120.000, Central 80.000, South 60.000 USD" là một lát cắt ngang: 4 đối tượng, 1 kỳ. Nó giống như chụp một bức ảnh tại một thời điểm.
+
+Câu hỏi nó trả lời: **ai lớn hơn ai, ai tốt hơn ai, phân bố ra sao, ai khác thường?** Biểu đồ hay dùng: cột ngang, cột đứng (Tuần 4).
+
+#### Đặc điểm
+
+- **Thời gian cố định**, đối tượng thay đổi.
+- **Bẫy chính:** so các đối tượng **ở các kỳ khác nhau** (vùng East tháng 6 với vùng West tháng 5), hoặc với **định nghĩa khác nhau** (vùng này dùng Order Date, vùng kia dùng Ship Date).
+- **Cần quy chuẩn theo quy mô** khi đối tượng khác nhau nhiều về kích thước: doanh thu mỗi cửa hàng, mỗi nhân viên, mỗi m² (gắn với khối quy chuẩn ở Bài 3.3).
+- Không cho biết **xu hướng**: East đứng đầu tháng này, nhưng có thể đang giảm dần.
+
+#### Ví dụ nghiệp vụ
+
+Bảng xếp hạng năng suất nhân viên bán hàng quý 2 là dữ liệu cross-sectional. Để công bằng, phải dùng cùng một quý cho mọi người, và quy về mỗi ngày làm việc nếu có người nghỉ phép dài.
+
+</Concept>
+
+<Concept id="c-timeseries" title="Dữ liệu time series (chuỗi thời gian)" summary="Một chỉ tiêu quan sát qua nhiều thời điểm liên tiếp. Trả lời câu 'đang tăng hay giảm, có mùa vụ không?'.">
+
+#### Khái niệm
+
+**Dữ liệu time series** (chuỗi thời gian) là các giá trị của **một chỉ tiêu** (cho một đối tượng hoặc cho tổng) được ghi lại **qua nhiều thời điểm liên tiếp**, thường cách đều nhau: ngày, tuần, tháng, quý.
+
+#### Mô tả
+
+"Tổng Sales từ tháng 1 đến tháng 6/2026: 250.000, 290.000, 310.000, 330.000, 370.000, 400.000 USD" là một chuỗi thời gian: 1 chỉ tiêu, 6 kỳ. Nó giống như một đoạn phim thay vì một bức ảnh.
+
+Câu hỏi nó trả lời: **đang tăng hay giảm, nhanh hay chậm, có mùa vụ không, có điểm gãy bất thường không?** Biểu đồ hay dùng: đường (line chart).
+
 | | Cross-sectional | Time series |
 | --- | --- | --- |
 | Là gì | Nhiều đối tượng **tại cùng một thời điểm** | **Một** chỉ tiêu qua **nhiều thời điểm** |
@@ -104,9 +388,88 @@ tests={[
 | Trả lời câu hỏi | Ai tốt hơn ai? | Đang tăng hay giảm? Có mùa vụ không? |
 | Bẫy | So các đối tượng ở **các kỳ khác nhau** | Bỏ qua mùa vụ khi so tháng này với tháng trước |
 
+#### Đặc điểm
+
+- **Đối tượng cố định**, thời gian thay đổi. Thứ tự các kỳ là quan trọng, không được xáo trộn.
+- **Bẫy chính:** so tháng này với tháng trước mà bỏ qua **mùa vụ** và **base effect** (Bài 3.3).
+- **Các kỳ phải cùng độ dài và cùng định nghĩa.** Tháng 2 ít ngày hơn tháng 3; đổi cách tính doanh thu giữa chừng làm chuỗi bị "gãy" (nhớ lại data-generating process ở Tuần 1).
+- Kết hợp hai loại (nhiều đối tượng qua nhiều kỳ) gọi là **dữ liệu bảng** (panel). Bảng Superstore khi roll-up theo vùng và tháng là một ví dụ.
+- Phase 5 (Tuần 14) sẽ dùng time series để dự báo.
+
+#### Ví dụ nghiệp vụ
+
+Tình huống 6 cho thấy hai báo cáo bổ sung nhau: báo cáo theo vùng tháng 6 (cross-sectional) và báo cáo tổng theo tháng (time series). Khi tổng của lát cắt ngang (400.000) khớp với điểm cuối của chuỗi thời gian (tháng 6 = 400.000), bạn biết hai báo cáo dùng cùng định nghĩa.
+
+</Concept>
+
 ## Thực hành Python: đọc JSON <span class="badge">[5]</span>
 
-Dữ liệu từ API thường ở dạng JSON lồng nhau. Chạy đoạn code mẫu, rồi trả lời: mỗi key sẽ thành cột nào sau khi làm phẳng?
+Dữ liệu từ API thường ở dạng JSON lồng nhau (bán cấu trúc, Tuần 1). Đọc 2 khối nền dưới đây, chạy đoạn code mẫu, rồi trả lời: mỗi key sẽ thành cột nào sau khi làm phẳng?
+
+<Concept id="c-py-json" title="JSON trong Python: dict và list lồng nhau" summary="JSON đọc vào Python trở thành dict (ngoặc nhọn) và list (ngoặc vuông) lồng nhau. Truy cập từng tầng bằng tên key và vị trí.">
+
+#### Khái niệm
+
+**JSON** (JavaScript Object Notation) là định dạng văn bản để lưu dữ liệu bán cấu trúc. Khi đọc vào Python, JSON trở thành đúng hai kiểu bạn đã học ở Tuần 1: **dict** (đối tượng `{...}`) và **list** (mảng `[...]`), lồng vào nhau.
+
+#### Mô tả
+
+```python
+import json
+text = '{"order_id": "OR-01", "customer": {"id": "CU-7"}, "items": [{"product": "Chair", "qty": 2}]}'
+don = json.loads(text)          # chuỗi JSON → dict
+don["order_id"]                 # "OR-01"
+don["customer"]["id"]           # "CU-7"  (đi qua 2 tầng dict)
+don["items"][0]["product"]      # "Chair" (list → phần tử 0 → key product)
+len(don["items"])               # số sản phẩm trong đơn
+```
+
+Đọc từng tầng từ trái sang phải giống như đi theo địa chỉ: "đơn → khách hàng → mã".
+
+#### Đặc điểm
+
+- `json.loads(chuoi)` đọc từ chuỗi; `json.load(file)` đọc từ file. Chiều ngược lại là `json.dumps`.
+- Kiểu JSON ứng với kiểu Python: object → dict, array → list, string → str, number → int/float, true/false → True/False, null → None.
+- **Key có thể vắng mặt** ở một số bản ghi. Dùng `don.get("voucher")` để nhận `None` thay vì lỗi `KeyError`.
+- Trong JSON, chuỗi **phải dùng dấu nháy kép** `"..."`.
+
+#### Ví dụ nghiệp vụ
+
+Hệ thống thanh toán trả về mỗi giao dịch một JSON có `amount`, `currency`, `customer: {id, tier}`, `items: [...]`. Muốn biết hạng của khách trong một giao dịch, bạn đọc `gd["customer"]["tier"]`.
+
+</Concept>
+
+<Concept id="c-py-flatten" title="Làm phẳng JSON bằng json_normalize" summary="pd.json_normalize biến JSON lồng nhau thành bảng: key lồng thành cột 'cha.con', danh sách thành nhiều dòng. Kiểm tra grain ngay sau đó.">
+
+#### Khái niệm
+
+**Làm phẳng** (flatten) là biến dữ liệu JSON lồng nhau thành **một bảng phẳng** có dòng và cột. Trong pandas, lệnh chính là `pd.json_normalize`.
+
+#### Mô tả
+
+```python
+bang = pd.json_normalize(don_hang, record_path="items",
+                         meta=["order_id", ["customer", "id"], ["customer", "segment"]])
+```
+
+- `record_path="items"`: **mỗi phần tử trong danh sách `items` thành một dòng**. Đây là bước quyết định grain: một sản phẩm trong một đơn.
+- `meta=[...]`: các thông tin ở tầng trên (mã đơn, mã khách, segment) được **chép xuống** mỗi dòng sản phẩm.
+- Key lồng `customer` → `id` trở thành cột tên `customer.id`.
+
+Đơn OR-01 có 2 sản phẩm thành 2 dòng, OR-02 có 1 sản phẩm thành 1 dòng: tổng 3 dòng, đúng như bảng làm phẳng bằng tay ở Tuần 1.
+
+#### Đặc điểm
+
+- **Không có `record_path`**, json_normalize chỉ làm phẳng các dict lồng (mỗi đơn một dòng), còn danh sách `items` vẫn nằm nguyên trong một ô.
+- **Có `record_path`**, số dòng tăng lên theo số phần tử trong danh sách. Thông tin cấp đơn bị lặp lại: đúng hiện tượng **trộn grain** ở Tuần 2. Đừng cộng các cột cấp đơn trên bảng này.
+- **Sau khi làm phẳng, luôn kiểm tra grain:** số dòng có bằng tổng số sản phẩm không? Mã đơn có lặp như mong đợi không?
+- Bản ghi thiếu key sẽ cho ô trống (NaN) ở cột tương ứng.
+
+#### Ví dụ nghiệp vụ
+
+Bạn nhận 10.000 đơn hàng JSON từ API của sàn thương mại điện tử. Sau `json_normalize` với `record_path="items"`, bảng có 23.000 dòng. Đếm `order_id` khác nhau ra 10.000: đúng. Giờ bạn có thể roll-up doanh thu theo sản phẩm như với file Superstore.
+
+</Concept>
 
 <PythonCell client:visible id="w03-py-json" title="Làm phẳng JSON bằng json_normalize" code={`import pandas as pd
 
@@ -165,5 +528,17 @@ tests={[
 - Hai tỷ lệ: ghi rõ **pp** hay **%**.
 - Tăng trưởng: nhìn kỳ gốc, so cùng kỳ, quy về mỗi ngày/mỗi đơn vị; nhìn số tuyệt đối.
 - Cross-sectional so ai với ai; time series xem xu hướng.
+- Đóng góp tăng trưởng nhìn số tuyệt đối: % cho biết tốc độ, số tuyệt đối cho biết tầm quan trọng.
+- JSON đọc vào Python là dict và list lồng nhau; làm phẳng bằng `json_normalize` rồi kiểm tra grain ngay.
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://en.wikipedia.org/wiki/Fermi_problem" target="_blank" rel="noopener">Wikipedia: Fermi problem</a>: nguồn gốc và nhiều ví dụ ước lượng Fermi nổi tiếng.</li>
+<li><a href="https://en.wikipedia.org/wiki/Percentage_point" target="_blank" rel="noopener">Wikipedia: Percentage point</a>: phân biệt điểm phần trăm và phần trăm, kèm điểm cơ bản.</li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.json_normalize.html" target="_blank" rel="noopener">pandas: json_normalize</a>: tài liệu chính thức với nhiều ví dụ làm phẳng JSON.</li>
+</ul>
 
 <div class="callout">**Checkpoint 1** (cuối tuần này): phần A giải thích khái niệm closed-book, phần B thực hành trên Superstore, phần C 4 tình huống number sense. Đạt khi đủ ý chính các khái niệm [7], 100% assert pass, và đúng ≥ 3/4 tình huống. Trang checkpoint sẽ có ở bản tiếp theo.</div>
