@@ -16,9 +16,13 @@ const terms = [...GLOSSARY].sort((a, b) => a.en.localeCompare(b.en));
   <script>
     const input = document.getElementById('filter') as HTMLInputElement;
     const rows = [...document.querySelectorAll('#terms tbody tr')] as HTMLElement[];
-    input.addEventListener('input', () => {
+    const q0 = new URLSearchParams(location.search).get('q');
+    if (q0) input.value = q0;
+    const run = () => {
       const q = input.value.trim().toLowerCase();
       for (const r of rows) r.style.display = r.textContent!.toLowerCase().includes(q) ? '' : 'none';
-    });
+    };
+    input.addEventListener('input', run);
+    run();
   </script>
 </Base>
