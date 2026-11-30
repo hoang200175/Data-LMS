@@ -2,18 +2,27 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { WEEKS, PHASES, pad } from '../lib/curriculum';
+import { GLOSSARY } from '../lib/glossary';
 
 const entries = await getCollection('weeks');
 const ready = new Set(entries.map((e) => e.data.week));
-// Danh sách khối khái niệm (id, tiêu đề) của từng tuần, lấy từ MDX lúc build, để trang chủ
-// tính % đã đọc và gợi ý "Tiếp theo" mà không phải tải trang tuần.
+// Khối khái niệm (id, tiêu đề) của từng tuần, lấy từ MDX lúc build, để trang chủ tính % đã đọc,
+// gợi ý "Tiếp theo" và tìm kiếm mà không phải tải trang tuần.
 const concepts: Record<number, { id: string; t: string }[]> = {};
+const count = { python: 0, quiz: 0, sit: 0 };
 for (const e of entries) {
-  concepts[e.data.week] = [...(e.body || '').matchAll(/<Concept\s([^>]*)>/g)].map((m) => ({
+  const body = e.body || '';
+  concepts[e.data.week] = [...body.matchAll(/<Concept\s([^>]*)>/g)].map((m) => ({
     id: /\bid="([^"]+)"/.exec(m[1])?.[1] || '',
     t: /\btitle="([^"]+)"/.exec(m[1])?.[1] || '',
   })).filter((c) => c.id);
+  count.python += (body.match(/<PythonCell[\s/>]/g) || []).length;
+  count.quiz += (body.match(/<Quiz[\s/>]/g) || []).length;
+  count.sit += (body.match(/<Situation[\s/>]/g) || []).length;
 }
+const cardFiles = import.meta.glob('../content/flashcards/*.csv', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const nCards = Object.values(cardFiles).reduce((s, t) => s + Math.max(0, t.trim().split('\n').length - 1), 0);
+
 const minutes = Object.fromEntries(entries.map((e) => [e.data.week, e.data.minutes || 0]));
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const phases = [...new Set(WEEKS.map((w) => w.phase))];
@@ -23,137 +32,411 @@ const span = (ph: number) => {
 };
 const data = {
   base,
-  weeks: WEEKS.map((w) => ({ week: w.week, phase: w.phase, title: w.title, ready: ready.has(w.week), concepts: concepts[w.week] || [] })),
+  weeks: WEEKS.map((w) => ({ week: w.week, phase: w.phase, title: w.title, theory: w.theory, checkpoint: !!w.checkpoint, ready: ready.has(w.week), concepts: concepts[w.week] || [] })),
+  terms: GLOSSARY.map((t) => ({ en: t.en, vi: t.vi })),
 };
----
-<Base title="Lộ trình">
-  <section class="hero">
-    <div class="hero-inner">
-      <p class="eyebrow">Chương trình nội bộ</p>
-      <h1>Lộ trình Data 16 tuần</h1>
-      <p class="hero-sub">Học lý thuyết và thực hành Python trên trình duyệt, không cần cài đặt. Tiến độ lưu trên máy của bạn.</p>
-      <p class="hero-meta"><span>17 tuần</span><span>6 phase</span><span>Dành cho người mới</span></p>
-    </div>
-  </section>
 
-  <div class="dash">
-    <div class="dash-card resume" id="resume">
-      <p class="dash-label">Tiếp tục học</p>
-      <p class="muted small" data-r-phase>Bắt đầu từ đây</p>
-      <p class="resume-title" data-r-title>Tuần 0: Kiểm tra đầu vào</p>
-      <p class="muted small" data-r-next></p>
-      <div class="resume-row">
-        <div class="resume-bar"><div class="bar"><span data-r-bar></span></div><span class="small" data-r-pct></span></div>
-        <a class="btn" href={`${base}tuan/00/`} data-r-link>Bắt đầu học</a>
+const SKILLS = [
+  { key: 'k-python', cls: 'sk-teal', icon: 'code', name: 'Python Lab', n: `${count.python} ô code`, d: 'Viết code xử lý dữ liệu ngay trên trình duyệt' },
+  { key: 'k-quiz', cls: 'sk-gold', icon: 'quiz', name: 'Câu hỏi nhanh', n: `${count.quiz} bộ quiz`, d: 'Kiểm tra lại cách hiểu sau mỗi bài' },
+  { key: 'k-the', cls: 'sk-lav', icon: 'cards', name: 'Thẻ ghi nhớ', n: `${nCards} thẻ`, d: 'Ôn thuật ngữ và khái niệm chính' },
+  { key: 'k-tinh-huong', cls: 'sk-mint', icon: 'case', name: 'Tình huống', n: `${count.sit} tình huống`, d: 'Vận dụng vào bài toán công việc' },
+];
+const ICON: Record<string, string> = {
+  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+  route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8',
+  dumbbell: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7',
+  abc: 'M4 18l4-12 4 12M5.5 14h5M15 6h3.5a2.5 2.5 0 0 1 0 5H15zm0 5h4a2.5 2.5 0 0 1 0 5h-4z',
+  table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 3l-4.5-4.5',
+  code: 'M9 8l-5 4 5 4M15 8l5 4-5 4',
+  quiz: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01',
+  cards: 'M7 4h11a1 1 0 0 1 1 1v13M4 8h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z',
+  case: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
+  play: 'M8 5l11 7-11 7z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z',
+  arrow: 'M5 12h14M13 6l6 6-6 6',
+};
+const NAV = [
+  { href: '#top', icon: 'home', label: 'Trang chủ', on: true },
+  { href: '#lo-trinh', icon: 'route', label: 'Lộ trình' },
+  { href: '#ky-nang', icon: 'dumbbell', label: 'Luyện tập' },
+  { href: '#tien-do', icon: 'chart', label: 'Tiến độ' },
+  { href: `${base}so-tay/`, icon: 'book', label: 'Sổ tay' },
+  { href: `${base}thuat-ngu/`, icon: 'abc', label: 'Thuật ngữ' },
+  { href: `${base}du-lieu/`, icon: 'table', label: 'Dữ liệu' },
+];
+---
+<Base title="Trang chủ" app>
+  <div class="app-shell" id="top">
+    <aside class="app-side">
+      <a class="app-brand" href={base}>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span><strong>Data LMS</strong><small>Học · Thực hành · Ứng dụng</small></span>
+      </a>
+      <nav class="app-nav" aria-label="Điều hướng chính">
+        {NAV.map((n) => (
+          <a href={n.href} aria-current={n.on ? 'page' : undefined} title={n.label}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[n.icon]} /></svg><span>{n.label}</span>
+          </a>
+        ))}
+      </nav>
+      <div class="toolkit">
+        <strong>Bộ công cụ Data</strong>
+        <p>Bộ dữ liệu CSV, sổ tay ôn tập và bảng thuật ngữ.</p>
+        <a class="btn" href={`${base}du-lieu/`}>Mở thư viện</a>
       </div>
-    </div>
-    <div class="dash-card stats">
-      <div><strong data-s-weeks>0<small>/17</small></strong><span>tuần hoàn thành</span></div>
-      <div><strong data-s-pct>0<small>%</small></strong><span>toàn lộ trình</span></div>
-      <div><strong data-s-phase>0<small>/6</small></strong><span>phase hoàn thành</span></div>
-    </div>
+      <details class="device">
+        <summary>
+          <span class="device-avatar" aria-hidden="true">MÁY</span>
+          <span><strong>Máy này</strong><small data-goal-label>Mục tiêu 20 phút/ngày</small></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.gear} /></svg>
+        </summary>
+        <div class="device-panel">
+          <label>Mục tiêu mỗi ngày
+            <select data-goal>
+              {[10, 15, 20, 30, 45, 60].map((m) => <option value={m}>{m} phút</option>)}
+            </select>
+          </label>
+          <p class="muted small">Tiến độ chỉ lưu trên trình duyệt này. Sao lưu để chuyển sang máy khác.</p>
+          <div class="device-actions">
+            <button type="button" data-export>Sao lưu tiến độ</button>
+            <label class="as-btn">Khôi phục<input type="file" accept="application/json" data-import hidden /></label>
+          </div>
+        </div>
+      </details>
+    </aside>
+
+    <main class="app-main">
+      <div class="app-top">
+        <div class="search" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.search} /></svg>
+          <input type="search" placeholder="Tìm bài học, khái niệm, thuật ngữ…" aria-label="Tìm kiếm" data-search autocomplete="off" />
+          <ul class="search-results" data-results hidden></ul>
+        </div>
+        <span class="top-streak" title="Chuỗi ngày đạt mục tiêu" data-top-streak>🔥 0</span>
+      </div>
+
+      <section class="hello">
+        <div class="hello-text">
+          <p class="eyebrow">Hành trình dữ liệu</p>
+          <h1 data-greet>Chào bạn!</h1>
+          <p class="hello-sub">Mỗi ngày một bước nhỏ, tiến xa hơn cùng dữ liệu.</p>
+          <p class="hello-meta">17 tuần · 6 giai đoạn · Học và chạy code ngay trên trình duyệt</p>
+          <a class="btn pill" href={`${base}tuan/00/`} data-r-link>Bắt đầu học <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.arrow} /></svg></a>
+        </div>
+        <svg class="hello-art" viewBox="0 0 320 200" aria-hidden="true">
+          <rect x="40" y="130" width="34" height="50" rx="6" class="bar1" />
+          <rect x="90" y="105" width="34" height="75" rx="6" class="bar2" />
+          <rect x="140" y="80" width="34" height="100" rx="6" class="bar1" />
+          <rect x="190" y="55" width="34" height="125" rx="6" class="bar3" />
+          <line x1="24" y1="181" x2="300" y2="181" class="axis" />
+          <path d="M30 150 C 90 140, 120 90, 180 70 S 260 30, 282 22" class="flight" />
+          <g transform="translate(262 10) rotate(-18)">
+            <path d="M0 18 L44 0 L24 34 L18 22 Z" class="plane" />
+            <path d="M18 22 L44 0" class="plane-fold" />
+          </g>
+          <circle cx="58" cy="40" r="5" class="dot" /><circle cx="250" cy="120" r="4" class="dot" />
+        </svg>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>Tiếp tục học</h2><a href="#lo-trinh">Xem lộ trình</a></div>
+        <div class="resume" id="resume">
+          <span class="resume-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICON.chart} /></svg></span>
+          <div class="resume-body">
+            <p class="muted small" data-r-phase>Bắt đầu</p>
+            <p class="resume-title" data-r-title>Tuần 0: Kiểm tra đầu vào</p>
+            <p class="muted small" data-r-next>Làm bài kiểm tra đầu vào để biết mức xuất phát, rồi sang Tuần 1.</p>
+            <div class="resume-bar" data-r-barwrap hidden><div class="bar"><span data-r-bar></span></div><span class="small" data-r-pct></span></div>
+          </div>
+          <a class="btn" href={`${base}tuan/00/`} data-r-link2><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.play} /></svg> <span data-r-btn>Bắt đầu</span></a>
+        </div>
+      </section>
+
+      <section id="ky-nang">
+        <div class="sec-head"><h2>Rèn luyện kỹ năng</h2><span class="muted small" data-sk-note>Mở trong tuần bạn đang học</span></div>
+        <div class="skills">
+          {SKILLS.map((s) => (
+            <a class:list={['skill', s.cls]} href={`${base}tuan/01/#${s.key}`} data-skill={s.key}>
+              <span class="sk-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICON[s.icon]} /></svg></span>
+              <span class="sk-text"><strong>{s.name}</strong><small>{s.n}</small></span>
+              <svg class="sk-go" viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.arrow} /></svg>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <div class="sec-head"><h2>6 giai đoạn</h2><a href="#lo-trinh">Xem tất cả</a></div>
+        <div class="phase-chips">
+          {phases.filter((p) => p > 0).map((ph) => (
+            <a class="chip" href={`#phase-${ph}`} data-chip={ph}>
+              <span class="chip-num">{ph}</span>
+              <span class="chip-text"><strong>{PHASES[ph].name}</strong><small data-chip-pct>{span(ph)}</small></span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="modules" id="lo-trinh">
+        <div class="sec-head"><h2>Lộ trình học tập</h2></div>
+        {phases.map((ph) => (
+          <details class="module" id={`phase-${ph}`} data-phase={ph}>
+            <summary>
+              <span class="m-head">
+                <span class="m-kicker">{ph === 0 ? 'Bắt đầu' : `Phase ${ph}`} · {span(ph)}</span>
+                <span class="m-title">{PHASES[ph].name}{PHASES[ph].kind !== '—' && <span class="muted"> · {PHASES[ph].kind}</span>}</span>
+              </span>
+              <span class="m-stat muted small" data-m-stat></span>
+              <span class="m-chev" aria-hidden="true"></span>
+            </summary>
+            <ol class="m-list">
+              {WEEKS.filter((w) => w.phase === ph).map((w) => {
+                const inner = (
+                  <>
+                    <span class="w-num">Tuần {w.week}</span>
+                    <span class="w-main">
+                      <span class="w-title">{w.title}</span>
+                      <span class="w-desc">{w.theory}</span>
+                    </span>
+                    <span class="w-side">
+                      {w.checkpoint && <span class="badge gold">Checkpoint</span>}
+                      {!ready.has(w.week) && <span class="badge">Sắp có</span>}
+                      {ready.has(w.week) && minutes[w.week] ? <span class="w-min muted small">{minutes[w.week]} phút</span> : null}
+                      <span class="w-status small" data-w-status></span>
+                    </span>
+                  </>
+                );
+                return (
+                  <li>
+                    {ready.has(w.week)
+                      ? <a class="w-row" href={`${base}tuan/${pad(w.week)}/`} data-week={w.week}>{inner}</a>
+                      : <div class="w-row soon">{inner}</div>}
+                  </li>
+                );
+              })}
+            </ol>
+          </details>
+        ))}
+      </section>
+    </main>
+
+    <aside class="app-right" id="tien-do">
+      <div class="panel goal">
+        <h2>Mục tiêu hôm nay</h2>
+        <div class="goal-row">
+          <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="50" class="ring-bg" />
+            <circle cx="60" cy="60" r="50" class="ring-fg" data-ring pathLength="100" stroke-dasharray="0 100" />
+          </svg>
+          <div class="ring-label"><strong data-today>0</strong><span>/ <span data-goal-n>20</span> phút</span><small>Hôm nay</small></div>
+        </div>
+        <p class="goal-msg small" data-goal-msg></p>
+        <ol class="days" data-days></ol>
+        <p class="streak small"><span aria-hidden="true">🔥</span> <strong data-streak>0</strong> ngày liên tiếp</p>
+      </div>
+      <div class="panel">
+        <h2>Hoạt động 7 ngày</h2>
+        <div class="spark" data-spark></div>
+        <p class="muted small">Tổng <strong data-week-total>0</strong> phút học. Chỉ tính lúc bạn đang mở trang tuần.</p>
+      </div>
+      <div class="panel stats-panel">
+        <h2>Tiến độ khoá học</h2>
+        <div class="stat-grid">
+          <div><strong data-s-weeks>0</strong><span>/17 tuần xong</span></div>
+          <div><strong data-s-pct>0%</strong><span>phần đã đọc</span></div>
+        </div>
+        <div class="bar"><span data-s-bar></span></div>
+      </div>
+      <div class="panel milestone">
+        <h2>Cột mốc tiếp theo</h2>
+        <p class="ms-title" data-ms-title>Checkpoint Tuần 3: Number sense</p>
+        <div class="bar gold-bar"><span data-ms-bar></span></div>
+        <p class="muted small" data-ms-text></p>
+      </div>
+    </aside>
   </div>
 
-  <section class="modules">
-    <h2>Lộ trình học tập</h2>
-    {phases.map((ph) => (
-      <details class="module" id={`phase-${ph}`} data-phase={ph} open={ph <= 1}>
-        <summary>
-          <span class="m-head">
-            <span class="m-kicker">{ph === 0 ? 'Bắt đầu' : `Phase ${ph}`} · {span(ph)}</span>
-            <span class="m-title">{PHASES[ph].name}{PHASES[ph].kind !== '—' && <span class="muted"> · {PHASES[ph].kind}</span>}</span>
-          </span>
-          <span class="m-stat muted small" data-m-stat></span>
-          <span class="m-chev" aria-hidden="true"></span>
-        </summary>
-        <ol class="m-list">
-          {WEEKS.filter((w) => w.phase === ph).map((w) => {
-            const inner = (
-              <>
-                <span class="w-num">Tuần {w.week}</span>
-                <span class="w-main">
-                  <span class="w-title">{w.title}</span>
-                  <span class="w-desc">{w.theory}</span>
-                </span>
-                <span class="w-side">
-                  {w.checkpoint && <span class="badge gold">Checkpoint</span>}
-                  {!ready.has(w.week) && <span class="badge">Sắp có</span>}
-                  {ready.has(w.week) && minutes[w.week] ? <span class="w-min muted small">{minutes[w.week]} phút</span> : null}
-                  <span class="w-status small" data-w-status></span>
-                </span>
-              </>
-            );
-            return (
-              <li>
-                {ready.has(w.week)
-                  ? <a class="w-row" href={`${base}tuan/${pad(w.week)}/`} data-week={w.week}>{inner}</a>
-                  : <div class="w-row soon">{inner}</div>}
-              </li>
-            );
-          })}
-        </ol>
-      </details>
-    ))}
-  </section>
   <script type="application/json" id="lms-data" set:html={JSON.stringify(data)}></script>
   <script>
     import { loadProgress, LAST_WEEK_KEY } from '../lib/progress';
-    type W = { week: number; phase: number; title: string; ready: boolean; concepts: { id: string; t: string }[] };
-    const { base, weeks } = JSON.parse(document.getElementById('lms-data')!.textContent!) as { base: string; weeks: W[] };
-    const done = loadProgress().done;
+    import { loadActivity, setGoal, dayKey, minutesOn, goalOn, metOn, streak } from '../lib/activity';
+    type W = { week: number; phase: number; title: string; theory: string; checkpoint: boolean; ready: boolean; concepts: { id: string; t: string }[] };
+    const { base, weeks, terms } = JSON.parse(document.getElementById('lms-data')!.textContent!) as { base: string; weeks: W[]; terms: { en: string; vi: string }[] };
+    const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
     const pad = (n: number) => String(n).padStart(2, '0');
-    const readOf = (w: W) => w.concepts.filter((c) => done[`read:w${pad(w.week)}:${c.id}`]).length;
+    const done = loadProgress().done;
+    const k = (w: W, id: string) => `read:w${pad(w.week)}:${id}`;
+    const readOf = (w: W) => w.concepts.filter((c) => done[k(w, c.id)]).length;
     const pct = (w: W) => (w.concepts.length ? Math.round((100 * readOf(w)) / w.concepts.length) : 0);
     const complete = (w: W) => w.concepts.length > 0 && readOf(w) === w.concepts.length;
+    const weekUrl = (w: number) => `${base}tuan/${pad(w)}/`;
 
-    // Trạng thái từng tuần
+    // Lời chào theo giờ
+    const h = new Date().getHours();
+    $('[data-greet]').textContent = h >= 5 && h < 12 ? 'Chào buổi sáng!' : h >= 12 && h < 18 ? 'Chào buổi chiều!' : 'Chào buổi tối!';
+
+    // Trạng thái từng tuần và phase
     for (const w of weeks) {
       const el = document.querySelector(`[data-week="${w.week}"] [data-w-status]`);
       if (!el) continue;
-      const n = readOf(w);
-      if (complete(w)) { el.textContent = '✓ Đã hoàn thành'; el.className += ' good'; }
-      else if (n > 0) { el.textContent = `Đang học · ${pct(w)}%`; el.className += ' doing'; }
+      if (complete(w)) { el.textContent = '✓ Đã hoàn thành'; el.classList.add('good'); }
+      else if (readOf(w) > 0) { el.textContent = `Đang học · ${pct(w)}%`; el.classList.add('doing'); }
     }
-    // Trạng thái từng phase
-    let phasesDone = 0;
     const phaseIds = [...new Set(weeks.map((w) => w.phase))];
     for (const ph of phaseIds) {
       const ws = weeks.filter((w) => w.phase === ph && w.concepts.length);
-      const nDone = ws.filter(complete).length;
-      if (ph > 0 && ws.length && nDone === ws.length) phasesDone++;
-      const el = document.querySelector(`[data-phase="${ph}"] [data-m-stat]`);
-      if (el && ws.length) el.textContent = `${nDone}/${ws.length} tuần xong`;
+      const tot = ws.reduce((s, w) => s + w.concepts.length, 0);
+      const rd = ws.reduce((s, w) => s + readOf(w), 0);
+      const st = document.querySelector(`[data-phase="${ph}"] [data-m-stat]`);
+      if (st && ws.length) st.textContent = `${ws.filter(complete).length}/${ws.length} tuần xong`;
+      const chip = document.querySelector(`[data-chip="${ph}"]`);
+      if (chip && tot) {
+        const p = Math.round((100 * rd) / tot);
+        chip.querySelector('[data-chip-pct]')!.textContent = p ? `${p}% đã đọc` : chip.querySelector('[data-chip-pct]')!.textContent;
+        chip.classList.toggle('started', p > 0);
+        (chip as HTMLElement).style.setProperty('--p', `${p}%`);
+      }
     }
-    // Tổng quan
-    const all = weeks.flatMap((w) => w.concepts.map((c) => `read:w${pad(w.week)}:${c.id}`));
-    const allPct = all.length ? Math.round((100 * all.filter((k) => done[k]).length) / all.length) : 0;
-    const weeksDone = weeks.filter(complete).length;
-    document.querySelector('[data-s-weeks]')!.innerHTML = `${weeksDone}<small>/${weeks.length}</small>`;
-    document.querySelector('[data-s-pct]')!.innerHTML = `${allPct}<small>%</small>`;
-    document.querySelector('[data-s-phase]')!.innerHTML = `${phasesDone}<small>/${phaseIds.length - 1}</small>`;
 
-    // Thẻ "Tiếp tục học": tuần mở gần nhất nếu chưa xong, nếu không thì tuần đầu tiên chưa xong.
+    // Tổng quan
+    const allKeys = weeks.flatMap((w) => w.concepts.map((c) => k(w, c.id)));
+    const nRead = allKeys.filter((x) => done[x]).length;
+    const allPct = allKeys.length ? Math.round((100 * nRead) / allKeys.length) : 0;
+    $('[data-s-weeks]').textContent = String(weeks.filter(complete).length);
+    $('[data-s-pct]').textContent = `${allPct}%`;
+    $('[data-s-bar]').style.width = `${allPct}%`;
+
+    // Tiếp tục học: tuần mở gần nhất nếu chưa xong, nếu không thì tuần đầu tiên chưa xong.
     let last = NaN;
     try { const v = localStorage.getItem(LAST_WEEK_KEY); if (v !== null) last = Number(v); } catch {}
     const open = weeks.filter((w) => w.ready);
     const cur = open.find((w) => w.week === last && !complete(w))
-      ?? (all.some((k) => done[k]) ? open.find((w) => w.concepts.length && !complete(w)) : undefined);
+      ?? (nRead ? open.find((w) => w.concepts.length && !complete(w)) : undefined);
+    const skillWeek = cur && cur.concepts.length ? cur.week : 1;
+    document.querySelectorAll<HTMLAnchorElement>('[data-skill]').forEach((a) => { a.href = `${weekUrl(skillWeek)}#${a.dataset.skill}`; });
+    $('[data-sk-note]').textContent = `Mở trong Tuần ${skillWeek}`;
     if (cur) {
-      const next = cur.concepts.find((c) => !done[`read:w${pad(cur.week)}:${c.id}`]);
-      const r = document.getElementById('resume')!;
-      r.querySelector('[data-r-phase]')!.textContent = cur.phase ? `Phase ${cur.phase} · Tuần ${cur.week}` : `Tuần ${cur.week}`;
-      r.querySelector('[data-r-title]')!.textContent = cur.title;
-      r.querySelector('[data-r-next]')!.textContent = next ? `Tiếp theo: ${next.t}` : '';
-      (r.querySelector('[data-r-bar]') as HTMLElement).style.width = `${pct(cur)}%`;
-      r.querySelector('[data-r-pct]')!.textContent = `${pct(cur)}%`;
-      const a = r.querySelector<HTMLAnchorElement>('[data-r-link]')!;
-      a.href = `${base}tuan/${pad(cur.week)}/${next ? `#${next.id}` : ''}`;
-      a.textContent = 'Tiếp tục học';
-      document.querySelector<HTMLDetailsElement>(`[data-phase="${cur.phase}"]`)?.setAttribute('open', '');
+      const next = cur.concepts.find((c) => !done[k(cur, c.id)]);
+      const href = `${weekUrl(cur.week)}${next ? `#${next.id}` : ''}`;
+      $('[data-r-phase]').textContent = cur.phase ? `Phase ${cur.phase} · Tuần ${cur.week}` : `Tuần ${cur.week}`;
+      $('[data-r-title]').textContent = cur.title;
+      $('[data-r-next]').textContent = next ? `Tiếp theo: ${next.t}` : '';
+      $('[data-r-barwrap]').hidden = !cur.concepts.length;
+      $('[data-r-bar]').style.width = `${pct(cur)}%`;
+      $('[data-r-pct]').textContent = `${pct(cur)}%`;
+      $('[data-r-btn]').textContent = 'Học tiếp';
+      $<HTMLAnchorElement>('[data-r-link2]').href = href;
+      const hero = $<HTMLAnchorElement>('[data-r-link]');
+      hero.href = href;
+      hero.firstChild!.textContent = 'Tiếp tục học ';
+      document.querySelector(`[data-phase="${cur.phase}"]`)?.setAttribute('open', '');
     } else {
-      const r = document.getElementById('resume')!;
-      r.querySelector('[data-r-next]')!.textContent = 'Làm bài kiểm tra đầu vào để biết mức xuất phát, rồi sang Tuần 1.';
-      r.querySelector('.resume-bar')?.remove();
+      document.querySelector('[data-phase="0"]')?.setAttribute('open', '');
+      document.querySelector('[data-phase="1"]')?.setAttribute('open', '');
     }
+
+    // Cột mốc tiếp theo: checkpoint đầu tiên chưa xong, tiến độ = phần đã đọc trong cả phase của nó.
+    const cp = weeks.find((w) => w.checkpoint && w.ready && !complete(w)) ?? weeks.find((w) => w.checkpoint && !complete(w));
+    if (cp) {
+      const ws = weeks.filter((w) => w.phase === cp.phase);
+      const tot = ws.reduce((s, w) => s + w.concepts.length, 0);
+      const rd = ws.reduce((s, w) => s + readOf(w), 0);
+      $('[data-ms-title]').textContent = `Checkpoint Tuần ${cp.week}: ${cp.title}`;
+      $('[data-ms-bar]').style.width = tot ? `${Math.round((100 * rd) / tot)}%` : '0%';
+      $('[data-ms-text]').textContent = tot ? `${rd}/${tot} phần đã đọc trong Phase ${cp.phase}` : 'Nội dung đang được soạn';
+    } else {
+      $('[data-ms-title]').textContent = 'Bạn đã qua mọi checkpoint đang có';
+    }
+
+    // Mục tiêu hôm nay, chuỗi ngày, hoạt động 7 ngày
+    function renderActivity() {
+      const a = loadActivity();
+      const today = dayKey();
+      const m = minutesOn(a, today);
+      const g = goalOn(a, today);
+      $('[data-today]').textContent = String(m);
+      $('[data-goal-n]').textContent = String(g);
+      $('[data-goal-label]').textContent = `Mục tiêu ${a.goal} phút/ngày`;
+      $<HTMLSelectElement>('[data-goal]').value = String(a.goal);
+      $('[data-ring]').setAttribute('stroke-dasharray', `${Math.min(100, (100 * m) / g)} 100`);
+      $('[data-goal-msg]').textContent = m >= g ? 'Đã đạt mục tiêu hôm nay. Tuyệt vời!' : m ? `Còn ${g - m} phút nữa để đạt mục tiêu.` : 'Mở một bài học để bắt đầu tính giờ.';
+      const s = streak(a);
+      $('[data-streak]').textContent = String(s);
+      $('[data-top-streak]').textContent = `🔥 ${s}`;
+      // Các ngày trong tuần này (thứ Hai đến Chủ nhật)
+      const now = new Date();
+      const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+      const names = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+      $('[data-days]').innerHTML = names.map((n, i) => {
+        const d = new Date(mon); d.setDate(mon.getDate() + i);
+        const key = dayKey(d);
+        const cls = [metOn(a, key) ? 'met' : minutesOn(a, key) ? 'some' : '', key === today ? 'today' : '', d > now ? 'future' : ''].join(' ');
+        return `<li class="${cls}" title="${minutesOn(a, key)} phút"><span></span>${n}</li>`;
+      }).join('');
+      // 7 ngày gần nhất
+      const days = [...Array(7)].map((_, i) => { const d = new Date(now); d.setDate(now.getDate() - 6 + i); return d; });
+      const vals = days.map((d) => minutesOn(a, dayKey(d)));
+      const max = Math.max(g, ...vals);
+      $('[data-spark]').innerHTML = days.map((d, i) =>
+        `<div class="sp-col${vals[i] >= goalOn(a, dayKey(d)) ? ' met' : ''}" title="${d.getDate()}/${d.getMonth() + 1}: ${vals[i]} phút"><span style="height:${Math.max(3, (102 * vals[i]) / max)}px"></span><small>${names[(d.getDay() + 6) % 7]}</small></div>`).join('')
+        + `<i class="sp-goal" style="bottom:${18 + (102 * g) / max}px" title="Mục tiêu ${g} phút"></i>`;
+      $('[data-week-total]').textContent = String(vals.reduce((x, y) => x + y, 0));
+    }
+    renderActivity();
+    $<HTMLSelectElement>('[data-goal]').addEventListener('change', (e) => { setGoal(Number((e.target as HTMLSelectElement).value)); renderActivity(); });
+
+    // Sao lưu / khôi phục mọi dữ liệu của site trên máy này
+    $('[data-export]').addEventListener('click', () => {
+      const out: Record<string, string> = {};
+      for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i)!; if (key.startsWith('data-lms')) out[key] = localStorage.getItem(key)!; }
+      const blob = new Blob([JSON.stringify({ app: 'data-lms', at: new Date().toISOString(), data: out }, null, 1)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `data-lms-tien-do-${dayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+    $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
+      const f = (e.target as HTMLInputElement).files?.[0];
+      if (!f) return;
+      try {
+        const j = JSON.parse(await f.text());
+        if (j.app !== 'data-lms' || typeof j.data !== 'object') throw new Error();
+        if (!confirm('Khôi phục sẽ thay tiến độ hiện tại trên máy này bằng bản sao lưu. Tiếp tục?')) return;
+        for (const [key, v] of Object.entries(j.data)) if (key.startsWith('data-lms') && typeof v === 'string') localStorage.setItem(key, v);
+        location.reload();
+      } catch { alert('File không phải bản sao lưu tiến độ Data LMS.'); }
+    });
+
+    // Tìm kiếm: tuần, khái niệm, thuật ngữ
+    type Hit = { label: string; sub: string; href: string; hay: string };
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+    const index: Hit[] = [
+      ...weeks.filter((w) => w.ready).map((w) => ({ label: `Tuần ${w.week}: ${w.title}`, sub: 'Bài học', href: weekUrl(w.week), hay: norm(`tuan ${w.week} ${w.title} ${w.theory}`) })),
+      ...weeks.flatMap((w) => w.concepts.map((c) => ({ label: c.t, sub: `Khái niệm · Tuần ${w.week}`, href: `${weekUrl(w.week)}#${c.id}`, hay: norm(c.t) }))),
+      ...terms.map((t) => ({ label: `${t.en}: ${t.vi}`, sub: 'Thuật ngữ', href: `${base}thuat-ngu/?q=${encodeURIComponent(t.en)}`, hay: norm(`${t.en} ${t.vi}`) })),
+    ];
+    const input = $<HTMLInputElement>('[data-search]');
+    const list = $<HTMLUListElement>('[data-results]');
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    input.addEventListener('input', () => {
+      const q = norm(input.value.trim());
+      if (q.length < 2) { list.hidden = true; return; }
+      const words = q.split(/\s+/);
+      const hits = index.filter((x) => words.every((wd) => x.hay.includes(wd))).slice(0, 8);
+      list.innerHTML = hits.length
+        ? hits.map((x) => `<li><a href="${esc(x.href)}"><strong>${esc(x.label)}</strong><small>${esc(x.sub)}</small></a></li>`).join('')
+        : '<li class="none">Không tìm thấy. Thử từ khoá khác.</li>';
+      list.hidden = false;
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { const a = list.querySelector('a'); if (a) location.href = a.href; }
+      if (e.key === 'Escape') { input.value = ''; list.hidden = true; }
+    });
+    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.search')) list.hidden = true; });
   </script>
 </Base>

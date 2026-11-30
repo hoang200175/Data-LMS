@@ -31,6 +31,7 @@ const { week } = Astro.props;
 
 <script>
   import { loadProgress, update, LAST_WEEK_KEY } from '../lib/progress';
+  import { startTracking } from '../lib/activity';
 
   const WPM = 140; // tốc độ đọc để học (đọc kỹ, có bảng và ví dụ), tính theo số tiếng cách nhau bởi khoảng trắng
 
@@ -171,9 +172,18 @@ const { week } = Astro.props;
 
     // Mở sẵn: khối đang được trỏ tới bằng #hash, nếu không thì khối chưa đọc đầu tiên.
     const hash = decodeURIComponent(location.hash.slice(1));
+    // Lối tắt từ thẻ "Rèn luyện kỹ năng" ở trang chủ: #k-python, #k-quiz, #k-the, #k-tinh-huong.
+    const SKILL: Record<string, string> = { 'k-python': '.cell', 'k-quiz': '.quiz', 'k-the': '.deck', 'k-tinh-huong': '.situation' };
+    const skillEl = SKILL[hash] ? article.querySelector<HTMLElement>(SKILL[hash]) : null;
     if (hash && concepts.some((c) => c.id === hash)) { openTo(hash); document.getElementById(hash)?.scrollIntoView(); }
+    else if (skillEl) {
+      const box = skillEl.closest<HTMLDetailsElement>('details[data-concept]');
+      if (box) box.open = true;
+      requestAnimationFrame(() => skillEl.scrollIntoView({ block: 'start' }));
+    }
     else concepts.find((c) => !c.classList.contains('is-read'))?.setAttribute('open', '');
   }
 
   init();
+  startTracking();
 </script>
