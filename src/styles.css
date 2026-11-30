@@ -588,14 +588,6 @@ main.app-main.wide { display: block; }
 @media (min-width: 768px) { .app-shell .app-col { grid-column: 2; grid-row: 1; } .app-shell.has-right .app-right { grid-column: 3; grid-row: 1; } }
 @media (min-width: 768px) and (max-width: 1279px) { .app-shell.has-right .app-right { grid-column: 2; grid-row: 2; } }
 
-/* Khung ví dụ tách khỏi phần Mô tả trong khối khái niệm (kiểu tạm, thread thiết kế sẽ tinh chỉnh) */
-.c-example { margin: 14px 0 10px; padding: 10px 14px 4px; border-radius: 10px; border: 1px solid var(--border); border-left: 4px solid var(--gold); background: var(--gold-soft); }
-.c-example.ex-minh-hoa { border-left-color: var(--accent); background: var(--accent-soft); }
-.c-ex-label { margin: 0 0 4px; font-size: 0.78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--gold-text); }
-.ex-minh-hoa .c-ex-label { color: var(--accent); }
-.c-ex-body > :first-child { margin-top: 0; }
-.c-ex-body table { background: var(--surface); }
-
 /* Slide tóm tắt 80/20 dưới video (kiểu tạm, thread thiết kế sẽ tinh chỉnh) */
 .slides { margin: 16px 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
 .slides-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 16px 0; }
