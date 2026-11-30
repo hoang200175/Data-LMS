@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { WEEKS, PHASES, pad } from '../lib/curriculum';
-import { GLOSSARY } from '../lib/glossary';
+import { ICON } from '../lib/icons';
 
 const entries = await getCollection('weeks');
 const ready = new Set(entries.map((e) => e.data.week));
@@ -33,7 +33,6 @@ const span = (ph: number) => {
 const data = {
   base,
   weeks: WEEKS.map((w) => ({ week: w.week, phase: w.phase, title: w.title, theory: w.theory, checkpoint: !!w.checkpoint, ready: ready.has(w.week), concepts: concepts[w.week] || [] })),
-  terms: GLOSSARY.map((t) => ({ en: t.en, vi: t.vi })),
 };
 
 const SKILLS = [
@@ -42,83 +41,8 @@ const SKILLS = [
   { key: 'k-the', cls: 'sk-lav', icon: 'cards', name: 'Thẻ ghi nhớ', n: `${nCards} thẻ`, d: 'Ôn thuật ngữ và khái niệm chính' },
   { key: 'k-tinh-huong', cls: 'sk-mint', icon: 'case', name: 'Tình huống', n: `${count.sit} tình huống`, d: 'Vận dụng vào bài toán công việc' },
 ];
-const ICON: Record<string, string> = {
-  home: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
-  route: 'M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm12-10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM6 15V9a4 4 0 0 1 4-4h6M18 9v6a4 4 0 0 1-4 4H8',
-  dumbbell: 'M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10',
-  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
-  book: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 5v16M8 7h7',
-  abc: 'M4 18l4-12 4 12M5.5 14h5M15 6h3.5a2.5 2.5 0 0 1 0 5H15zm0 5h4a2.5 2.5 0 0 1 0 5h-4z',
-  table: 'M3 5h18v14H3zM3 10h18M3 15h18M9 5v14',
-  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 3l-4.5-4.5',
-  code: 'M9 8l-5 4 5 4M15 8l5 4-5 4',
-  quiz: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01',
-  cards: 'M7 4h11a1 1 0 0 1 1 1v13M4 8h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z',
-  case: 'M4 8h16v11H4zM9 8V5h6v3M4 13h16',
-  play: 'M8 5l11 7-11 7z',
-  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4z',
-  arrow: 'M5 12h14M13 6l6 6-6 6',
-};
-const NAV = [
-  { href: '#top', icon: 'home', label: 'Trang chủ', on: true },
-  { href: '#lo-trinh', icon: 'route', label: 'Lộ trình' },
-  { href: '#ky-nang', icon: 'dumbbell', label: 'Luyện tập' },
-  { href: '#tien-do', icon: 'chart', label: 'Tiến độ' },
-  { href: `${base}so-tay/`, icon: 'book', label: 'Sổ tay' },
-  { href: `${base}thuat-ngu/`, icon: 'abc', label: 'Thuật ngữ' },
-  { href: `${base}du-lieu/`, icon: 'table', label: 'Dữ liệu' },
-];
 ---
 <Base title="Trang chủ" app>
-  <div class="app-shell" id="top">
-    <aside class="app-side">
-      <a class="app-brand" href={base}>
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span><strong>Data LMS</strong><small>Học · Thực hành · Ứng dụng</small></span>
-      </a>
-      <nav class="app-nav" aria-label="Điều hướng chính">
-        {NAV.map((n) => (
-          <a href={n.href} aria-current={n.on ? 'page' : undefined} title={n.label}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[n.icon]} /></svg><span>{n.label}</span>
-          </a>
-        ))}
-      </nav>
-      <div class="toolkit">
-        <strong>Bộ công cụ Data</strong>
-        <p>Bộ dữ liệu CSV, sổ tay ôn tập và bảng thuật ngữ.</p>
-        <a class="btn" href={`${base}du-lieu/`}>Mở thư viện</a>
-      </div>
-      <details class="device">
-        <summary>
-          <span class="device-avatar" aria-hidden="true">MÁY</span>
-          <span><strong>Máy này</strong><small data-goal-label>Mục tiêu 20 phút/ngày</small></span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.gear} /></svg>
-        </summary>
-        <div class="device-panel">
-          <label>Mục tiêu mỗi ngày
-            <select data-goal>
-              {[10, 15, 20, 30, 45, 60].map((m) => <option value={m}>{m} phút</option>)}
-            </select>
-          </label>
-          <p class="muted small">Tiến độ chỉ lưu trên trình duyệt này. Sao lưu để chuyển sang máy khác.</p>
-          <div class="device-actions">
-            <button type="button" data-export>Sao lưu tiến độ</button>
-            <label class="as-btn">Khôi phục<input type="file" accept="application/json" data-import hidden /></label>
-          </div>
-        </div>
-      </details>
-    </aside>
-
-    <main class="app-main">
-      <div class="app-top">
-        <div class="search" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.search} /></svg>
-          <input type="search" placeholder="Tìm bài học, khái niệm, thuật ngữ…" aria-label="Tìm kiếm" data-search autocomplete="off" />
-          <ul class="search-results" data-results hidden></ul>
-        </div>
-        <span class="top-streak" title="Chuỗi ngày đạt mục tiêu" data-top-streak>🔥 0</span>
-      </div>
-
       <section class="hello">
         <div class="hello-text">
           <p class="eyebrow">Hành trình dữ liệu</p>
@@ -222,9 +146,7 @@ const NAV = [
           </details>
         ))}
       </section>
-    </main>
-
-    <aside class="app-right" id="tien-do">
+    <Fragment slot="right">
       <div class="panel goal">
         <h2>Mục tiêu hôm nay</h2>
         <div class="goal-row">
@@ -257,15 +179,14 @@ const NAV = [
         <div class="bar gold-bar"><span data-ms-bar></span></div>
         <p class="muted small" data-ms-text></p>
       </div>
-    </aside>
-  </div>
+    </Fragment>
 
   <script type="application/json" id="lms-data" set:html={JSON.stringify(data)}></script>
   <script>
     import { loadProgress, LAST_WEEK_KEY } from '../lib/progress';
-    import { loadActivity, setGoal, dayKey, minutesOn, goalOn, metOn, streak } from '../lib/activity';
+    import { loadActivity, dayKey, minutesOn, goalOn, metOn, streak } from '../lib/activity';
     type W = { week: number; phase: number; title: string; theory: string; checkpoint: boolean; ready: boolean; concepts: { id: string; t: string }[] };
-    const { base, weeks, terms } = JSON.parse(document.getElementById('lms-data')!.textContent!) as { base: string; weeks: W[]; terms: { en: string; vi: string }[] };
+    const { base, weeks } = JSON.parse(document.getElementById('lms-data')!.textContent!) as { base: string; weeks: W[] };
     const $ = <T extends Element = HTMLElement>(s: string) => document.querySelector<T>(s)!;
     const pad = (n: number) => String(n).padStart(2, '0');
     const done = loadProgress().done;
@@ -360,13 +281,10 @@ const NAV = [
       const g = goalOn(a, today);
       $('[data-today]').textContent = String(m);
       $('[data-goal-n]').textContent = String(g);
-      $('[data-goal-label]').textContent = `Mục tiêu ${a.goal} phút/ngày`;
-      $<HTMLSelectElement>('[data-goal]').value = String(a.goal);
       $('[data-ring]').setAttribute('stroke-dasharray', `${Math.min(100, (100 * m) / g)} 100`);
       $('[data-goal-msg]').textContent = m >= g ? 'Đã đạt mục tiêu hôm nay. Tuyệt vời!' : m ? `Còn ${g - m} phút nữa để đạt mục tiêu.` : 'Mở một bài học để bắt đầu tính giờ.';
       const s = streak(a);
       $('[data-streak]').textContent = String(s);
-      $('[data-top-streak]').textContent = `🔥 ${s}`;
       // Các ngày trong tuần này (thứ Hai đến Chủ nhật)
       const now = new Date();
       const mon = new Date(now); mon.setDate(now.getDate() - ((now.getDay() + 6) % 7));
@@ -387,56 +305,6 @@ const NAV = [
       $('[data-week-total]').textContent = String(vals.reduce((x, y) => x + y, 0));
     }
     renderActivity();
-    $<HTMLSelectElement>('[data-goal]').addEventListener('change', (e) => { setGoal(Number((e.target as HTMLSelectElement).value)); renderActivity(); });
-
-    // Sao lưu / khôi phục mọi dữ liệu của site trên máy này
-    $('[data-export]').addEventListener('click', () => {
-      const out: Record<string, string> = {};
-      for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i)!; if (key.startsWith('data-lms')) out[key] = localStorage.getItem(key)!; }
-      const blob = new Blob([JSON.stringify({ app: 'data-lms', at: new Date().toISOString(), data: out }, null, 1)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `data-lms-tien-do-${dayKey()}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-    $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
-      const f = (e.target as HTMLInputElement).files?.[0];
-      if (!f) return;
-      try {
-        const j = JSON.parse(await f.text());
-        if (j.app !== 'data-lms' || typeof j.data !== 'object') throw new Error();
-        if (!confirm('Khôi phục sẽ thay tiến độ hiện tại trên máy này bằng bản sao lưu. Tiếp tục?')) return;
-        for (const [key, v] of Object.entries(j.data)) if (key.startsWith('data-lms') && typeof v === 'string') localStorage.setItem(key, v);
-        location.reload();
-      } catch { alert('File không phải bản sao lưu tiến độ Data LMS.'); }
-    });
-
-    // Tìm kiếm: tuần, khái niệm, thuật ngữ
-    type Hit = { label: string; sub: string; href: string; hay: string };
-    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
-    const index: Hit[] = [
-      ...weeks.filter((w) => w.ready).map((w) => ({ label: `Tuần ${w.week}: ${w.title}`, sub: 'Bài học', href: weekUrl(w.week), hay: norm(`tuan ${w.week} ${w.title} ${w.theory}`) })),
-      ...weeks.flatMap((w) => w.concepts.map((c) => ({ label: c.t, sub: `Khái niệm · Tuần ${w.week}`, href: `${weekUrl(w.week)}#${c.id}`, hay: norm(c.t) }))),
-      ...terms.map((t) => ({ label: `${t.en}: ${t.vi}`, sub: 'Thuật ngữ', href: `${base}thuat-ngu/?q=${encodeURIComponent(t.en)}`, hay: norm(`${t.en} ${t.vi}`) })),
-    ];
-    const input = $<HTMLInputElement>('[data-search]');
-    const list = $<HTMLUListElement>('[data-results]');
-    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
-    input.addEventListener('input', () => {
-      const q = norm(input.value.trim());
-      if (q.length < 2) { list.hidden = true; return; }
-      const words = q.split(/\s+/);
-      const hits = index.filter((x) => words.every((wd) => x.hay.includes(wd))).slice(0, 8);
-      list.innerHTML = hits.length
-        ? hits.map((x) => `<li><a href="${esc(x.href)}"><strong>${esc(x.label)}</strong><small>${esc(x.sub)}</small></a></li>`).join('')
-        : '<li class="none">Không tìm thấy. Thử từ khoá khác.</li>';
-      list.hidden = false;
-    });
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { const a = list.querySelector('a'); if (a) location.href = a.href; }
-      if (e.key === 'Escape') { input.value = ''; list.hidden = true; }
-    });
-    document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.search')) list.hidden = true; });
+    window.addEventListener('data-lms:activity', renderActivity);
   </script>
 </Base>
