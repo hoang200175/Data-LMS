@@ -6,12 +6,16 @@ type Props = { week: number };
 const { week } = Astro.props;
 ---
 <aside class="toc no-print" id="toc" data-week={week}>
+  <button type="button" class="toc-rail" data-rail aria-label="Mở mục lục" title="Mở mục lục">
+    <span aria-hidden="true">☰</span><span class="rail-pct" data-pct>0%</span>
+  </button>
   <div class="toc-top">
     <div class="toc-progress">
       <div class="toc-stat"><strong data-count>0/0</strong> phần đã đọc <span class="muted" data-mins></span></div>
       <div class="bar" role="progressbar" aria-label="Tiến độ đọc"><span data-bar></span></div>
     </div>
     <button type="button" class="toc-toggle" data-toggle aria-expanded="false">Mục lục</button>
+    <button type="button" class="toc-hide" data-hide title="Thu gọn mục lục" aria-label="Thu gọn mục lục">«</button>
   </div>
   <div class="toc-panel" data-panel>
     <div class="toc-actions">
@@ -38,7 +42,9 @@ const { week } = Astro.props;
 
     for (const c of concepts) {
       const body = c.querySelector<HTMLElement>('[data-body]');
-      const words = (body?.textContent || '').split(/\s+/).filter(Boolean).length;
+      const clone = body?.cloneNode(true) as HTMLElement | undefined;
+      clone?.querySelectorAll('.dataset').forEach((x) => x.remove());
+      const words = (clone?.textContent || '').split(/\s+/).filter(Boolean).length;
       const m = Math.max(1, Math.round(words / WPM));
       mins.set(c.id, m);
       const t = c.querySelector('[data-time]');
@@ -94,7 +100,9 @@ const { week } = Astro.props;
       }
       toc.querySelector('[data-count]')!.textContent = `${n}/${concepts.length}`;
       toc.querySelector('[data-mins]')!.textContent = `· ${m}/${totalMin} phút đọc`;
-      (toc.querySelector('[data-bar]') as HTMLElement).style.width = `${concepts.length ? (100 * n) / concepts.length : 0}%`;
+      const pct = concepts.length ? Math.round((100 * n) / concepts.length) : 0;
+      (toc.querySelector('[data-bar]') as HTMLElement).style.width = `${pct}%`;
+      toc.querySelector('[data-pct]')!.textContent = `${pct}%`;
     }
 
     const openTo = (id: string) => {
@@ -119,6 +127,16 @@ const { week } = Astro.props;
 
     toc.querySelector('[data-expand]')?.addEventListener('click', () => concepts.forEach((c) => (c.open = true)));
     toc.querySelector('[data-collapse]')?.addEventListener('click', () => concepts.forEach((c) => (c.open = false)));
+    // Thu gọn mục lục thành một dải hẹp bên trái (máy tính); nhớ lựa chọn trên máy.
+    const HIDE = 'data-lms:toc-collapsed';
+    const layout = toc.closest('.lesson-layout');
+    const setCollapsed = (on: boolean) => {
+      layout?.classList.toggle('toc-collapsed', on);
+      try { localStorage.setItem(HIDE, on ? '1' : '0'); } catch {}
+    };
+    try { if (localStorage.getItem(HIDE) === '1') layout?.classList.add('toc-collapsed'); } catch {}
+    toc.querySelector('[data-hide]')?.addEventListener('click', () => setCollapsed(true));
+    toc.querySelector('[data-rail]')?.addEventListener('click', () => setCollapsed(false));
     const toggle = toc.querySelector<HTMLButtonElement>('[data-toggle]')!;
     toggle.addEventListener('click', () => {
       const open = toc.classList.toggle('open');

@@ -26,6 +26,7 @@ import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Flashcards from '../../components/Flashcards.astro';
 import Concept from '../../components/Concept.astro';
+import DatasetCard from '../../components/DatasetCard.astro';
 
 ## Cách học tuần này
 
@@ -79,7 +80,9 @@ Trong doanh nghiệp, phần lớn dữ liệu có cấu trúc nằm trong các 
 
 #### Ví dụ nghiệp vụ
 
-- File Superstore.csv bạn dùng suốt khoá học: mỗi dòng là một sản phẩm trong một đơn hàng, với các cột Order ID, Order Date, Region, Sales, Quantity, Discount, Profit.
+- File Superstore bạn dùng suốt khoá học (`superstore_sample.csv`, xem và tải ở khung bên dưới): mỗi dòng là một sản phẩm trong một đơn hàng, với các cột Order ID, Order Date, Region, Sales, Quantity, Discount, Profit.
+
+<DatasetCard file="superstore_sample.csv" />
 - Bảng lương tháng: mỗi dòng một nhân viên, cột Mã NV, Phòng ban, Lương cơ bản, Phụ cấp.
 - Bảng tồn kho cuối ngày, sao kê ngân hàng tải về dạng Excel.
 
@@ -813,7 +816,7 @@ tests={[
 
 Viết câu trả lời trước, rồi mới mở đáp án mẫu. Câu trả lời được lưu lại để bạn so sánh khi ôn.
 
-<Situation client:visible id="w01-th1" title="Tình huống 1. Một đơn hàng được tạo ra như thế nào?" context="Trưởng phòng Kinh doanh gửi bạn file Superstore.csv và yêu cầu tìm hiểu nguồn gốc dữ liệu trước khi lập báo cáo. Khi khách đặt hàng, hệ thống ghi nhận thông tin đơn và từng sản phẩm được mua; khi hàng được gửi đi, hệ thống cập nhật Ship Date. Ngoài file CSV, bộ phận IT lưu nhật ký giao dịch dạng JSON, còn bộ phận Chăm sóc khách hàng lưu phản hồi bằng văn bản tự do." question="Phân loại ba nguồn thành có cấu trúc, bán cấu trúc, phi cấu trúc. Dữ liệu Superstore phát sinh qua những bước nghiệp vụ nào, và vì sao không nên coi mỗi dòng là một đơn hàng độc lập?">
+<Situation client:visible id="w01-th1" title="Tình huống 1. Một đơn hàng được tạo ra như thế nào?" context="Trưởng phòng Kinh doanh gửi bạn file superstore_sample.csv và yêu cầu tìm hiểu nguồn gốc dữ liệu trước khi lập báo cáo. Khi khách đặt hàng, hệ thống ghi nhận thông tin đơn và từng sản phẩm được mua; khi hàng được gửi đi, hệ thống cập nhật Ship Date. Ngoài file CSV, bộ phận IT lưu nhật ký giao dịch dạng JSON, còn bộ phận Chăm sóc khách hàng lưu phản hồi bằng văn bản tự do." question="Phân loại ba nguồn thành có cấu trúc, bán cấu trúc, phi cấu trúc. Dữ liệu Superstore phát sinh qua những bước nghiệp vụ nào, và vì sao không nên coi mỗi dòng là một đơn hàng độc lập?">
 
 **Đáp án mẫu**
 

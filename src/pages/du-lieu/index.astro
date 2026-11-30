@@ -1,0 +1,10 @@
+---
+import Base from '../../layouts/Base.astro';
+import DatasetCard from '../../components/DatasetCard.astro';
+import { DATASETS } from '../../lib/datasets';
+---
+<Base title="Bộ dữ liệu">
+  <h1>Bộ dữ liệu của khoá học</h1>
+  <p>Các ô Python trên trang đã nạp sẵn những file này, nên bạn không cần tải về để làm bài. Tải về khi muốn mở bằng Excel, hoặc chạy Python trên máy của mình.</p>
+  {DATASETS.map((d) => <DatasetCard file={d.file} />)}
+</Base>
