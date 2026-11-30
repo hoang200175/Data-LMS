@@ -751,3 +751,9 @@ main.app-main.wide { display: block; }
   :root:not([data-theme="light"]) .gopy-meta .badge:not(.good):not(.gold) { background: #3d3018; color: #f0c674; border-color: #8a6a2a; }
 }
 :root[data-theme="dark"] .gopy-meta .badge:not(.good):not(.gold) { background: #3d3018; color: #f0c674; border-color: #8a6a2a; }
+
+/* Mục lục: số phút thành chip rõ ràng, cách xa thanh cuộn */
+.toc-panel { padding-right: 10px; }
+.toc nav > ol > li > a { column-gap: 10px; }
+.toc nav > ol > li > a .toc-min, .toc-min { align-self: start; margin-top: 0.1em; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.75rem; font-weight: 600; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 1100px) { .toc nav > ol > li > a .toc-min { font-size: 0.78rem; } }

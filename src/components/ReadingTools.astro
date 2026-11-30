@@ -91,7 +91,7 @@ const { week } = Astro.props;
         const total = mine.reduce((s, c) => s + (mins.get(c.id) || 0), 0);
         const sm = document.createElement('span');
         sm.className = 'toc-min';
-        sm.textContent = `${total}′`;
+        sm.textContent = `${total} phút`;
         a.appendChild(sm);
         const sub = document.createElement('ol');
         for (const c of mine) {
