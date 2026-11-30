@@ -511,3 +511,4 @@ body.app { background: var(--bg); }
   .top-streak { display: none; }
 }
 .cell, .quiz, .deck, .situation { scroll-margin-top: 76px; }
+.resume-bar[hidden], .search-results[hidden] { display: none; }
