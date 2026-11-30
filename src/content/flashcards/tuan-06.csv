@@ -1,0 +1,18 @@
+front,back,tag
+"Một metric định nghĩa đủ cần 4 phần nào?","Tử số, mẫu số, kỳ (thời gian) và bộ lọc (tính trên nhóm nào). Thiếu một phần là hai người tính cùng một ""tỷ lệ"" ra hai con số khác nhau.",tuan-06
+"10.000 đơn đặt, 2.000 huỷ trước xác nhận, 400 huỷ sau xác nhận. Vì sao một phòng báo tỷ lệ huỷ 24%, phòng khác báo 5%?","Khác mẫu số và tử số: (2.000 + 400) / 10.000 = 24% tính trên đơn đặt; 400 / 8.000 = 5% tính trên đơn đã xác nhận. Báo cáo phải ghi rõ định nghĩa.",tuan-06
+"Rate khác count thế nào? Nên báo cái nào?","Count cho quy mô (số đơn lỗi), rate cho chất lượng (tỷ lệ đơn lỗi). Count tăng có thể chỉ vì quy mô tăng. Thường nên báo cả hai.",tuan-06
+"Goodhart's law nói gì?","Khi một thước đo trở thành mục tiêu, nó không còn là thước đo tốt: người ta tối ưu con số thay vì kết quả thật.",tuan-06
+"KPI đóng 40 ticket/ngày: số ticket đóng tăng 35% nhưng hài lòng khách giảm. Vì sao, và sửa thế nào?","Nhân viên ""chơi"" metric (đóng vội, tách ticket, chọn ca dễ). Thêm metric đối trọng: tỷ lệ ticket mở lại, điểm hài lòng, thời gian xử lý thật.",tuan-06
+"Metric đối trọng là gì?","Metric đặt cạnh KPI chính để chặn cách đạt KPI bằng hy sinh chất lượng. Ví dụ doanh số đi kèm tỷ lệ trả hàng; tốc độ đi kèm tỷ lệ lỗi.",tuan-06
+"Hệ số tương quan Pearson r cho biết gì?","Số từ −1 đến 1 đo mức hai biến cùng tăng giảm theo đường thẳng. Dấu cho hướng (cùng chiều/ngược chiều), độ lớn cho độ chặt.",tuan-06
+"3 điều hệ số tương quan KHÔNG nói được?","Không nói nhân quả; không thấy quan hệ cong (r gần 0 vẫn có thể có quan hệ mạnh dạng cong); không cho biết mức tác động (độ dốc).",tuan-06
+"Discount và Profit có r âm. Câu diễn giải nào cẩn trọng?","""Các dòng có mức giảm giá cao thường đi kèm lợi nhuận thấp hơn."" Không nói ""giảm giá gây lỗ"" khi chưa loại các yếu tố khác (loại sản phẩm, khu vực).",tuan-06
+"Funnel 1.000 lượt xem → 200 thêm giỏ → 50 mua. Tỷ lệ từng bước và tổng?","Xem → giỏ 20%, giỏ → mua 25%, tổng 50/1.000 = 5% = 20% × 25%. Tỷ lệ tổng bằng tích các tỷ lệ từng bước.",tuan-06
+"Trong funnel, nên ưu tiên sửa bước nào trước?","Thường là bước rơi rụng lớn nhất (tỷ lệ chuyển đổi thấp nhất), vì cải thiện ở đó kéo tỷ lệ tổng nhiều nhất.",tuan-06
+"Cohort là gì?","Nhóm khách cùng mốc bắt đầu (ví dụ năm hoặc tháng mua lần đầu), rồi theo dõi mỗi nhóm còn quay lại bao nhiêu ở các kỳ sau.",tuan-06
+"Vì sao dùng cohort thay vì nhìn tổng số khách quay lại?","Tổng trộn khách mới và khách cũ; khách mới nhiều có thể che việc giữ chân kém. Cohort so các nhóm cùng ""tuổi"" nên thấy giữ chân tốt lên hay xấu đi.",tuan-06
+"Nguyên lý Pareto (80/20) nên hiểu thế nào?","Một phần nhỏ nguyên nhân tạo ra phần lớn kết quả. 80/20 chỉ là hình ảnh; con số thật (ví dụ top 20% khách đóng góp bao nhiêu % doanh thu) phải đo trên dữ liệu.",tuan-06
+"Mức tập trung cao (vài khách chiếm phần lớn doanh thu) tốt hay xấu?","Cả hai: dễ ưu tiên chăm sóc nhóm nhỏ, nhưng rủi ro lớn nếu mất một khách lớn. Đọc bằng đường tỷ trọng tích luỹ.",tuan-06
+"Python/pandas: pivot_table và melt dùng để làm gì?","pivot_table: dạng dài → rộng (mỗi nhóm một cột, dễ đọc). melt: rộng → dài (mỗi dòng một quan sát, dễ groupby và vẽ).",tuan-06
+"Python/pandas: trích tháng từ cột ngày và tính trung bình trượt 3 tháng?","df['Order Date'] = pd.to_datetime(df['Order Date']); thang = df.groupby(df['Order Date'].dt.to_period('M'))['Sales'].sum(); thang.rolling(3).mean().",tuan-06
