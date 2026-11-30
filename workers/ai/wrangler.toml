@@ -4,6 +4,8 @@ main = "index.ts"
 compatibility_date = "2026-10-01"
 workers_dev = false
 preview_urls = false
+# Giữ các biến/secret đặt trên dashboard (GITHUB_TOKEN) khi deploy lại.
+keep_vars = true
 
 [placement]
 mode = "targeted"
