@@ -43,6 +43,24 @@ const { week } = Astro.props;
     try { localStorage.setItem(LAST_WEEK_KEY, String(toc.dataset.week)); } catch {}
     const key = (id: string) => `read:w${wk}:${id}`;
     const concepts = [...article.querySelectorAll<HTMLDetailsElement>('details[data-concept]')];
+    // Gói từng phần con (#### Khái niệm / Mô tả / Đặc điểm / Ví dụ nghiệp vụ) vào khung riêng
+    // để định nghĩa, mô tả và ví dụ tách bạch rõ ràng.
+    const KIND: Record<string, string> = { 'khái niệm': 'cb-def', 'mô tả': 'cb-desc', 'đặc điểm': 'cb-traits', 'ví dụ nghiệp vụ': 'cb-example', 'ví dụ minh hoạ': 'cb-example', 'ví dụ minh họa': 'cb-example' };
+    for (const body of article.querySelectorAll<HTMLElement>('.c-body')) {
+      for (const h of [...body.querySelectorAll<HTMLHeadingElement>(':scope > h4')]) {
+        const k = KIND[(h.textContent || '').trim().toLowerCase().normalize('NFC')];
+        if (!k) continue;
+        const sec = document.createElement('section');
+        sec.className = `cb ${k}`;
+        h.before(sec);
+        let n: Element | null = h;
+        while (n && !(n !== h && /^H[1-4]$/.test(n.tagName))) {
+          const next: Element | null = n.nextElementSibling;
+          sec.appendChild(n);
+          n = next;
+        }
+      }
+    }
     const mins = new Map<string, number>();
 
     for (const c of concepts) {
