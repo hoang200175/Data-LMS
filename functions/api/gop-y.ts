@@ -1,7 +1,8 @@
 // Cloudflare Pages Function: ô góp ý nội dung cho Tổ trưởng trên bản dev (bản xem thử), không bật ở bản chính.
 // Mỗi góp ý thành một issue GitHub có nhãn "gop-y"; Claude đọc, trả lời (hoặc hỏi lại) bằng comment,
 // sửa nội dung trong PR rồi đóng issue kèm giải thích. Trang bài học hiện lại toàn bộ trao đổi đó.
-// Token GitHub đặt trong biến bí mật GITHUB_TOKEN của môi trường Preview, không bao giờ xuống trình duyệt.
+// Token GitHub là secret GITHUB_TOKEN: đặt ở Pages (môi trường Preview) hoặc ở Worker data-lms-ai
+// (gọi qua service binding AI_WORKER). Token không bao giờ xuống trình duyệt.
 // GET  /api/gop-y?page=tuan-02         -> { enabled, items: [...] }
 // POST /api/gop-y {page, block, blockTitle, name, text}  -> tạo góp ý mới
 // POST /api/gop-y {number, name, text}                    -> trả lời trong một góp ý
@@ -10,6 +11,7 @@ type Env = {
   GITHUB_TOKEN?: string;
   GOPY_REPO?: string;          // mặc định hoang200175/Data-LMS
   GOPY_PRODUCTION_HOST?: string; // mặc định data-lms.pages.dev: ở host này ô góp ý luôn tắt
+  AI_WORKER?: Fetcher;           // Worker data-lms-ai, giữ GITHUB_TOKEN nếu Pages không có
 };
 
 const LABEL = 'gop-y';
@@ -26,7 +28,7 @@ function json(data: unknown, status = 200) {
 
 function enabled(request: Request, env: Env): boolean {
   const host = new URL(request.url).hostname;
-  return !!env.GITHUB_TOKEN && host !== (env.GOPY_PRODUCTION_HOST || 'data-lms.pages.dev');
+  return (!!env.GITHUB_TOKEN || !!env.AI_WORKER) && host !== (env.GOPY_PRODUCTION_HOST || 'data-lms.pages.dev');
 }
 
 function limited(key: string): boolean {
@@ -43,6 +45,14 @@ const slug = (s: unknown) => (typeof s === 'string' && /^[a-z0-9-]{1,40}$/.test(
 const safe = (s: string) => s.replace(/<!--|-->/g, '').replace(/@(?=\w)/g, '@\u200b');
 
 async function gh(env: Env, path: string, init: RequestInit = {}) {
+  if (!env.GITHUB_TOKEN && env.AI_WORKER) {
+    // Token nằm ở Worker data-lms-ai; Worker chỉ cho phép các đường dẫn /issues của repo.
+    return env.AI_WORKER.fetch(`https://data-lms-ai/github${path}`, {
+      method: init.method || 'GET',
+      body: init.body,
+      headers: init.body ? { 'content-type': 'application/json' } : {},
+    });
+  }
   const repo = env.GOPY_REPO || 'hoang200175/Data-LMS';
   return fetch(`https://api.github.com/repos/${repo}${path}`, {
     ...init,
@@ -69,6 +79,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!page) return json({ enabled: true, items: [] });
 
   const r = await gh(env, `/issues?labels=${LABEL}&state=all&per_page=100&sort=created&direction=asc`);
+  if (r.status === 503) return json({ enabled: false, items: [] }); // Worker chưa có token
   if (!r.ok) return json({ enabled: true, items: [], error: `GitHub ${r.status}` }, 502);
   const issues = ((await r.json()) as GhIssue[]).filter((i) => !i.pull_request && MARK.exec(i.body ?? '')?.[1] === page);
 
