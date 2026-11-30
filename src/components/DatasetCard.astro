@@ -1,0 +1,21 @@
+---
+// Thẻ giới thiệu một bộ dữ liệu: mô tả, grain, nút tải về và bảng xem trước vài dòng đầu.
+import { DATASETS, peek } from '../lib/datasets';
+type Props = { file: string; rows?: number };
+const { file, rows = 5 } = Astro.props;
+const d = DATASETS.find((x) => x.file === file)!;
+const p = peek(file, rows);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<div class="dataset">
+  <div class="dataset-head">
+    <div><strong>{d.name}</strong> <code>{d.file}</code><br /><span class="muted">{p.count.toLocaleString('vi-VN')} dòng × {p.columns.length} cột · {p.kb} KB · {d.weeks}</span></div>
+    <a class="btn" href={`${base}datasets/${d.file}`} download>Tải CSV</a>
+  </div>
+  <p>{d.about} <em>{d.grain}</em></p>
+  <details>
+    <summary>Xem trước {rows} dòng đầu</summary>
+    <table><tr>{p.columns.map((c) => <th>{c}</th>)}</tr>{p.rows.map((r) => <tr>{r.map((v) => <td>{v}</td>)}</tr>)}</table>
+  </details>
+  <p class="muted dataset-src">Nguồn: {d.source} Trong ô Python trên web, file đã nạp sẵn: <code>pd.read_csv("{d.file}")</code>.</p>
+</div>

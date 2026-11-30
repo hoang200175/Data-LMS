@@ -1,6 +1,6 @@
 ---
 import '../styles.css';
-const { title } = Astro.props;
+const { title, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <!doctype html>
@@ -12,8 +12,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" />
   </head>
-  <body>
-    <header class="site"><div class="inner"><a class="brand" href={base}>Data LMS</a><nav class="site"><a href={base}>Lộ trình</a><a href={`${base}so-tay/`}>Sổ tay</a><a href={`${base}thuat-ngu/`}>Thuật ngữ</a></nav></div></header>
-    <main><slot /></main>
+  <body class:list={[{ wide }]}>
+    <header class="site"><div class="inner"><a class="brand" href={base}>Data LMS</a><nav class="site"><a href={base}>Lộ trình</a><a href={`${base}so-tay/`}>Sổ tay</a><a href={`${base}thuat-ngu/`}>Thuật ngữ</a><a href={`${base}du-lieu/`}>Dữ liệu</a></nav></div></header>
+    <main class:list={[{ wide }]}><slot /></main>
   </body>
 </html>

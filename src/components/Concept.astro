@@ -1,0 +1,22 @@
+---
+// Một khối khái niệm thu gọn được. Tiêu đề và câu tóm tắt luôn hiện; bấm vào mới xổ ra
+// phần chi tiết (Khái niệm / Mô tả / Đặc điểm / Ví dụ nghiệp vụ, viết bằng #### trong MDX).
+// Thời gian đọc và trạng thái "đã đọc" do script ở trang tuần (ReadingTools) điền vào.
+type Props = { id: string; title: string; summary: string };
+const { id, title, summary } = Astro.props;
+---
+<details class="concept" id={id} data-concept>
+  <summary>
+    <span class="c-mark" aria-hidden="true"></span>
+    <span class="c-head">
+      <span class="c-title">{title}</span>
+      <span class="c-sum">{summary}</span>
+    </span>
+    <span class="c-time" data-time></span>
+  </summary>
+  <div class="c-body" data-body><slot /></div>
+  <div class="c-foot">
+    <label><input type="checkbox" data-read /> Đã đọc xong phần này</label>
+    <span class="muted">Đánh dấu xong sẽ tự thu lại và mở phần tiếp theo.</span>
+  </div>
+</details>
