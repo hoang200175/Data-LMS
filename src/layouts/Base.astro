@@ -25,6 +25,17 @@ const MOBILE = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Data LMS</title>
+    <script is:inline>
+      // Áp lựa chọn hiển thị đã lưu trước khi vẽ trang, để không nháy màu hay nhảy cỡ chữ.
+      try {
+        var r = document.documentElement, t = localStorage.getItem('data-lms:theme');
+        if (t === 'light' || t === 'dark') { r.dataset.theme = t; r.dataset.themePref = t; } else r.dataset.themePref = 'system';
+        var f = Number(localStorage.getItem('data-lms:font-scale'));
+        if ([87.5, 112.5, 125, 137.5, 150].indexOf(f) >= 0) r.style.fontSize = f + '%';
+        var w = localStorage.getItem('data-lms:reading-width');
+        if (w === 'narrow' || w === 'wide') r.dataset.readingWidth = w;
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   </head>
