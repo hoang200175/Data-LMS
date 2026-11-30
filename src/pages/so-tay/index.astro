@@ -13,7 +13,13 @@ const BOOKS = [
 <Base title="Sổ tay">
   <h1>Sổ tay tóm tắt</h1>
   <p class="muted">Mỗi phase có một sổ tay ngắn để ôn nhanh trước checkpoint, hoặc in ra mang theo.</p>
-  <ul>
-    {BOOKS.map((b) => <li><a href={base + b.href}>{b.title}</a> <span class="muted">({b.weeks})</span></li>)}
-  </ul>
+  <div class="book-grid">
+    {BOOKS.map((b, i) => (
+      <a class="book-card" href={base + b.href}>
+        <span class="book-num">{i + 1}</span>
+        <span class="book-text"><strong>{b.title.replace(/^Phase \d+: /, '')}</strong><small>Phase {i + 1} · {b.weeks}</small></span>
+        <span class="book-go">Mở sổ tay →</span>
+      </a>
+    ))}
+  </div>
 </Base>

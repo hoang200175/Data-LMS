@@ -1,0 +1,58 @@
+---
+// Thanh trên cùng của mọi trang: ô tìm bài học, khái niệm, thuật ngữ và chuỗi ngày học.
+// Chỉ mục tìm kiếm dựng lúc build từ nội dung các tuần và bảng thuật ngữ.
+import { getCollection } from 'astro:content';
+import { WEEKS, pad } from '../lib/curriculum';
+import { GLOSSARY } from '../lib/glossary';
+import { ICON } from '../lib/icons';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const entries = await getCollection('weeks');
+const ready = new Set(entries.map((e) => e.data.week));
+const index = [
+  ...WEEKS.filter((w) => ready.has(w.week)).map((w) => ({ l: `Tuần ${w.week}: ${w.title}`, s: 'Bài học', h: `${base}tuan/${pad(w.week)}/`, k: `tuan ${w.week} ${w.title} ${w.theory}` })),
+  ...entries.flatMap((e) => [...(e.body || '').matchAll(/<Concept\s([^>]*)>/g)].map((m) => {
+    const id = /\bid="([^"]+)"/.exec(m[1])?.[1] || '';
+    const t = /\btitle="([^"]+)"/.exec(m[1])?.[1] || '';
+    return { l: t, s: `Khái niệm · Tuần ${e.data.week}`, h: `${base}tuan/${pad(e.data.week)}/#${id}`, k: t };
+  }).filter((x) => x.l)),
+  ...GLOSSARY.map((t) => ({ l: `${t.en}: ${t.vi}`, s: 'Thuật ngữ', h: `${base}thuat-ngu/?q=${encodeURIComponent(t.en)}`, k: `${t.en} ${t.vi}` })),
+];
+---
+<div class="app-top no-print">
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.search} /></svg>
+    <input type="search" placeholder="Tìm bài học, khái niệm, thuật ngữ…" aria-label="Tìm kiếm" data-search autocomplete="off" />
+    <ul class="search-results" data-results hidden></ul>
+  </div>
+  <span class="top-streak" title="Chuỗi ngày đạt mục tiêu học" data-top-streak>🔥 0</span>
+</div>
+<script type="application/json" id="search-index" set:html={JSON.stringify(index)}></script>
+
+<script>
+  import { loadActivity, streak } from '../lib/activity';
+  type Hit = { l: string; s: string; h: string; k: string };
+  const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
+  const index = (JSON.parse(document.getElementById('search-index')!.textContent!) as Hit[]).map((x) => ({ ...x, k: norm(x.k) }));
+  const input = document.querySelector<HTMLInputElement>('[data-search]')!;
+  const list = document.querySelector<HTMLUListElement>('[data-results]')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  input.addEventListener('input', () => {
+    const q = norm(input.value.trim());
+    if (q.length < 2) { list.hidden = true; return; }
+    const words = q.split(/\s+/);
+    const hits = index.filter((x) => words.every((w) => x.k.includes(w))).slice(0, 8);
+    list.innerHTML = hits.length
+      ? hits.map((x) => `<li><a href="${esc(x.h)}"><strong>${esc(x.l)}</strong><small>${esc(x.s)}</small></a></li>`).join('')
+      : '<li class="none">Không tìm thấy. Thử từ khoá khác.</li>';
+    list.hidden = false;
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { const a = list.querySelector('a'); if (a) location.href = a.href; }
+    if (e.key === 'Escape') { input.value = ''; list.hidden = true; }
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.search')) list.hidden = true; });
+
+  const showStreak = () => { document.querySelector('[data-top-streak]')!.textContent = `🔥 ${streak(loadActivity())}`; };
+  showStreak();
+  window.addEventListener('data-lms:activity', showStreak);
+</script>
