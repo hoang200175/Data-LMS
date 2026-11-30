@@ -1,7 +1,7 @@
 ---
 week: 8
 title: Xác suất có điều kiện và base rate
-minutes: 240
+minutes: 165
 goals:
   - "Phân biệt P(A|B) và P(B|A), cho được ví dụ hai giá trị khác nhau."
   - "Giải bài toán base rate bằng bảng tần suất trên 1.000 người, không cần công thức Bayes."
@@ -19,23 +19,95 @@ media:
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
+import Concept from '../../components/Concept.astro';
 
-Tuần này học hai ý tưởng giúp tránh những kết luận sai phổ biến nhất về xác suất: **điều kiện đặt ở đâu** và **tỷ lệ nền là bao nhiêu**.
+## Cách học tuần này
+
+Tuần này học hai ý tưởng giúp tránh những kết luận sai phổ biến nhất về xác suất: **điều kiện đặt ở đâu** và **tỷ lệ nền là bao nhiêu**. Sau đó là hai "định luật" giải thích vì sao mẫu nhỏ đánh lừa ta, và vì sao trung bình lại đáng tin. Đây là tuần **Checkpoint 3**, tổng kết Phase 3.
+
+Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự vẽ bảng tần suất** ra giấy trước khi đọc đáp án. Kỹ năng lập bảng là thứ bạn sẽ dùng mãi.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Đọc 3 bài lý thuyết (8 khối), tự lập bảng tần suất | 40 đến 50 phút |
+| Câu hỏi nhanh | 5 phút |
+| Đọc phần nền Python (2 khối) và làm 3 ô code | 40 đến 50 phút |
+| 2 tình huống | 25 phút |
+| Ôn cho Checkpoint 3 (tóm tắt, Sổ tay Phase 3) | 30 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+
+</div>
 
 ## Bài 8.1. Xác suất có điều kiện <span class="badge lvl7">[7]</span>
 
-**P(A | B)** đọc là "xác suất A **khi biết** B". Ta chỉ nhìn trong nhóm B, rồi hỏi bao nhiêu phần là A.
+Hầu hết các con số tỷ lệ trong báo cáo đều là xác suất có điều kiện, dù không ai gọi tên chúng như vậy. Hiểu điều kiện nằm ở đâu là chìa khoá để đọc đúng.
 
-Ví dụ: trong 1.000 khách, 200 khách dùng app; trong 200 khách đó, 50 khách mua hàng tuần.
+<Concept id="c-cond" title="Xác suất có điều kiện P(A | B)" summary="Xác suất A khi biết B: chỉ nhìn trong nhóm B, rồi hỏi bao nhiêu phần là A. Mẫu số là nhóm B.">
 
-- P(mua hàng tuần | dùng app) = 50 / 200 = **25%**: nhìn trong nhóm dùng app.
-- Giả sử tổng cộng có 100 khách mua hàng tuần. P(dùng app | mua hàng tuần) = 50 / 100 = **50%**: nhìn trong nhóm mua hàng tuần.
+#### Khái niệm
+
+**Xác suất có điều kiện** P(A | B), đọc là "xác suất A **khi biết** B", là xác suất A xảy ra **khi chỉ xét những trường hợp B đã xảy ra**:
+
+> P(A | B) = số trường hợp có cả A và B / số trường hợp có B
+
+Nói gọn: **thu hẹp thế giới về nhóm B**, rồi hỏi trong nhóm đó bao nhiêu phần là A.
+
+#### Mô tả
+
+Trong 1.000 khách, 200 khách dùng app; trong 200 khách đó, 50 khách mua hàng tuần.
+
+P(mua hàng tuần | dùng app) = 50 / 200 = **25%**.
+
+So với xác suất **không điều kiện** P(mua hàng tuần): giả sử tổng cộng có 100 khách mua hàng tuần, P = 100 / 1.000 = 10%. Biết khách dùng app làm khả năng mua hàng tuần tăng từ 10% lên 25%. Đây là cách xác suất có điều kiện mang lại thông tin.
+
+Trong báo cáo, xác suất có điều kiện xuất hiện dưới nhiều tên: "tỷ lệ chuyển đổi của khách đến từ quảng cáo", "tỷ lệ nợ xấu **trong nhóm** vay tiêu dùng", "tỷ lệ huỷ **của** đơn giao nhanh". Từ khoá: "trong số", "của nhóm", "khi", "nếu".
+
+#### Đặc điểm
+
+- **Mẫu số là nhóm điều kiện B,** không phải toàn bộ.
+- **Nếu P(A | B) = P(A),** biết B không thay đổi gì: A và B **độc lập**.
+- **Mỗi tỷ lệ trong bảng chia theo nhóm** (groupby rồi tính tỷ lệ) là một xác suất có điều kiện.
+- Gắn liền với "metric định nghĩa đủ mẫu số" ở Tuần 6.
+
+#### Ví dụ nghiệp vụ
+
+"Tỷ lệ khách hàng doanh nghiệp quay lại mua trong 90 ngày là 62%" là P(quay lại | doanh nghiệp). Muốn so sánh, cần cả P(quay lại | cá nhân), ví dụ 35%. Hai con số có điều kiện khác nhau cho biết phân khúc nào gắn bó hơn.
+
+</Concept>
+
+<Concept id="c-cond-swap" title="Đảo điều kiện: P(A | B) khác P(B | A)" summary="Đổi chỗ điều kiện là đổi mẫu số, đổi hẳn câu hỏi. 'Phần lớn cầu thủ bóng rổ cao' không có nghĩa 'phần lớn người cao là cầu thủ'.">
+
+#### Khái niệm
+
+**Nhầm lẫn đảo điều kiện** (confusion of the inverse) là coi P(A | B) và P(B | A) như nhau. Hai con số này có **cùng tử số** (số trường hợp có cả A và B) nhưng **khác mẫu số**, nên thường khác nhau rất xa.
+
+#### Mô tả
+
+Tiếp ví dụ khối trước: 50 khách vừa dùng app vừa mua hàng tuần; 200 khách dùng app; 100 khách mua hàng tuần.
+
+- P(mua hàng tuần | dùng app) = 50 / **200** = **25%**: nhìn trong nhóm dùng app.
+- P(dùng app | mua hàng tuần) = 50 / **100** = **50%**: nhìn trong nhóm mua hàng tuần.
 
 Hai con số khác nhau vì **mẫu số khác nhau**. Đảo điều kiện là đổi hẳn câu hỏi.
 
 <div class="callout">**Ý chính bắt buộc:** P(A|B) ≠ P(B|A). "Phần lớn người mua hàng tuần dùng app" không có nghĩa "phần lớn người dùng app mua hàng tuần".</div>
 
 Ví dụ đời thường: hầu hết người chơi bóng rổ chuyên nghiệp đều cao (P(cao | cầu thủ) lớn), nhưng rất ít người cao là cầu thủ chuyên nghiệp (P(cầu thủ | cao) rất nhỏ).
+
+#### Đặc điểm
+
+- **Hai con số chỉ bằng nhau khi hai nhóm A và B có cùng quy mô.**
+- **Nhóm nào nhỏ hơn thì xác suất "trong nhóm nhỏ" thường lớn hơn.**
+- **Cách tránh:** luôn hỏi "**đang nhìn trong nhóm nào?**", và viết rõ mẫu số trong câu báo cáo.
+- **Bẫy này là lõi của bài toán base rate** (Bài 8.2): P(dương tính | bệnh) cao không có nghĩa P(bệnh | dương tính) cao.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo: "80% khách rời bỏ đã từng gọi tổng đài khiếu nại". Đề xuất: "khách gọi khiếu nại sẽ rời bỏ, cần ưu tiên giữ chân họ". Nhưng đó là P(đã khiếu nại | rời bỏ). Câu hỏi đúng cho đề xuất là P(rời bỏ | đã khiếu nại): có thể chỉ 15%, vì rất nhiều khách khiếu nại rồi vẫn ở lại. Hai con số dẫn tới hai mức đầu tư rất khác nhau.
+
+</Concept>
 
 <PythonCell client:visible id="w08-py-crosstab" title="Hai chiều điều kiện với pd.crosstab" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
@@ -60,9 +132,56 @@ tests={[
 
 ## Bài 8.2. Base rate: bảng tần suất 1.000 người <span class="badge lvl7">[7]</span>
 
-Một bệnh có **tỷ lệ nền** (base rate) 1%. Test có **độ nhạy** 90% (người bệnh thì 90% test dương tính) và **tỷ lệ dương tính giả** 9% (người khoẻ thì 9% test vẫn dương tính). Một người test dương tính. Khả năng họ bị bệnh là bao nhiêu?
+Đây là bài toán mà phần lớn mọi người, kể cả bác sĩ và nhà quản lý, đều đoán sai. Tin tốt là có một cách giải không cần công thức: lập bảng tần suất.
 
-Đa số người đoán khoảng 90%. Hãy lập **bảng tần suất trên 1.000 người**:
+<Concept id="c-baserate" title="Base rate (tỷ lệ nền)" summary="Tỷ lệ của một hiện tượng trong toàn bộ tổng thể, trước khi có thông tin gì thêm. Bỏ qua tỷ lệ nền khi đọc kết quả test là lỗi rất phổ biến.">
+
+#### Khái niệm
+
+**Base rate** (tỷ lệ nền, tỷ lệ cơ sở) là **tỷ lệ của một hiện tượng trong toàn bộ tổng thể**, trước khi có thêm bằng chứng gì. Ví dụ: 1% dân số mắc một bệnh; 0,1% giao dịch là gian lận; 3% khách hàng rời bỏ mỗi tháng.
+
+**Base rate neglect** (bỏ qua tỷ lệ nền) là lỗi đánh giá một kết quả test hoặc dấu hiệu mà **quên mất hiện tượng đó hiếm hay phổ biến** ngay từ đầu.
+
+#### Mô tả
+
+Một bệnh có **tỷ lệ nền** 1%. Test có **độ nhạy** 90% (người bệnh thì 90% test dương tính) và **tỷ lệ dương tính giả** 9% (người khoẻ thì 9% test vẫn dương tính). Một người test dương tính. Khả năng họ bị bệnh là bao nhiêu?
+
+Đa số người đoán khoảng 90%. Đáp án đúng là khoảng **9%** (khối tiếp theo chỉ cách tính). Vì bệnh hiếm, số người khoẻ rất đông, nên dù chỉ 9% người khoẻ bị báo nhầm, con số đó vẫn lớn gấp 10 lần số người bệnh thật.
+
+Hai thông số của test cần phân biệt:
+
+- **Độ nhạy** (sensitivity) = P(dương tính | bệnh): test bắt được bao nhiêu phần người bệnh.
+- **Tỷ lệ dương tính giả** (false positive rate) = P(dương tính | khoẻ): test báo nhầm bao nhiêu phần người khoẻ.
+
+Cả hai đều là xác suất "khi biết tình trạng thật". Câu hỏi của người nhận kết quả lại là chiều ngược lại: P(bệnh | dương tính). Đây chính là bẫy đảo điều kiện ở Bài 8.1.
+
+#### Đặc điểm
+
+- **Hiện tượng càng hiếm,** kết quả dương tính càng dễ là báo nhầm, dù test "chính xác".
+- **"Chính xác 99%" là câu mơ hồ:** chính xác với người bệnh, với người khoẻ, hay tính chung? Phải hỏi lại hai thông số.
+- **Tỷ lệ nền khác nhau theo nhóm:** cùng một test, áp cho nhóm nguy cơ cao (tỷ lệ nền 20%) thì kết quả dương tính đáng tin hơn nhiều so với áp cho toàn dân (1%).
+- Tuần 13 sẽ gặp lại các khái niệm này với tên precision và recall khi đánh giá mô hình phân loại.
+
+#### Ví dụ nghiệp vụ
+
+Hệ thống cảnh báo gian lận "chính xác 95%" trên giao dịch mà chỉ 0,1% là gian lận thật thì phần lớn cảnh báo sẽ là báo nhầm. Đội kiểm tra cần biết điều đó để không mất niềm tin rồi bỏ qua mọi cảnh báo, và để đánh giá hệ thống đúng cách.
+
+</Concept>
+
+<Concept id="c-freq-table" title="Lập bảng tần suất trên 1.000 người" summary="Đổi mọi xác suất thành số người trong một nhóm 1.000 (hoặc 100.000), điền bảng 2×2, rồi đọc trong cột 'dương tính'. Không cần công thức Bayes.">
+
+#### Khái niệm
+
+**Bảng tần suất tự nhiên** (natural frequency table) là cách giải bài toán xác suất có điều kiện bằng cách **đổi mọi xác suất thành số người** trong một nhóm giả định (1.000 hoặc 100.000 người), điền vào bảng hai chiều, rồi **đọc trực tiếp** con số cần tìm. Kết quả giống hệt công thức Bayes nhưng trực quan hơn nhiều.
+
+#### Mô tả
+
+Bốn bước, với ví dụ của khối trước:
+
+1. **Chọn quy mô** đủ lớn để không ra số lẻ: 1.000 người.
+2. **Chia theo tỷ lệ nền:** 1% bệnh = **10** người; khoẻ = **990** người.
+3. **Áp hai thông số của test** vào từng hàng: người bệnh 90% dương tính = **9**; người khoẻ 9% dương tính = **89**.
+4. **Đọc trong cột dương tính:** 9 / (9 + 89) = 9 / 98.
 
 | | Dương tính | Âm tính | Tổng |
 | --- | --- | --- | --- |
@@ -72,11 +191,20 @@ Một bệnh có **tỷ lệ nền** (base rate) 1%. Test có **độ nhạy** 9
 
 Trong 98 người dương tính, chỉ 9 người thật sự bệnh: P(bệnh | dương tính) = 9 / 98 ≈ **9%**.
 
-Vì bệnh hiếm, số người khoẻ rất đông, nên dù chỉ 9% người khoẻ bị báo nhầm, con số đó (89 người) vẫn lớn gấp 10 lần số người bệnh thật (9 người).
-
 <div class="callout">**Ý chính bắt buộc:** kết quả của một test phải đặt trên tỷ lệ nền. Cách làm: lập bảng tần suất trên 1.000 người, rồi đọc trong cột "dương tính".</div>
 
-Trong business: hệ thống cảnh báo gian lận "chính xác 95%" trên giao dịch mà chỉ 0,1% là gian lận thật thì phần lớn cảnh báo sẽ là báo nhầm. Đội kiểm tra cần biết điều đó để không bỏ qua cảnh báo, và để đánh giá hệ thống đúng cách.
+#### Đặc điểm
+
+- **Luôn bắt đầu từ tỷ lệ nền** (bước 2). Đó chính là thứ trực giác hay bỏ qua.
+- **Hàng là tình trạng thật, cột là kết quả test.** Đọc theo hàng ra độ nhạy và dương tính giả; đọc theo cột ra câu trả lời người dùng cần.
+- **Tỷ lệ nền rất nhỏ thì dùng 100.000 người** (tình huống "test chính xác 99%" cuối tuần).
+- Bảng cũng cho biết **âm tính đáng tin cỡ nào**: P(khoẻ | âm tính) = 901 / 902 ≈ 99,9%.
+
+#### Ví dụ nghiệp vụ
+
+Bộ lọc thư rác đánh dấu một email của khách hàng quan trọng. Với 1.000 email: 2% là rác thật (20 email), bộ lọc bắt 95% (19), và đánh dấu nhầm 3% email sạch (29 trong 980). Trong 48 email bị đánh dấu, 29 là email thật: **60% thư trong mục rác là thư thật**. Nên kiểm tra mục rác thường xuyên.
+
+</Concept>
 
 <PythonCell client:visible id="w08-py-baserate" title="Base rate: bảng tần suất và mô phỏng" code={`import numpy as np
 import pandas as pd
@@ -107,11 +235,195 @@ tests={[
 
 ## Bài 8.3. Luật số lớn và định lý giới hạn trung tâm <span class="badge">[5]</span>
 
-**Luật số lớn (LLN):** càng lặp lại nhiều lần, tỷ lệ quan sát được càng tiến gần xác suất thật. Tung đồng xu 10 lần có thể ra 70% ngửa; tung 10.000 lần sẽ rất gần 50%. Vì vậy **mẫu nhỏ dao động mạnh**: cửa hàng nhỏ hay xuất hiện ở cả top tốt nhất lẫn top tệ nhất.
+Hai kết quả nền tảng của xác suất, ở mức [5] (đọc hiểu, giải thích được). Chúng trả lời hai câu: vì sao mẫu nhỏ đánh lừa ta, và vì sao trung bình của mẫu lại đủ tin cậy để ra quyết định.
 
-**Gambler's fallacy:** LLN **không** có nghĩa là đồng xu "nhớ" và tự cân bằng. Sau 5 lần ngửa liên tiếp, lần tiếp theo vẫn là 50%: các lần tung độc lập.
+<Concept id="c-lln" title="Luật số lớn (LLN)" summary="Càng lặp lại nhiều lần, tỷ lệ quan sát được càng tiến gần xác suất thật. Mẫu lớn ổn định, mẫu nhỏ dao động mạnh.">
 
-**Định lý giới hạn trung tâm (CLT):** lấy nhiều mẫu, mỗi mẫu tính trung bình, thì các **trung bình mẫu** có phân phối gần normal, kể cả khi dữ liệu gốc lệch. Độ phân tán của trung bình mẫu giảm theo căn bậc hai của cỡ mẫu: sd / √n. Đây là nền tảng cho khoảng tin cậy và A/B test ở Phase 4.
+#### Khái niệm
+
+**Luật số lớn** (law of large numbers, LLN): khi số lần lặp lại (cỡ mẫu) **càng lớn**, **tỷ lệ hoặc trung bình quan sát được** càng **tiến gần giá trị thật** (xác suất thật, mean thật của tổng thể).
+
+#### Mô tả
+
+Tung đồng xu cân đối:
+
+| Số lần tung | Tỷ lệ ngửa có thể quan sát |
+| --- | --- |
+| 10 | 30% đến 70% là chuyện thường |
+| 100 | thường trong 40% đến 60% |
+| 10.000 | thường trong 49% đến 51% |
+
+Ô code cuối tuần cho bạn tự thấy điều này. LLN là lý do ta tin vào tỷ lệ tính từ dữ liệu lớn, và là lý do **không tin** vào tỷ lệ tính từ vài quan sát.
+
+#### Đặc điểm
+
+- **"Tiến gần" về tỷ lệ, không về số tuyệt đối:** tung 10.000 lần, chênh lệch giữa số ngửa và 5.000 có thể vẫn vài chục, nhưng tỷ lệ thì rất sát 50%.
+- **Độ dao động của tỷ lệ giảm theo căn bậc hai của cỡ mẫu:** tăng mẫu 100 lần thì dao động giảm 10 lần (xem CLT).
+- **Cần các lần thử độc lập và cùng điều kiện;** dữ liệu business thay đổi theo thời gian nên "mẫu lớn" từ 3 năm trước chưa chắc phản ánh hiện tại.
+- Là nền của khoảng tin cậy và cỡ mẫu A/B test (Tuần 10).
+
+#### Ví dụ nghiệp vụ
+
+Một quảng cáo mới có 3 lượt nhấp trên 20 lượt hiển thị (15%), quảng cáo cũ ổn định ở 2% trên 500.000 lượt. Chưa thể nói quảng cáo mới tốt gấp 7 lần: 20 lượt hiển thị quá ít để tỷ lệ ổn định. Cần chạy thêm vài nghìn lượt.
+
+</Concept>
+
+<Concept id="c-small-sample" title="Mẫu nhỏ dao động mạnh: bẫy bảng xếp hạng" summary="Nhóm nhỏ hay xuất hiện ở cả top tốt nhất lẫn top tệ nhất, chỉ vì dao động ngẫu nhiên. Xếp hạng phải kèm cỡ mẫu.">
+
+#### Khái niệm
+
+Hệ quả trực tiếp của luật số lớn: **các nhóm có cỡ mẫu nhỏ có tỷ lệ dao động mạnh hơn**, nên chúng **chiếm cả hai đầu** của mọi bảng xếp hạng theo tỷ lệ, dù thực chất không tốt hay tệ hơn.
+
+#### Mô tả
+
+Xếp hạng 200 cửa hàng theo tỷ lệ khách khiếu nại. Top 10 "tốt nhất" (0% khiếu nại) và top 10 "tệ nhất" (khiếu nại cao bất thường) đều toàn cửa hàng **nhỏ**: cửa hàng chỉ có 30 khách mỗi tháng thì một tháng không ai khiếu nại hay 3 người khiếu nại (10%) đều dễ xảy ra. Cửa hàng lớn có 3.000 khách thì tỷ lệ ổn định quanh mức trung bình.
+
+Ví dụ kinh điển: các trường học nhỏ vừa có mặt nhiều trong nhóm điểm thi cao nhất, vừa có mặt nhiều trong nhóm thấp nhất. Một chương trình từng đầu tư lớn vào "trường nhỏ vì trường nhỏ học tốt hơn" mà chỉ nhìn một đầu của bảng xếp hạng.
+
+#### Đặc điểm
+
+- **Luôn kèm cỡ mẫu** (count) bên cạnh tỷ lệ (rate) trong bảng xếp hạng (Tuần 6).
+- **Đặt ngưỡng cỡ mẫu tối thiểu** trước khi xếp hạng (ví dụ chỉ xếp cửa hàng có trên 300 khách).
+- **Theo dõi qua nhiều kỳ:** nhóm nhỏ "tốt nhất" tháng này thường về gần trung bình tháng sau. Đây là hiện tượng regression to the mean (Tuần 9).
+- **Kết hợp với long tail** (Tuần 7) thì càng dao động.
+
+#### Ví dụ nghiệp vụ
+
+Trưởng phòng muốn thưởng cho 5 nhân viên có tỷ lệ chốt đơn cao nhất quý. Ba người trong top 5 là nhân viên mới, mỗi người chỉ gặp dưới 15 khách. Bạn đề xuất: chỉ xếp hạng người có từ 50 khách trở lên, hoặc dùng số đơn chốt kèm tỷ lệ.
+
+</Concept>
+
+<Concept id="c-gambler" title="Gambler's fallacy (ngụy biện con bạc)" summary="Tin rằng kết quả ngẫu nhiên sẽ 'cân bằng lại' sau một chuỗi. Các lần độc lập không nhớ gì: sau 5 lần ngửa, lần sau vẫn 50%.">
+
+#### Khái niệm
+
+**Gambler's fallacy** (ngụy biện con bạc) là niềm tin sai rằng **sau một chuỗi kết quả giống nhau, kết quả ngược lại "đến lượt" sẽ xảy ra** để cân bằng. Phiên bản ngược lại là **hot hand fallacy**: tin rằng chuỗi sẽ tiếp tục vì "đang hên".
+
+#### Mô tả
+
+Luật số lớn **không** có nghĩa là đồng xu "nhớ" và tự cân bằng. Sau 5 lần ngửa liên tiếp, lần tiếp theo vẫn là 50%: các lần tung **độc lập**.
+
+Vậy vì sao tỷ lệ vẫn tiến về 50% về lâu dài? Không phải vì có thêm nhiều lần sấp để "bù", mà vì 5 lần ngửa đầu tiên bị **pha loãng** giữa hàng nghìn lần tung sau đó. 5 lần lệch trong 10.000 lần là không đáng kể.
+
+#### Đặc điểm
+
+- **Chỉ áp dụng cho các sự kiện thực sự độc lập** (đồng xu, xúc xắc, nhiều quá trình ngẫu nhiên).
+- **Nhiều chuỗi trong kinh doanh không độc lập:** doanh số thấp 3 tháng liền có thể do nguyên nhân thật (mất khách lớn, đối thủ mới) và sẽ tiếp diễn. Khi đó câu hỏi là "nguyên nhân là gì?", không phải "đến lượt tăng chưa?".
+- **Cả hai ngụy biện đều dẫn tới quyết định sai:** chờ "cân bằng lại" mà không hành động, hoặc dồn thêm nguồn lực vì "đang hên".
+- Tình huống "5 lần ngửa liên tiếp" cuối tuần luyện đúng điểm này.
+
+#### Ví dụ nghiệp vụ
+
+"Ba tháng liền không có sự cố an toàn, tháng này chắc sắp có." Nếu sự cố là ngẫu nhiên độc lập, xác suất tháng này không đổi. Câu hỏi hữu ích hơn: tỷ lệ sự cố trung bình là bao nhiêu, và các biện pháp phòng ngừa có đang được duy trì không?
+
+</Concept>
+
+<Concept id="c-clt" title="Định lý giới hạn trung tâm (CLT)" summary="Trung bình của nhiều mẫu có phân phối gần normal, kể cả khi dữ liệu gốc lệch. Độ phân tán của trung bình mẫu là sd / √n.">
+
+#### Khái niệm
+
+**Định lý giới hạn trung tâm** (central limit theorem, CLT): lấy **rất nhiều mẫu**, mỗi mẫu cỡ n, tính **trung bình của từng mẫu**. Khi n đủ lớn, **các trung bình mẫu** có phân phối **gần normal**, **kể cả khi dữ liệu gốc lệch** (long tail). Độ phân tán của trung bình mẫu, gọi là **sai số chuẩn** (standard error), bằng:
+
+> SE = sd / √n
+
+#### Mô tả
+
+Doanh thu mỗi đơn là long tail (Tuần 7). Nhưng nếu mỗi ngày bạn lấy ngẫu nhiên 100 đơn và tính doanh thu trung bình, sau 1.000 ngày, histogram của 1.000 con số trung bình đó sẽ có **hình chuông**, tập trung quanh mean thật.
+
+Và độ rộng của chuông thu hẹp theo √n: mẫu 100 đơn cho trung bình dao động gấp **2 lần** mẫu 400 đơn (√400 / √100 = 2), gấp **10 lần** mẫu 10.000 đơn.
+
+Ô code cuối tuần mô phỏng đúng quá trình này: dữ liệu gốc lệch phải, nhưng histogram các trung bình mẫu thành hình chuông.
+
+#### Đặc điểm
+
+- **Đây là lý do normal quan trọng** dù dữ liệu business hiếm khi normal: ta thường ra quyết định dựa trên **trung bình**, và trung bình thì gần normal.
+- **Cho phép dùng quy tắc 68–95–99,7 cho trung bình mẫu:** khoảng 95% trung bình mẫu nằm trong mean thật ± 2 SE. Đây chính là ý tưởng của **khoảng tin cậy 95%** (Tuần 10).
+- **"n đủ lớn" tuỳ độ lệch:** dữ liệu gần đối xứng thì n = 30 đã ổn; dữ liệu rất lệch cần vài trăm.
+- **Muốn giảm sai số một nửa, cần gấp 4 lần dữ liệu** (vì căn bậc hai). Đây là lý do A/B test cần cỡ mẫu lớn.
+
+#### Ví dụ nghiệp vụ
+
+Khảo sát 400 khách cho điểm hài lòng trung bình 7,6, sd 2. SE = 2 / √400 = 0,1. Khoảng 95%: 7,6 ± 0,2, tức 7,4 đến 7,8. Kỳ trước 7,5 thì nằm trong khoảng: chưa thể nói hài lòng đã tăng. Muốn phát hiện thay đổi 0,1 điểm, cần mẫu lớn hơn nhiều.
+
+</Concept>
+
+<Quiz client:visible id="w08-q-cond" questions={[
+  { q: "80% khách huỷ gói đã từng gọi tổng đài phàn nàn. Có thể kết luận 80% khách gọi phàn nàn sẽ huỷ gói không?", options: ["Có", "Không: đó là P(phàn nàn | huỷ), không phải P(huỷ | phàn nàn)", "Chỉ khi có đủ dữ liệu"], answer: 1, explain: "Đảo điều kiện là đổi mẫu số. Cần biết trong tất cả khách gọi phàn nàn, bao nhiêu % huỷ." },
+  { q: "Một hệ thống cảnh báo gian lận đúng 95%, nhưng chỉ 0,1% giao dịch là gian lận. Phần lớn cảnh báo là gì?", options: ["Gian lận thật", "Báo nhầm", "Không xác định được"], answer: 1, explain: "Base rate rất thấp: số giao dịch bình thường bị báo nhầm lớn hơn nhiều số gian lận thật." },
+  { q: "Cửa hàng có ít khách nhất xuất hiện ở cả top 5 tốt nhất và top 5 tệ nhất về tỷ lệ chuyển đổi. Vì sao?", options: ["Quản lý thất thường", "Mẫu nhỏ dao động mạnh (luật số lớn)", "Lỗi dữ liệu"], answer: 1, explain: "Ít quan sát thì tỷ lệ dao động nhiều. Cửa hàng lớn có tỷ lệ ổn định hơn." },
+]} />
+
+## Thực hành Python <span class="badge">[6]</span>
+
+Ô code `crosstab` và ô base rate nằm trong bài ở trên. Hai khối dưới đây giải thích công cụ cho ô code cuối cùng (mô phỏng LLN và CLT), và tóm tắt lại `crosstab`.
+
+<Concept id="c-py-crosstab" title="pd.crosstab: bảng tần suất và xác suất có điều kiện" summary="crosstab(hàng, cột) đếm tần suất; normalize='index' cho mỗi hàng cộng 100% (P(cột | hàng)); normalize='columns' cho mỗi cột cộng 100%.">
+
+#### Khái niệm
+
+`pd.crosstab` tạo **bảng chéo** (bảng hai chiều) đếm số quan sát cho mỗi tổ hợp của hai biến categorical. Thêm tham số `normalize`, nó biến thành **bảng xác suất có điều kiện**.
+
+#### Mô tả
+
+```python
+pd.crosstab(df["Region"], df["Category"])                       # đếm số dòng
+pd.crosstab(df["Region"], df["Category"], normalize="index")    # mỗi hàng cộng 100%
+pd.crosstab(df["Region"], df["Category"], normalize="columns")  # mỗi cột cộng 100%
+pd.crosstab(df["Region"], df["Category"], margins=True)         # thêm dòng/cột tổng
+```
+
+| Tham số | Mỗi ... cộng 100% | Đọc là |
+| --- | --- | --- |
+| `normalize="index"` | Hàng | P(Category \| Region): trong vùng này, Category nào chiếm bao nhiêu |
+| `normalize="columns"` | Cột | P(Region \| Category): trong Category này, vùng nào chiếm bao nhiêu |
+| `normalize="all"` | Cả bảng | P(Region và Category) |
+
+#### Đặc điểm
+
+- **Chọn `normalize` chính là chọn điều kiện** (mẫu số). Đặt sai là trả lời nhầm câu hỏi (Bài 8.1).
+- **Kiểm tra nhanh:** sau `normalize="index"`, tổng mỗi hàng phải bằng 1.
+- **Đếm dòng theo grain của bảng** (Tuần 2): crosstab trên Superstore đếm dòng đơn, không phải số đơn hay số khách.
+- Muốn tính trên measure (Sales) thay vì đếm: `pd.crosstab(..., values=df["Sales"], aggfunc="sum")`, tương đương pivot_table.
+
+#### Ví dụ nghiệp vụ
+
+Bảng crosstab Kênh bán × Kết quả (mua/không mua) với `normalize="index"` cho tỷ lệ chuyển đổi của từng kênh. Với `normalize="columns"` thì cho biết khách mua đến từ kênh nào nhiều nhất. Hai câu hỏi, hai bảng, cùng một lệnh.
+
+</Concept>
+
+<Concept id="c-py-sim-loop" title="Mô phỏng nhiều mẫu bằng vòng lặp" summary="Lặp k lần: lấy một mẫu ngẫu nhiên, tính trung bình, lưu vào list. Histogram của list cho thấy CLT; so sánh nhiều cỡ mẫu cho thấy LLN.">
+
+#### Khái niệm
+
+Để thấy LLN và CLT tận mắt, ta **lặp lại việc lấy mẫu nhiều lần** và **lưu lại thống kê** của mỗi mẫu, rồi xem các thống kê đó phân bố thế nào. Kết hợp vòng lặp `for` (Tuần 1) với numpy.random (Tuần 7).
+
+#### Mô tả
+
+```python
+rng = np.random.default_rng(5)
+goc = rng.exponential(scale=100, size=100000)       # dữ liệu gốc lệch phải
+
+trung_binh_mau = []
+for _ in range(2000):                               # 2.000 lần lấy mẫu
+    mau = rng.choice(goc, size=50)                  # một mẫu 50 giá trị
+    trung_binh_mau.append(mau.mean())               # lưu trung bình mẫu
+
+plt.hist(trung_binh_mau, bins=40)                   # hình chuông (CLT)
+np.std(trung_binh_mau), goc.std() / np.sqrt(50)     # hai số gần bằng nhau (SE = sd/√n)
+```
+
+#### Đặc điểm
+
+- **Dấu gạch dưới `_`** trong `for _ in range(2000)` là quy ước cho biến không dùng tới.
+- **`rng.choice(mang, size=n)`** lấy ngẫu nhiên n phần tử (mặc định có hoàn lại).
+- **Thay `size=50` bằng 10, 200, 1.000** và so độ rộng histogram: đó là căn bậc hai đang làm việc.
+- **Mô phỏng chậm hơn tính bằng công thức,** nhưng với vài nghìn lần lặp chỉ mất vài giây và trực quan hơn nhiều.
+
+#### Ví dụ nghiệp vụ
+
+Trước khi quyết định khảo sát bao nhiêu khách, bạn mô phỏng từ dữ liệu điểm hài lòng năm ngoái: với 100 khách thì trung bình dao động ± 0,4 điểm; với 400 khách thì ± 0,2. Sếp chọn 400, vì thay đổi cần theo dõi là khoảng 0,3 điểm.
+
+</Concept>
 
 <PythonCell client:visible id="w08-py-lln-clt" title="Mô phỏng LLN và CLT" code={`import numpy as np
 import matplotlib.pyplot as plt
@@ -137,12 +449,6 @@ tests={[
   { code: "assert abs(ty_le_ngua[10000] - 0.5) < 0.02, 'Tung 10.000 lần phải rất gần 50%'", message: "LLN: 10.000 lần tung cho tỷ lệ gần 50%" },
   { code: "assert abs(sd_ly_thuyet - goc.std() / np.sqrt(50)) < 1e-9, 'sd_ly_thuyet = goc.std() / np.sqrt(50)'", message: "Tính đúng sd/√n" },
   { code: "assert abs(tb_mau.std() / sd_ly_thuyet - 1) < 0.05", message: "CLT: độ phân tán của trung bình mẫu khớp sd/√n" },
-]} />
-
-<Quiz client:visible id="w08-q-cond" questions={[
-  { q: "80% khách huỷ gói đã từng gọi tổng đài phàn nàn. Có thể kết luận 80% khách gọi phàn nàn sẽ huỷ gói không?", options: ["Có", "Không: đó là P(phàn nàn | huỷ), không phải P(huỷ | phàn nàn)", "Chỉ khi có đủ dữ liệu"], answer: 1, explain: "Đảo điều kiện là đổi mẫu số. Cần biết trong tất cả khách gọi phàn nàn, bao nhiêu % huỷ." },
-  { q: "Một hệ thống cảnh báo gian lận đúng 95%, nhưng chỉ 0,1% giao dịch là gian lận. Phần lớn cảnh báo là gì?", options: ["Gian lận thật", "Báo nhầm", "Không xác định được"], answer: 1, explain: "Base rate rất thấp: số giao dịch bình thường bị báo nhầm lớn hơn nhiều số gian lận thật." },
-  { q: "Cửa hàng có ít khách nhất xuất hiện ở cả top 5 tốt nhất và top 5 tệ nhất về tỷ lệ chuyển đổi. Vì sao?", options: ["Quản lý thất thường", "Mẫu nhỏ dao động mạnh (luật số lớn)", "Lỗi dữ liệu"], answer: 1, explain: "Ít quan sát thì tỷ lệ dao động nhiều. Cửa hàng lớn có tỷ lệ ổn định hơn." },
 ]} />
 
 ## Luyện tập tình huống
@@ -172,9 +478,20 @@ tests={[
 ## Tóm tắt tuần và chuẩn bị Checkpoint 3
 
 - P(A|B) ≠ P(B|A): luôn hỏi "đang nhìn trong nhóm nào?".
-- Base rate: lập bảng 1.000 người, đọc trong cột dương tính.
+- Base rate: lập bảng 1.000 người, đọc trong cột dương tính. Hiện tượng càng hiếm, dương tính càng dễ là báo nhầm.
 - `pd.crosstab(..., normalize="index")` hoặc `"columns"` cho bảng xác suất có điều kiện.
-- LLN: mẫu lớn ổn định, mẫu nhỏ dao động mạnh. Không có "cân bằng lại".
-- CLT: trung bình mẫu gần normal, sd giảm theo √n.
+- LLN: mẫu lớn ổn định, mẫu nhỏ dao động mạnh. Bảng xếp hạng theo tỷ lệ phải kèm cỡ mẫu. Không có "cân bằng lại" (gambler's fallacy).
+- CLT: trung bình mẫu gần normal, sai số chuẩn = sd / √n. Gấp 4 lần dữ liệu mới giảm được một nửa sai số.
 
 <div class="callout">**Checkpoint 3** (cuối tuần này): phần A giải thích closed-book xác suất có điều kiện, base rate, long tail [7], normal, EV [6], binomial, LLN, CLT [5]; phần B 6 bài numpy, đã có ở các ô code tuần 7–8; phần C 5 tình huống (test 99%, đồng xu, tỷ phú, EV, doanh thu trung bình). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 3.</div>
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://en.wikipedia.org/wiki/Base_rate_fallacy" target="_blank" rel="noopener">Wikipedia: Base rate fallacy</a>: nhiều ví dụ về bỏ qua tỷ lệ nền.</li>
+<li><a href="https://en.wikipedia.org/wiki/Gambler%27s_fallacy" target="_blank" rel="noopener">Wikipedia: Gambler's fallacy</a>: ngụy biện con bạc và hot hand.</li>
+<li><a href="https://seeing-theory.brown.edu/probability-distributions/index.html" target="_blank" rel="noopener">Seeing Theory: Probability Distributions</a>: minh hoạ tương tác định lý giới hạn trung tâm.</li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.crosstab.html" target="_blank" rel="noopener">pandas: crosstab</a>: tài liệu chính thức.</li>
+</ul>

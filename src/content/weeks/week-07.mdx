@@ -1,7 +1,7 @@
 ---
 week: 7
 title: Phân phối và expected value
-minutes: 240
+minutes: 165
 goals:
   - "Nhận ra dữ liệu long tail và biết vì sao không được báo mỗi con số trung bình."
   - "Mô tả phân phối normal và dùng quy tắc 68–95–99,7."
@@ -19,20 +19,156 @@ media:
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
+import Concept from '../../components/Concept.astro';
+
+## Cách học tuần này
 
 Phase 3 là **xác suất**: ngôn ngữ để nói về sự không chắc chắn. Bạn không cần công thức phức tạp. Mục tiêu là có trực giác đúng, kiểm tra trực giác bằng mô phỏng, và tránh vài cái bẫy rất phổ biến khi đọc số liệu.
 
+Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính lại các ví dụ bằng máy tính bỏ túi trước khi đọc kết quả, và chạy các ô mô phỏng nhiều lần với số khác nhau để "cảm" được sự ngẫu nhiên.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Đọc 5 bài lý thuyết (11 khối), tự tính lại ví dụ | 35 đến 45 phút |
+| Câu hỏi nhanh | 5 phút |
+| Đọc phần nền Python (2 khối) và làm 4 ô code | 50 đến 60 phút |
+| 3 tình huống | 35 phút |
+| Tóm tắt và ôn | 15 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+
+</div>
+
+## Bài 7.0. Xác suất và phân phối xác suất <span class="badge">[6]</span>
+
+Trước khi vào các phân phối cụ thể, hai khối dưới đây thống nhất cách hiểu "xác suất" và "phân phối" mà cả Phase 3 sẽ dùng.
+
+<Concept id="c-prob" title="Xác suất: tần suất dài hạn" summary="Con số từ 0 đến 1 cho biết một sự kiện xảy ra thường xuyên cỡ nào nếu lặp lại rất nhiều lần. 0,2 nghĩa là khoảng 1 trong 5 lần.">
+
+#### Khái niệm
+
+**Xác suất** của một sự kiện là con số từ **0 đến 1** (hoặc 0% đến 100%) cho biết sự kiện đó xảy ra **thường xuyên cỡ nào**. Cách hiểu dễ dùng nhất trong kinh doanh: nếu lặp lại tình huống **rất nhiều lần**, xác suất là **tỷ lệ số lần** sự kiện xảy ra.
+
+#### Mô tả
+
+- "Xác suất một khách vào cửa hàng mua hàng là 0,2" nghĩa là trong rất nhiều khách vào, khoảng 20% (1 trong 5) mua.
+- "Xác suất mưa ngày mai 70%" nghĩa là trong những ngày có điều kiện thời tiết như vậy, khoảng 7 trong 10 ngày có mưa.
+
+Ba quy tắc cơ bản đủ cho cả Phase 3:
+
+1. **Bù:** P(không A) = 1 − P(A). Mua 20% thì không mua 80%.
+2. **Hoặc** (các sự kiện không thể cùng xảy ra): P(A hoặc B) = P(A) + P(B). Khách chọn giao Standard 60% hoặc First Class 15% → 75%.
+3. **Và** (các sự kiện độc lập): P(A và B) = P(A) × P(B). Hai khách độc lập cùng mua: 0,2 × 0,2 = 0,04.
+
+#### Đặc điểm
+
+- **Xác suất nói về nhiều lần, không về một lần.** Một khách cụ thể hoặc mua hoặc không; 20% chỉ có nghĩa khi nhìn trên nhiều khách.
+- **Độc lập** nghĩa là kết quả lần này không ảnh hưởng lần khác. Nhiều sự kiện business **không** độc lập (khách cùng công ty hay mua cùng nhau), và khi đó quy tắc nhân không dùng được.
+- **Xác suất ước lượng từ dữ liệu quá khứ** là tỷ lệ quan sát được; mẫu càng lớn càng đáng tin (luật số lớn, Tuần 8).
+- **Xác suất chủ quan** ("tôi nghĩ 60% thương vụ này thành") cũng hữu ích, nhưng cần ghi rõ ai ước lượng và dựa trên gì.
+
+#### Ví dụ nghiệp vụ
+
+Kho nhận hàng từ hai nhà cung cấp độc lập, mỗi bên có xác suất giao trễ 10%. Xác suất **cả hai** cùng trễ (dừng dây chuyền) là 0,1 × 0,1 = 1%. Xác suất **ít nhất một** bên trễ là 1 − 0,9 × 0,9 = 19%. Hai con số này phục vụ hai quyết định khác nhau: dự phòng tồn kho, và lịch nhận hàng.
+
+</Concept>
+
+<Concept id="c-distribution" title="Phân phối xác suất" summary="Danh sách mọi kết quả có thể xảy ra kèm xác suất của từng kết quả. Histogram của dữ liệu là hình ảnh gần đúng của phân phối.">
+
+#### Khái niệm
+
+**Phân phối xác suất** của một đại lượng ngẫu nhiên là mô tả **mọi giá trị có thể xảy ra** và **xác suất (hoặc mật độ) của từng giá trị**. Tổng xác suất của mọi kết quả bằng 1.
+
+#### Mô tả
+
+Số khách mua trong 3 khách vào cửa hàng, mỗi khách mua với xác suất 0,2 (độc lập):
+
+| Số khách mua | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| Xác suất | 0,512 | 0,384 | 0,096 | 0,008 |
+
+Tổng = 1. Đây là một phân phối **rời rạc** (giá trị đếm được). Với đại lượng **liên tục** như doanh thu, thời gian giao hàng, phân phối được vẽ thành một **đường cong mật độ**: vùng nào đường cao thì giá trị ở đó hay xảy ra.
+
+Histogram ở Tuần 4 chính là **hình ảnh gần đúng của phân phối** rút ra từ dữ liệu: càng nhiều dữ liệu, histogram càng giống phân phối thật.
+
+#### Đặc điểm
+
+- **Mỗi phân phối có hình dạng riêng:** đối xứng (normal), lệch phải (long tail), đếm số lần thành công (binomial). Ba bài tiếp theo đi qua từng loại.
+- **Phân phối được tóm tắt bằng mean và độ phân tán** như dữ liệu (Tuần 4). Mean của phân phối gọi là **giá trị kỳ vọng** (Bài 7.3).
+- **Biết phân phối giúp trả lời câu "có bất thường không?"**: một kết quả nằm ở vùng xác suất rất thấp thì đáng chú ý.
+- Không cần thuộc công thức của từng phân phối; cần nhận ra hình dạng và biết hệ quả.
+
+#### Ví dụ nghiệp vụ
+
+Tổng đài nhận trung bình 120 cuộc gọi mỗi giờ. Nhưng để xếp ca, quản lý cần biết **phân phối**: giờ cao điểm có thể 200 cuộc không? xác suất bao nhiêu? Biết phân phối, họ đặt đủ nhân viên cho 95% số giờ, thay vì chỉ cho "giờ trung bình".
+
+</Concept>
+
 ## Bài 7.1. Long tail: phần lớn nhỏ, vài cái rất lớn <span class="badge lvl7">[7]</span>
 
-Doanh thu theo khách hàng, chi tiêu theo đơn, lượt xem theo video, số ticket theo khách: phần lớn dữ liệu business có dạng **lệch phải, đuôi dài** (long tail). Phần lớn giá trị nhỏ, một số ít giá trị rất lớn.
+Doanh thu theo khách hàng, chi tiêu theo đơn, lượt xem theo video, số ticket theo khách: phần lớn dữ liệu business có cùng một hình dạng. Nhận ra nó là phản xạ quan trọng nhất của tuần.
+
+<Concept id="c-longtail" title="Phân phối long tail (đuôi dài)" summary="Phần lớn giá trị nhỏ, một số ít rất lớn kéo đuôi dài về bên phải. Mean lớn hơn median, có khi gấp nhiều lần. Phần lớn dữ liệu business có dạng này.">
+
+#### Khái niệm
+
+**Phân phối long tail** (đuôi dài, lệch phải) là phân phối mà **phần lớn giá trị nhỏ**, còn **một số ít giá trị rất lớn** tạo thành một "đuôi" kéo dài về phía bên phải của histogram.
+
+#### Mô tả
+
+Doanh thu theo khách của Superstore (ô code dưới đây): hàng trăm khách mua vài trăm đến vài nghìn USD, một số ít khách mua hàng chục nghìn. Histogram có một cột rất cao ở phía trái và một đuôi mỏng kéo dài sang phải.
 
 Hệ quả:
 
-- Mean lớn hơn median, có khi gấp nhiều lần.
-- Mean bị chi phối bởi vài giá trị lớn nhất. Thêm hay bớt một khách lớn là mean đổi hẳn.
-- Một phần nhỏ đối tượng chiếm phần lớn tổng (nhớ bài Pareto tuần 6).
+- **Mean lớn hơn median**, có khi gấp nhiều lần.
+- **Mean bị chi phối bởi vài giá trị lớn nhất.** Thêm hay bớt một khách lớn là mean đổi hẳn (tình huống "tỷ phú gia nhập nhóm" cuối tuần).
+- **Một phần nhỏ đối tượng chiếm phần lớn tổng** (nhớ bài Pareto ở Tuần 6).
 
 <div class="callout">**Ý chính bắt buộc:** phần lớn giá trị nhỏ, ít giá trị rất lớn → mean lớn hơn median. Phần lớn dữ liệu business có dạng này → luôn nhìn phân phối trước khi dùng trung bình.</div>
+
+#### Đặc điểm
+
+- **Sinh ra tự nhiên** khi đại lượng không âm, có thể rất lớn, và "giàu thêm giàu": khách lớn mua nhiều sản phẩm hơn, video nhiều view được đề xuất nhiều hơn.
+- **Đuôi dài không phải lỗi dữ liệu;** các giá trị lớn thường là thật và quan trọng nhất.
+- **Trên trục log,** dữ liệu long tail thường trông gần đối xứng hơn, giúp nhìn rõ phần đông.
+- **Độ lệch chuẩn ít ý nghĩa** với dữ liệu này (Tuần 4); dùng percentile.
+
+#### Ví dụ nghiệp vụ
+
+Một ứng dụng giao đồ ăn: 70% khách đặt dưới 3 lần mỗi tháng, nhưng 5% khách đặt trên 30 lần. "Số đơn trung bình mỗi khách: 6" mô tả đúng không ai: đa số đặt ít hơn nhiều, nhóm nhỏ đặt nhiều hơn rất nhiều. Hai nhóm cần hai chiến lược khác nhau.
+
+</Concept>
+
+<Concept id="c-longtail-report" title="Báo cáo dữ liệu long tail cho đúng" summary="Báo median kèm percentile, tách nhóm đầu ra riêng, đo mức tập trung, và chỉ dùng mean khi câu hỏi là về tổng.">
+
+#### Khái niệm
+
+Đây là bộ **quy tắc trình bày** để mô tả dữ liệu long tail mà không gây hiểu lầm, gom lại từ Tuần 4, 6 và bài này.
+
+#### Mô tả
+
+| Câu hỏi | Nên báo |
+| --- | --- |
+| Khách điển hình chi bao nhiêu? | Median, kèm P25 và P75 |
+| Nhóm chi nhiều chi bao nhiêu? | P90, P99, hoặc top 10 |
+| Tổng doanh thu, ngân sách? | Mean × số khách (vì mean nhân ra tổng) |
+| Phụ thuộc vào ai? | Tỷ trọng của top 1%, top 10%, top 20% (Pareto) |
+| So sánh hai nhóm? | Median của mỗi nhóm, và vẽ cả hai phân phối |
+
+Câu báo cáo tốt: "Khách điển hình chi 1,2 triệu mỗi năm (median); 10% khách chi trên 15 triệu và đóng góp 55% doanh thu."
+
+#### Đặc điểm
+
+- **Tách nhóm đầu** (khách lớn, đơn dự án) ra báo cáo riêng thường giúp cả hai nhóm dễ hiểu hơn.
+- **So sánh mean giữa hai kỳ rất bấp bênh:** một khách lớn đến hoặc đi đủ làm mean đổi 20%. Kèm median để phân biệt "cả nhóm thay đổi" với "vài khách lớn thay đổi".
+- **Mẫu nhỏ cộng với long tail** là tổ hợp nguy hiểm nhất: mean của 20 khách có thể nhảy rất mạnh giữa các tháng.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo tháng ghi "chi tiêu trung bình mỗi khách tăng 25%". Kiểm tra: median gần như không đổi; mức tăng đến từ 2 khách doanh nghiệp mới đặt đơn lớn. Báo cáo sửa lại: "Chi tiêu của khách điển hình ổn định; doanh thu tăng nhờ 2 khách doanh nghiệp mới (chi tiết ở phụ lục)."
+
+</Concept>
 
 <PythonCell client:visible id="w07-py-longtail" title="Doanh thu theo khách: long tail" code={`import pandas as pd
 import numpy as np
@@ -60,9 +196,39 @@ tests={[
 
 ## Bài 7.2. Phân phối normal <span class="badge">[6]</span>
 
-Phân phối **normal** (chuẩn) có hình chuông, đối xứng quanh mean; mean = median. Mô tả đủ bằng hai con số: mean và độ lệch chuẩn (sd).
+Phân phối normal là phân phối nổi tiếng nhất trong thống kê. Bạn sẽ gặp lại nó ở Tuần 8 (định lý giới hạn trung tâm) và Phase 4 (khoảng tin cậy). Điều quan trọng là biết **khi nào dùng được** và **khi nào không**.
 
-**Quy tắc 68–95–99,7:**
+<Concept id="c-normal" title="Phân phối normal (phân phối chuẩn)" summary="Hình chuông đối xứng quanh mean; mean = median. Mô tả đủ bằng hai con số: mean và độ lệch chuẩn.">
+
+#### Khái niệm
+
+**Phân phối normal** (phân phối chuẩn, phân phối Gauss) là phân phối liên tục có **hình chuông**, **đối xứng** quanh mean, với **mean = median = mode**. Nó được mô tả đầy đủ chỉ bằng **hai con số**: mean (vị trí đỉnh chuông) và độ lệch chuẩn sd (độ rộng của chuông).
+
+#### Mô tả
+
+- Đổi mean: chuông dịch sang trái hoặc phải.
+- Đổi sd: chuông hẹp và cao (sd nhỏ) hoặc thấp và bè (sd lớn).
+
+Phân phối normal xuất hiện khi một đại lượng là **tổng của rất nhiều yếu tố nhỏ, độc lập, cộng dồn**: chiều cao (nhiều gen và yếu tố dinh dưỡng), sai số đo lường (nhiều nguồn sai số nhỏ), điểm thi của một kỳ thi lớn, trọng lượng gói hàng đóng bằng máy.
+
+#### Đặc điểm
+
+- **Đối xứng:** xác suất cao hơn mean một khoảng bằng xác suất thấp hơn mean cùng khoảng đó.
+- **Đuôi mỏng:** giá trị rất xa mean (trên 3 sd) cực kỳ hiếm. Đây là điểm khác lớn nhất với long tail.
+- **Có thể âm về lý thuyết:** đường chuông kéo dài vô hạn hai phía, nên không hợp với đại lượng không thể âm và lệch mạnh như doanh thu.
+- **Là nền của nhiều công cụ thống kê** (khoảng tin cậy, kiểm định ở Tuần 10).
+
+#### Ví dụ nghiệp vụ
+
+Máy đóng gói cà phê được cài 500 gram, sai số máy có sd = 4 gram, phân phối gần normal. Quản lý chất lượng biết gần như mọi gói nằm trong 488 đến 512 gram (± 3 sd). Một lô có nhiều gói dưới 488 gram là dấu hiệu máy cần hiệu chỉnh.
+
+</Concept>
+
+<Concept id="c-689597" title="Quy tắc 68–95–99,7" summary="Với phân phối normal: khoảng 68% giá trị nằm trong mean ± 1 sd, 95% trong ± 2 sd, 99,7% trong ± 3 sd.">
+
+#### Khái niệm
+
+**Quy tắc 68–95–99,7** (quy tắc thực nghiệm) cho biết, **với phân phối normal**, tỷ lệ giá trị nằm trong các khoảng quanh mean:
 
 | Khoảng | Tỷ lệ giá trị nằm trong |
 | --- | --- |
@@ -70,9 +236,61 @@ Phân phối **normal** (chuẩn) có hình chuông, đối xứng quanh mean; m
 | mean ± 2 sd | khoảng 95% |
 | mean ± 3 sd | khoảng 99,7% |
 
-Ví dụ: điểm một bài test có mean 100, sd 15. Khoảng 95% người có điểm từ 70 đến 130; người được 145 điểm (trên 3 sd) là rất hiếm.
+#### Mô tả
 
-Lưu ý: chiều cao, sai số đo lường, điểm thi gần với normal. **Doanh thu, thu nhập thì không**: đừng dùng quy tắc 68–95–99,7 cho dữ liệu long tail.
+Ví dụ: điểm một bài test có mean 100, sd 15.
+
+- Khoảng 68% người có điểm từ 85 đến 115.
+- Khoảng 95% người có điểm từ 70 đến 130.
+- Người được 145 điểm (trên 3 sd) là rất hiếm: chỉ khoảng 0,15% (một nửa của 0,3% nằm ngoài ± 3 sd).
+
+Quy tắc cũng giúp đọc **z-score**: số sd mà một giá trị cách mean. Điểm 130 có z = (130 − 100) / 15 = 2. Giá trị có |z| > 2 thuộc khoảng 5% ngoài cùng; |z| > 3 là rất bất thường.
+
+#### Đặc điểm
+
+- **Chỉ đúng với phân phối gần normal.** Với long tail, tỷ lệ thực tế khác hẳn.
+- **Tiện để ước lượng nhanh** không cần máy tính: "95% trong ± 2 sd" là con số đáng nhớ nhất.
+- **Dùng làm ngưỡng cảnh báo** trong kiểm soát chất lượng: vượt ± 3 sd là tín hiệu quy trình có vấn đề.
+- **Con số 95% và 2 sd** sẽ xuất hiện lại trong khoảng tin cậy 95% ở Tuần 10.
+
+#### Ví dụ nghiệp vụ
+
+Thời gian xử lý một hồ sơ chuẩn có mean 20 phút, sd 3 phút, gần normal. Trưởng nhóm đặt cảnh báo cho hồ sơ quá 29 phút (+3 sd): bình thường chỉ khoảng 1 trong 700 hồ sơ chạm ngưỡng này, nên mỗi cảnh báo đều đáng xem.
+
+</Concept>
+
+<Concept id="c-normal-when" title="Khi nào dữ liệu gần normal, khi nào không" summary="Chiều cao, sai số đo, điểm thi gần normal. Doanh thu, thu nhập, thời gian chờ thì không. Kiểm tra bằng histogram và so mean với median.">
+
+#### Khái niệm
+
+Dùng các công cụ dựa trên normal (quy tắc 68–95–99,7, mean ± k sd) cho dữ liệu **không** normal là một lỗi phổ biến. Trước khi dùng, cần **kiểm tra** dữ liệu có gần normal không.
+
+#### Mô tả
+
+| Gần normal | Không normal |
+| --- | --- |
+| Chiều cao, cân nặng người trưởng thành | Doanh thu theo khách, theo đơn (long tail) |
+| Sai số đo lường, sai số máy móc | Thu nhập, tài sản |
+| Điểm thi của kỳ thi lớn | Thời gian chờ, thời gian xử lý sự cố (lệch phải) |
+| Trung bình của nhiều mẫu (Tuần 8) | Số lượt xem, số lượt tải (rất lệch) |
+
+Cách kiểm tra nhanh:
+
+1. Vẽ **histogram**: có hình chuông đối xứng không?
+2. So **mean với median**: xa nhau là lệch.
+3. Kiểm tra **tỷ lệ thực tế** trong mean ± 2 sd: xa 95% là không normal.
+
+#### Đặc điểm
+
+- **Dữ liệu business phần lớn không normal.** Đừng mặc định.
+- **Long tail bị đánh giá thấp rủi ro** nếu dùng quy tắc normal: sự kiện "trên 3 sd" xảy ra thường hơn nhiều so với 0,15%.
+- **Trung bình của nhiều mẫu lại gần normal** dù dữ liệu gốc lệch (định lý giới hạn trung tâm, Tuần 8). Đây là lý do normal vẫn quan trọng.
+
+#### Ví dụ nghiệp vụ
+
+Một công ty đặt "đơn bất thường" là đơn vượt mean + 3 sd, nghĩ rằng chỉ 0,15% đơn sẽ bị đánh dấu. Vì giá trị đơn là long tail, thực tế 2,5% đơn bị đánh dấu, quá nhiều để kiểm tra. Đổi sang ngưỡng P99 (dựa trên percentile thật) cho đúng 1% như mong muốn.
+
+</Concept>
 
 <PythonCell client:visible id="w07-py-normal" title="Kiểm tra quy tắc 68–95–99,7" code={`import numpy as np
 rng = np.random.default_rng(42)
@@ -89,13 +307,76 @@ tests={[
 
 ## Bài 7.3. Expected value <span class="badge">[6]</span>
 
-**Expected value** (EV, giá trị kỳ vọng) là trung bình các kết quả, **có trọng số theo xác suất**. Nếu lặp lại quyết định rất nhiều lần, EV là kết quả trung bình mỗi lần.
+Khi phải chọn giữa các phương án có kết quả không chắc chắn, ta cần một cách so sánh. Expected value là công cụ cơ bản nhất, và cũng hay bị dùng sai nhất nếu quên những gì nó không nói.
+
+<Concept id="c-ev" title="Expected value (giá trị kỳ vọng)" summary="Trung bình các kết quả có trọng số theo xác suất. Là kết quả trung bình mỗi lần nếu lặp lại quyết định rất nhiều lần.">
+
+#### Khái niệm
+
+**Expected value** (EV, giá trị kỳ vọng) là **trung bình các kết quả có thể xảy ra, có trọng số theo xác suất** của chúng:
 
 > EV = xác suất 1 × kết quả 1 + xác suất 2 × kết quả 2 + …
 
-Ví dụ: phương án A chắc chắn lãi 100. Phương án B có 50% lãi 300 và 50% lỗ 50. EV(B) = 0,5 × 300 + 0,5 × (−50) = **125**, cao hơn A.
+Nếu lặp lại cùng một quyết định **rất nhiều lần**, EV là **kết quả trung bình mỗi lần**.
+
+#### Mô tả
+
+Ví dụ: phương án A chắc chắn lãi 100. Phương án B có 50% lãi 300 và 50% lỗ 50.
+
+- EV(A) = 1 × 100 = **100**.
+- EV(B) = 0,5 × 300 + 0,5 × (−50) = 150 − 25 = **125**.
+
+Theo EV, B tốt hơn A 25. Nếu công ty có hàng trăm cơ hội kiểu B mỗi năm, chọn B đều đặn sẽ mang lại trung bình 125 mỗi lần.
+
+EV chính là **weighted average** (Tuần 5), với trọng số là xác suất.
+
+#### Đặc điểm
+
+- **Không phải kết quả sẽ xảy ra:** với B, kết quả thực tế chỉ là 300 hoặc −50, không bao giờ là 125.
+- **Cộng được:** EV của tổng nhiều quyết định bằng tổng EV từng quyết định.
+- **Cần liệt kê đủ kết quả** và xác suất phải cộng lại bằng 1. Quên một kết quả xấu là EV bị thổi phồng.
+- **Ứng dụng rộng:** định giá bảo hiểm, đánh giá dự án, chính sách bảo hành, quyết định có nên chạy khuyến mãi.
+
+#### Ví dụ nghiệp vụ
+
+Bán bảo hành mở rộng 300 nghìn đồng cho một chiếc máy. Xác suất máy hỏng trong thời gian bảo hành là 8%, chi phí sửa trung bình 2 triệu. Chi phí kỳ vọng của công ty = 0,08 × 2.000 = 160 nghìn. EV lợi nhuận mỗi hợp đồng = 300 − 160 = 140 nghìn. Đây là cách các công ty bảo hiểm và bảo hành tính giá.
+
+</Concept>
+
+<Concept id="c-ev-limits" title="EV chưa đủ để quyết định: rủi ro và độ tin cậy của xác suất" summary="EV bỏ qua mức độ rủi ro (có chịu được khoản lỗ không?) và chất lượng của các xác suất (ai ước lượng, dựa trên gì?).">
+
+#### Khái niệm
+
+EV là điểm khởi đầu tốt, nhưng **quyết định đúng** còn cần xét hai điều EV không chứa: **rủi ro** của từng phương án và **độ tin cậy** của các xác suất đã dùng.
+
+#### Mô tả
+
+**Rủi ro:** hai phương án cùng EV có thể có mức rủi ro rất khác nhau.
+
+| | Kết quả | EV | Khả năng lỗ |
+| --- | --- | --- | --- |
+| A | Chắc chắn +100 | 100 | 0% |
+| C | 1% được +10.100, 99% được 0 | 101 | 0%, nhưng 99% không được gì |
+| D | 50% +1.200, 50% −1.000 | 100 | 50% lỗ 1.000 |
+
+Nếu một khoản lỗ 1.000 làm công ty không trả được lương, phương án D không chấp nhận được, dù EV ngang A. Câu hỏi đúng: **trường hợp xấu nhất là gì, và chịu được không?**
+
+**Độ tin cậy của xác suất:** "50% khả năng thành công" do ai ước lượng? Dựa trên dữ liệu 200 dự án tương tự, hay cảm giác của người đề xuất? Đổi 50% thành 35% có thể lật ngược kết luận.
 
 <div class="callout">**Ý chính:** EV là trung bình có trọng số theo xác suất, dùng để so sánh các phương án. Nhưng EV chưa phải tất cả: còn phải xét **rủi ro** (chịu được khoản lỗ không?), và **độ tin cậy của các xác suất** (ai ước lượng 50%, dựa trên gì?).</div>
+
+#### Đặc điểm
+
+- **EV hợp nhất khi quyết định lặp lại nhiều lần** và mỗi lần nhỏ so với quy mô công ty. Với quyết định lớn, một lần, rủi ro quan trọng hơn.
+- **Phân tích độ nhạy:** thử thay xác suất và kết quả trong một khoảng hợp lý, xem kết luận có đổi không.
+- **Người đề xuất thường lạc quan** về xác suất thành công; hỏi căn cứ.
+- Tình huống "chắc chắn lãi 100 hay đánh cược?" cuối tuần luyện đúng kỹ năng này.
+
+#### Ví dụ nghiệp vụ
+
+Hai phương án khuyến mãi ở ô code dưới đây: B có EV cao hơn A, nhưng 60% khả năng lỗ 100 triệu. Một công ty đang thiếu tiền mặt có thể chọn A dù EV thấp hơn; một công ty lớn chạy hàng chục chương trình mỗi năm có thể chọn B.
+
+</Concept>
 
 <PythonCell client:visible id="w07-py-ev" title="So sánh 2 phương án khuyến mãi" code={`import numpy as np
 
@@ -124,9 +405,64 @@ B có EV cao hơn, nhưng 60% khả năng bị lỗ. Nếu công ty không chị
 
 ## Bài 7.4. Binomial: đọc hiểu một xác suất <span class="badge">[5]</span>
 
-**Binomial** mô tả số lần "thành công" trong n lần thử độc lập, mỗi lần có cùng xác suất p. Ví dụ: 10 khách vào cửa hàng, mỗi khách có 50% khả năng mua.
+Mức [5] nghĩa là bạn chỉ cần **đọc hiểu**, không cần tự tính bằng tay. Mục tiêu của bài là biết khi nào một kết quả "trông có vẻ đặc biệt" thật sự bất thường.
 
-Bạn không cần tự tính binomial ở mức này, chỉ cần **đọc hiểu**: "xác suất có ít nhất 8/10 khách mua khi p = 0,5 là khoảng 5,5%" nghĩa là nếu khả năng mua thật sự chỉ 50%, thì cứ khoảng 18 ngày mới có 1 ngày đạt 8/10. Hiếm, nhưng không phải không thể xảy ra. Một ngày 8/10 chưa đủ để kết luận khả năng mua đã tăng; nhiều ngày liên tiếp như vậy mới đáng chú ý.
+<Concept id="c-binomial" title="Phân phối binomial" summary="Số lần 'thành công' trong n lần thử độc lập, mỗi lần cùng xác suất p. Ví dụ: số khách mua trong 10 khách, mỗi khách mua với xác suất 0,5.">
+
+#### Khái niệm
+
+**Phân phối binomial** (nhị thức) mô tả **số lần "thành công"** trong **n lần thử độc lập**, khi mỗi lần thử chỉ có hai kết quả (thành công/thất bại) với **cùng xác suất thành công p**.
+
+#### Mô tả
+
+10 khách vào cửa hàng, mỗi khách có 50% khả năng mua, độc lập với nhau. Số khách mua là một biến binomial với n = 10, p = 0,5. Nó có thể từ 0 đến 10, nhưng hay rơi vào quanh 5:
+
+| Số khách mua | 3 | 4 | 5 | 6 | 7 | 8 trở lên |
+| --- | --- | --- | --- | --- | --- | --- |
+| Xác suất (xấp xỉ) | 12% | 21% | 25% | 21% | 12% | 5,5% |
+
+**Mean** của binomial = n × p = 5 khách. Đây cũng là EV.
+
+Các ví dụ business: số đơn bị trả lại trong 100 đơn, số email được mở trong 1.000 email gửi đi, số hồ sơ vay được duyệt trong 50 hồ sơ.
+
+#### Đặc điểm
+
+- **Cần bốn điều kiện:** số lần thử cố định, hai kết quả, cùng xác suất mỗi lần, các lần độc lập.
+- **n càng lớn, phân phối càng giống hình chuông** (gần normal) quanh n × p.
+- **Tỷ lệ quan sát được** (số thành công / n) dao động quanh p; n càng lớn dao động càng ít. Đây là nền của luật số lớn (Tuần 8) và A/B test (Tuần 10).
+- **Trong thực tế điều kiện độc lập hay bị vi phạm** (khách đi theo nhóm cùng mua hoặc cùng không mua), làm dao động lớn hơn lý thuyết.
+
+#### Ví dụ nghiệp vụ
+
+Tỷ lệ trả hàng bình thường là 5%. Một lô 200 đơn có trung bình n × p = 10 đơn trả lại. Lô tuần này có 12 đơn trả lại: nằm trong dao động bình thường. Lô có 25 đơn trả lại thì rất khó xảy ra nếu tỷ lệ vẫn là 5%, cần điều tra.
+
+</Concept>
+
+<Concept id="c-rare" title="Đọc xác suất như 'bao lâu mới gặp một lần'" summary="Xác suất 5,5% nghĩa là khoảng 1 trong 18 lần. Hiếm nhưng không phải không thể. Một lần chưa đủ kết luận; lặp lại nhiều lần mới đáng chú ý.">
+
+#### Khái niệm
+
+Một cách đọc xác suất rất trực quan: **đổi xác suất thành tần suất "1 trong bao nhiêu lần"**. Xác suất p tương ứng khoảng **1 lần trong 1/p lần**.
+
+#### Mô tả
+
+"Xác suất có ít nhất 8/10 khách mua khi p = 0,5 là khoảng 5,5%" nghĩa là: nếu khả năng mua thật sự chỉ 50%, thì cứ khoảng **18 ngày** (1 / 0,055) mới có 1 ngày đạt 8/10.
+
+- Hiếm, nhưng **không phải không thể xảy ra**: trong một tháng làm việc, gặp một ngày như vậy là bình thường.
+- **Một ngày 8/10 chưa đủ** để kết luận khả năng mua đã tăng.
+- **Nhiều ngày liên tiếp** như vậy mới đáng chú ý: hai ngày liền là khoảng 1 trong 330 (0,055 × 0,055), ba ngày liền là khoảng 1 trong 6.000.
+
+#### Đặc điểm
+
+- **Sự kiện hiếm vẫn xảy ra thường xuyên nếu có nhiều cơ hội:** 100 cửa hàng, mỗi cửa hàng 5,5% khả năng có ngày "đặc biệt", thì mỗi ngày trung bình có khoảng 5 cửa hàng "đặc biệt".
+- **Câu hỏi đúng không phải "kết quả này có hiếm không?"** mà là "nếu không có gì thay đổi, kết quả như thế này hay ít nhất như thế này xảy ra thường xuyên cỡ nào?". Đây là ý tưởng của p-value ở Tuần 10.
+- **Cẩn thận khi chọn kết quả sau khi đã thấy dữ liệu:** tìm trong 100 cửa hàng rồi chỉ báo cửa hàng "đặc biệt nhất" thì gần như luôn tìm thấy điều bất thường.
+
+#### Ví dụ nghiệp vụ
+
+Một nhân viên bán hàng chốt 8/10 khách trong ngày đầu dùng kịch bản mới. Trưởng nhóm muốn áp kịch bản cho cả đội. Bạn chỉ ra: với tỷ lệ chốt cũ 50%, chuyện này xảy ra khoảng 1 lần mỗi 18 ngày. Đề xuất: thử thêm 2 tuần với vài người trước khi kết luận.
+
+</Concept>
 
 <PythonCell client:visible id="w07-py-binom" title="Xác suất ≥ 8/10 khách mua" code={`import numpy as np
 from math import comb
@@ -151,6 +487,72 @@ tests={[
   { q: "Thời gian xử lý đơn có dạng gần normal, mean 30 phút, sd 5 phút. Khoảng 95% đơn xử lý trong bao lâu?", options: ["25–35 phút", "20–40 phút", "15–45 phút"], answer: 1, explain: "Mean ± 2 sd = 30 ± 10 phút." },
   { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV chỉ là trung bình dài hạn. Rủi ro và độ tin cậy của xác suất cũng là một phần của quyết định." },
 ]} />
+
+## Thực hành Python: mô phỏng với numpy.random <span class="badge">[5]</span>
+
+Các ô code trong tuần đã dùng `numpy.random` để mô phỏng. Hai khối dưới đây giải thích công cụ này, để bạn tự viết mô phỏng kiểm tra trực giác của mình.
+
+<Concept id="c-py-random" title="Sinh số ngẫu nhiên với numpy.random" summary="rng = np.random.default_rng(seed); rồi rng.normal, rng.binomial, rng.integers, rng.random để sinh dữ liệu ngẫu nhiên theo phân phối mong muốn.">
+
+#### Khái niệm
+
+**numpy** là thư viện tính toán số của Python (pandas được xây trên numpy). Mô-đun `numpy.random` sinh **số ngẫu nhiên theo một phân phối cho trước**, dùng để **mô phỏng**: thay vì tính công thức, ta "giả lập" tình huống hàng nghìn lần và đếm kết quả.
+
+#### Mô tả
+
+```python
+import numpy as np
+rng = np.random.default_rng(42)                 # bộ sinh số, seed 42
+rng.normal(loc=100, scale=15, size=10000)       # 10.000 số theo normal, mean 100, sd 15
+rng.binomial(n=10, p=0.5, size=1000)            # 1.000 "ngày", mỗi ngày số khách mua trong 10
+rng.integers(0, 2, size=100)                    # 100 lần tung đồng xu (0 hoặc 1)
+rng.random(size=5)                              # 5 số đều trong khoảng 0 đến 1
+rng.lognormal(mean=2.7, sigma=0.5, size=2000)   # dữ liệu lệch phải (như thu nhập)
+```
+
+**Seed** (hạt giống) cố định chuỗi số ngẫu nhiên: cùng seed thì chạy lại ra cùng kết quả. Rất cần khi muốn người khác chạy lại và được đúng con số của bạn.
+
+#### Đặc điểm
+
+- **`size`** quyết định số giá trị sinh ra; mô phỏng thường dùng 10.000 đến 100.000 để kết quả ổn định.
+- **Kết quả là mảng numpy** (array); dùng được `.mean()`, `.std()`, so sánh, như một cột pandas.
+- **Đổi seed hoặc bỏ seed** để thấy kết quả dao động thế nào giữa các lần chạy: chính là "cảm" sự ngẫu nhiên.
+- **Mô phỏng tốt khi công thức khó:** nhiều bước, nhiều điều kiện, phân phối lạ.
+
+#### Ví dụ nghiệp vụ
+
+Muốn biết "nếu tỷ lệ chốt là 30%, một nhân viên gọi 50 cuộc mỗi ngày, bao nhiêu phần trăm số ngày sẽ chốt dưới 10 khách?". Không cần công thức: `(rng.binomial(50, 0.3, size=100000) < 10).mean()`.
+
+</Concept>
+
+<Concept id="c-py-sim" title="Mô phỏng để kiểm tra trực giác" summary="Sinh dữ liệu, tạo điều kiện True/False, lấy .mean() để ra tỷ lệ. Ba bước đủ trả lời hầu hết câu hỏi 'xác suất bao nhiêu?'.">
+
+#### Khái niệm
+
+**Mô phỏng Monte Carlo** là cách ước lượng xác suất hoặc kỳ vọng bằng cách **lặp lại một thí nghiệm ngẫu nhiên rất nhiều lần trên máy tính** và **đếm tần suất** kết quả, đúng với cách hiểu "xác suất là tần suất dài hạn" ở đầu tuần.
+
+#### Mô tả
+
+Ba bước:
+
+1. **Sinh** nhiều lần thí nghiệm: `x = rng.normal(100, 15, size=10000)`.
+2. **Tạo điều kiện** True/False cho từng lần: `(x >= 85) & (x <= 115)`.
+3. **Lấy trung bình** của True/False: True được tính là 1, False là 0, nên mean chính là **tỷ lệ True**: `((x >= 85) & (x <= 115)).mean()` ≈ 0,68.
+
+Với EV: sinh kết quả theo xác suất rồi lấy mean của kết quả, sẽ ra gần đúng EV đã tính bằng công thức.
+
+#### Đặc điểm
+
+- **Mean của cột True/False là tỷ lệ:** mẹo pandas/numpy dùng rất nhiều (Tuần 5 đã dùng `isna().mean()`).
+- **Kết quả mô phỏng xấp xỉ, không chính xác tuyệt đối;** tăng `size` để sai số nhỏ hơn (luật số lớn, Tuần 8).
+- **Kiểm tra mô phỏng bằng trường hợp đã biết đáp án** trước khi dùng cho câu hỏi mới (ví dụ kiểm tra lại quy tắc 68%).
+- Dùng `&` (và), `|` (hoặc) với điều kiện đặt trong ngoặc, giống lọc dòng ở Tuần 2.
+
+#### Ví dụ nghiệp vụ
+
+Ô code binomial cho bạn tính xác suất "ít nhất 8/10" theo hai cách: công thức và mô phỏng 100.000 ngày. Hai con số gần nhau là cách tốt nhất để tin cả hai.
+
+</Concept>
 
 ## Luyện tập tình huống
 
@@ -195,7 +597,20 @@ Nếu vài khách lớn kéo mean lên, đặt mục tiêu theo mean sẽ không
 
 ## Tóm tắt tuần
 
-- Dữ liệu business thường long tail: mean lớn hơn median → nhìn phân phối, báo median, đo mức tập trung.
-- Normal: hình chuông, đối xứng, quy tắc 68–95–99,7. Không áp cho doanh thu.
+- Xác suất là tần suất dài hạn; phân phối là danh sách kết quả kèm xác suất.
+- Dữ liệu business thường long tail: mean lớn hơn median → nhìn phân phối, báo median và percentile, đo mức tập trung.
+- Normal: hình chuông, đối xứng, quy tắc 68–95–99,7. Không áp cho doanh thu; kiểm tra bằng histogram trước.
 - EV = trung bình có trọng số theo xác suất. Quyết định còn cần xét rủi ro và độ tin cậy của xác suất.
 - Binomial: đọc xác suất như "bao lâu mới gặp một lần" để biết kết quả có bất thường không.
+- numpy.random + `.mean()` của điều kiện = công cụ mô phỏng đa năng.
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">Seeing Theory (Đại học Brown)</a>: minh hoạ tương tác các khái niệm xác suất cơ bản, rất trực quan.</li>
+<li><a href="https://en.wikipedia.org/wiki/68%E2%80%9395%E2%80%9399.7_rule" target="_blank" rel="noopener">Wikipedia: 68–95–99.7 rule</a>: quy tắc thực nghiệm của phân phối normal.</li>
+<li><a href="https://en.wikipedia.org/wiki/Long_tail" target="_blank" rel="noopener">Wikipedia: Long tail</a>: phân phối đuôi dài và ứng dụng trong kinh doanh.</li>
+<li><a href="https://numpy.org/doc/stable/reference/random/generator.html" target="_blank" rel="noopener">numpy: Random Generator</a>: danh sách các phân phối có sẵn.</li>
+</ul>

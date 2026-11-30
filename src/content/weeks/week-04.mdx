@@ -1,7 +1,7 @@
 ---
 week: 4
 title: Tóm tắt một biến
-minutes: 240
+minutes: 175
 goals:
   - "Chọn đúng mean hay median để báo cáo, và giải thích vì sao."
   - "Đo độ phân tán bằng độ lệch chuẩn, IQR và percentile."
@@ -25,41 +25,368 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Flashcards from '../../components/Flashcards.astro';
+import Concept from '../../components/Concept.astro';
 
-Phase 2 là **phân tích mô tả** (descriptive): trả lời câu hỏi "chuyện gì đã xảy ra?". Nghe đơn giản, nhưng phần lớn kết luận sai trong công ty bắt nguồn từ một con số mô tả chọn sai. Tuần này bắt đầu với việc tóm tắt **một** biến.
+## Cách học tuần này
+
+Phase 2 là **phân tích mô tả** (descriptive): trả lời câu hỏi "chuyện gì đã xảy ra?". Nghe đơn giản, nhưng phần lớn kết luận sai trong công ty bắt nguồn từ một con số mô tả chọn sai. Tuần này bắt đầu với việc tóm tắt **một** biến: chọn con số đại diện, đo độ trải rộng, nhìn hình dạng, rồi vẽ ra.
+
+Cách học như các tuần trước: lướt tiêu đề các khối, mở từng khối đọc kỹ, tích "Đã đọc xong". Tuần này nhiều ví dụ số nhỏ, hãy tự tính lại bằng tay hoặc Excel để cảm nhận.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Xem video tóm tắt (đầu trang) | 10 phút |
+| Đọc 4 bài lý thuyết (16 khối) | 35 đến 45 phút |
+| Câu hỏi nhanh | 10 phút |
+| Đọc phần nền Python (3 khối) và làm 5 ô code | 50 đến 60 phút |
+| Tình huống Anscombe | 15 phút |
+| Thẻ ghi nhớ và tóm tắt | 15 phút |
+| Podcast (không bắt buộc) | 6 phút |
+| **Tổng** | **khoảng 2 giờ 45 phút** |
+
+</div>
 
 ## Bài 4.1. Mean, median và khi nào chúng khác nhau <span class="badge lvl7">[7]</span>
 
-- **Mean** (trung bình cộng): tổng chia số phần tử.
-- **Median** (trung vị): giá trị đứng giữa khi xếp từ nhỏ đến lớn. Một nửa nhỏ hơn, một nửa lớn hơn.
-- **Mode**: giá trị xuất hiện nhiều nhất, hay dùng cho biến categorical.
+Khi phải mô tả cả nghìn con số bằng một con số, ta cần một **thước đo trung tâm**: con số "đại diện" cho cả nhóm. Có ba lựa chọn phổ biến, và chọn sai là nguồn gốc của rất nhiều báo cáo gây hiểu lầm.
 
-Ví dụ: lương của 5 nhân viên là 10, 12, 13, 15, 200 (triệu). Mean = 50 triệu, median = 13 triệu. "Lương trung bình 50 triệu" đúng về toán học nhưng **không mô tả được ai** trong nhóm.
+<Concept id="c-mean" title="Mean (trung bình cộng)" summary="Tổng chia số phần tử. Dùng mọi giá trị nên nhạy với giá trị cực đoan. Là con số duy nhất 'nhân ngược' lại ra tổng.">
 
-**Quy tắc:** phân phối lệch hoặc có outlier thì mean bị kéo về phía giá trị cực đoan, median ổn định hơn. Khi mean và median cách xa nhau, đó là tín hiệu phải nhìn phân phối.
+#### Khái niệm
+
+**Mean** (trung bình cộng, average) là **tổng các giá trị chia cho số giá trị**:
+
+> Mean = (x₁ + x₂ + … + xₙ) / n
+
+#### Mô tả
+
+Doanh thu 5 ngày: 80, 90, 100, 110, 120 triệu. Tổng 500, chia 5 ngày: mean = **100 triệu/ngày**.
+
+Mean có một tính chất rất hữu ích trong kinh doanh: **mean × số phần tử = tổng**. Doanh thu trung bình 100 triệu/ngày × 30 ngày = 3 tỷ/tháng. Vì thế mean là thước đo đúng khi câu hỏi liên quan tới **tổng**: ngân sách, kế hoạch, dự báo doanh thu.
+
+Nhưng mean dùng **mọi giá trị**, nên một giá trị cực lớn có thể kéo nó đi rất xa. Lương 5 nhân viên: 10, 12, 13, 15, 200 triệu. Mean = 250 / 5 = **50 triệu**, cao hơn lương của 4 trong 5 người.
+
+#### Đặc điểm
+
+- **Dùng cho biến numerical** (interval, ratio). Không có mean của Region hay Customer ID.
+- **Nhạy với outlier:** một giá trị cực đoan đủ làm mean lệch hẳn.
+- **Liên kết trực tiếp với tổng**, nên phù hợp cho lập kế hoạch và dự báo tổng.
+- **Trung bình của các trung bình** thường sai nếu các nhóm có kích thước khác nhau (Tuần 5 sẽ học kỹ).
+- Trong pandas: `df["Sales"].mean()`. Trong Excel: `AVERAGE`.
+
+#### Ví dụ nghiệp vụ
+
+Phòng mua hàng cần ngân sách văn phòng phẩm năm sau cho 200 nhân viên. Chi phí **trung bình** mỗi người năm nay là 1,2 triệu đồng. Ngân sách = 1,2 × 200 = 240 triệu. Ở đây mean là lựa chọn đúng, vì câu hỏi là về **tổng** tiền cần chi.
+
+</Concept>
+
+<Concept id="c-median" title="Median (trung vị)" summary="Giá trị đứng giữa khi xếp từ nhỏ đến lớn: một nửa nhỏ hơn, một nửa lớn hơn. Ổn định trước outlier, mô tả 'trường hợp điển hình'.">
+
+#### Khái niệm
+
+**Median** (trung vị) là **giá trị đứng ở giữa** khi xếp dữ liệu từ nhỏ đến lớn. Một nửa số giá trị nhỏ hơn hoặc bằng median, một nửa lớn hơn hoặc bằng.
+
+#### Mô tả
+
+Cách tính:
+
+1. Xếp các giá trị từ nhỏ đến lớn.
+2. Số giá trị **lẻ**: median là giá trị chính giữa. Lương 10, 12, **13**, 15, 200 → median = **13 triệu**.
+3. Số giá trị **chẵn**: median là trung bình của hai giá trị giữa. 10, 12, **13, 15**, 200, 210 → median = (13 + 15) / 2 = **14 triệu**.
+
+Với nhóm lương trên, median 13 triệu mô tả "một nhân viên điển hình" tốt hơn nhiều so với mean 50 triệu. Đổi lương cao nhất từ 200 thành 2.000 triệu, median vẫn là 13: nó **không quan tâm** giá trị cực đoan lớn cỡ nào, chỉ quan tâm thứ tự.
+
+#### Đặc điểm
+
+- **Ổn định (robust) trước outlier:** thay đổi giá trị lớn nhất hay nhỏ nhất không làm median đổi.
+- **Mô tả "trường hợp điển hình"**: khách hàng điển hình, đơn hàng điển hình, thời gian giao điển hình.
+- **Không nhân ngược ra tổng được:** median × số phần tử không bằng tổng. Đừng dùng median để lập ngân sách.
+- **Dùng được cho ordinal** (Tuần 1): median của mức hài lòng "tốt" có nghĩa, mean thì đáng ngờ.
+- Trong pandas: `df["Sales"].median()`. Trong Excel: `MEDIAN`.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo tuyển dụng: "thời gian tuyển một vị trí trung bình 45 ngày". Nhưng có 2 vị trí chuyên gia mất 300 ngày. Median là 25 ngày. Với câu hỏi "một vị trí thông thường mất bao lâu để tuyển?", trả lời đúng là 25 ngày, kèm ghi chú vị trí chuyên gia lâu hơn nhiều.
+
+</Concept>
+
+<Concept id="c-mode" title="Mode (giá trị phổ biến nhất)" summary="Giá trị xuất hiện nhiều lần nhất. Là thước đo trung tâm duy nhất dùng được cho biến categorical (nominal).">
+
+#### Khái niệm
+
+**Mode** là **giá trị xuất hiện nhiều lần nhất** trong dữ liệu.
+
+#### Mô tả
+
+- Phương thức giao hàng của 10 đơn: Standard, Standard, First, Standard, Second, Standard, Same Day, Standard, First, Standard. Mode = **Standard** (6 lần).
+- Size áo bán ra: M xuất hiện nhiều nhất thì mode là M.
+
+Với biến **nominal** như Region, Ship Mode, Category, mode là thước đo trung tâm **duy nhất** có nghĩa, vì không thể cộng hay sắp thứ tự các nhãn (Tuần 1).
+
+#### Đặc điểm
+
+- **Dùng được cho mọi thang đo**, kể cả nominal.
+- **Có thể có nhiều mode** (hai giá trị cùng nhiều nhất) hoặc **không có mode rõ ràng** (mọi giá trị xuất hiện một lần, thường gặp với biến liên tục như Sales).
+- Với biến liên tục, mode thường được hiểu là **khoảng giá trị phổ biến nhất**, nhìn từ histogram (Bài 4.4).
+- Mode trả lời câu "**cái gì phổ biến nhất?**", khác với "cái gì ở giữa?" (median) hay "bình quân bao nhiêu?" (mean).
+- Trong pandas: `df["Ship Mode"].mode()` hoặc `df["Ship Mode"].value_counts()` để xem cả bảng tần suất.
+
+#### Ví dụ nghiệp vụ
+
+Bộ phận kho cần biết nên đặt sẵn loại thùng carton nào nhiều nhất. Câu hỏi không phải "kích thước trung bình" (có thể không ứng với loại thùng nào), mà là "kích thước nào **phổ biến nhất**": đó là mode.
+
+</Concept>
+
+<Concept id="c-mean-vs-median" title="Khi mean và median cách xa nhau" summary="Mean xa median là tín hiệu phân phối lệch hoặc có outlier. Báo median cho 'điển hình', mean cho 'tổng', và nhìn phân phối.">
+
+#### Khái niệm
+
+**Khoảng cách giữa mean và median** là một **tín hiệu chẩn đoán**: khi hai con số gần nhau, dữ liệu khá cân đối; khi cách xa, dữ liệu **lệch** hoặc có **outlier**, và một con số duy nhất không đủ mô tả.
+
+#### Mô tả
+
+| Tình huống | Mean so với median | Ví dụ |
+| --- | --- | --- |
+| Phân phối đối xứng | Mean ≈ median | Thời gian xử lý một hồ sơ chuẩn |
+| Đuôi dài bên phải (vài giá trị rất lớn) | Mean > median | Giá trị đơn hàng, thu nhập, lượt xem |
+| Đuôi dài bên trái (vài giá trị rất nhỏ) | Mean < median | Điểm thi một bài dễ (đa số điểm cao) |
+
+Mẹo nhanh: tính **tỷ số mean / median**. Gần 1 thì yên tâm; từ 1,3 trở lên là nên vẽ phân phối trước khi báo cáo. Ô code số 4 tính tỷ số này cho từng Category.
+
+#### Đặc điểm
+
+- **Không có con số "đúng" chung cho mọi câu hỏi.** Câu hỏi về tổng (ngân sách, dự báo) dùng mean; câu hỏi về điển hình (khách thường chi bao nhiêu) dùng median.
+- **Khi lệch nhiều, báo cả hai** và giải thích vì sao chúng khác nhau.
+- **Mean lệch không phải lỗi dữ liệu.** Doanh thu theo đơn lệch phải là bình thường trong kinh doanh.
+- Đây là ý chính bắt buộc cho checkpoint.
+
+#### Ví dụ nghiệp vụ
+
+"Giá trị đơn hàng trung bình 2,5 triệu" khiến marketing thiết kế ưu đãi "miễn phí giao cho đơn từ 2,5 triệu", nghĩ rằng khách thường đặt quanh mức đó. Nhưng median chỉ 800 nghìn: phần lớn khách đặt đơn nhỏ, vài khách doanh nghiệp kéo mean lên. Ngưỡng 2,5 triệu sẽ không tác động tới đa số khách.
+
+</Concept>
 
 <div class="callout">**Ý chính bắt buộc:** phân phối lệch hoặc có outlier → mean bị kéo, median ổn định hơn.</div>
 
 ## Bài 4.2. Độ phân tán và percentile <span class="badge lvl7">[7]</span>
 
-Hai cửa hàng cùng doanh thu trung bình 100 triệu/ngày. Cửa hàng A dao động 95–105, cửa hàng B dao động 20–300. Chỉ báo mean thì hai cửa hàng giống nhau, nhưng vận hành khác hẳn. **Độ phân tán** cho biết dữ liệu trải rộng cỡ nào.
+Hai cửa hàng cùng doanh thu trung bình 100 triệu/ngày. Cửa hàng A dao động 95 đến 105, cửa hàng B dao động 20 đến 300. Chỉ báo mean thì hai cửa hàng giống nhau, nhưng vận hành khác hẳn: B cần dự trữ hàng và nhân sự linh hoạt hơn nhiều. **Độ phân tán** cho biết dữ liệu trải rộng cỡ nào, và luôn nên đi kèm thước đo trung tâm.
+
+<Concept id="c-range" title="Range (khoảng biến thiên)" summary="Lớn nhất trừ nhỏ nhất. Nhìn nhanh được độ trải rộng, nhưng chỉ dựa vào hai giá trị cực đoan nên rất nhạy với outlier.">
+
+#### Khái niệm
+
+**Range** (khoảng biến thiên) là **hiệu giữa giá trị lớn nhất và nhỏ nhất**:
+
+> Range = Max − Min
+
+#### Mô tả
+
+Cửa hàng A: doanh thu ngày từ 95 đến 105 → range = 10 triệu. Cửa hàng B: từ 20 đến 300 → range = 280 triệu. Chỉ một phép trừ là thấy B biến động mạnh hơn rất nhiều.
+
+Nhưng range chỉ dùng **hai** giá trị. Nếu cửa hàng A có một ngày đặc biệt bán được 500 triệu (một hợp đồng lớn), range của A nhảy lên 405, dù 364 ngày còn lại vẫn đều đặn quanh 100.
+
+#### Đặc điểm
+
+- **Đơn giản, dễ hiểu:** ai cũng hiểu "thấp nhất 95, cao nhất 105".
+- **Rất nhạy với outlier:** một giá trị bất thường quyết định toàn bộ range.
+- **Tăng theo số quan sát:** càng nhiều dữ liệu, càng dễ gặp giá trị cực đoan, range càng lớn. So range của hai nhóm có kích thước khác nhau là không công bằng.
+- Hữu ích nhất khi **kiểm tra chất lượng dữ liệu**: Min âm cho cột Quantity, hay Max = 99.999.999 cho cột tuổi là dấu hiệu lỗi.
+
+#### Ví dụ nghiệp vụ
+
+Bước đầu tiên khi nhận một file mới: xem Min và Max của mọi cột số. Thấy "Thời gian giao hàng: min = −3 ngày" là biết có đơn mà Ship Date trước Order Date, cần báo lại bộ phận vận hành.
+
+</Concept>
+
+<Concept id="c-sd" title="Độ lệch chuẩn (standard deviation)" summary="Khoảng cách 'điển hình' của các giá trị so với mean. Hợp với phân phối gần đối xứng; bị outlier kéo giống như mean.">
+
+#### Khái niệm
+
+**Độ lệch chuẩn** (standard deviation, viết tắt SD hoặc σ) đo **các giá trị nằm cách mean bao xa, tính bình quân**. SD nhỏ: dữ liệu tụ sát quanh mean. SD lớn: dữ liệu trải rộng.
+
+#### Mô tả
+
+Cách tính (để hiểu ý nghĩa, không cần tính tay):
+
+1. Lấy từng giá trị trừ mean → độ lệch.
+2. Bình phương từng độ lệch (để số âm không triệt tiêu số dương).
+3. Lấy trung bình các bình phương → **phương sai** (variance).
+4. Lấy căn bậc hai → **độ lệch chuẩn**, đưa về cùng đơn vị với dữ liệu.
+
+Ví dụ: 80, 90, 100, 110, 120 (mean 100). Độ lệch: −20, −10, 0, 10, 20. Bình phương: 400, 100, 0, 100, 400. Trung bình: 200 (pandas chia cho n − 1 nên ra 250). Căn bậc hai: khoảng **14 đến 16 triệu**. Nghĩa là mỗi ngày thường lệch khỏi mức 100 triệu khoảng 15 triệu.
+
+#### Đặc điểm
+
+- **Cùng đơn vị với dữ liệu** (triệu đồng, ngày), nên đọc được trực tiếp.
+- **Đi cặp với mean:** "100 ± 15 triệu". Với phân phối gần đối xứng hình chuông, khoảng 2/3 giá trị nằm trong mean ± 1 SD (học kỹ ở Tuần 7).
+- **Nhạy với outlier**, thậm chí hơn mean, vì độ lệch được bình phương.
+- **Với dữ liệu lệch** (đa số dữ liệu business), SD khó diễn giải; dùng percentile và IQR thay thế.
+- pandas dùng công thức chia **n − 1** (độ lệch chuẩn mẫu), Excel có `STDEV.S` (n − 1) và `STDEV.P` (n). Khác biệt không đáng kể khi n lớn.
+
+#### Ví dụ nghiệp vụ
+
+Hai dây chuyền đóng gói cùng trung bình 500 gram mỗi gói. Dây chuyền A có SD = 2 gram, B có SD = 15 gram. Nhiều gói của B sẽ thiếu cân, gây khiếu nại, dù "trung bình vẫn đạt". SD là con số mà bộ phận chất lượng theo dõi hằng ngày.
+
+</Concept>
+
+<Concept id="c-percentile" title="Percentile (phân vị)" summary="P90 là mức mà 90% giá trị nhỏ hơn. Mô tả được 'phần lớn' và 'phần đuôi' mà không bị outlier làm méo. Median chính là P50.">
+
+#### Khái niệm
+
+**Percentile** (phân vị) thứ k, viết **Pk**, là giá trị mà **k% số quan sát nhỏ hơn hoặc bằng nó**. Median chính là **P50**. P25 và P75 còn gọi là **tứ phân vị** thứ nhất và thứ ba (Q1, Q3).
+
+#### Mô tả
+
+Thời gian giao hàng của 100 đơn, xếp từ nhanh đến chậm:
+
+| Phân vị | Giá trị | Đọc là |
+| --- | --- | --- |
+| P25 | 1 ngày | 25% đơn giao trong 1 ngày |
+| P50 (median) | 2 ngày | Một nửa số đơn giao trong 2 ngày |
+| P90 | 3 ngày | 90% đơn giao trong 3 ngày |
+| P99 | 9 ngày | 1% đơn chậm nhất mất hơn 9 ngày |
+
+"90% đơn được giao trong 3 ngày" (P90 = 3) là lời hứa dịch vụ rõ ràng và kiểm chứng được, nói nhiều hơn "trung bình 2 ngày". Và P99 cho thấy có một nhóm nhỏ trải nghiệm rất tệ, đáng tìm hiểu.
+
+#### Đặc điểm
+
+- **Ổn định trước outlier** như median (trừ các phân vị cực cao như P99 khi dữ liệu ít).
+- **Mô tả được hai đầu**: "phần lớn" (P90, P95) và "phần đuôi" (P1, P99).
+- **Hợp với dữ liệu lệch**, vốn rất phổ biến trong kinh doanh.
+- **Dùng nhiều trong cam kết dịch vụ (SLA):** thời gian phản hồi P95, thời gian xử lý P90.
+- Trong pandas: `df["Sales"].quantile(0.9)`. Trong Excel: `PERCENTILE.INC`.
+
+#### Ví dụ nghiệp vụ
+
+Bộ phận chăm sóc khách hàng đặt mục tiêu "thời gian phản hồi trung bình dưới 2 giờ". Đạt được, nhưng khách vẫn phàn nàn. Nhìn percentile: P50 = 30 phút, P90 = 8 giờ. 10% khách chờ cả ngày làm việc. Đổi mục tiêu thành "P90 dưới 4 giờ" mới giải quyết được vấn đề khách thật sự gặp.
+
+</Concept>
+
+<Concept id="c-iqr" title="IQR (khoảng tứ phân vị)" summary="P75 trừ P25: độ rộng của 50% giá trị ở giữa. Thước đo phân tán ổn định nhất cho dữ liệu lệch, và là nền của quy tắc tìm outlier.">
+
+#### Khái niệm
+
+**IQR** (interquartile range, khoảng tứ phân vị) là **độ rộng của nửa dữ liệu nằm ở giữa**:
+
+> IQR = P75 − P25 (= Q3 − Q1)
+
+#### Mô tả
+
+Doanh thu theo đơn: P25 = 200 nghìn, P75 = 1,2 triệu. IQR = **1 triệu**. Nghĩa là 50% đơn "ở giữa" có giá trị trong một khoảng rộng 1 triệu đồng, từ 200 nghìn đến 1,2 triệu.
 
 | Thước đo | Ý nghĩa | Khi nào dùng |
 | --- | --- | --- |
-| **Range** | Lớn nhất − nhỏ nhất | Nhìn nhanh, nhưng 1 outlier là sai lệch |
-| **Độ lệch chuẩn** (standard deviation) | Trung bình các giá trị cách mean bao xa | Phân phối gần đối xứng |
-| **Percentile** | P90 = 90% giá trị nhỏ hơn mức này | Mô tả "phần lớn" và "phần đuôi" |
+| **Range** | Lớn nhất − nhỏ nhất | Nhìn nhanh, kiểm tra lỗi; 1 outlier là sai lệch |
+| **Độ lệch chuẩn** | Khoảng cách điển hình tới mean | Phân phối gần đối xứng |
+| **Percentile** | Pk: k% giá trị nhỏ hơn mức này | Mô tả "phần lớn" và "phần đuôi" |
 | **IQR** | P75 − P25: khoảng của 50% ở giữa | Phân phối lệch, có outlier |
 
-Percentile rất hữu dụng trong business: "90% đơn được giao trong 3 ngày" (P90 = 3 ngày) nói nhiều hơn "trung bình 2 ngày".
+#### Đặc điểm
+
+- **Bỏ qua 25% thấp nhất và 25% cao nhất**, nên outlier không ảnh hưởng.
+- **Đi cặp với median**: "median 600 nghìn, IQR từ 200 nghìn đến 1,2 triệu" là cách mô tả tốt cho dữ liệu lệch.
+- **Là phần "hộp" trong biểu đồ boxplot** (Bài 4.4).
+- **Là thước đo để xác định outlier** theo quy tắc 1,5 × IQR (Bài 4.3).
+
+#### Ví dụ nghiệp vụ
+
+So sánh giá thuê văn phòng hai quận: quận A median 400 nghìn/m², IQR 350 đến 450; quận B median 400 nghìn/m², IQR 250 đến 700. Cùng median, nhưng ở quận B giá rất phân tán, đàm phán có nhiều dư địa hơn, và cần khảo sát nhiều toà nhà hơn trước khi quyết định.
+
+</Concept>
 
 ## Bài 4.3. Hình dạng phân phối và outlier <span class="badge">[6]</span>
 
-- **Đối xứng**: mean ≈ median. Ví dụ chiều cao người trưởng thành.
-- **Lệch phải** (đuôi dài bên phải): mean lớn hơn median. Ví dụ doanh thu theo đơn, thu nhập, số lượt xem. **Phần lớn dữ liệu business có dạng này.**
-- **Outlier**: giá trị khác biệt hẳn phần còn lại. Quy tắc thường dùng: nằm ngoài khoảng P25 − 1,5×IQR đến P75 + 1,5×IQR.
+Mean, median và độ phân tán là các con số. Nhưng đằng sau các con số là một **hình dạng**: dữ liệu tụ ở đâu, trải về phía nào, có giá trị nào tách biệt hẳn. Bài này dạy bạn đọc hình dạng đó và xử lý các giá trị bất thường cho đúng.
 
-Outlier **không phải lúc nào cũng là lỗi**. Trước khi xoá, hỏi: đây là lỗi nhập liệu (giá 1 tỷ cho cây bút), hay một sự kiện thật (khách doanh nghiệp đặt đơn lớn)? Xoá outlier thật là xoá mất thông tin quan trọng nhất.
+<Concept id="c-shape" title="Hình dạng phân phối: đối xứng và lệch" summary="Đối xứng: mean ≈ median. Lệch phải (đuôi dài bên phải): mean > median. Phần lớn dữ liệu business lệch phải.">
+
+#### Khái niệm
+
+**Phân phối** (distribution) của một biến mô tả **các giá trị xuất hiện với tần suất bao nhiêu**. Vẽ ra bằng histogram, ta thấy **hình dạng**: đối xứng, lệch phải hay lệch trái, một đỉnh hay nhiều đỉnh.
+
+#### Mô tả
+
+- **Đối xứng:** hai bên đỉnh gần như soi gương nhau. Mean ≈ median. Ví dụ chiều cao người trưởng thành, sai số đo lường.
+- **Lệch phải** (right-skewed, đuôi dài bên phải): phần lớn giá trị nhỏ, một số ít giá trị rất lớn kéo đuôi về bên phải. **Mean > median.** Ví dụ doanh thu theo đơn, thu nhập, số lượt xem video, quy mô khách hàng. **Phần lớn dữ liệu business có dạng này.**
+- **Lệch trái** (đuôi dài bên trái): phần lớn giá trị cao, một số ít rất thấp. **Mean < median.** Ít gặp hơn; ví dụ điểm của một bài kiểm tra dễ, tuổi thọ sản phẩm chất lượng tốt.
+- **Hai đỉnh** (bimodal): thường là dấu hiệu dữ liệu đang **trộn hai nhóm khác nhau**, như đơn của khách lẻ và khách doanh nghiệp. Nên tách ra phân tích riêng.
+
+#### Đặc điểm
+
+- **Lệch phải sinh ra tự nhiên** khi đại lượng không thể âm nhưng có thể rất lớn: tiền, thời gian chờ, số lượng.
+- **Hình dạng quyết định thước đo:** đối xứng thì mean và SD ổn; lệch thì median, percentile, IQR an toàn hơn.
+- **Không thấy hình dạng bằng bảng số.** Phải vẽ histogram hoặc boxplot.
+- Tuần 7 sẽ học kỹ hơn về các phân phối cụ thể (normal, long tail).
+
+#### Ví dụ nghiệp vụ
+
+Histogram Sales mỗi dòng của Superstore (ô code số 3) có hình lệch phải rõ rệt: hàng nghìn dòng giá trị nhỏ (giấy, bút) và một ít dòng rất lớn (bàn hội nghị, điện thoại). Biết vậy, bạn báo "giá trị dòng điển hình" bằng median, không bằng mean.
+
+</Concept>
+
+<Concept id="c-outlier" title="Outlier và quy tắc 1,5 × IQR" summary="Giá trị khác biệt hẳn phần còn lại. Quy tắc phổ biến: nằm ngoài khoảng P25 − 1,5×IQR đến P75 + 1,5×IQR.">
+
+#### Khái niệm
+
+**Outlier** (giá trị ngoại lai) là quan sát **khác biệt hẳn so với phần lớn dữ liệu**: quá lớn hoặc quá nhỏ so với những gì ta kỳ vọng.
+
+#### Mô tả
+
+"Khác biệt hẳn" cần một quy tắc cụ thể để cả nhóm dùng chung. Quy tắc phổ biến nhất dùng IQR:
+
+1. Tính P25, P75 và IQR = P75 − P25.
+2. **Cận dưới** = P25 − 1,5 × IQR. **Cận trên** = P75 + 1,5 × IQR.
+3. Giá trị nằm ngoài [cận dưới, cận trên] là outlier.
+
+Ví dụ: P25 = 200, P75 = 1.200 (nghìn đồng), IQR = 1.000. Cận trên = 1.200 + 1.500 = **2.700**. Đơn trên 2,7 triệu là outlier. Cận dưới = 200 − 1.500 = −1.300: không đơn nào âm, nên không có outlier phía dưới.
+
+Đây chính là các "chấm" nằm ngoài "râu" của biểu đồ boxplot.
+
+#### Đặc điểm
+
+- **Quy tắc là quy ước, không phải định luật.** Hệ số 1,5 là phổ biến; một số nơi dùng 3 cho "outlier cực đoan".
+- **Với dữ liệu lệch phải,** quy tắc này thường đánh dấu khá nhiều outlier ở phía trên. Đó là đặc điểm của dữ liệu, không nhất thiết là lỗi.
+- **Có cách khác:** dùng mean ± 3 SD (hợp với dữ liệu đối xứng), hoặc ngưỡng nghiệp vụ ("đơn trên 100 triệu cần duyệt").
+- **Outlier chỉ là tín hiệu để kiểm tra,** chưa phải kết luận. Khối tiếp theo bàn cách xử lý.
+
+#### Ví dụ nghiệp vụ
+
+Phòng kiểm soát nội bộ áp quy tắc 1,5 × IQR cho chi phí tiếp khách theo từng phòng ban mỗi tháng. Các khoản vượt cận trên được đưa vào danh sách xem xét. Phần lớn có lý do hợp lệ (hội nghị khách hàng), nhưng quy tắc giúp không bỏ sót trường hợp bất thường thật.
+
+</Concept>
+
+<Concept id="c-outlier-handle" title="Xử lý outlier: lỗi hay sự kiện thật?" summary="Trước khi xoá, hỏi outlier là lỗi nhập liệu hay sự kiện thật. Sửa lỗi; giữ sự kiện thật và báo cáo riêng; luôn ghi lại đã làm gì.">
+
+#### Khái niệm
+
+**Xử lý outlier** là quyết định **làm gì với các giá trị bất thường** sau khi phát hiện: sửa, loại bỏ, giữ nguyên, hay tách riêng. Quyết định dựa trên **nguyên nhân** của outlier, không dựa trên việc nó "làm xấu" con số.
+
+#### Mô tả
+
+| Nguyên nhân | Ví dụ | Cách xử lý |
+| --- | --- | --- |
+| Lỗi nhập liệu, lỗi hệ thống | Giá 1 tỷ cho cây bút; tuổi khách 250 | Sửa nếu biết giá trị đúng; nếu không, loại và ghi lại |
+| Đơn vị sai | Một dòng ghi đồng, các dòng khác ghi nghìn đồng | Quy đổi về cùng đơn vị |
+| Sự kiện thật nhưng hiếm | Khách doanh nghiệp đặt 500 bàn ghế | **Giữ.** Phân tích riêng hoặc báo cáo kèm/không kèm để thấy ảnh hưởng |
+| Nhóm khác lẫn vào | Đơn nội bộ, đơn thử nghiệm | Tách khỏi phân tích, nói rõ trong báo cáo |
+
+Outlier **không phải lúc nào cũng là lỗi**. Xoá outlier thật là xoá mất thông tin quan trọng nhất: khách hàng lớn nhất, sự cố nghiêm trọng nhất, cơ hội lớn nhất.
+
+#### Đặc điểm
+
+- **Luôn hỏi "vì sao?" trước khi xử lý.** Xem dòng dữ liệu đầy đủ, hỏi người vận hành.
+- **Không xoá chỉ vì nó làm kết quả khó đẹp.** Đó là thao túng dữ liệu.
+- **Ghi lại** mọi dòng đã sửa hoặc loại, kèm lý do, để người khác kiểm tra được.
+- **Cách an toàn khi chưa chắc:** báo cáo hai phiên bản, có và không có outlier, hoặc dùng median và percentile vốn ít bị ảnh hưởng.
+
+#### Ví dụ nghiệp vụ
+
+Doanh thu tháng 9 của vùng South tăng vọt vì một đơn 2 tỷ đồng từ một trường đại học. Bạn không xoá đơn đó. Báo cáo ghi: "Doanh thu South tháng 9 là 5,1 tỷ, trong đó 2 tỷ từ một đơn dự án; không tính đơn này, South tăng 4% so với tháng 8." Sếp có cả hai thông tin để ra quyết định.
+
+</Concept>
 
 <Quiz client:visible id="w04-q-center" questions={[
   { q: "Doanh thu theo khách hàng có mean 5 triệu, median 1,2 triệu. Điều này cho thấy gì?", options: ["Phân phối lệch phải: một số ít khách chi rất nhiều", "Dữ liệu bị lỗi", "Phân phối đối xứng"], answer: 0, explain: "Mean lớn hơn hẳn median nghĩa là đuôi bên phải dài: vài khách lớn kéo mean lên." },
@@ -69,19 +396,249 @@ Outlier **không phải lúc nào cũng là lỗi**. Trước khi xoá, hỏi: �
 
 ## Bài 4.4. Chọn chart theo câu hỏi <span class="badge">[6]</span>
 
-Chart tốt bắt đầu từ **câu hỏi**, không phải từ dữ liệu.
+Phần trước dạy bạn tóm tắt bằng con số. Nhưng như tình huống Anscombe cuối tuần sẽ cho thấy, con số có thể che giấu cấu trúc dữ liệu. Chart giúp mắt người thấy được hình dạng, xu hướng và so sánh trong vài giây. Chart tốt bắt đầu từ **câu hỏi**, không phải từ dữ liệu.
 
-| Câu hỏi | Chart nên dùng | Ví dụ |
+<Concept id="c-chart-question" title="Bắt đầu từ câu hỏi, không từ dữ liệu" summary="Mỗi loại câu hỏi có loại chart hợp: phân bố, thời gian, so sánh nhóm, quan hệ hai biến, tỷ trọng. Chọn chart sau khi đã viết ra câu hỏi.">
+
+#### Khái niệm
+
+Chọn chart theo câu hỏi nghĩa là **viết ra câu hỏi người xem cần trả lời trước**, rồi mới chọn loại biểu đồ phù hợp nhất với câu hỏi đó và với **kiểu biến** liên quan (Tuần 1).
+
+#### Mô tả
+
+| Câu hỏi | Chart nên dùng | Kiểu biến | Ví dụ |
+| --- | --- | --- | --- |
+| Giá trị phân bố thế nào? | Histogram, boxplot | 1 numerical | Phân phối giá trị đơn hàng |
+| Thay đổi theo thời gian? | Line | Thời gian + numerical | Doanh thu theo tháng |
+| So sánh giữa các nhóm? | Bar (xếp theo độ lớn) | Categorical + numerical | Doanh thu theo vùng |
+| Hai biến liên quan thế nào? | Scatter | 2 numerical | Chiết khấu và lợi nhuận |
+| Tỷ trọng các phần? | Bar xếp chồng, hoặc pie khi chỉ 2–3 phần | Categorical + numerical | Cơ cấu doanh thu theo Category |
+
+#### Đặc điểm
+
+- **Một chart, một thông điệp.** Muốn trả lời hai câu hỏi thì vẽ hai chart.
+- **Tiêu đề nên là kết luận**, không chỉ là mô tả: "West dẫn đầu doanh thu, South thấp nhất" tốt hơn "Doanh thu theo vùng".
+- **Kiểu biến loại trừ một số chart:** không vẽ line cho biến nominal, không vẽ histogram cho Region.
+- **Chart đơn giản thắng chart đẹp:** bỏ hiệu ứng 3D, bỏ màu không mang ý nghĩa.
+
+#### Ví dụ nghiệp vụ
+
+Sếp hỏi "Mảng nào đang kéo lợi nhuận xuống?". Đây là câu so sánh giữa các nhóm: dùng bar ngang Profit theo Sub-Category, xếp từ thấp đến cao, tô đỏ các cột âm. Mười giây là thấy câu trả lời, thay vì dò bảng 17 dòng.
+
+</Concept>
+
+<Concept id="c-hist-box" title="Histogram và boxplot: nhìn phân phối" summary="Histogram chia giá trị thành các khoảng và đếm; boxplot vẽ median, IQR và outlier. Hai cách nhìn hình dạng một biến số.">
+
+#### Khái niệm
+
+- **Histogram:** chia trục giá trị thành các **khoảng** (bin) đều nhau, mỗi cột cao bằng **số quan sát** rơi vào khoảng đó.
+- **Boxplot** (biểu đồ hộp): vẽ một **hộp** từ P25 tới P75 (độ dài hộp là IQR), một vạch ở **median**, hai **râu** kéo tới giá trị xa nhất còn trong cận 1,5 × IQR, và các **chấm** là outlier.
+
+#### Mô tả
+
+Histogram cho thấy **hình dạng** đầy đủ: một đỉnh hay hai đỉnh, lệch về đâu, đuôi dài cỡ nào. Boxplot **gọn hơn**, chỉ 5 con số và các outlier, nên rất tiện để **so sánh nhiều nhóm cạnh nhau**: boxplot Sales theo 3 Category đặt cạnh nhau cho thấy ngay nhóm nào có giá trị điển hình cao hơn và nhóm nào phân tán hơn.
+
+#### Đặc điểm
+
+- **Số khoảng (bins) của histogram ảnh hưởng tới hình dạng thấy được.** Quá ít thì mất chi tiết, quá nhiều thì lởm chởm. Thử vài mức (20, 40, 60).
+- **Histogram không phải bar chart:** trục ngang là khoảng số liên tục, các cột sát nhau; bar chart thì trục ngang là các nhóm rời rạc.
+- **Boxplot che mất hai đỉnh:** phân phối hai đỉnh và một đỉnh có thể cho boxplot giống nhau. Khi nghi ngờ, vẽ histogram.
+- Với dữ liệu lệch phải mạnh, có thể dùng **trục log** để nhìn rõ phần đông dữ liệu.
+
+#### Ví dụ nghiệp vụ
+
+So sánh thời gian xử lý hồ sơ ở 5 chi nhánh: 5 boxplot cạnh nhau cho thấy chi nhánh C có median tương đương nhưng hộp dài gấp ba, tức xử lý rất thiếu ổn định. Đó là điểm cần đào sâu, điều mà bảng "thời gian trung bình" không cho thấy.
+
+</Concept>
+
+<Concept id="c-line-bar" title="Line chart và bar chart: thời gian và so sánh nhóm" summary="Line nối các điểm theo thời gian để thấy xu hướng; bar so sánh độ lớn giữa các nhóm, xếp theo độ lớn và bắt đầu từ 0.">
+
+#### Khái niệm
+
+- **Line chart** (biểu đồ đường): các điểm theo **thứ tự thời gian** được nối bằng đường, để thấy **xu hướng, mùa vụ, điểm gãy**.
+- **Bar chart** (biểu đồ cột): mỗi **nhóm** một cột, chiều dài cột tỷ lệ với giá trị, để **so sánh độ lớn** giữa các nhóm.
+
+#### Mô tả
+
+Doanh thu 24 tháng: line chart cho thấy xu hướng tăng và đỉnh vào cuối năm. Doanh thu 4 vùng: bar chart ngang, xếp từ lớn đến nhỏ, cho thấy ngay vùng dẫn đầu.
+
+Hai chart này ứng với hai loại dữ liệu ở Tuần 3: **line cho time series**, **bar cho cross-sectional**.
+
+#### Đặc điểm
+
+- **Line chỉ dùng khi trục ngang có thứ tự liên tục** (thời gian). Nối các vùng East, West, Central bằng đường thẳng là sai: đường gợi ý có "xu hướng" giữa các vùng, điều không tồn tại.
+- **Bar chart phải bắt đầu từ 0.** Chiều dài cột là thứ mắt so sánh; cắt trục làm 105 trông gấp đôi 100.
+- **Line chart không bắt buộc từ 0**, vì mắt đọc độ dốc chứ không đọc độ cao. Nhưng phải ghi rõ trục.
+- **Xếp bar theo độ lớn** (trừ khi nhóm có thứ tự tự nhiên như tháng, mức độ), và **bar ngang** khi tên nhóm dài.
+- Nhiều đường trên một line chart: tối đa 4 đến 5 đường, nhiều hơn sẽ thành "mì spaghetti".
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo quý có 12 sản phẩm. Bar ngang xếp giảm dần, tô màu nổi cho 3 sản phẩm chủ lực, còn lại màu xám: người đọc thấy ngay thứ tự và trọng tâm. Cùng dữ liệu đó vẽ pie 12 lát thì không ai so sánh nổi.
+
+</Concept>
+
+<Concept id="c-scatter-share" title="Scatter và chart tỷ trọng" summary="Scatter: mỗi điểm là một quan sát, hai trục là hai biến số, để thấy quan hệ. Tỷ trọng: ưu tiên bar xếp chồng; pie chỉ khi 2–3 phần.">
+
+#### Khái niệm
+
+- **Scatter plot** (biểu đồ phân tán): mỗi **quan sát** là một **điểm**, toạ độ ngang và dọc là giá trị của **hai biến số**. Dùng để xem hai biến **liên quan** thế nào.
+- **Chart tỷ trọng:** cho thấy mỗi phần **chiếm bao nhiêu** trong tổng thể: bar xếp chồng 100%, pie, treemap.
+
+#### Mô tả
+
+Scatter Discount (trục ngang) và Profit (trục dọc) của các dòng Superstore: khi chiết khấu tăng, các điểm có xu hướng đi xuống, nhiều điểm lỗ ở mức chiết khấu cao. Một hình nói được điều mà bảng hàng nghìn dòng không nói nổi. Tuần 6 và Tuần 9 sẽ học cách đo và diễn giải mối quan hệ này cho đúng.
+
+Với tỷ trọng: "Technology chiếm 45% doanh thu" vẽ bằng một bar xếp chồng 100% (một thanh chia ba đoạn) hoặc pie 3 lát đều đọc được. Nhưng khi có 8 phần, pie trở nên khó đọc vì mắt người so sánh góc kém hơn so sánh chiều dài.
+
+#### Đặc điểm
+
+- **Scatter cần đủ điểm** (vài chục trở lên) và cả hai biến là **numerical**.
+- **Nhiều điểm chồng lên nhau** thì làm điểm trong suốt hoặc nhỏ lại để thấy mật độ.
+- **Scatter cho thấy liên quan, không chứng minh nhân quả** (Tuần 9).
+- **Pie chỉ dùng khi 2 đến 3 phần** và tổng có nghĩa là 100%. Không dùng pie để so sánh giữa nhiều kỳ.
+- **Tỷ trọng qua thời gian:** dùng bar xếp chồng 100% theo tháng, hoặc line của từng tỷ trọng.
+
+#### Ví dụ nghiệp vụ
+
+Phòng kinh doanh muốn biết "nhân viên gọi nhiều cuộc hơn có bán được nhiều hơn không?". Scatter số cuộc gọi và doanh số của 60 nhân viên cho thấy quan hệ dương nhưng lỏng, kèm hai người gọi ít mà bán rất nhiều: hai trường hợp đáng phỏng vấn để học cách làm.
+
+</Concept>
+
+<Concept id="c-chart-mistakes" title="Lỗi chart hay gặp và cách tránh" summary="Line cho biến nhóm, bar không bắt đầu từ 0, pie quá nhiều phần, 3D, hai trục tung, thiếu đơn vị. Kiểm tra trước khi gửi.">
+
+#### Khái niệm
+
+Đây là danh sách **lỗi trình bày** làm chart **gây hiểu sai**, dù dữ liệu đúng. Một chart sai có sức thuyết phục ngang một chart đúng, nên nguy hiểm hơn một bảng số sai.
+
+#### Mô tả
+
+| Lỗi | Vì sao sai | Sửa thế nào |
 | --- | --- | --- |
-| Giá trị phân bố thế nào? | Histogram, boxplot | Phân phối giá trị đơn hàng |
-| Thay đổi theo thời gian? | Line | Doanh thu theo tháng |
-| So sánh giữa các nhóm? | Bar (xếp theo độ lớn) | Doanh thu theo vùng |
-| Hai biến liên quan thế nào? | Scatter | Chiết khấu và lợi nhuận |
-| Tỷ trọng các phần? | Bar xếp chồng, hoặc pie khi chỉ 2–3 phần | Cơ cấu doanh thu theo Category |
+| Line cho biến categorical | Gợi ý xu hướng không tồn tại giữa các nhóm | Dùng bar |
+| Trục y của bar không bắt đầu từ 0 | Phóng đại chênh lệch | Bắt đầu từ 0, hoặc đổi sang dot plot |
+| Pie quá nhiều phần | Không so sánh được các lát nhỏ | Bar ngang xếp theo độ lớn |
+| Hiệu ứng 3D | Méo tỷ lệ, lát gần to hơn lát xa | Dùng 2D |
+| Hai trục tung khác thang | Có thể "tạo ra" tương quan tuỳ ý | Vẽ hai chart riêng, hoặc chỉ số hoá về cùng gốc |
+| Thiếu đơn vị, thiếu kỳ | Người đọc không biết là triệu hay tỷ, tháng hay quý | Ghi đơn vị trên trục, kỳ trong tiêu đề |
+| Màu không mang ý nghĩa | Gây rối, đánh lạc chú ý | Một màu chính, tô nổi chỗ cần nhấn |
 
-Ba lỗi hay gặp: dùng line cho biến categorical (nối các vùng bằng đường thẳng), trục y không bắt đầu từ 0 ở bar chart làm phóng đại chênh lệch, và pie chart có quá nhiều phần.
+#### Đặc điểm
+
+- **Phần lớn lỗi đến từ mặc định của phần mềm,** không phải từ ý đồ. Luôn rà lại chart sau khi tạo.
+- **Đọc chart của người khác cũng cần các câu hỏi này:** trục bắt đầu từ đâu? đơn vị gì? kỳ nào?
+- **Kiểm tra nhanh trước khi gửi:** tiêu đề nói kết luận chưa, trục có đơn vị chưa, nguồn dữ liệu và kỳ có ghi chưa.
+
+#### Ví dụ nghiệp vụ
+
+Slide báo cáo: "Tỷ lệ hài lòng tăng vọt" với bar chart từ 82% lên 85%, trục y bắt đầu ở 80%. Cột sau cao gấp hơn hai lần cột trước. Sửa trục về 0, chênh lệch hiện ra đúng mức: tăng 3 pp. Vẫn là tin tốt, nhưng không phải "tăng vọt".
+
+</Concept>
 
 ## Thực hành Python <span class="badge">[6]</span>
+
+Tuần này dùng thêm thư viện **matplotlib** để vẽ chart. Đọc 3 khối nền, rồi làm 4 ô code. Ô thứ 5 nằm trong phần tình huống.
+
+<Concept id="c-py-describe" title="Thống kê mô tả trong pandas" summary="mean, median, quantile, std, describe(): mỗi khái niệm của Bài 4.1 và 4.2 là một lệnh. describe() cho 8 con số trong một lần.">
+
+#### Khái niệm
+
+pandas có sẵn một lệnh cho mỗi thước đo của tuần này. Lệnh `describe()` gom 8 con số tóm tắt quan trọng nhất của một cột vào một bảng.
+
+#### Mô tả
+
+| Khái niệm | Lệnh |
+| --- | --- |
+| Mean | `df["Sales"].mean()` |
+| Median | `df["Sales"].median()` |
+| Mode / tần suất | `df["Ship Mode"].mode()`, `df["Ship Mode"].value_counts()` |
+| Percentile | `df["Sales"].quantile(0.9)` (P90), `quantile([0.25, 0.5, 0.75])` |
+| Độ lệch chuẩn | `df["Sales"].std()` |
+| Min, max | `df["Sales"].min()`, `df["Sales"].max()` |
+| Tất cả một lần | `df["Sales"].describe()` |
+
+`describe()` trả về: count (số giá trị không trống), mean, std, min, 25%, 50% (median), 75%, max.
+
+#### Đặc điểm
+
+- `quantile()` nhận số từ 0 đến 1: `0.9` là P90, không phải `90`.
+- Các lệnh **bỏ qua ô trống** khi tính. Chú ý count trong describe: nhỏ hơn số dòng là có ô trống.
+- `describe()` trên cả DataFrame sẽ tóm tắt **mọi cột số**, kể cả Row ID (vô nghĩa, vì là nominal). Đừng đọc mean của các cột mã.
+- Kết quả là số thực nhiều chữ số; dùng `round(x, 2)` hoặc `.round(2)` khi trình bày.
+
+#### Ví dụ nghiệp vụ
+
+Nhận một cột "Thời gian xử lý (phút)", bạn chạy `describe()`: mean 42, 50% là 18, max 1.440. Mean gấp hơn hai lần median, max bằng đúng 24 giờ: nghi có hồ sơ bị "treo" qua đêm. Một dòng lệnh đã cho bạn ba câu hỏi đáng đặt ra.
+
+</Concept>
+
+<Concept id="c-py-plot" title="Vẽ chart với matplotlib" summary="plt.subplots tạo khung; ax.hist, ax.plot, ax.bar/barh, ax.scatter vẽ bốn loại chart chính; set_title đặt tiêu đề.">
+
+#### Khái niệm
+
+**matplotlib** là thư viện vẽ biểu đồ phổ biến nhất của Python. Cách dùng cơ bản: tạo một **khung hình** (figure) chứa một hoặc nhiều **ô vẽ** (axes, viết tắt `ax`), rồi gọi lệnh vẽ trên từng ô.
+
+#### Mô tả
+
+```python
+import matplotlib.pyplot as plt
+fig, ax = plt.subplots(1, 3, figsize=(14, 3.6))   # 1 hàng, 3 ô vẽ
+ax[0].hist(df["Sales"], bins=40)                  # histogram
+ax[1].plot(x_thoi_gian, y_gia_tri)                # line
+ax[2].barh(ten_nhom, gia_tri)                     # bar ngang
+ax[0].set_title("Phân phối Sales")                # tiêu đề ô
+plt.tight_layout()                                # căn chỉnh khoảng cách
+```
+
+| Chart | Lệnh |
+| --- | --- |
+| Histogram | `ax.hist(series, bins=40)` |
+| Boxplot | `ax.boxplot(series)` |
+| Line | `ax.plot(x, y)` |
+| Bar đứng / ngang | `ax.bar(nhom, gia_tri)` / `ax.barh(nhom, gia_tri)` |
+| Scatter | `ax.scatter(x, y, alpha=0.3)` |
+
+#### Đặc điểm
+
+- `figsize=(rộng, cao)` tính bằng inch; `(14, 3.6)` hợp cho 3 chart nằm ngang.
+- **Sắp xếp trước khi vẽ bar:** `.sort_values()` để cột xếp theo độ lớn.
+- `alpha=0.3` làm điểm hoặc cột trong suốt, giúp thấy chỗ chồng nhau.
+- Đặt nhãn trục bằng `ax.set_xlabel(...)`, `ax.set_ylabel(...)`; đừng quên đơn vị.
+- Trên trang web này, chart tự hiện dưới ô code sau khi chạy.
+
+#### Ví dụ nghiệp vụ
+
+Ô code số 3 vẽ ba chart cho ba câu hỏi khác nhau trên cùng bộ dữ liệu: histogram (phân bố), line (thời gian), bar ngang (so sánh vùng). Đây là "bộ ba" bạn sẽ dùng cho gần như mọi bảng dữ liệu mới.
+
+</Concept>
+
+<Concept id="c-py-agg" title="groupby với nhiều thống kê: agg" summary="df.groupby(nhóm)[cột].agg(['count','mean','median']) tóm tắt nhiều thước đo cho từng nhóm trong một bảng.">
+
+#### Khái niệm
+
+Tuần 2 bạn đã dùng `groupby(...).sum()` để roll-up. Lệnh `agg` (aggregate) cho phép tính **nhiều thống kê cùng lúc cho mỗi nhóm**, tạo ra một bảng tóm tắt so sánh được.
+
+#### Mô tả
+
+```python
+bang = df.groupby("Category")["Sales"].agg(["count", "mean", "median"])
+bang["mean/median"] = bang["mean"] / bang["median"]
+```
+
+Kết quả: mỗi Category một dòng, các cột là số dòng, mean, median và tỷ số mean/median. Đọc bảng này, bạn biết ngay nhóm nào lệch nhiều nhất (tỷ số cao nhất), áp dụng trực tiếp khối "Khi mean và median cách xa nhau".
+
+#### Đặc điểm
+
+- Danh sách trong `agg` có thể gồm: `"count"`, `"sum"`, `"mean"`, `"median"`, `"std"`, `"min"`, `"max"`, `"nunique"`.
+- **Luôn kèm `count`** khi so sánh nhóm: nhóm chỉ có 5 dòng thì mean, median rất bấp bênh.
+- Tạo **cột mới** từ các cột đã có bằng phép tính trực tiếp, như `bang["mean"] / bang["median"]`.
+- Muốn percentile theo nhóm: `df.groupby("Category")["Sales"].quantile(0.9)`.
+
+#### Ví dụ nghiệp vụ
+
+Bảng tóm tắt thời gian giao hàng theo Ship Mode với count, median, P90: một bảng bốn dòng đủ để trả lời "phương thức nào thực sự nhanh, và có ổn định không?", trước khi vẽ bất kỳ chart nào.
+
+</Concept>
 
 ### 1. Mean, median, percentile
 
@@ -208,7 +765,19 @@ tests={[
 
 ## Tóm tắt tuần
 
-- Mean và median cách xa nhau → phân phối lệch → báo median và nhìn phân phối.
+- Mean và median cách xa nhau → phân phối lệch → báo median cho "điển hình", mean cho "tổng", và nhìn phân phối.
+- Mode là thước đo trung tâm duy nhất cho biến nominal.
 - Báo kèm độ phân tán: IQR, percentile (P90) thường có ích hơn độ lệch chuẩn với dữ liệu business.
-- Outlier: kiểm tra là lỗi hay sự kiện thật trước khi xử lý.
-- Chart bắt đầu từ câu hỏi. **Luôn vẽ dữ liệu.**
+- Outlier: quy tắc 1,5 × IQR để phát hiện; kiểm tra là lỗi hay sự kiện thật trước khi xử lý, và ghi lại.
+- Chart bắt đầu từ câu hỏi: histogram/boxplot cho phân bố, line cho thời gian, bar cho so sánh nhóm, scatter cho quan hệ. Bar bắt đầu từ 0. **Luôn vẽ dữ liệu.**
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://en.wikipedia.org/wiki/Anscombe%27s_quartet" target="_blank" rel="noopener">Wikipedia: Anscombe's quartet</a>: bốn bộ dữ liệu cùng thống kê nhưng khác hình dạng.</li>
+<li><a href="https://en.wikipedia.org/wiki/Box_plot" target="_blank" rel="noopener">Wikipedia: Box plot</a>: cách đọc từng phần của biểu đồ hộp.</li>
+<li><a href="https://www.data-to-viz.com/" target="_blank" rel="noopener">From Data to Viz</a>: cây quyết định chọn loại chart theo kiểu dữ liệu, kèm các lỗi hay gặp.</li>
+<li><a href="https://matplotlib.org/stable/tutorials/pyplot.html" target="_blank" rel="noopener">matplotlib: Pyplot tutorial</a>: hướng dẫn chính thức về các lệnh vẽ cơ bản.</li>
+</ul>

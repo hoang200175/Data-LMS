@@ -15,8 +15,31 @@ media:
 import PythonCell from '../../components/PythonCell.tsx';
 import Checklist from '../../components/Checklist.tsx';
 import BaselineList from '../../components/BaselineList.astro';
+import Concept from '../../components/Concept.astro';
 
 Tuần cuối không có kiến thức mới. Bạn dùng mọi thứ đã học cho **một bài phân tích của riêng mình**, rồi nhìn lại xem 16 tuần đã thay đổi cách bạn nghĩ về số liệu thế nào.
+
+## Cách học tuần này
+
+Các khối dưới đây không dạy khái niệm mới. Mỗi khối là **hướng dẫn cho một bước** của capstone: cần làm gì, thế nào là đạt, và nhắc lại tuần nào đã học công cụ đó. Mở từng khối khi bạn bắt đầu bước tương ứng, không cần đọc hết trước.
+
+Mẹo học: **chia capstone thành nhiều buổi**, mỗi buổi một bước, và giữ một câu hỏi chính xuyên suốt. Làm đủ sâu từng bước quan trọng hơn mở rộng thêm câu hỏi phụ. Nếu dùng dữ liệu công việc thật, hãy ẩn thông tin nhạy cảm trước.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Đọc hướng dẫn (6 khối), chọn đề bài, viết câu hỏi và giả thuyết | 45 phút |
+| Bước 1: mô tả (grain, data quality, đối soát, metric) | 1 giờ đến 1 giờ 30 phút |
+| Bước 2: chẩn đoán (phân rã, tách nhóm theo confounder) | 1 giờ 30 phút |
+| Bước 3: dự báo (baseline, model nếu có, khoảng) | 1 giờ 30 phút |
+| Bước 4: đề xuất (kịch bản, độ nhạy, so-what) | 1 giờ 30 phút |
+| Rà bẫy, làm slide, tập nói thử | 1 giờ 30 phút |
+| Trình bày 15 phút trước team và hỏi đáp | 30 phút |
+| Làm lại 12 tình huống Tuần 0 và tự nhìn lại (2 khối) | 45 phút |
+| **Tổng** | **khoảng 9 giờ 30 phút đến 10 giờ**, nên chia thành 3 đến 4 buổi |
+
+</div>
 
 ## Phần 1. Capstone
 
@@ -30,12 +53,186 @@ Chọn **một** trong ba hướng, hoặc dùng dữ liệu công việc của 
 | **Kế hoạch năm sau theo Category** | `superstore_sample.csv` | Category nào nên đầu tư thêm, dự báo doanh thu năm sau kèm khoảng? |
 | **Ưu tiên chất lượng sản phẩm** | `winequality_red.csv` | Chỉ số nào nên kiểm soát để tăng tỷ lệ rượu đạt điểm từ 7 trở lên? |
 
+<Concept id="c-cap-scope" title="Bước 0: thu hẹp đề bài thành một câu hỏi" summary="Viết một câu hỏi gắn với quyết định, một giả thuyết có thể sai, và bằng chứng sẽ xác nhận hoặc bác bỏ nó. Làm trước khi mở dữ liệu.">
+
+#### Khái niệm
+
+**Phạm vi** (scope) của capstone: một câu hỏi business, một quyết định, một bộ dữ liệu chính. Ôn lại Tuần 15: câu hỏi gắn quyết định, giả thuyết viết trước.
+
+#### Mô tả
+
+Ba dòng cần viết trước khi chạy dòng code đầu tiên:
+
+1. **Câu hỏi:** "Có nên giới hạn chiết khấu tối đa ở 20% không?"
+2. **Giả thuyết:** "Các dòng chiết khấu từ 30% trở lên đang lỗ; giới hạn ở 20% sẽ tăng lợi nhuận dù mất một phần doanh thu."
+3. **Bằng chứng cần tìm:** lợi nhuận theo mức chiết khấu; lỗ tập trung ở đâu; lợi nhuận dự kiến dưới các kịch bản giữ khách.
+
+Ô code khung đã có sẵn câu hỏi và giả thuyết cho đề bài chiết khấu. Nếu chọn đề bài khác, viết lại hai biến `cau_hoi` và `gia_thuyet` trước tiên.
+
+#### Đặc điểm
+
+- **Câu hỏi có phương án trả lời rõ:** có/không, chọn mức nào, chọn nhóm nào.
+- **Giả thuyết có thể sai:** nếu không có kết quả nào bác bỏ được, giả thuyết quá chung chung.
+- **Ghi phần dữ liệu không trả lời được** (khách có mua ở mức chiết khấu thấp hơn không?) để xử lý bằng kịch bản ở bước 4.
+- **Thời gian:** bước này khoảng 30 phút. Đừng bỏ qua dù vội.
+
+#### Ví dụ nghiệp vụ
+
+Một học viên phòng thương mại chọn dữ liệu thật: doanh thu theo đường bay 2 năm. Đề bài ban đầu "phân tích mạng đường bay" quá rộng. Sau khi thu hẹp: "Có nên giảm tần suất đường bay X trong mùa thấp điểm không?", với giả thuyết "hệ số ghế tháng 9–11 dưới mức hoà vốn".
+
+</Concept>
+
 ### Bốn bước bắt buộc
 
 1. **Mô tả** (Phase 1–2): grain, data quality, đối soát tổng, metric có tử số và mẫu số rõ ràng.
 2. **Chẩn đoán** (Phase 4): ít nhất một driver tree hoặc PVM; mỗi kết luận nhân quả nêu confounder hoặc giới hạn.
 3. **Dự báo** (Phase 5): có baseline, model thắng baseline, chia train/test đúng cách, dự báo kèm khoảng.
 4. **Đề xuất** (Phase 6): ít nhất 2 kịch bản what-if có số; so-what 3 dòng ở đầu.
+
+<Concept id="c-cap-describe" title="Bước 1: mô tả, nền móng của mọi con số" summary="Xác định grain, kiểm tra trùng và thiếu, đối soát tổng sau mỗi bước biến đổi, định nghĩa metric có tử số và mẫu số. Sai ở đây thì mọi bước sau sai theo.">
+
+#### Khái niệm
+
+**Bước mô tả** trả lời: dữ liệu này là gì, có sạch không, và con số chính được định nghĩa thế nào. Ôn lại Tuần 2 (grain), Tuần 5 (data quality, đối soát), Tuần 6 (metric).
+
+#### Mô tả
+
+Việc cần làm, theo thứ tự:
+
+1. **Grain:** viết một câu "một dòng là …". Với Superstore: một sản phẩm trong một đơn.
+2. **Data quality:** đếm dòng trùng, ô trống theo cột, giá trị bất thường (Sales âm, Discount trên 1).
+3. **Đối soát:** ghi tổng Sales ban đầu; sau mỗi groupby, merge, lọc, kiểm tra tổng bằng `assert`.
+4. **Metric:** viết rõ tử số và mẫu số. Margin = tổng Profit / tổng Sales của nhóm, **không** phải trung bình margin từng dòng (average of averages, Tuần 5).
+
+#### Đặc điểm
+
+- **Ghi lại mọi thao tác làm sạch** và số dòng bị ảnh hưởng: "xoá 1 dòng trùng hoàn toàn".
+- **Đối soát là bằng chứng,** không phải thủ tục: khi bị hỏi "vì sao tin con số này?", đây là câu trả lời đầu tiên.
+- **Tiêu chí đạt:** grain viết ra, assert đối soát pass, metric định nghĩa rõ (dòng 2 của checklist tự chấm).
+- **Thời gian:** 1 giờ đến 1 giờ 30 phút.
+
+#### Ví dụ nghiệp vụ
+
+Học viên dùng dữ liệu đường bay phát hiện mỗi chuyến xuất hiện 2 dòng (một cho mỗi hạng ghế). Nếu không xác định grain, đếm số chuyến sẽ gấp đôi. Câu grain "một dòng = một hạng ghế của một chuyến" cứu cả bài.
+
+</Concept>
+
+<Concept id="c-cap-diagnose" title="Bước 2: chẩn đoán, ở đâu và vì sao" summary="Phân rã chỉ tiêu bằng driver tree hoặc PVM để biết thay đổi nằm ở đâu, tách nhóm để kiểm tra confounder, và ghi rõ kết luận nào là tương quan.">
+
+#### Khái niệm
+
+**Bước chẩn đoán** trả lời: kết quả chính đến từ đâu, và có bằng chứng nhân quả không. Ôn lại Tuần 9 (confounder, bias), Tuần 11 (driver tree, PVM).
+
+#### Mô tả
+
+Việc cần làm:
+
+1. **Phân rã:** chọn driver tree (doanh thu = số đơn × dòng/đơn × giá trị/dòng) hoặc PVM theo Category. Assert tổng các phần bằng tổng chênh lệch.
+2. **Tách nhóm theo confounder:** chiết khấu sâu có tập trung ở một Category không? Ô code khung có sẵn `pivot_table` theo Category × chiết khấu sâu.
+3. **Ghi mức độ kết luận:** "chiết khấu sâu **đi kèm** lợi nhuận âm" (tương quan) hay "chiết khấu sâu **gây** lỗ" (cần lý lẽ: giá bán dưới giá vốn).
+
+#### Đặc điểm
+
+- **Một phân rã là đủ** cho capstone. Chọn cái trả lời trực tiếp câu hỏi.
+- **Mỗi câu "vì" trong slide** cần đi kèm confounder đã xét hoặc giới hạn.
+- **Tiêu chí đạt:** dòng 3 của checklist tự chấm.
+- **Thời gian:** 1 giờ 30 phút.
+
+#### Ví dụ nghiệp vụ
+
+Bảng Category × chiết khấu sâu cho thấy phần lỗ tập trung ở Furniture và Technology. Kết luận viết: "Lỗ từ chiết khấu sâu tập trung ở Furniture và Technology; trong cùng Category, dòng chiết khấu sâu vẫn lỗ còn dòng khác có lãi, nên Category không giải thích hết phần lỗ."
+
+</Concept>
+
+<Concept id="c-cap-forecast" title="Bước 3: dự báo, có baseline và có khoảng" summary="Chia theo thời gian, chạy baseline trước, chỉ dùng model nếu thắng baseline, và luôn đưa dự báo kèm khoảng lấy từ sai số quá khứ.">
+
+#### Khái niệm
+
+**Bước dự báo** trả lời: nếu giữ nguyên hiện trạng, kết quả tới sẽ thế nào, và chắc đến đâu. Ôn lại Tuần 12 (train/test, baseline, leakage), Tuần 14 (chuỗi thời gian, khoảng dự báo).
+
+#### Mô tả
+
+Việc cần làm:
+
+1. **Baseline:** lợi nhuận năm sau bằng năm gần nhất (naive), hoặc seasonal naive nếu dùng dữ liệu tháng.
+2. **Khoảng:** dùng biến động trong quá khứ (ô code khung dùng mức thay đổi năm thấp nhất và cao nhất) hoặc sai số backtest.
+3. **Model** (không bắt buộc với dữ liệu 3 năm): nếu có, phải chia theo thời gian và thắng baseline trên test.
+
+Với Superstore chỉ có 3 năm, một baseline kèm khoảng trung thực có giá trị hơn một model phức tạp không kiểm chứng được.
+
+#### Đặc điểm
+
+- **Nói rõ giới hạn dữ liệu:** 3 điểm năm là rất ít; khoảng dự báo chỉ mang tính tham khảo.
+- **Không feature nào được biết sau thời điểm dự báo** (leakage).
+- **Tiêu chí đạt:** dòng 4 của checklist tự chấm.
+- **Thời gian:** 1 giờ 30 phút.
+
+#### Ví dụ nghiệp vụ
+
+Học viên đề bài Wine Quality biến dự báo thành bài phân loại "đạt 7 điểm trở lên hay không": baseline "luôn không đạt" có accuracy khoảng 86%, nên họ báo precision và recall của lớp "đạt" (Tuần 13) thay vì accuracy.
+
+</Concept>
+
+<Concept id="c-cap-propose" title="Bước 4: đề xuất có kịch bản và độ nhạy" summary="Ít nhất 2 kịch bản what-if có số, giả định ghi rõ, một chart độ nhạy cho giả định chính, rồi so-what 3 dòng: kết luận, đề xuất, tác động.">
+
+#### Khái niệm
+
+**Bước đề xuất** biến phân tích thành hành động. Ôn lại Tuần 15 (kịch bản, độ nhạy, điểm hoà vốn, so-what).
+
+#### Mô tả
+
+Việc cần làm:
+
+1. **Kịch bản:** ô code khung tính lợi nhuận khi giữ lại 0%, 30%, 60%, 90% doanh thu chiết khấu sâu, so với hiện tại.
+2. **Độ nhạy:** giả định nào làm kết luận đổi chiều? Có điểm hoà vốn không?
+3. **So-what 3 dòng:** điền vào biến `so_what` bằng số của bạn (test cuối kiểm tra bạn đã điền).
+
+So-what mẫu: "Kết luận: chiết khấu từ 30% làm lỗ khoảng 47 nghìn USD trong 3 năm. Đề xuất: giới hạn ở 20%, thử ở một vùng trong 1 quý. Tác động: lợi nhuận tăng 13–19% tuỳ số khách giữ lại."
+
+#### Đặc điểm
+
+- **Kịch bản xấu phải thật sự xấu.** Đề xuất mạnh nhất là đề xuất vẫn tốt trong kịch bản xấu.
+- **Đề xuất kèm cách đo:** thử ở một vùng, có nhóm so sánh (Tuần 9, 10).
+- **Tiêu chí đạt:** dòng 5 của checklist tự chấm.
+- **Thời gian:** 1 giờ 30 phút.
+
+#### Ví dụ nghiệp vụ
+
+Học viên đề bài Category kết thúc bằng: "Đề xuất: tăng 20% ngân sách quảng cáo cho Technology trong 2 quý, đo bằng so sánh với 2 vùng không tăng. Hoà vốn nếu doanh thu Technology tăng ít nhất 4%; năm ngoái tăng 7% khi có chương trình tương tự."
+
+</Concept>
+
+<Concept id="c-cap-present" title="Trình bày 15 phút và câu hỏi 'vì sao tin con số này?'" summary="5 đến 7 slide theo thứ tự so-what, bằng chứng, giới hạn, đề xuất. Chuẩn bị sẵn câu trả lời cho 'vì sao tin con số này?' bằng đối soát, baseline và độ nhạy.">
+
+#### Khái niệm
+
+**Bài trình bày capstone**: 15 phút trước team, gồm khoảng 10 phút trình bày và 5 phút hỏi đáp. Ôn lại Tuần 15 (storytelling, storyline).
+
+#### Mô tả
+
+Khung 6 slide:
+
+1. So-what 3 dòng.
+2. Bằng chứng chính (một chart, title là kết luận).
+3. Bằng chứng phụ: phân rã hoặc tách nhóm.
+4. Dự báo kèm khoảng.
+5. Kịch bản và độ nhạy; giới hạn.
+6. Đề xuất và bước tiếp theo.
+
+Câu hỏi chắc chắn sẽ gặp: **"Vì sao tin con số này?"** Ba lớp câu trả lời đã có sẵn trong bài: (1) đối soát tổng khớp với số gốc; (2) so với baseline; (3) kết luận đứng vững khi thay giả định chính.
+
+#### Đặc điểm
+
+- **Tập nói thử một lần** có bấm giờ. 15 phút trôi rất nhanh.
+- **Để phụ lục** cho bảng chi tiết, phương pháp làm sạch, các phân tích không đưa vào slide chính.
+- **Nhờ một người trong team đóng vai người hoài nghi:** hỏi về confounder, mẫu, giả định.
+- **Ghi lại câu hỏi nhận được:** đó là danh sách những gì cần làm rõ hơn lần sau.
+
+#### Ví dụ nghiệp vụ
+
+Một người trong team hỏi: "Lỗ 47 nghìn có phải do vài đơn bất thường không?" Học viên mở phụ lục: phần lỗ trải trên hàng trăm dòng ở nhiều tháng, không có dòng nào chiếm quá 2% tổng lỗ. Câu hỏi được trả lời trong 30 giây nhờ đã chuẩn bị.
+
+</Concept>
 
 ### Khung code để bắt đầu
 
@@ -106,6 +303,8 @@ tests={[
 
 ### Rà bẫy trên bài của mình
 
+Mỗi bẫy dưới đây đã có một tuần riêng: grain (Tuần 2), fan-out, average of averages và Simpson (Tuần 5), confounder, regression to the mean và survivorship (Tuần 9), leakage (Tuần 12). Nếu chưa chắc một bẫy, mở lại khối tương ứng của tuần đó.
+
 <Checklist client:visible id="w16-traps" title="Đi qua từng bẫy" items={[
   "Grain: mình đang đếm dòng hay đếm đối tượng?",
   "Fan-out: sau mỗi merge, số dòng có giữ nguyên không?",
@@ -121,12 +320,63 @@ tests={[
 
 Đây là 12 tình huống bạn đã trả lời ở Tuần 0. Trả lời lại **trước khi** nhìn câu trả lời cũ. Sau khi nộp, bạn sẽ thấy câu trả lời Tuần 0, câu trả lời hôm nay và đáp án đặt cạnh nhau.
 
+<Concept id="c-reflect" title="Cách đọc so sánh Tuần 0 và hôm nay" summary="Không chỉ đếm câu đúng. Tìm câu đã đổi cách nghĩ, câu vẫn mắc cùng một bẫy, và câu đúng nhưng vì lý do sai. Mỗi loại dẫn đến một việc ôn khác nhau.">
+
+#### Khái niệm
+
+**Tự đánh giá** (self-assessment) sau khoá học: so câu trả lời Tuần 0 và hôm nay để thấy **cách nghĩ** đã thay đổi ở đâu, không chỉ điểm số.
+
+#### Mô tả
+
+Với mỗi câu, xếp vào một trong bốn loại:
+
+| Loại | Ý nghĩa | Việc cần làm |
+| --- | --- | --- |
+| Sai → đúng, lý do đúng | Đã đổi cách nghĩ | Ghi lại câu này như ví dụ của chính bạn |
+| Sai → sai, cùng bẫy | Bẫy vẫn còn | Ôn lại tuần tương ứng trong Sổ tay |
+| Đúng → đúng, lý do mới rõ hơn | Trực giác đã có, nay có ngôn ngữ | Tập giải thích cho người khác |
+| Đúng nhưng lý do sai | Đúng do may | Đọc kỹ đáp án, đối chiếu lý do |
+
 Khi xong, tự hỏi: câu nào mình đã thay đổi cách nghĩ? Câu nào mình vẫn mắc cùng một bẫy? Đó là chỗ cần ôn lại trong Sổ tay.
+
+#### Đặc điểm
+
+- **Trả lời trung thực trước khi xem câu cũ:** trang sẽ không cho sửa sau khi nộp, đúng như Tuần 0.
+- **Lý do quan trọng hơn đáp án:** viết lý do bằng thuật ngữ đã học (confounder, base rate, mix…).
+- **Một bẫy còn sót là bình thường.** Mục tiêu khoá học là nhận ra bẫy nhanh hơn, không phải không bao giờ mắc.
+- **Thời gian:** khoảng 45 phút.
+
+#### Ví dụ nghiệp vụ
+
+Một học viên ở Tuần 0 trả lời "đào tạo có hiệu quả vì cả 10 cửa hàng đều tăng". Hôm nay viết: "chưa biết, có thể là regression to the mean; cần nhóm control". Đây là loại "sai → đúng, lý do đúng", và chính là thay đổi mà khoá học hướng tới.
+
+</Concept>
 
 <BaselineList mode="w16" />
 
-## Bước tiếp theo
+<Concept id="c-next" title="Sau khoá học: giữ thói quen và học tiếp" summary="Áp checklist 'trước khi gửi một con số' cho báo cáo thật, ôn Sổ tay ở chỗ còn yếu, rồi mới học công cụ mới như SQL, BI hay AI. Tư duy đi trước công cụ.">
+
+#### Khái niệm
+
+**Duy trì kỹ năng**: tư duy dữ liệu mai một nếu không dùng. Cách giữ nó là gắn các câu hỏi đã học vào **công việc thật hằng tuần**.
+
+#### Mô tả
 
 - Ôn lại các Sổ tay phase, đặc biệt những phase có câu bạn chưa đúng ở trên.
 - Áp dụng checklist "trước khi gửi một con số" cho báo cáo thật ở công việc.
 - Lộ trình này cố ý chưa dạy SQL, Git, công cụ BI và AI/LLM. Đó là những bước tiếp theo hợp lý khi bạn đã vững tư duy.
+
+Thói quen nhỏ hằng tuần: chọn một báo cáo nhận được, đặt 3 câu hỏi của khoá học (mẫu số là gì? so với cái gì? có confounder không?). Mười phút mỗi tuần đủ để giữ phản xạ.
+
+#### Đặc điểm
+
+- **Công cụ thay đổi, tư duy ở lại:** SQL hay BI giúp lấy số nhanh hơn, nhưng không trả lời được "con số này có đúng câu hỏi không".
+- **Dạy lại cho đồng nghiệp** là cách củng cố nhanh nhất.
+- **Giữ capstone làm mẫu** cho các phân tích sau.
+- **Quay lại Thuật ngữ và Sổ tay** trên website khi gặp một khái niệm đã quên.
+
+#### Ví dụ nghiệp vụ
+
+Ba tháng sau khoá học, một học viên nhận báo cáo "chương trình mới tăng doanh số 20%". Họ hỏi ngay: so với cùng kỳ hay tháng trước? có nhóm không tham gia để so không? Báo cáo được sửa trước khi lên ban giám đốc.
+
+</Concept>
