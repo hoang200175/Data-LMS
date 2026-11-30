@@ -6,7 +6,7 @@ type Props = { page: string };
 const { page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<section class="gopy-page no-print" data-gopy-root data-page={page} data-api={`${base}api/gop-y`} hidden>
+<section id="gop-y-trang" class="gopy-page no-print" data-gopy-root data-page={page} data-api={`${base}api/gop-y`} hidden>
   <h2>Góp ý cho trang này</h2>
   <p class="muted small">Bản dev dành cho Tổ trưởng. Góp ý được lưu lại, Claude đọc, sửa và ghi rõ đã sửa gì; nếu chưa rõ ý, Claude sẽ hỏi lại ngay dưới góp ý.</p>
   <div data-gopy-slot data-block="" data-title=""></div>
@@ -40,6 +40,30 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       items = d.items || [];
     } catch { return; }
     root.hidden = false;
+
+    // Hướng dẫn ngắn ở đầu trang và nút nổi "Góp ý" (chỉ trên bản dev)
+    const guide = document.createElement('aside');
+    guide.className = 'gopy-guide no-print';
+    guide.innerHTML = `
+      <p class="gopy-guide-title">💬 Bản dev: anh/chị góp ý nội dung ngay trên trang này</p>
+      <ol>
+        <li>Mở một khối bài đọc. Cuối khối có nút vàng <span class="gopy-chip">💬 Góp ý cho khối này</span>.</li>
+        <li>Bấm nút đó, ghi tên và nội dung góp ý (chỗ nào sai, khó hiểu, nên thêm gì), rồi bấm <strong>Gửi góp ý</strong>.</li>
+        <li>Claude trả lời ngay dưới góp ý, sửa bài và ghi rõ đã sửa gì. Muốn góp ý chung cho cả tuần: bấm nút <strong>Góp ý</strong> ở góc phải dưới màn hình.</li>
+      </ol>`;
+    const anchor = document.querySelector('.lesson .goals') ?? document.querySelector('.lesson h1');
+    anchor?.before(guide);
+    const fab = document.createElement('a');
+    fab.href = '#gop-y-trang';
+    fab.className = 'gopy-fab no-print';
+    fab.textContent = '💬 Góp ý';
+    fab.title = 'Góp ý chung cho trang này';
+    fab.addEventListener('click', (e) => {
+      e.preventDefault();
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => root.querySelector<HTMLTextAreaElement>('.gopy-new textarea')?.focus({ preventScroll: true }), 500);
+    });
+    document.body.append(fab);
 
     // Gắn một ô góp ý vào cuối mỗi khối khái niệm
     for (const c of document.querySelectorAll<HTMLElement>('[data-concept]')) {

@@ -751,3 +751,12 @@ main.app-main.wide { display: block; }
   :root:not([data-theme="light"]) .gopy-meta .badge:not(.good):not(.gold) { background: #3d3018; color: #f0c674; border-color: #8a6a2a; }
 }
 :root[data-theme="dark"] .gopy-meta .badge:not(.good):not(.gold) { background: #3d3018; color: #f0c674; border-color: #8a6a2a; }
+
+/* Hướng dẫn góp ý và nút nổi (chỉ hiện trên bản dev) */
+.gopy-guide { margin: 0 0 1rem; padding: 0.8rem 1.1rem; border: 1.5px dashed var(--gold); border-radius: 14px; background: var(--gold-soft); }
+.gopy-guide-title { margin: 0 0 0.4rem; font-weight: 700; color: var(--gold-text); }
+.gopy-guide ol { margin: 0; padding-left: 1.3rem; line-height: 1.65; }
+.gopy-chip { display: inline-block; font-size: 0.85em; font-weight: 600; border: 1px dashed var(--gold); border-radius: 999px; padding: 0 8px; color: var(--gold-text); background: var(--surface); }
+.gopy-fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--gold); color: #3a2a06; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+.gopy-fab:hover { filter: brightness(1.05); text-decoration: none; }
+.gopy-toggle { font-size: 0.95rem; padding: 6px 14px; border-style: solid; }
