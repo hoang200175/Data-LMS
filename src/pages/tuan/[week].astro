@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
+import SlideSummary from '../../components/SlideSummary.astro';
+import GopY from '../../components/GopY.astro';
 import ReadingTools from '../../components/ReadingTools.astro';
 import { WEEKS, PHASES, pad } from '../../lib/curriculum';
 
@@ -32,8 +34,11 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   {entry.data.goals && (
     <div class="goals"><strong>Sau tuần này bạn có thể:</strong><ul>{entry.data.goals.map((g) => <li>{g}</li>)}</ul></div>
   )}
-  {entry.data.media?.map((m) => <Media {...m} />)}
+  {entry.data.media?.filter((m) => m.kind === 'video').map((m) => <Media {...m} />)}
+  {entry.data.slides?.length ? <SlideSummary week={meta.week} slides={entry.data.slides} /> : null}
+  {entry.data.media?.filter((m) => m.kind !== 'video').map((m) => <Media {...m} />)}
   <Content />
+  <GopY page={`tuan-${pad(meta.week)}`} />
   <nav class="lesson-nav">
     {prev ? <a class="nav-btn" href={`${base}tuan/${pad(prev.week)}/`}><small>Tuần trước</small>← Tuần {prev.week}: {prev.title}</a> : <span></span>}
     {next && <a class="nav-btn primary" href={`${base}tuan/${pad(next.week)}/`}><small>Tuần tiếp theo</small>Tuần {next.week}: {next.title} →</a>}

@@ -45,7 +45,7 @@ const { week } = Astro.props;
     const concepts = [...article.querySelectorAll<HTMLDetailsElement>('details[data-concept]')];
     // Gói từng phần con (#### Khái niệm / Mô tả / Đặc điểm / Ví dụ nghiệp vụ) vào khung riêng
     // để định nghĩa, mô tả và ví dụ tách bạch rõ ràng.
-    const KIND: Record<string, string> = { 'khái niệm': 'cb-def', 'mô tả': 'cb-desc', 'đặc điểm': 'cb-traits', 'ví dụ nghiệp vụ': 'cb-example' };
+    const KIND: Record<string, string> = { 'khái niệm': 'cb-def', 'mô tả': 'cb-desc', 'đặc điểm': 'cb-traits', 'ví dụ nghiệp vụ': 'cb-example', 'ví dụ minh hoạ': 'cb-example', 'ví dụ minh họa': 'cb-example' };
     for (const body of article.querySelectorAll<HTMLElement>('.c-body')) {
       for (const h of [...body.querySelectorAll<HTMLHeadingElement>(':scope > h4')]) {
         const k = KIND[(h.textContent || '').trim().toLowerCase().normalize('NFC')];
