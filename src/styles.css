@@ -625,20 +625,20 @@ main.app-main.wide { display: block; }
   :root:not([data-theme="light"]) .ic-sun { display: none; }
   :root:not([data-theme="light"]) .ic-moon { display: block; }
 }
-.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 45; width: 270px; padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 14px 32px rgba(0, 0, 0, .16); display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 45; width: 18rem; max-width: calc(100vw - 24px); padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: 0 14px 32px rgba(0, 0, 0, .16); display: flex; flex-direction: column; gap: 12px; font-size: 0.9rem; }
 .pop[hidden] { display: none; }
 .pop p { margin: 0; }
 .pop-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .pop-row.col { flex-direction: column; align-items: stretch; gap: 6px; }
 .stepper { display: inline-flex; align-items: center; gap: 6px; }
-.stepper button { width: 38px; padding: 4px 0; font-weight: 700; }
+.stepper button { width: 2.6rem; padding: 4px 0; font-weight: 700; }
 .stepper output { min-width: 3.2em; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
 .seg { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .seg button { border: 0; border-radius: 0; padding: 6px 0; background: transparent; }
 .seg button + button { border-left: 1px solid var(--border); }
 .seg button[aria-checked="true"], .pop.menu button[aria-checked="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .linkish { border: 0; background: none; padding: 0; color: var(--accent); text-align: left; font-weight: 600; }
-.pop.menu { width: 190px; padding: 6px; gap: 2px; }
+.pop.menu { width: 12rem; padding: 6px; gap: 2px; }
 .pop.menu button { border: 0; text-align: left; padding: 8px 10px; border-radius: 8px; background: transparent; }
 .pop.menu button:hover { background: var(--bg); }
 .pop.menu button[aria-checked="true"]::after { content: " ✓"; }
