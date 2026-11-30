@@ -1,7 +1,7 @@
 ---
 week: 11
 title: Phân rã driver
-minutes: 175
+minutes: 195
 goals:
   - "Phân rã một chỉ tiêu thành driver tree và tính đóng góp của từng driver."
   - "Tách thay đổi doanh thu thành price, volume và mix."
@@ -15,6 +15,44 @@ media:
   - kind: audio
     title: Podcast Tuần 11
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 11 trong một câu"
+    points:
+      - "Một con số tổng là kết quả của nhiều thứ nhỏ hơn: **phân rã** để biết nên nhìn vào đâu."
+      - "Thói quen kiểm tra: tổng các phần phải bằng tổng chênh lệch."
+    takeaway: "Tuần này cũng là Checkpoint 4, tổng kết Phase 4."
+  - lesson: "Bài 11.1"
+    title: "Driver tree"
+    points:
+      - "Tách chỉ tiêu thành tích các driver: doanh thu = số đơn × số dòng mỗi đơn × giá trị mỗi dòng."
+      - "Cây dừng ở tầng mà mỗi nhánh có **một chủ** rõ ràng."
+      - "Tính đóng góp từng driver và `assert` tổng đóng góp = tổng chênh lệch."
+    takeaway: "Phân rã cho biết thay đổi nằm ở đâu, chưa cho biết vì sao."
+  - lesson: "Bài 11.2"
+    title: "Price, volume, mix"
+    points:
+      - "**Volume:** bán nhiều hay ít đi. **Mix:** cơ cấu dịch sang nhóm đắt hay rẻ. **Price:** giá từng nhóm."
+      - "Doanh thu có thể giảm dù bán **nhiều** hơn và giá **tăng**, nếu mix dịch sang hàng rẻ."
+    takeaway: "Doanh thu giảm chưa chắc vì bán kém."
+  - lesson: "Bài 11.3"
+    title: "Leading và lagging"
+    points:
+      - "Lagging đo kết quả (doanh thu quý); leading báo sớm (pipeline, lượt tìm kiếm)."
+      - "Driver tầng dưới thường là leading của chỉ tiêu tầng trên."
+      - "Kiểm chứng leading: dời chuỗi kết quả 1, 2, 3 kỳ rồi xem tương quan."
+    takeaway: "Cần cả hai: lagging để biết đạt chưa, leading để kịp hành động."
+  - lesson: "Bài 11.4"
+    title: "Trend và seasonality"
+    points:
+      - "Doanh số ≈ trend × hệ số mùa vụ × nhiễu."
+      - "Có mùa vụ thì so **cùng kỳ năm trước (YoY)**, không so tháng liền trước (MoM)."
+    takeaway: "Tháng 12 tăng 30% so với tháng 11 có thể chỉ là mùa vụ."
+  - lesson: "Bài 11.5"
+    title: "Feedback loop"
+    points:
+      - "Quyết định dựa trên dữ liệu lại tạo ra chính dữ liệu đó: gợi ý, tồn kho, ngân sách."
+      - "Hỏi: con số phản ánh nhu cầu thật, hay phản ánh quyết định trước đó của mình?"
+    takeaway: "Dữ liệu có thể \"tự xác nhận\" chính nó."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -27,18 +65,20 @@ import Concept from '../../components/Concept.astro';
 
 Tuần này nặng về tính toán hơn hai tuần trước, nhưng các phép tính chỉ là nhân, trừ và cộng. Điều quan trọng là **thói quen kiểm tra**: tổng các phần phải bằng tổng chênh lệch. Nếu không bằng, có chỗ sai.
 
-Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối bằng giấy hoặc Excel**. Khi tự tay ra được con số, ô code chỉ là làm lại trên dữ liệu thật. Đây cũng là tuần **Checkpoint 4**, tổng kết Phase 4.
+Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối bằng giấy hoặc Excel**. Khi tự tay ra được con số, ô code chỉ là làm lại trên dữ liệu thật. Đây cũng là tuần **Checkpoint 4**, tổng kết Phase 4. Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; hai khung Ví dụ trong mỗi khối là chỗ để bạn tự tính lại. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 5 bài lý thuyết (9 khối), tự tính lại ví dụ | 50 đến 60 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
-| Ôn cho Checkpoint 4 (tóm tắt, Sổ tay Phase 4) | 25 phút |
-| **Tổng** | **khoảng 2 giờ 35 phút đến 2 giờ 55 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| Ôn cho Checkpoint 4 (Sổ tay Phase 4) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 55 phút đến 3 giờ 15 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -60,18 +100,20 @@ Một con số tổng như doanh thu là kết quả của nhiều thứ nhỏ h
 
 Mỗi tầng có thể tách tiếp: lượt truy cập = tự nhiên + quảng cáo + email; giá trị mỗi dòng = giá × số lượng mỗi dòng. Cây dừng ở tầng mà mỗi nhánh có **một chủ** rõ ràng: marketing lo lượt truy cập, sản phẩm lo chuyển đổi, bán hàng lo giá trị đơn.
 
-Các driver tree hay gặp:
-
-- **Bán lẻ:** doanh thu = số khách × tần suất mua × giá trị mỗi lần mua.
-- **Hàng không:** doanh thu = số ghế × hệ số sử dụng ghế × giá vé trung bình.
-- **Lợi nhuận:** lợi nhuận = doanh thu − chi phí biến đổi − chi phí cố định (dạng tổng).
-
 #### Đặc điểm
 
 - **Phép tách phải đúng như một đẳng thức:** nhân các driver lại phải ra đúng chỉ tiêu. Số dòng mỗi đơn = số dòng / số đơn, nên số đơn × số dòng mỗi đơn = số dòng, đúng.
 - **Mỗi driver phải có định nghĩa tử số và mẫu số rõ** (Tuần 6).
 - **Không có driver tree duy nhất:** chọn cách tách khớp với cách tổ chức và các đòn bẩy hành động của công ty.
 - **Driver tree cũng dùng để lập kế hoạch:** muốn doanh thu +10%, cần mỗi driver thay đổi bao nhiêu.
+
+#### Ví dụ minh hoạ
+
+Các driver tree hay gặp:
+
+- **Bán lẻ:** doanh thu = số khách × tần suất mua × giá trị mỗi lần mua.
+- **Hàng không:** doanh thu = số ghế × hệ số sử dụng ghế × giá vé trung bình.
+- **Lợi nhuận:** lợi nhuận = doanh thu − chi phí biến đổi − chi phí cố định (dạng tổng).
 
 #### Ví dụ nghiệp vụ
 
@@ -95,13 +137,6 @@ Với doanh thu = O × L × V (số đơn × số dòng mỗi đơn × giá tr�
 | Số dòng mỗi đơn | O₁ × (L₁ − L₀) × V₀ |
 | Giá trị mỗi dòng | O₁ × L₁ × (V₁ − V₀) |
 
-Ví dụ: kỳ 0 có 1.000 đơn × 2 dòng × 500 nghìn = 1 tỷ. Kỳ 1 có 1.100 đơn × 2 dòng × 400 nghìn = 880 triệu. Chênh lệch −120 triệu.
-
-- Số đơn: (1.100 − 1.000) × 2 × 500 nghìn = **+100 triệu**.
-- Số dòng mỗi đơn: 1.100 × 0 × 500 nghìn = **0**.
-- Giá trị mỗi dòng: 1.100 × 2 × (−100 nghìn) = **−220 triệu**.
-- Tổng: +100 + 0 − 220 = **−120 triệu**, đúng bằng chênh lệch.
-
 <div class="callout">**Ý chính bắt buộc:** phân rã chỉ tiêu thành các driver, tính đóng góp của từng driver, và `assert` tổng các đóng góp bằng tổng chênh lệch. Phân rã cho biết **ở đâu** thay đổi, chưa cho biết **vì sao**.</div>
 
 #### Đặc điểm
@@ -110,6 +145,15 @@ Ví dụ: kỳ 0 có 1.000 đơn × 2 dòng × 500 nghìn = 1 tỷ. Kỳ 1 có 1
 - **Thứ tự thay ảnh hưởng con số:** thay giá trị mỗi dòng trước rồi mới đến số đơn sẽ cho con số hơi khác. Giữ một thứ tự cố định và ghi rõ trong báo cáo.
 - **Khi các driver thay đổi ít,** thứ tự gần như không quan trọng. Khi thay đổi lớn cùng lúc, chênh lệch do thứ tự có thể đáng kể.
 - **Bước tiếp theo** sau khi biết driver nào lớn nhất: đào sâu driver đó (theo nhóm sản phẩm, khu vực, kênh).
+
+#### Ví dụ minh hoạ
+
+Kỳ 0 có 1.000 đơn × 2 dòng × 500 nghìn = 1 tỷ. Kỳ 1 có 1.100 đơn × 2 dòng × 400 nghìn = 880 triệu. Chênh lệch −120 triệu.
+
+- Số đơn: (1.100 − 1.000) × 2 × 500 nghìn = **+100 triệu**.
+- Số dòng mỗi đơn: 1.100 × 0 × 500 nghìn = **0**.
+- Giá trị mỗi dòng: 1.100 × 2 × (−100 nghìn) = **−220 triệu**.
+- Tổng: +100 + 0 − 220 = **−120 triệu**, đúng bằng chênh lệch.
 
 #### Ví dụ nghiệp vụ
 
@@ -157,6 +201,17 @@ tests={[
 
 #### Mô tả
 
+Doanh thu là tổng của **số lượng × giá** qua các nhóm hàng. Khi doanh thu đổi, PVM tách thay đổi đó thành ba phần trả lời ba câu hỏi khác nhau: **volume** (bán nhiều hơn hay ít đi?), **mix** (cơ cấu dịch sang nhóm đắt hay nhóm rẻ?) và **price** (giá từng nhóm đổi bao nhiêu?). Ba phần cộng lại phải đúng bằng tổng chênh lệch. Nhờ vậy, "doanh thu giảm" không còn bị đọc vội thành "bán kém".
+
+#### Đặc điểm
+
+- **Mix là thứ hay bị bỏ qua nhất,** và thường là câu trả lời cho "doanh thu giảm dù bán được nhiều hơn".
+- **Chọn cấp nhóm quan trọng:** tách theo Category cho một kết quả, theo Sub-Category cho kết quả khác (mix bên trong mỗi Category chuyển thành "price" nếu tách ở cấp thô).
+- **Price ở đây là giá trung bình mỗi đơn vị của nhóm,** nên nó cũng chứa mix bên trong nhóm và chiết khấu.
+- **Cùng ý tưởng dùng cho nhiều chỉ tiêu:** biên lợi nhuận, giá vé trung bình, chi phí trung bình.
+
+#### Ví dụ minh hoạ
+
 Ví dụ nhỏ với hai nhóm hàng: A giá 100, B giá 10.
 
 | | Kỳ 0 | Kỳ 1 |
@@ -171,13 +226,6 @@ Doanh thu giảm 800 dù tổng số đơn vị **tăng** từ 200 lên 280, và
 - **Mix −5.400:** cơ cấu dịch mạnh sang B (từ 50% lên khoảng 71%), mà B rẻ hơn A rất nhiều.
 - **Price +200:** giá B tăng 1 trên 200 đơn vị.
 - **Tổng:** 4.400 − 5.400 + 200 = −800.
-
-#### Đặc điểm
-
-- **Mix là thứ hay bị bỏ qua nhất,** và thường là câu trả lời cho "doanh thu giảm dù bán được nhiều hơn".
-- **Chọn cấp nhóm quan trọng:** tách theo Category cho một kết quả, theo Sub-Category cho kết quả khác (mix bên trong mỗi Category chuyển thành "price" nếu tách ở cấp thô).
-- **Price ở đây là giá trung bình mỗi đơn vị của nhóm,** nên nó cũng chứa mix bên trong nhóm và chiết khấu.
-- **Cùng ý tưởng dùng cho nhiều chỉ tiêu:** biên lợi nhuận, giá vé trung bình, chi phí trung bình.
 
 #### Ví dụ nghiệp vụ
 
@@ -207,14 +255,16 @@ Ba phần cộng lại đúng bằng tổng chênh lệch doanh thu.
 - **Mix:** "với lượng bán mới, nếu cơ cấu đổi nhưng giá từng nhóm như cũ, doanh thu đổi bao nhiêu?" Nhóm tăng tỷ trọng mà đắt → mix dương; nhóm rẻ tăng tỷ trọng → mix âm.
 - **Price:** "với lượng bán mới của từng nhóm, giá từng nhóm đổi làm doanh thu đổi bao nhiêu?"
 
-Kiểm tra với ví dụ khối trước: mix của A = (0,2857 − 0,5) × 280 × 100 = −6.000; mix của B = (0,7143 − 0,5) × 280 × 10 = +600; tổng mix = −5.400.
-
 #### Đặc điểm
 
 - **Dấu của từng phần** quan trọng hơn con số chính xác: phần nào âm, phần nào lớn nhất.
 - **Luôn kiểm tra** volume + mix + price = tổng chênh lệch bằng `assert`.
 - **Có nhiều biến thể công thức** (dùng giá kỳ mới, dùng trung bình hai kỳ). Các biến thể cho con số hơi khác; chọn một và giữ nhất quán giữa các báo cáo.
 - **Nhóm mới hoặc nhóm biến mất** (Q₀ = 0 hoặc Q₁ = 0) cần xử lý riêng vì không có giá kỳ gốc.
+
+#### Ví dụ minh hoạ
+
+Kiểm tra với ví dụ khối trước: mix của A = (0,2857 − 0,5) × 280 × 100 = −6.000; mix của B = (0,7143 − 0,5) × 280 × 10 = +600; tổng mix = −5.400.
 
 #### Ví dụ nghiệp vụ
 
@@ -264,18 +314,20 @@ Một bộ KPI tốt có cả hai: lagging để biết mình đạt mục tiêu
 
 Trong driver tree, các driver ở tầng dưới thường là leading của chỉ tiêu ở trên: lượt truy cập và tỷ lệ chuyển đổi tuần này báo trước doanh thu tháng này.
 
-| Lagging | Leading tương ứng |
-| --- | --- |
-| Doanh thu quý | Đơn đặt trước, pipeline bán hàng, lượt tìm kiếm |
-| Tỷ lệ khách rời bỏ năm | Tần suất mua giảm, ticket phàn nàn, không đăng nhập 30 ngày |
-| Hệ số sử dụng ghế tháng | Số chỗ đã đặt trước 30 ngày khởi hành |
-
 #### Đặc điểm
 
 - **Leading thường kém chính xác hơn:** không phải ai dùng thử cũng trả phí.
 - **Leading dễ tác động hơn:** ta không "làm" doanh thu trực tiếp, nhưng làm được chuyển đổi dùng thử.
 - **Leading có thể bị "chơi"** (Goodhart, Tuần 6): ép tăng số lượt dùng thử bằng khuyến mãi, nhưng khách chất lượng thấp.
 - **Khoảng cách thời gian** giữa leading và lagging phải đủ dài để kịp phản ứng.
+
+#### Ví dụ minh hoạ
+
+| Lagging | Leading tương ứng |
+| --- | --- |
+| Doanh thu quý | Đơn đặt trước, pipeline bán hàng, lượt tìm kiếm |
+| Tỷ lệ khách rời bỏ năm | Tần suất mua giảm, ticket phàn nàn, không đăng nhập 30 ngày |
+| Hệ số sử dụng ghế tháng | Số chỗ đã đặt trước 30 ngày khởi hành |
 
 #### Ví dụ nghiệp vụ
 
@@ -362,14 +414,16 @@ Bẫy phổ biến: so **tháng này với tháng trước** khi có mùa vụ. 
 
 YoY loại được mùa vụ năm vì hai tháng có **cùng hệ số mùa vụ**. Phần còn lại là trend cộng với những gì thật sự mới.
 
-Cách đọc kết hợp: "tháng 12 tăng 30% so với tháng 11 (MoM), nhưng chỉ tăng 12% so với tháng 12 năm trước (YoY), tương đương mức tăng trưởng trung bình cả năm". Kết luận: tháng 12 không có gì đặc biệt ngoài mùa vụ.
-
 #### Đặc điểm
 
 - **YoY vẫn chứa trend:** công ty đang tăng trưởng 12%/năm thì YoY nào cũng khoảng +12%. Hành động mới chỉ đáng ghi nhận khi YoY **vượt** mức tăng trưởng thường.
 - **YoY không loại được** sự kiện chỉ có ở một năm (dịch bệnh, sự kiện thể thao, đối thủ đóng cửa).
 - **Kiểm tra số ngày:** tháng 2 năm nhuận, số ngày cuối tuần, Tết rơi vào tháng nào.
 - **Muốn đo tác động một hành động** (chiến dịch, giá mới), YoY chưa đủ; cần nhóm control (Tuần 9, 10).
+
+#### Ví dụ minh hoạ
+
+Cách đọc kết hợp: "tháng 12 tăng 30% so với tháng 11 (MoM), nhưng chỉ tăng 12% so với tháng 12 năm trước (YoY), tương đương mức tăng trưởng trung bình cả năm". Kết luận: tháng 12 không có gì đặc biệt ngoài mùa vụ.
 
 #### Ví dụ nghiệp vụ
 
@@ -414,15 +468,7 @@ Bài cuối ngắn, nhưng giải thích vì sao một số dữ liệu "tự x�
 
 #### Mô tả
 
-Ví dụ: hệ thống gợi ý chỉ đẩy sản phẩm đang bán chạy → sản phẩm đó càng bán chạy → càng được đẩy. Sản phẩm mới không có cơ hội được nhìn thấy, nên dữ liệu "cho thấy" chúng bán kém.
-
-Các vòng khác hay gặp:
-
-- **Tồn kho:** sản phẩm bán ít → nhập ít → hay hết hàng → bán càng ít. Dữ liệu bán hàng đánh giá thấp nhu cầu thật.
-- **Phân bổ ngân sách:** kênh có doanh thu cao được thêm ngân sách → doanh thu càng cao (đảo chiều nhân quả, Tuần 9).
-- **Giá:** hạ giá khi bán chậm → khách học cách chờ giảm giá → bán càng chậm ở giá gốc.
-
-Khi đọc dữ liệu từ một hệ thống có vòng phản hồi, hãy hỏi: con số này phản ánh nhu cầu thật, hay phản ánh chính quyết định trước đó của mình?
+Vòng phản hồi xảy ra khi **quyết định dựa trên dữ liệu lại tạo ra chính dữ liệu đó**: thứ được ưu tiên thì có thêm kết quả, và kết quả ấy lại biện minh cho việc ưu tiên. Dữ liệu khi đó "tự xác nhận" chính nó. Khi đọc dữ liệu từ một hệ thống có vòng phản hồi, hãy hỏi: con số này phản ánh nhu cầu thật, hay phản ánh chính quyết định trước đó của mình?
 
 #### Đặc điểm
 
@@ -430,6 +476,16 @@ Khi đọc dữ liệu từ một hệ thống có vòng phản hồi, hãy hỏ
 - **Dấu hiệu:** metric được dùng để ra quyết định tự động hoặc định kỳ, và quyết định đó ảnh hưởng ngược lại metric.
 - **Cách phá vòng:** dành một phần nhỏ cho thử nghiệm ngẫu nhiên (ví dụ 5% vị trí gợi ý cho sản phẩm ngẫu nhiên), để có dữ liệu không bị quyết định cũ chi phối.
 - **Dữ liệu hết hàng** là vùng mù: không bán được không có nghĩa là không có nhu cầu.
+
+#### Ví dụ minh hoạ
+
+Hệ thống gợi ý chỉ đẩy sản phẩm đang bán chạy → sản phẩm đó càng bán chạy → càng được đẩy. Sản phẩm mới không có cơ hội được nhìn thấy, nên dữ liệu "cho thấy" chúng bán kém.
+
+Các vòng khác hay gặp:
+
+- **Tồn kho:** sản phẩm bán ít → nhập ít → hay hết hàng → bán càng ít. Dữ liệu bán hàng đánh giá thấp nhu cầu thật.
+- **Phân bổ ngân sách:** kênh có doanh thu cao được thêm ngân sách → doanh thu càng cao (đảo chiều nhân quả, Tuần 9).
+- **Giá:** hạ giá khi bán chậm → khách học cách chờ giảm giá → bán càng chậm ở giá gốc.
 
 #### Ví dụ nghiệp vụ
 
@@ -538,7 +594,11 @@ Bạn có doanh số theo tháng 3 năm. `doanh_so.pct_change(12)` cho cột YoY
 
 </Situation>
 
-## Tóm tắt tuần và chuẩn bị Checkpoint 4
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Driver tree: tách chỉ tiêu thành tích các thành phần; tổng các đóng góp = tổng chênh lệch.
 - PVM: volume (bán nhiều hay ít), mix (cơ cấu), price (giá). Doanh thu giảm chưa chắc vì bán kém.
@@ -547,6 +607,26 @@ Bạn có doanh số theo tháng 3 năm. `doanh_so.pct_change(12)` cho cột YoY
 - Feedback loop: dữ liệu có thể phản ánh chính quyết định trước đó.
 
 <div class="callout">**Checkpoint 4** (cuối tuần này): phần A giải thích closed-book ý nghĩa thống kê và thực tế, tương quan và nhân quả, regression to the mean, randomization, các loại bias [7], đọc CI và p-value [6]; phần B: Titanic EDA, driver tree, PVM, trend và seasonality, đọc A/B test, đã có ở các ô code tuần 9–11; phần C 5 tình huống (cửa hàng tệ nhất, khảo sát 95%, chiến dịch tháng 12, cà phê, A/B test 0,01 pp). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 4.</div>
+
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Checkpoint 4 và Tuần 12; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w11-review" title="Bài test review Tuần 11 (10 câu)" questions={[
+  { q: "Doanh thu = số đơn × số dòng mỗi đơn × giá trị mỗi dòng. Sau khi tính đóng góp từng driver, cần kiểm tra gì?", options: ["Tổng các đóng góp bằng tổng chênh lệch doanh thu", "Driver nào có tên dài nhất", "Mỗi đóng góp đều dương"], answer: 0, explain: "Tổng các phần phải bằng tổng chênh lệch; nếu không bằng là có chỗ sai." },
+  { q: "Kỳ 0: 1.000 đơn × 2 dòng × 500 nghìn. Kỳ 1: 1.100 đơn × 2 dòng × 400 nghìn. Driver nào làm doanh thu giảm?", options: ["Số đơn", "Số dòng mỗi đơn", "Giá trị mỗi dòng"], answer: 2, explain: "Số đơn đóng góp +100 triệu, số dòng 0, giá trị mỗi dòng −220 triệu." },
+  { q: "Một driver tree nên dừng ở tầng nào?", options: ["Tầng thứ 3, luôn luôn", "Tầng mà mỗi nhánh có một chủ rõ ràng chịu trách nhiệm", "Khi hết dữ liệu"], answer: 1, explain: "Cây hữu ích khi mỗi nhánh gắn với một người hoặc bộ phận có thể hành động." },
+  { q: "Doanh thu giảm dù tổng số đơn vị bán tăng và giá không giảm. Phần nào của PVM nhiều khả năng âm?", options: ["Volume", "Mix: cơ cấu dịch sang nhóm hàng rẻ", "Price"], answer: 1, explain: "Bán nhiều hơn và giá không giảm thì volume và price không âm; mix dịch sang hàng rẻ kéo doanh thu xuống." },
+  { q: "Phần volume trong PVM trả lời câu hỏi nào?", options: ["Nếu chỉ bán thêm đơn vị, cơ cấu và giá như cũ, doanh thu đổi bao nhiêu?", "Giá từng nhóm đổi bao nhiêu?", "Nhóm nào bán chạy nhất?"], answer: 0, explain: "Volume giữ cố định cơ cấu và giá kỳ trước, chỉ đổi tổng lượng bán." },
+  { q: "Con số nào là leading indicator của doanh thu quý?", options: ["Lợi nhuận năm", "Pipeline bán hàng và đơn đặt trước", "Doanh thu quý trước"], answer: 1, explain: "Leading báo trước kết quả; pipeline và đơn đặt trước có trước khi doanh thu ghi nhận." },
+  { q: "Làm sao kiểm chứng ticket phàn nàn là leading của khách rời bỏ?", options: ["Hỏi ý kiến quản lý", "Dời chuỗi khách rời bỏ 1, 2, 3 tháng rồi xem tương quan với ticket tháng t", "Cộng hai chuỗi lại"], answer: 1, explain: "Leading phải đi trước kết quả; dời chuỗi để thấy ticket hôm nay có báo trước rời bỏ sau này không." },
+  { q: "Doanh số tháng 12 tăng 30% so với tháng 11, nhưng chỉ tăng 12% so với tháng 12 năm trước (bằng mức tăng cả năm). Kết luận?", options: ["Tháng 12 tăng trưởng đột biến", "Tháng 12 không có gì đặc biệt: phần lớn mức tăng MoM là mùa vụ", "Dữ liệu sai"], answer: 1, explain: "YoY loại mùa vụ năm; mức tăng 12% chỉ bằng trend." },
+  { q: "Vì sao so cùng kỳ năm trước (YoY) loại được mùa vụ năm?", options: ["Vì hai tháng có cùng hệ số mùa vụ", "Vì năm trước luôn thấp hơn", "Vì YoY dùng nhiều dữ liệu hơn"], answer: 0, explain: "Cùng tháng của hai năm có cùng hệ số mùa vụ, phần còn lại là trend và những gì thật sự mới." },
+  { q: "Hệ thống gợi ý chỉ đẩy sản phẩm bán chạy; dữ liệu cho thấy sản phẩm mới bán kém. Vấn đề là gì?", options: ["Sản phẩm mới chắc chắn kém", "Feedback loop: sản phẩm mới không được hiển thị nên không có cơ hội bán", "Thiếu dữ liệu"], answer: 1, explain: "Dữ liệu phản ánh chính quyết định gợi ý trước đó, không phản ánh nhu cầu thật." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

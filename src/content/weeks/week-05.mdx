@@ -1,7 +1,7 @@
 ---
 week: 5
 title: Data quality, join và bẫy trung bình
-minutes: 190
+minutes: 210
 goals:
   - "Kiểm tra dữ liệu theo 5 chiều chất lượng: đủ, đúng, nhất quán, kịp thời, duy nhất."
   - "Nhận ra và chặn lỗi nhân dòng (fan-out) khi merge."
@@ -21,6 +21,52 @@ media:
     lang: Tiếng Việt
     minutes: 7
     note: Podcast ngắn về data quality, fan-out khi merge, average of averages và Simpson's paradox. Nghe trước hoặc sau khi đọc bài.
+slides:
+  - title: "Tuần 5 trong một câu"
+    points:
+      - "Ba nguồn gây ra con số sai phổ biến nhất: **dữ liệu bẩn**, **join sai**, **trung bình tính sai cách**."
+      - "Lỗi nguy hiểm nhất là lỗi không báo lỗi: con số vẫn trông hợp lý."
+    takeaway: "Kiểm tra trước, đối soát sau mỗi bước, rồi mới kết luận."
+  - lesson: "Bài 5.1"
+    title: "Năm chiều chất lượng dữ liệu"
+    points:
+      - "**Đủ, đúng, nhất quán, kịp thời, duy nhất**: chạy bộ kiểm tra này mỗi khi nhận dữ liệu mới."
+      - "Thiếu dòng khó thấy hơn thiếu ô: so với kỳ vọng (số ngày, số cửa hàng)."
+      - "Kỳ cuối thường chưa đủ dữ liệu; ghi rõ \"dữ liệu tính đến ngày…\"."
+    takeaway: "Ghi lỗi tìm được và cách xử lý vào nhật ký dữ liệu."
+  - lesson: "Bài 5.2"
+    title: "Fan-out khi join"
+    points:
+      - "Fact sang dimension dùng **left join** để không mất giao dịch."
+      - "Khoá ở bảng dimension bị trùng → mỗi dòng fact bị nhân → tổng phóng đại, **không có lỗi nào được báo**."
+      - "Chặn bằng `is_unique`, `validate=\"many_to_one\"` và assert số dòng trước/sau."
+    takeaway: "Số dòng sau merge phải bằng số dòng fact."
+  - lesson: "Bài 5.3"
+    title: "Weighted average và average of averages"
+    points:
+      - "Tỷ lệ tổng = **cộng tử số, cộng mẫu số, rồi mới chia**."
+      - "AVERAGE các tỷ lệ cho nhóm nhỏ nặng ngang nhóm lớn: chỉ đúng khi các nhóm cùng quy mô."
+      - "Giữ số tuyệt đối khi tổng hợp, chỉ chia ở bước cuối."
+    takeaway: "Margin 20% và 0%: tỷ lệ chung 18,2%, không phải 10%."
+  - lesson: "Bài 5.4"
+    title: "Simpson's paradox và mix"
+    points:
+      - "Con số gộp thay đổi vì **giá trị trong nhóm** hoặc vì **tỷ trọng các nhóm**."
+      - "Mix khác nhau đủ lớn có thể **đảo ngược** kết luận (Berkeley 1973)."
+      - "Con số gộp đi ngược từng nhóm → tách theo nhóm chính trước khi kết luận."
+    takeaway: "Mọi con số đều đúng; câu hỏi là con số nào trả lời đúng câu hỏi của bạn."
+  - lesson: "Bài 5.5"
+    title: "Missing values"
+    points:
+      - "Hỏi **vì sao thiếu** trước khi `dropna` hay `fillna`."
+      - "Thiếu không ngẫu nhiên (người thu nhập cao không khai) → xoá đi làm lệch nặng."
+      - "Thiếu khác bằng 0: đừng điền 0 cho ô trống."
+    takeaway: "Câu hỏi then chốt không phải thiếu bao nhiêu, mà là ai bị thiếu."
+  - title: "Thực hành: pipeline có đối soát"
+    points:
+      - "Mỗi bước lọc, xoá trùng, merge, groupby đều có thể làm mất hoặc nhân dòng."
+      - "Đối soát tổng sau từng bước bằng `assert`; chênh lệch phải giải thích được."
+    takeaway: "Đối soát là cách rẻ nhất để bắt lỗi."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -30,20 +76,21 @@ import Concept from '../../components/Concept.astro';
 
 ## Cách học tuần này
 
-Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo. Đây là tuần nặng nhất của Phase 2, với 6 ô code đan xen trong bài: đọc khối lý thuyết của bài nào thì làm ô code của bài đó luôn.
+Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo. Đây là tuần nặng nhất của Phase 2, với 6 ô code đan xen trong bài: đọc khối lý thuyết của bài nào thì làm ô code của bài đó luôn. Bắt đầu bằng video và **slide tóm tắt 80/20** ngay dưới video; trong mỗi khối, phần Mô tả giải thích cơ chế, còn hai khung Ví dụ cho thấy nó xảy ra thế nào. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Xem video tóm tắt (đầu trang) | 10 phút |
+| Xem video và slide tóm tắt (đầu trang) | 15 phút |
 | Đọc 6 phần lý thuyết (16 khối) | 40 đến 50 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 6 ô code | 60 đến 70 phút |
 | 2 tình huống | 25 phút |
-| Thẻ ghi nhớ và tóm tắt | 15 phút |
+| Thẻ ghi nhớ | 10 phút |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 7 phút |
-| **Tổng** | **khoảng 3 giờ** |
+| **Tổng** | **khoảng 3 giờ 20 phút** |
 
 </div>
 
@@ -179,9 +226,7 @@ Báo cáo khách hàng theo tỉnh có 71 tỉnh, trong khi cả nước chỉ c
 
 #### Mô tả
 
-Báo cáo tháng 6 nhưng ngày lớn nhất trong file là 20/6: 10 ngày cuối tháng bị thiếu, doanh thu tháng 6 trông như giảm 30%. Kiểm tra nhanh: `df["Order Date"].max()` và `df["Order Date"].min()`.
-
-Độ trễ khác nhau theo loại dữ liệu: đơn hàng có ngay trong ngày, nhưng **hàng trả lại** có thể về sau 2 tuần, và **lợi nhuận** chỉ chốt sau khi kế toán phân bổ chi phí cuối tháng. Báo cáo lợi nhuận tháng làm vào ngày 2 tháng sau sẽ khác báo cáo làm vào ngày 15.
+Việc đầu tiên khi nhận file là xem khoảng ngày nó thực sự phủ, bằng ngày nhỏ nhất và ngày lớn nhất. Việc thứ hai là hiểu độ trễ, vì độ trễ khác nhau theo loại dữ liệu: đơn hàng có ngay trong ngày, nhưng **hàng trả lại** có thể về sau 2 tuần, và **lợi nhuận** chỉ chốt sau khi kế toán phân bổ chi phí cuối tháng. Báo cáo lợi nhuận tháng làm vào ngày 2 tháng sau sẽ khác báo cáo làm vào ngày 15.
 
 #### Đặc điểm
 
@@ -189,6 +234,10 @@ Báo cáo tháng 6 nhưng ngày lớn nhất trong file là 20/6: 10 ngày cuố
 - **Mỗi nguồn có lịch cập nhật riêng.** Ghép hai nguồn có độ trễ khác nhau dễ ra con số "lệch kỳ".
 - **Ghi rõ "dữ liệu tính đến ngày…"** trên mọi báo cáo.
 - Liên quan tới **base effect** (Tuần 3): kỳ chưa đủ dữ liệu là một kỳ gốc bất thường.
+
+#### Ví dụ minh hoạ
+
+Báo cáo tháng 6 nhưng ngày lớn nhất trong file là 20/6: 10 ngày cuối tháng bị thiếu, doanh thu tháng 6 trông như giảm 30%. Kiểm tra nhanh: `df["Order Date"].max()` và `df["Order Date"].min()`.
 
 #### Ví dụ nghiệp vụ
 
@@ -209,13 +258,15 @@ Hai mức kiểm tra:
 - **Trùng toàn dòng:** mọi cột giống hệt nhau. `df.duplicated().sum()` đếm số dòng trùng (không tính bản đầu tiên). Thường do xuất file hai lần, nhập hai lần, ghép file bị lặp.
 - **Trùng theo khoá:** cùng khoá chính (Row ID, Order ID + Product ID) nhưng các cột khác có thể khác. `df["Row ID"].duplicated().sum()`. Đây là dấu hiệu grain không như bạn nghĩ (Tuần 2), hoặc có bản ghi được sửa mà bản cũ không bị xoá.
 
-Superstore có **1 dòng trùng hoàn toàn** (Row ID 11), bạn đã gặp ở Tuần 2.
-
 #### Đặc điểm
 
 - **Trùng toàn dòng** thường xoá an toàn bằng `drop_duplicates()`, **sau khi** xác nhận không phải hai sự kiện thật giống hệt nhau (khách mua cùng món hai lần trong cùng đơn có thể ghi thành hai dòng giống nhau nếu thiếu Row ID).
 - **Trùng theo khoá** cần hiểu nguyên nhân trước: giữ bản mới nhất? gộp? hỏi nguồn?
 - **Ghi lại số dòng đã xoá** và mức chênh lệch tổng (khối đối soát cuối tuần).
+
+#### Ví dụ minh hoạ
+
+Superstore có **1 dòng trùng hoàn toàn** (Row ID 11), bạn đã gặp ở Tuần 2.
 
 #### Ví dụ nghiệp vụ
 
@@ -298,7 +349,7 @@ Ghép bảng doanh số với danh mục nhân viên để lấy tên trưởng 
 
 #### Mô tả
 
-DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, lỗi nhất quán ở Bài 5.1). Fact có 150 dòng bán mã này. Sau left join, 150 dòng đó trở thành **300 dòng**, mỗi dòng gốc xuất hiện hai lần với hai tên khác nhau. Sales của sản phẩm này bị **nhân đôi**, và tổng Sales công ty tăng theo.
+Cơ chế rất đơn giản: join ghép mỗi dòng bên trái với **mọi** dòng bên phải có cùng khoá. Khoá xuất hiện 2 lần ở bảng dimension thì mỗi dòng fact mang khoá đó thành 2 dòng, và mọi phép cộng trên cột của fact bị nhân theo.
 
 Điều nguy hiểm: pandas, Excel hay SQL **không báo lỗi gì**. Join vẫn "thành công", con số trông vẫn hợp lý.
 
@@ -310,6 +361,10 @@ DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, l�
 - **Mức phóng đại phụ thuộc số dòng trùng** và độ "nặng" của các dòng bị nhân. Có khi chỉ +0,5%, có khi gấp đôi.
 - **Họ hàng của lỗi trộn grain** (Tuần 2): cả hai đều do một dòng bị tính nhiều lần.
 - **Join nhiều – nhiều** (cả hai bên đều trùng khoá) là trường hợp cực đoan, số dòng có thể bùng nổ.
+
+#### Ví dụ minh hoạ
+
+DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, lỗi nhất quán ở Bài 5.1). Fact có 150 dòng bán mã này. Sau left join, 150 dòng đó trở thành **300 dòng**, mỗi dòng gốc xuất hiện hai lần với hai tên khác nhau. Sales của sản phẩm này bị **nhân đôi**, và tổng Sales công ty tăng theo.
 
 #### Ví dụ nghiệp vụ
 
@@ -385,6 +440,17 @@ Với tỷ lệ, công thức này tương đương với cách đơn giản hơ
 
 #### Mô tả
 
+Hãy hình dung trọng số như **số phiếu bầu**: nhóm càng lớn càng có nhiều phiếu trong con số chung. Với một tỷ lệ như margin, trọng số tự nhiên chính là **mẫu số** của nó (doanh thu). Vì vậy không cần nhân rồi chia rắc rối: cộng tử số của các nhóm, cộng mẫu số của các nhóm, rồi chia một lần. Con số thu được là tỷ lệ thật của tổng thể, luôn nằm giữa tỷ lệ của các nhóm và nghiêng về nhóm lớn.
+
+#### Đặc điểm
+
+- **Trọng số phải đúng với mẫu số của tỷ lệ:** margin = lợi nhuận / doanh thu, nên trọng số là doanh thu (không phải số đơn, số cửa hàng).
+- **Kết quả luôn nằm giữa** giá trị nhỏ nhất và lớn nhất, và **gần nhóm lớn hơn**.
+- **Cách an toàn nhất:** giữ tử số và mẫu số ở dạng số tuyệt đối khi tổng hợp (roll-up), chỉ chia ở bước cuối cùng.
+- Giá trung bình mỗi sản phẩm, lương trung bình theo phòng, điểm trung bình học kỳ (theo số tín chỉ) đều là weighted average.
+
+#### Ví dụ minh hoạ
+
 Hai cửa hàng:
 
 | Cửa hàng | Doanh thu | Lợi nhuận | Margin |
@@ -395,13 +461,6 @@ Hai cửa hàng:
 **Tỷ lệ tổng:** (200 + 0) / (1.000 + 100) = **18,2%**. Hoặc tính theo trọng số doanh thu: (20% × 1.000 + 0% × 100) / 1.100 = 18,2%. Hai cách ra cùng một kết quả.
 
 Đây là margin thật của cả công ty: cứ 100 đồng doanh thu thì lãi 18,2 đồng.
-
-#### Đặc điểm
-
-- **Trọng số phải đúng với mẫu số của tỷ lệ:** margin = lợi nhuận / doanh thu, nên trọng số là doanh thu (không phải số đơn, số cửa hàng).
-- **Kết quả luôn nằm giữa** giá trị nhỏ nhất và lớn nhất, và **gần nhóm lớn hơn**.
-- **Cách an toàn nhất:** giữ tử số và mẫu số ở dạng số tuyệt đối khi tổng hợp (roll-up), chỉ chia ở bước cuối cùng.
-- Giá trung bình mỗi sản phẩm, lương trung bình theo phòng, điểm trung bình học kỳ (theo số tín chỉ) đều là weighted average.
 
 #### Ví dụ nghiệp vụ
 
@@ -417,7 +476,7 @@ Tỷ lệ chuyển đổi của chuỗi 3 cửa hàng: A có 10.000 khách vào,
 
 #### Mô tả
 
-Với hai cửa hàng ở khối trước: (20% + 0%) / 2 = **10%**. Con số này coi cửa hàng B (doanh thu 100) **nặng ngang** cửa hàng A (doanh thu 1.000). Kết quả 10% không phải margin của ai cả: không phải của A, không phải của B, không phải của công ty.
+Lấy trung bình cộng các tỷ lệ là ngầm cho mỗi nhóm **một phiếu ngang nhau**, bất kể nhóm đó lớn hay nhỏ. Khi các nhóm chênh nhau về quy mô, nhóm nhỏ được "nói" to hơn sức nặng thật của nó, và con số thu được không phải tỷ lệ của ai cả.
 
 <div class="callout">**Ý chính bắt buộc:** trung bình của các tỷ lệ ≠ tỷ lệ tổng, khi các nhóm có quy mô khác nhau. Muốn tỷ lệ tổng: cộng tử số, cộng mẫu số, rồi mới chia.</div>
 
@@ -429,6 +488,10 @@ Bẫy này hay xuất hiện ở hai chỗ: (1) tính trung bình cột "margin"
 - **Lệch về phía các nhóm nhỏ.** Nhóm nhỏ thường có tỷ lệ cực đoan hơn (cao bất thường hoặc thấp bất thường), nên kết quả hay bị méo.
 - **Có lúc vẫn hữu ích,** khi câu hỏi là về "nhóm điển hình": "một cửa hàng điển hình có margin bao nhiêu?" (dù khi đó median thường tốt hơn). Nhưng không bao giờ dùng nó làm tỷ lệ của tổng thể.
 - **Dấu hiệu nhận biết trong báo cáo:** một cột tỷ lệ có dòng "Trung bình" ở cuối, tính bằng AVERAGE.
+
+#### Ví dụ minh hoạ
+
+Với hai cửa hàng ở khối trước: (20% + 0%) / 2 = **10%**. Con số này coi cửa hàng B (doanh thu 100) **nặng ngang** cửa hàng A (doanh thu 1.000). Kết quả 10% không phải margin của ai cả: không phải của A, không phải của B, không phải của công ty.
 
 #### Ví dụ nghiệp vụ
 
@@ -467,9 +530,7 @@ Bài trước cho thấy trung bình có thể bị méo bởi quy mô các nhó
 
 #### Mô tả
 
-Ví dụ nổi tiếng là tuyển sinh sau đại học UC Berkeley năm 1973. Tính chung, tỷ lệ đỗ của nam là 44,5%, của nữ là 30,4%. Nhìn vào thì có vẻ trường phân biệt giới tính. Nhưng khi tách theo khoa, ở phần lớn các khoa tỷ lệ đỗ của nữ **bằng hoặc cao hơn** nam.
-
-Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi **chỗ họ nộp đơn**, không phải bởi việc họ bị chấm khắt hơn.
+Nghịch lý này không phải lỗi tính toán. Con số gộp là trung bình có trọng số của các nhóm, nên nó chịu tác động của hai thứ cùng lúc: kết quả **trong** từng nhóm, và **tỷ trọng (mix)** của mỗi bên **giữa** các nhóm. Khi hai bên so sánh phân bố rất khác nhau vào những nhóm có mức nền chênh lệch, tác động của mix có thể lấn át và lật ngược kết quả trong từng nhóm.
 
 <div class="callout">**Ý chính bắt buộc:** xu hướng trong từng nhóm đảo ngược khi gộp, do tỷ trọng (mix) giữa các nhóm khác nhau.</div>
 
@@ -479,6 +540,12 @@ Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (t�
 - **Không có con số nào "sai"**: tỷ lệ chung đúng, tỷ lệ từng nhóm cũng đúng. Câu hỏi là **con số nào trả lời đúng câu hỏi của bạn**. "Trường có chấm khắt với nữ không?" cần so trong từng khoa.
 - **Không phải cứ tách nhóm là đúng hơn.** Tách theo biến nào phải dựa vào hiểu biết nghiệp vụ (học kỹ ở Tuần 9 với khái niệm confounder).
 - Là trường hợp cực đoan của bẫy weighted average ở Bài 5.3.
+
+#### Ví dụ minh hoạ
+
+Ví dụ nổi tiếng là tuyển sinh sau đại học UC Berkeley năm 1973. Tính chung, tỷ lệ đỗ của nam là 44,5%, của nữ là 30,4%. Nhìn vào thì có vẻ trường phân biệt giới tính. Nhưng khi tách theo khoa, ở phần lớn các khoa tỷ lệ đỗ của nữ **bằng hoặc cao hơn** nam.
+
+Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi **chỗ họ nộp đơn**, không phải bởi việc họ bị chấm khắt hơn.
 
 #### Ví dụ nghiệp vụ
 
@@ -501,6 +568,14 @@ Bệnh viện A có tỷ lệ tử vong chung cao hơn bệnh viện B. Nhưng t
 
 Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **giá trị từng nhóm** và **tỷ trọng từng nhóm** qua hai kỳ.
 
+#### Đặc điểm
+
+- **Trước khi kết luận từ một con số gộp, hãy tách theo các nhóm chính.** Đây là phản xạ quan trọng nhất của Bài 5.3 và 5.4.
+- **Mix thay đổi là bình thường** trong kinh doanh: mùa vụ, chiến dịch, mở thị trường mới đều làm đổi cơ cấu.
+- **Tuần 11 sẽ học cách phân rã chính xác** một thay đổi thành phần do giá, do sản lượng và do mix (PVM).
+
+#### Ví dụ minh hoạ
+
 | Phân khúc | Giá kỳ trước | Giá kỳ này | Tỷ trọng đơn kỳ trước | Tỷ trọng đơn kỳ này |
 | --- | --- | --- | --- | --- |
 | Doanh nghiệp | 1.000 | 1.050 | 40% | 25% |
@@ -508,12 +583,6 @@ Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **g
 | **Chung** | **502** | **398** | | |
 
 Cả hai phân khúc tăng giá khoảng 5%, nhưng giá chung giảm 21% vì đơn cá nhân chiếm nhiều hơn.
-
-#### Đặc điểm
-
-- **Trước khi kết luận từ một con số gộp, hãy tách theo các nhóm chính.** Đây là phản xạ quan trọng nhất của Bài 5.3 và 5.4.
-- **Mix thay đổi là bình thường** trong kinh doanh: mùa vụ, chiến dịch, mở thị trường mới đều làm đổi cơ cấu.
-- **Tuần 11 sẽ học cách phân rã chính xác** một thay đổi thành phần do giá, do sản lượng và do mix (PVM).
 
 #### Ví dụ nghiệp vụ
 
@@ -575,9 +644,7 @@ Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra vi�
 
 #### Mô tả
 
-Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập (kiểu thứ ba). Xoá các dòng trống, những người còn lại nghiêng về thu nhập thấp, và **trung bình bị kéo xuống**. Kết luận "thu nhập trung bình của khách hàng là X" sẽ thấp hơn thực tế, dù phép tính không có lỗi. Ô code mô phỏng dưới đây cho bạn thấy mức lệch cụ thể.
-
-Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoại, phân tích "khách có để lại số điện thoại" sẽ nghiêng về khách tại cửa hàng. Tách theo kênh sẽ giảm lệch.
+Câu hỏi then chốt không phải là thiếu **bao nhiêu**, mà là **ai** bị thiếu. Nếu việc thiếu không liên quan đến gì, xoá đi chỉ làm mất cỡ mẫu. Nếu việc thiếu tập trung ở một nhóm (khách online, người thu nhập cao), xoá đi là âm thầm loại nhóm đó khỏi phân tích, và phần còn lại không còn đại diện cho tổng thể. Kiểu thứ ba nguy hiểm nhất, vì chính giá trị bạn cần để phát hiện lệch lại là giá trị bị thiếu.
 
 #### Đặc điểm
 
@@ -585,6 +652,12 @@ Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoạ
 - **Kiểm tra gợi ý:** so sánh các biến khác giữa nhóm "thiếu" và nhóm "không thiếu". Nếu khác nhau rõ, việc thiếu không ngẫu nhiên hoàn toàn.
 - **Tỷ lệ thiếu thấp chưa chắc an toàn:** 5% thiếu nhưng toàn là khách lớn nhất vẫn làm lệch tổng nhiều.
 - Gắn liền với câu hỏi "dữ liệu đại diện cho ai?" ở Tuần 1.
+
+#### Ví dụ minh hoạ
+
+Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập (kiểu thứ ba). Xoá các dòng trống, những người còn lại nghiêng về thu nhập thấp, và **trung bình bị kéo xuống**. Kết luận "thu nhập trung bình của khách hàng là X" sẽ thấp hơn thực tế, dù phép tính không có lỗi. Ô code mô phỏng dưới đây cho bạn thấy mức lệch cụ thể.
+
+Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoại, phân tích "khách có để lại số điện thoại" sẽ nghiêng về khách tại cửa hàng. Tách theo kênh sẽ giảm lệch.
 
 #### Ví dụ nghiệp vụ
 
@@ -806,14 +879,37 @@ tests={[
 
 <Flashcards deck="tuan-05" />
 
-## Tóm tắt tuần
+## Review cuối tuần
 
-- Nhận dữ liệu mới → chạy bộ kiểm tra 5 chiều chất lượng (đủ, đúng, nhất quán, kịp thời, duy nhất) → ghi lỗi.
-- Merge: left join từ fact sang dimension, kiểm tra khóa dimension duy nhất, `validate="many_to_one"`, assert số dòng.
-- Tỷ lệ tổng = cộng tử, cộng mẫu, rồi chia. Không lấy trung bình các tỷ lệ.
+<div class="review">
+
+### Tóm tắt
+
+- Nhận dữ liệu mới → chạy bộ kiểm tra 5 chiều chất lượng (đủ, đúng, nhất quán, kịp thời, duy nhất) → ghi lỗi vào nhật ký dữ liệu.
+- Merge fact sang dimension: left join, kiểm tra khoá dimension duy nhất, `validate="many_to_one"`, assert số dòng không đổi.
+- Tỷ lệ tổng = cộng tử, cộng mẫu, rồi chia. Không lấy trung bình các tỷ lệ khi các nhóm khác quy mô.
 - Con số gộp đi ngược con số từng nhóm → nghĩ đến mix (Simpson). Tách theo nhóm chính trước khi kết luận.
 - Missing: hỏi "vì sao thiếu?" trước khi dropna hay fillna. Thiếu khác bằng 0.
 - Đối soát tổng sau mỗi bước; chênh lệch phải giải thích được.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 6; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w05-review" title="Bài test review Tuần 5 (10 câu)" questions={[
+  { q: "Báo cáo tháng 6 cho thấy doanh thu giảm 30%, nhưng ngày lớn nhất trong file là 20/6. Đây là lỗi chiều chất lượng nào?", options: ["Duy nhất", "Kịp thời", "Nhất quán"], answer: 1, explain: "Dữ liệu chưa cập nhật đến hết kỳ cần phân tích: 10 ngày cuối tháng bị thiếu." },
+  { q: "Cột City có \"HN\", \"Ha Noi\" và \"Hà Nội\". Đây là lỗi chiều nào?", options: ["Nhất quán", "Đủ", "Kịp thời"], answer: 0, explain: "Nhiều cách viết cho cùng một nhãn là lỗi nhất quán; khi đếm sẽ thành 3 thành phố." },
+  { q: "Bảng sản phẩm có mã FUR-CH-001 ở 2 dòng. Fact có 150 dòng bán mã này. Sau left join, chuyện gì xảy ra?", options: ["pandas báo lỗi và dừng", "150 dòng thành 300 dòng, Sales của mã này bị nhân đôi, không có cảnh báo", "Chỉ dòng đầu tiên được ghép, số dòng giữ nguyên"], answer: 1, explain: "Đó là fan-out: join ghép mỗi dòng fact với mọi dòng dimension cùng khoá, và không báo lỗi gì." },
+  { q: "Cách nào giúp pandas báo lỗi ngay khi bảng dimension có khoá trùng?", options: ["how=\"inner\"", "validate=\"many_to_one\"", "drop_duplicates() sau khi merge"], answer: 1, explain: "validate=\"many_to_one\" yêu cầu khoá bên phải duy nhất; nếu không, merge báo lỗi." },
+  { q: "Ghép fact sang dimension nên dùng kiểu join nào để không mất giao dịch?", options: ["Inner", "Left (fact bên trái)", "Right (fact bên trái)"], answer: 1, explain: "Left join giữ mọi dòng fact; dòng không khớp được danh mục để trống và có thể kiểm tra riêng." },
+  { q: "Cửa hàng A: doanh thu 1.000, lãi 200. Cửa hàng B: doanh thu 100, lãi 0. Margin chung của hai cửa hàng là bao nhiêu?", options: ["10%", "18,2%", "20%"], answer: 1, explain: "Cộng tử, cộng mẫu rồi chia: 200 / 1.100 = 18,2%. 10% là trung bình của các tỷ lệ." },
+  { q: "Khi nào lấy trung bình cộng các tỷ lệ của từng nhóm cho ra đúng tỷ lệ tổng?", options: ["Khi các nhóm có cùng quy mô (cùng mẫu số)", "Khi có ít hơn 5 nhóm", "Luôn luôn đúng"], answer: 0, explain: "Average of averages chỉ bằng tỷ lệ tổng khi mọi nhóm có cùng mẫu số." },
+  { q: "Bệnh viện A có tỷ lệ tử vong chung cao hơn B, nhưng thấp hơn B ở cả ca nhẹ lẫn ca nặng. Giải thích hợp lý nhất?", options: ["Số liệu chung bị tính sai", "A nhận nhiều ca nặng hơn: mix khác nhau làm đảo ngược kết quả (Simpson)", "B tốt hơn A"], answer: 1, explain: "Cả hai con số đều đúng. Tỷ lệ chung của A bị kéo lên vì A nhận phần lớn ca nặng." },
+  { q: "Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập. Xoá các dòng trống rồi tính trung bình sẽ ra sao?", options: ["Không ảnh hưởng, chỉ mất cỡ mẫu", "Trung bình bị kéo xuống thấp hơn thực tế", "Trung bình bị đẩy lên cao hơn thực tế"], answer: 1, explain: "Thiếu không ngẫu nhiên (MNAR): phần còn lại nghiêng về thu nhập thấp." },
+  { q: "Sau bước merge fact sang dimension, tổng Sales thay đổi. Điều này cho thấy gì?", options: ["Bình thường, merge luôn làm đổi tổng", "Có lỗi, nhiều khả năng fan-out, cần tìm nguyên nhân", "Cần làm tròn lại số"], answer: 1, explain: "Merge fact sang dimension không được làm đổi tổng Sales; nếu đổi, phải giải thích được (thường là fan-out)." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

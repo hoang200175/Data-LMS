@@ -1,7 +1,7 @@
 ---
 week: 14
 title: Dự báo chuỗi thời gian
-minutes: 170
+minutes: 190
 goals:
   - "Chia train/test theo thời gian: train bằng quá khứ, test bằng tương lai."
   - "Dựng và so sánh các baseline: naive, seasonal naive, moving average."
@@ -14,6 +14,39 @@ media:
   - kind: audio
     title: Podcast Tuần 14
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 14 trong một câu"
+    points:
+      - "Quy trình dự báo áp ngay được: **chia theo thời gian → chạy baseline → thử một model → đo sai số → trình bày kèm khoảng**."
+    takeaway: "Tuần này cũng là Checkpoint 5, tổng kết Phase 5."
+  - lesson: "Bài 14.1"
+    title: "Train bằng quá khứ, test bằng tương lai"
+    points:
+      - "Chia ngẫu nhiên cho model \"nhìn thấy tương lai\"; các tháng liền nhau rất giống nhau."
+      - "Train 1949–1958, test 1959–1960: đúng cách model được dùng thật."
+      - "Sai số **tăng theo tầm** dự báo: báo sai số theo từng tầm."
+    takeaway: "Chuỗi thời gian: không bao giờ chia ngẫu nhiên."
+  - lesson: "Bài 14.2"
+    title: "Ba baseline"
+    points:
+      - "**Naive:** bằng kỳ cuối. **Seasonal naive:** bằng cùng kỳ năm trước. **Moving average:** trung bình N kỳ."
+      - "AirPassengers: naive MAE 115, moving average 78, seasonal naive 71."
+      - "Seasonal naive nắm mùa vụ nhưng bỏ qua trend nên đoán thấp."
+    takeaway: "Model nào cũng phải thắng cả ba mới đáng dùng."
+  - lesson: "Bài 14.3"
+    title: "Exponential smoothing"
+    points:
+      - "Nằm giữa naive và moving average: kỳ gần nặng nhất, kỳ cũ nhẹ dần."
+      - "Holt-Winters tách **mức, trend, mùa vụ**; mùa vụ cộng hoặc nhân."
+      - "Biên độ mùa vụ lớn dần theo chuỗi → mùa vụ nhân."
+    takeaway: "Chạy code mẫu, đọc MAE, so với ba baseline."
+  - lesson: "Bài 14.4"
+    title: "Dự báo luôn có sai số"
+    points:
+      - "Trình bày dự báo **kèm khoảng**: \"1.000 đơn, 80% trong khoảng 850–1.150\"."
+      - "Khoảng lấy từ **sai số backtest** (P10, P90)."
+      - "Thiếu hàng đắt hơn thì đặt gần cận trên; thừa hàng đắt hơn thì đặt thấp hơn."
+    takeaway: "Câu hỏi không phải dự báo có sai không, mà là sai bao nhiêu."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -29,18 +62,20 @@ Dự báo doanh số, số khách, lượng hàng cần nhập là việc hằng
 
 Tuần này ghép ba mảnh đã học: trend và mùa vụ (Tuần 11), train/test và baseline (Tuần 12), sai số và khoảng (Tuần 10). Kết quả là một quy trình dự báo bạn có thể áp ngay cho số liệu của phòng mình: chia theo thời gian, chạy baseline, thử một model, đo sai số, trình bày kèm khoảng.
 
-Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và tự đoán** baseline nào sẽ thắng. Đoán trước rồi kiểm tra giúp bạn hiểu vì sao, không chỉ biết kết quả. Đây cũng là tuần **Checkpoint 5**, tổng kết Phase 5.
+Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và tự đoán** baseline nào sẽ thắng. Đoán trước rồi kiểm tra giúp bạn hiểu vì sao, không chỉ biết kết quả. Đây cũng là tuần **Checkpoint 5**, tổng kết Phase 5. Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; con số AirPassengers của từng cách nằm trong hai khung Ví dụ của mỗi khối. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 4 bài lý thuyết (10 khối) | 45 đến 55 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
-| Ôn cho Checkpoint 5 (tóm tắt, Sổ tay Phase 5) | 25 phút |
-| **Tổng** | **khoảng 2 giờ 25 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| Ôn cho Checkpoint 5 (Sổ tay Phase 5) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 45 phút đến 3 giờ 5 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -60,8 +95,6 @@ Với dữ liệu theo thời gian, **không được chia train/test ngẫu nhi
 
 Nếu chia ngẫu nhiên, tháng 6/1960 có thể nằm trong train còn tháng 5/1960 trong test: model "nhìn thấy tương lai" để đoán quá khứ, nên điểm test đẹp hơn thực tế.
 
-Với AirPassengers: train từ 1949 đến hết 1958 (120 tháng), test là 1959–1960 (24 tháng). Đây cũng là cách model sẽ được dùng thật: chỉ biết quá khứ, phải đoán tương lai.
-
 Lý do sâu hơn: các tháng liền nhau rất giống nhau (tháng 7 và tháng 8 cùng mùa cao điểm, cùng mức trend). Chia ngẫu nhiên thì mỗi tháng test có "hàng xóm" trong train, nên đoán dễ một cách giả tạo.
 
 #### Đặc điểm
@@ -70,6 +103,10 @@ Lý do sâu hơn: các tháng liền nhau rất giống nhau (tháng 7 và thán
 - **Feature cũng phải tôn trọng mốc:** không dùng thông tin tính từ giai đoạn test (trung bình cả năm, số liệu điều chỉnh sau).
 - **Không "nhìn" test khi chọn model:** chọn model bằng một mốc validation trước test, như Tuần 12.
 - **Sau khi chấm xong,** học lại model trên toàn bộ dữ liệu (cả train và test) rồi mới dự báo thật.
+
+#### Ví dụ minh hoạ
+
+Với AirPassengers: train từ 1949 đến hết 1958 (120 tháng), test là 1959–1960 (24 tháng). Đây cũng là cách model sẽ được dùng thật: chỉ biết quá khứ, phải đoán tương lai.
 
 #### Ví dụ nghiệp vụ
 
@@ -87,14 +124,16 @@ Phòng kế hoạch có doanh số theo tuần 2022–2025. Họ chọn mốc: t
 
 Càng xa, càng nhiều thứ có thể thay đổi: trend đổi hướng, sự kiện bất ngờ, đối thủ, chính sách. Vì vậy sai số thường **tăng theo tầm**.
 
-Ví dụ một model doanh số có sai số trung bình 4% ở tầm 1 tháng, 7% ở tầm 3 tháng, 12% ở tầm 12 tháng. Báo một con số "sai số 4%" cho dự báo cả năm là đánh lừa.
-
 #### Đặc điểm
 
 - **Chọn tầm theo quyết định:** đặt hàng nhập khẩu cần 3 tháng thì tầm quan trọng là 3 tháng; xếp lịch nhân sự tuần sau cần tầm 1 tuần.
 - **Báo sai số theo tầm:** bảng "tầm 1, 3, 6, 12 tháng" hữu ích hơn một con số chung.
 - **Dự báo xa nên được cập nhật định kỳ** khi có số liệu mới (dự báo cuốn chiếu, rolling forecast).
 - **Khoảng dự báo** (bài 14.4) cũng nên rộng dần theo tầm.
+
+#### Ví dụ minh hoạ
+
+Một model doanh số có sai số trung bình 4% ở tầm 1 tháng, 7% ở tầm 3 tháng, 12% ở tầm 12 tháng. Báo một con số "sai số 4%" cho dự báo cả năm là đánh lừa.
 
 #### Ví dụ nghiệp vụ
 
@@ -120,9 +159,7 @@ Ba cách đoán ngây thơ dưới đây đơn giản đến mức bạn làm đ
 
 #### Mô tả
 
-Với AirPassengers, tháng cuối của train là 12/1958 với 337 nghìn khách. Naive đoán **mọi tháng** 1959–1960 đều là 337.
-
-Kết quả: MAE khoảng **115** nghìn khách. Naive sai nặng vì hai lý do: (1) tháng 12 không đại diện cho cả năm (tháng 7/1959 thực tế là 548); (2) trend tăng làm 1960 cao hơn hẳn 1958.
+Naive là cách đoán dễ nhất có thể, nên nó là **mốc tối thiểu** mọi model phải vượt. Với chuỗi đi ngang, ít mùa vụ, nó khó bị đánh bại hơn bạn nghĩ. Nhưng khi chuỗi có mùa vụ hoặc trend, naive sai nặng: một kỳ cuối không đại diện cho cả năm, và nó không biết chuỗi đang đi lên hay đi xuống.
 
 #### Đặc điểm
 
@@ -130,6 +167,12 @@ Kết quả: MAE khoảng **115** nghìn khách. Naive sai nặng vì hai lý do
 - **Yếu khi có mùa vụ:** kỳ cuối có thể rơi vào mùa cao hoặc mùa thấp.
 - **Yếu khi có trend:** luôn đoán thấp với chuỗi đang tăng.
 - **Chi phí bằng 0,** nên là mốc so sánh tối thiểu.
+
+#### Ví dụ minh hoạ
+
+Với AirPassengers, tháng cuối của train là 12/1958 với 337 nghìn khách. Naive đoán **mọi tháng** 1959–1960 đều là 337.
+
+Kết quả: MAE khoảng **115** nghìn khách. Naive sai nặng vì hai lý do: (1) tháng 12 không đại diện cho cả năm (tháng 7/1959 thực tế là 548); (2) trend tăng làm 1960 cao hơn hẳn 1958.
 
 #### Ví dụ nghiệp vụ
 
@@ -145,9 +188,7 @@ Tỷ giá VND/USD tuần sau: naive "bằng tỷ giá hôm nay" thường rất 
 
 #### Mô tả
 
-Với AirPassengers, seasonal naive đoán 1959 (và 1960) bằng đúng 12 tháng của 1958. MAE khoảng **71**, tốt hơn nhiều so với naive (115).
-
-Nó nắm được mùa vụ: tháng 7 được đoán cao, tháng 11 được đoán thấp. Nhưng vẫn **đoán thấp** vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước. Tổng 1958 là khoảng 4,6 triệu khách; 1959 là 5,1 triệu; 1960 là 5,7 triệu. Đoán 1960 bằng 1958 bỏ lỡ hai năm tăng trưởng.
+Seasonal naive sửa đúng điểm yếu lớn nhất của naive: nó **nắm được mùa vụ**, vì kỳ cao điểm được đoán cao, kỳ thấp điểm được đoán thấp. Điểm yếu còn lại là **trend**: nó coi năm sau giống hệt năm nay, nên với chuỗi đang tăng đều, nó luôn đoán thấp, và với chuỗi đang giảm thì luôn đoán cao.
 
 #### Đặc điểm
 
@@ -155,6 +196,12 @@ Nó nắm được mùa vụ: tháng 7 được đoán cao, tháng 11 được �
 - **Tương ứng với tư duy "so cùng kỳ"** ở Tuần 11.
 - **Cải tiến đơn giản:** cùng kỳ năm trước × (1 + tăng trưởng gần đây). Đây thường là cách dự báo của nhiều phòng kế hoạch.
 - **Nhạy với sự kiện bất thường năm trước:** nếu tháng 7 năm ngoái có sự cố, năm nay đoán sai theo.
+
+#### Ví dụ minh hoạ
+
+Với AirPassengers, seasonal naive đoán 1959 (và 1960) bằng đúng 12 tháng của 1958. MAE khoảng **71**, tốt hơn nhiều so với naive (115).
+
+Nó nắm được mùa vụ: tháng 7 được đoán cao, tháng 11 được đoán thấp. Nhưng vẫn **đoán thấp** vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước. Tổng 1958 là khoảng 4,6 triệu khách; 1959 là 5,1 triệu; 1960 là 5,7 triệu. Đoán 1960 bằng 1958 bỏ lỡ hai năm tăng trưởng.
 
 #### Ví dụ nghiệp vụ
 
@@ -170,9 +217,7 @@ Siêu thị dự báo doanh số tuần Tết năm nay bằng tuần Tết năm 
 
 #### Mô tả
 
-Với AirPassengers, lấy trung bình 12 tháng của 1958 (khoảng 381) làm dự báo cho mọi tháng 1959–1960. MAE khoảng **78**: tốt hơn naive (vì không phụ thuộc một tháng cuối), kém seasonal naive (vì đoán mọi tháng như nhau, mất mùa vụ).
-
-Chọn N:
+Moving average lấy **trung bình N kỳ gần nhất** làm dự báo. Nó không phụ thuộc vào một kỳ cuối như naive, nhưng đoán mọi kỳ tới bằng cùng một con số nên bỏ qua mùa vụ. Chọn N:
 
 - **N nhỏ** (3 tháng): phản ứng nhanh với thay đổi, nhưng dễ bị nhiễu kéo theo.
 - **N lớn** (12 tháng): mượt, nhưng phản ứng chậm. Với N = 12 và dữ liệu tháng, mùa vụ bị trung bình hoá mất.
@@ -183,6 +228,10 @@ Chọn N:
 - **Luôn trễ so với trend:** chuỗi tăng thì trung bình quá khứ luôn thấp hơn hiện tại.
 - **Dùng tốt để đọc xu hướng** trên chart (đường mượt), kể cả khi không dùng để dự báo.
 - **Exponential smoothing** (bài 14.3) là phiên bản cải tiến: thay vì trọng số đều, cho kỳ gần hơn trọng số lớn hơn.
+
+#### Ví dụ minh hoạ
+
+Với AirPassengers, lấy trung bình 12 tháng của 1958 (khoảng 381) làm dự báo cho mọi tháng 1959–1960. MAE khoảng **78**: tốt hơn naive (vì không phụ thuộc một tháng cuối), kém seasonal naive (vì đoán mọi tháng như nhau, mất mùa vụ).
 
 #### Ví dụ nghiệp vụ
 
@@ -241,14 +290,16 @@ Nó nằm giữa hai baseline:
 - **Moving average:** trọng số chia đều cho N kỳ, các kỳ cũ hơn bằng 0.
 - **Exponential smoothing:** kỳ cuối nặng nhất, kỳ trước nhẹ hơn một chút, kỳ trước nữa nhẹ hơn nữa…
 
-Ví dụ với tham số 0,5: kỳ cuối nặng 50%, kỳ trước 25%, kỳ trước nữa 12,5%… Tham số càng lớn, model càng "quên" nhanh và bám sát dữ liệu mới.
-
 #### Đặc điểm
 
 - **Tham số được máy chọn** sao cho sai số trên train nhỏ nhất (`.fit()`).
 - **Bản cơ bản không xử lý trend và mùa vụ;** cần bản mở rộng (khối tiếp theo).
 - **Nhanh, ổn định, dễ giải thích:** được dùng rộng rãi trong dự báo tồn kho, nhu cầu.
 - **Vẫn phải thắng baseline** trên test theo thời gian mới đáng dùng.
+
+#### Ví dụ minh hoạ
+
+Với tham số 0,5: kỳ cuối nặng 50%, kỳ trước 25%, kỳ trước nữa 12,5%… Tham số càng lớn, model càng "quên" nhanh và bám sát dữ liệu mới.
 
 #### Ví dụ nghiệp vụ
 
@@ -275,14 +326,16 @@ Hai kiểu mùa vụ:
 - **Cộng** (additive): tháng 7 luôn cao hơn trung bình một **lượng cố định**, ví dụ +80 nghìn khách.
 - **Nhân** (multiplicative): tháng 7 luôn cao hơn trung bình một **tỷ lệ cố định**, ví dụ +20%.
 
-Với AirPassengers, biên độ mùa vụ **lớn dần** theo thời gian (đỉnh và đáy cách xa nhau hơn khi chuỗi tăng), nên mùa vụ nhân hợp hơn. Trong code: `trend="add", seasonal="mul", seasonal_periods=12`.
-
 #### Đặc điểm
 
 - **Nhìn chart để chọn cộng hay nhân:** dao động mùa vụ giữ nguyên độ rộng → cộng; dao động mở rộng theo mức → nhân.
 - **Cần ít nhất 2 chu kỳ** dữ liệu (2 năm với dữ liệu tháng) để ước lượng mùa vụ.
 - **Giả định trend tiếp tục:** nếu thị trường bão hoà hoặc có cú sốc, dự báo xa sẽ sai.
 - **Thường thắng seasonal naive** khi chuỗi có cả trend và mùa vụ, vì nó cộng thêm trend mà seasonal naive bỏ qua.
+
+#### Ví dụ minh hoạ
+
+Với AirPassengers, biên độ mùa vụ **lớn dần** theo thời gian (đỉnh và đáy cách xa nhau hơn khi chuỗi tăng), nên mùa vụ nhân hợp hơn. Trong code: `trend="add", seasonal="mul", seasonal_periods=12`.
 
 #### Ví dụ nghiệp vụ
 
@@ -359,14 +412,16 @@ Một cách đơn giản để có khoảng: dùng phân phối sai số backtes
 3. Lấy phân vị 10% và 90% của các sai số đó (Tuần 4: percentile).
 4. Dự báo 1961, rồi nhân với (1 + P10) và (1 + P90) để ra cận thấp và cận cao.
 
-Ví dụ: sai số backtest từ −8% đến +6% ở P10 và P90; dự báo tháng 7/1961 là 650 → khoảng 80% là khoảng 598 đến 689.
-
 #### Đặc điểm
 
 - **Backtest càng nhiều mốc** (đứng ở cuối 1955, 1956, 1957…), phân phối sai số càng đáng tin.
 - **Sai số phần trăm** giúp áp dụng cho các mức chuỗi khác nhau; sai số tuyệt đối hợp khi mức chuỗi ổn định.
 - **Backtest cũng là cách so model** một cách công bằng: cùng mốc, cùng giai đoạn, cùng chỉ số.
 - **Quá khứ không bảo đảm tương lai:** cú sốc chưa từng xảy ra trong backtest sẽ không có trong khoảng.
+
+#### Ví dụ minh hoạ
+
+Sai số backtest từ −8% đến +6% ở P10 và P90; dự báo tháng 7/1961 là 650 → khoảng 80% là khoảng 598 đến 689.
 
 #### Ví dụ nghiệp vụ
 
@@ -531,7 +586,11 @@ tests={[
 
 </Situation>
 
-## Tóm tắt tuần và chuẩn bị Checkpoint 5
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Chuỗi thời gian: chia theo thời gian, không chia ngẫu nhiên. Sai số tăng theo tầm dự báo.
 - Baseline: naive, seasonal naive, moving average. Model phải thắng chúng.
@@ -539,6 +598,26 @@ tests={[
 - Dự báo luôn kèm khoảng; khoảng lấy từ sai số backtest. Người dùng chọn mức theo chi phí thiếu và thừa.
 
 <div class="callout">**Checkpoint 5** (cuối tuần này): phần A giải thích closed-book overfitting, baseline, chi phí FP/FN, train quá khứ test tương lai [7], data leakage, dự báo kèm khoảng [6]; phần B: Iris, precision/recall, Wine Quality, AirPassengers, đã có ở các ô code tuần 12–14; phần C 5 tình huống (gian lận 99%, churn 98%, chia ngẫu nhiên, bệnh và spam, 1.000 đơn). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 5.</div>
+
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Checkpoint 5 và Tuần 15; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w14-review" title="Bài test review Tuần 14 (10 câu)" questions={[
+  { q: "Vì sao không chia ngẫu nhiên train/test với dữ liệu chuỗi thời gian?", options: ["Vì chạy chậm hơn", "Vì model được học từ tương lai để đoán quá khứ, các tháng liền nhau giống nhau nên điểm test đẹp giả tạo", "Vì thiếu dữ liệu"], answer: 1, explain: "Chia theo thời gian mô phỏng đúng tình huống thật: chỉ biết quá khứ, đoán tương lai." },
+  { q: "Model có sai số 4% ở tầm 1 tháng, 12% ở tầm 12 tháng. Báo cáo dự báo cả năm nên ghi sai số thế nào?", options: ["4%, con số tốt nhất", "Theo từng tầm; dự báo 12 tháng có sai số khoảng 12%", "Trung bình 8%"], answer: 1, explain: "Sai số tăng theo tầm; báo 4% cho dự báo cả năm là đánh lừa." },
+  { q: "Naive forecast dự báo thế nào?", options: ["Mọi kỳ tương lai bằng kỳ cuối cùng đã biết", "Bằng cùng kỳ năm trước", "Bằng trung bình cả chuỗi"], answer: 0, explain: "Naive: tương lai bằng hiện tại." },
+  { q: "Với chuỗi có mùa vụ năm rõ rệt, baseline nào thường tốt nhất trong ba baseline?", options: ["Naive", "Seasonal naive", "Moving average 12 tháng"], answer: 1, explain: "Seasonal naive nắm được mùa vụ; AirPassengers: MAE 71 so với 115 và 78." },
+  { q: "Chuỗi đang tăng đều mỗi năm. Seasonal naive sẽ sai theo hướng nào?", options: ["Đoán cao hơn thực tế", "Đoán thấp hơn thực tế", "Không sai hệ thống"], answer: 1, explain: "Seasonal naive bỏ qua trend: năm sau luôn đông hơn năm trước." },
+  { q: "Moving average 12 tháng với dữ liệu tháng có nhược điểm gì?", options: ["Mùa vụ bị trung bình hoá mất", "Quá nhạy với nhiễu", "Không tính được"], answer: 0, explain: "N lớn thì mượt nhưng phản ứng chậm; N = 12 trung bình hết các mùa trong năm." },
+  { q: "Exponential smoothing gán trọng số cho các kỳ quá khứ thế nào?", options: ["Toàn bộ cho kỳ cuối", "Chia đều cho N kỳ", "Kỳ gần nặng nhất, kỳ cũ nhẹ dần"], answer: 2, explain: "Nó nằm giữa naive (dồn vào kỳ cuối) và moving average (chia đều)." },
+  { q: "Biên độ mùa vụ của AirPassengers lớn dần khi chuỗi tăng. Nên chọn kiểu mùa vụ nào trong Holt-Winters?", options: ["Cộng (additive)", "Nhân (multiplicative)", "Không cần mùa vụ"], answer: 1, explain: "Mùa vụ tỷ lệ với mức chuỗi → mùa vụ nhân." },
+  { q: "Cách trình bày dự báo nào đúng nhất?", options: ["Tháng sau bán 1.000 đơn", "Dự kiến 1.000 đơn, 80% khả năng trong khoảng 850–1.150", "Tháng sau bán khoảng 1.000 đơn, chắc chắn"], answer: 1, explain: "Luôn trình bày dự báo kèm khoảng." },
+  { q: "Dự báo 1.000 đơn, khoảng 80% là 850–1.150. Thiếu hàng đắt hơn thừa hàng nhiều. Nên đặt bao nhiêu?", options: ["850", "1.000", "Gần cận trên, khoảng 1.100"], answer: 2, explain: "So chi phí hai loại sai rồi chọn điểm cân bằng, giống chọn ngưỡng ở Tuần 13." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

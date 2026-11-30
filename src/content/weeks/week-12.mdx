@@ -1,7 +1,7 @@
 ---
 week: 12
 title: Nguyên lý machine learning
-minutes: 150
+minutes: 165
 goals:
   - "Giải thích vì sao phải chia train/test, và chia đúng cách."
   - "Nhận ra overfitting qua chênh lệch điểm train và test."
@@ -15,6 +15,44 @@ media:
   - kind: audio
     title: Podcast Tuần 12
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 12 trong một câu"
+    points:
+      - "Ba nguyên lý gần với lẽ thường: đừng chấm bằng đề đã cho xem (**train/test**), đừng khen khi chưa so với đoán bừa (**baseline**), đừng để nhìn trộm đáp án (**leakage**)."
+    takeaway: "Bạn không cần tự xây model, nhưng phải biết hỏi đúng câu khi được trình bày model."
+  - lesson: "Bài 12.1"
+    title: "Supervised và unsupervised"
+    points:
+      - "Supervised có nhãn: **phân loại** (nhóm) hoặc **hồi quy** (con số)."
+      - "Unsupervised không có nhãn; hay gặp nhất là clustering."
+      - "Dữ liệu là một bảng: mỗi dòng một ví dụ (grain), cột là feature và nhãn."
+    takeaway: "Model học quy tắc từ ví dụ, thay vì chuyên gia viết quy tắc."
+  - lesson: "Bài 12.2"
+    title: "Train/test và baseline"
+    points:
+      - "Chấm điểm trên **test**, không phải train; test chỉ dùng một lần."
+      - "Luôn so với **baseline**: 3% gian lận thì đoán \"không gian lận\" đã đạt 97%."
+      - "Lớp hiếm: xem **precision** và **recall**, không chỉ accuracy."
+    takeaway: "Model phải thắng cách đoán ngây thơ đủ nhiều."
+  - lesson: "Bài 12.3"
+    title: "Overfitting"
+    points:
+      - "Model học cả **may rủi** của dữ liệu train, giống học thuộc đáp án đề cũ."
+      - "Dấu hiệu: điểm train cao, điểm test thấp hơn hẳn."
+      - "Giảm bằng model đơn giản hơn (giới hạn độ sâu cây), thêm dữ liệu, bớt feature."
+    takeaway: "Luôn so điểm train với điểm test."
+  - lesson: "Bài 12.4"
+    title: "Data leakage"
+    points:
+      - "Model dùng thông tin **lúc dự đoán thật chưa có**: ngày huỷ hợp đồng, số ngày quá hạn."
+      - "Kết quả đẹp bất thường → nghi leakage."
+      - "Dự báo tương lai thì **chia theo thời gian**: train quá khứ, test giai đoạn sau."
+    takeaway: "Hỏi từng feature: lúc dự đoán đã biết nó chưa?"
+  - title: "Python: scikit-learn"
+    points:
+      - "`train_test_split(X, y, test_size=0.3, stratify=y)` trả về 4 phần."
+      - "`model.fit(X_train, y_train)` → `model.predict(X_test)` → hàm chấm điểm."
+    takeaway: "Mọi model trong scikit-learn dùng cùng một khuôn."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -28,18 +66,19 @@ Phase 5 là **dự báo**. Mục tiêu không phải để bạn tự xây model
 
 Machine learning nghe đáng sợ, nhưng các nguyên lý trong tuần này gần với lẽ thường: đừng chấm bài bằng đề đã cho học sinh xem, đừng khen một học sinh mà chưa so với học sinh đoán bừa, và đừng để học sinh nhìn trộm đáp án. Ba ý đó là train/test, baseline và leakage.
 
-Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con số dự báo** mà bạn từng được trình bày ở công ty (dự báo doanh số, chấm điểm khách hàng, cảnh báo gian lận). Áp từng câu hỏi trong khối vào model đó.
+Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con số dự báo** mà bạn từng được trình bày ở công ty (dự báo doanh số, chấm điểm khách hàng, cảnh báo gian lận). Áp từng câu hỏi trong khối vào model đó. Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; hai khung Ví dụ trong mỗi khối cho thấy nguyên lý chạy với số thật. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 4 bài lý thuyết (9 khối) | 45 đến 55 phút |
 | Đọc phần nền Python (1 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 1 tình huống | 15 phút |
-| Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ đến 2 giờ 20 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 15 phút đến 2 giờ 35 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -59,8 +98,6 @@ Trước khi đánh giá model, cần nói chung một ngôn ngữ: model học 
 
 #### Mô tả
 
-Cách truyền thống: chuyên gia viết quy tắc "nếu phàn nàn trên 3 lần và dùng dưới 6 tháng thì cảnh báo huỷ". Cách machine learning: đưa cho máy 10.000 khách cũ với feature và kết quả thật (huỷ hay không), máy tự tìm quy tắc phù hợp nhất.
-
 Dữ liệu cho machine learning thường là một bảng: **mỗi dòng là một ví dụ** (một khách, một đơn hàng, một ngày), các cột là feature, một cột là nhãn. Đây chính là **grain** ở Tuần 2: phải rõ một dòng là gì.
 
 #### Đặc điểm
@@ -69,6 +106,10 @@ Dữ liệu cho machine learning thường là một bảng: **mỗi dòng là m
 - **Model học tương quan, không học nhân quả** (Tuần 9). Model đoán tốt không có nghĩa là thay đổi feature sẽ thay đổi kết quả.
 - **Chất lượng dữ liệu quyết định chất lượng model** (Tuần 5): dữ liệu bẩn, thiếu, lệch thì model cũng lệch.
 - **Không phải bài toán nào cũng cần machine learning:** quy tắc đơn giản hoặc báo cáo tốt thường đủ.
+
+#### Ví dụ minh hoạ
+
+Cách truyền thống: chuyên gia viết quy tắc "nếu phàn nàn trên 3 lần và dùng dưới 6 tháng thì cảnh báo huỷ". Cách machine learning: đưa cho máy 10.000 khách cũ với feature và kết quả thật (huỷ hay không), máy tự tìm quy tắc phù hợp nhất.
 
 #### Ví dụ nghiệp vụ
 
@@ -151,11 +192,9 @@ Model chỉ có giá trị khi **thắng được baseline**, và thắng đủ 
 
 #### Mô tả
 
+Một con số accuracy đứng một mình không nói được gì. Muốn biết model có giá trị không, phải so với **baseline**: cách đoán ngây thơ nhất có thể (luôn đoán nhóm đông nhất, hoặc "tuần sau bằng tuần này"). Khi nhóm cần tìm rất hiếm, baseline có thể đạt accuracy rất cao mà không làm được gì có ích.
+
 <div class="callout">**Ý chính bắt buộc:** model phải thắng được cách đoán ngây thơ (baseline) trên dữ liệu test thì mới có giá trị. Accuracy 90% nghe cao, nhưng nếu baseline đã đạt 89% thì model gần như vô dụng.</div>
-
-Ví dụ: chỉ 3% giao dịch là gian lận. Một "model" luôn đoán "không gian lận" đạt accuracy **97%** mà không phát hiện được một vụ gian lận nào. Model gian lận đạt 97,5% chỉ hơn baseline 0,5 điểm.
-
-Với dự báo doanh số, baseline "tuần sau bằng tuần này" thường rất khó thắng, nhất là khi doanh số ổn định. Nhiều model phức tạp thua baseline này.
 
 #### Đặc điểm
 
@@ -163,6 +202,12 @@ Với dự báo doanh số, baseline "tuần sau bằng tuần này" thường r
 - **Lớp càng mất cân bằng** (hiếm như gian lận, churn thấp), baseline accuracy càng cao, và accuracy càng ít ý nghĩa.
 - **Thắng baseline chưa đủ:** khoản thắng phải lớn hơn chi phí xây dựng, vận hành, giải thích model.
 - **Baseline cũng là phương án dự phòng:** nếu model hỏng, hệ thống vẫn chạy được bằng baseline.
+
+#### Ví dụ minh hoạ
+
+Chỉ 3% giao dịch là gian lận. Một "model" luôn đoán "không gian lận" đạt accuracy **97%** mà không phát hiện được một vụ gian lận nào. Model gian lận đạt 97,5% chỉ hơn baseline 0,5 điểm.
+
+Với dự báo doanh số, baseline "tuần sau bằng tuần này" thường rất khó thắng, nhất là khi doanh số ổn định. Nhiều model phức tạp thua baseline này.
 
 #### Ví dụ nghiệp vụ
 
@@ -186,13 +231,7 @@ Với hồi quy:
 
 #### Mô tả
 
-Ví dụ 1.000 khách, 250 khách thật sự huỷ. Model cảnh báo 200 khách, trong đó 150 khách đúng là huỷ.
-
-- Precision = 150 / 200 = **75%**: cứ 4 cảnh báo thì 3 đúng.
-- Recall = 150 / 250 = **60%**: bắt được 60% khách sẽ huỷ, bỏ sót 100 khách.
-- Accuracy = (150 đúng huỷ + 700 đúng không huỷ) / 1.000 = **85%**, so với baseline "không ai huỷ" là 75%.
-
-MAE: thực tế 100, 120, 90; dự đoán 110, 115, 100. Sai lệch 10, 5, 10 → MAE ≈ **8,3**.
+Accuracy đếm tỷ lệ đoán đúng trên tất cả, nên khi nhóm cần tìm chiếm ít, con số này bị nhóm đông chi phối. Với bài toán phân loại, hai câu hỏi hữu ích hơn: **precision** (trong những gì model cảnh báo, bao nhiêu phần đúng?) và **recall** (trong những gì thật sự xảy ra, model bắt được bao nhiêu phần?). Tăng bên này thường làm giảm bên kia, nên chọn theo chi phí của báo nhầm và của bỏ sót. Với hồi quy, **MAE** cho biết trung bình mỗi dự đoán lệch bao nhiêu, cùng đơn vị với nhãn.
 
 #### Đặc điểm
 
@@ -200,6 +239,16 @@ MAE: thực tế 100, 120, 90; dự đoán 110, 115, 100. Sai lệch 10, 5, 10 �
 - **Chọn metric theo chi phí sai:** bỏ sót gian lận đắt → ưu tiên recall; mỗi cảnh báo tốn một cuộc gọi của nhân viên → cần precision đủ cao.
 - **Liên hệ Tuần 8:** precision chính là P(có thật | cảnh báo), recall là P(cảnh báo | có thật). Hai con số khác nhau, giống bài toán test 99%.
 - **MAE dễ giải thích** cho người không chuyên: "trung bình sai khoảng 8 đơn vị".
+
+#### Ví dụ minh hoạ
+
+1.000 khách, 250 khách thật sự huỷ. Model cảnh báo 200 khách, trong đó 150 khách đúng là huỷ.
+
+- Precision = 150 / 200 = **75%**: cứ 4 cảnh báo thì 3 đúng.
+- Recall = 150 / 250 = **60%**: bắt được 60% khách sẽ huỷ, bỏ sót 100 khách.
+- Accuracy = (150 đúng huỷ + 700 đúng không huỷ) / 1.000 = **85%**, so với baseline "không ai huỷ" là 75%.
+
+MAE: thực tế 100, 120, 90; dự đoán 110, 115, 100. Sai lệch 10, 5, 10 → MAE ≈ **8,3**.
 
 #### Ví dụ nghiệp vụ
 
@@ -246,12 +295,7 @@ Model càng phức tạp càng khớp dữ liệu train. Bài này giải thích
 
 #### Mô tả
 
-Cây dự đoán churn có thể trông như:
-
-1. Số ticket phàn nàn trên 3? → Có: hỏi tiếp câu 2. Không: đoán "không huỷ".
-2. Dùng dịch vụ dưới 12 tháng? → Có: đoán "huỷ". Không: đoán "không huỷ".
-
-Máy tự chọn câu hỏi nào và ngưỡng nào chia dữ liệu "sạch" nhất. Cây độ sâu 3 có tối đa 8 lá; cây không giới hạn độ sâu có thể hỏi tiếp cho đến khi mỗi lá chỉ còn **một** ví dụ train.
+Cây quyết định đoán bằng một chuỗi câu hỏi có/không, giống cách một chuyên gia lần lượt loại trừ. Máy tự chọn câu hỏi nào và ngưỡng nào chia dữ liệu "sạch" nhất. Cây độ sâu 3 có tối đa 8 lá; cây không giới hạn độ sâu có thể hỏi tiếp cho đến khi mỗi lá chỉ còn **một** ví dụ train.
 
 #### Đặc điểm
 
@@ -259,6 +303,13 @@ Máy tự chọn câu hỏi nào và ngưỡng nào chia dữ liệu "sạch" nh
 - **Dùng cho cả phân loại** (`DecisionTreeClassifier`) **và hồi quy** (`DecisionTreeRegressor`, lá là một con số trung bình).
 - **Cây không giới hạn rất dễ overfitting** (khối tiếp theo).
 - **Model mạnh hơn trong thực tế** (random forest, gradient boosting) là nhiều cây ghép lại, nhưng nguyên lý đánh giá vẫn như tuần này.
+
+#### Ví dụ minh hoạ
+
+Cây dự đoán churn có thể trông như:
+
+1. Số ticket phàn nàn trên 3? → Có: hỏi tiếp câu 2. Không: đoán "không huỷ".
+2. Dùng dịch vụ dưới 12 tháng? → Có: đoán "huỷ". Không: đoán "không huỷ".
 
 #### Ví dụ nghiệp vụ
 
@@ -274,8 +325,6 @@ Phòng tín dụng thích cây độ sâu 3 hơn một model phức tạp chính
 
 #### Mô tả
 
-Giống học sinh học thuộc đáp án đề cũ: đề cũ được 10 điểm, đề mới thì không.
-
 Nhớ Tuần 8: kết quả quan sát = quy luật thật + may rủi. Model tốt học **quy luật thật**. Model overfitting học cả **may rủi** của từng ví dụ train, mà may rủi đó không lặp lại ở dữ liệu mới.
 
 **Dấu hiệu:** điểm train rất cao, điểm test thấp hơn hẳn. Cách giảm: model đơn giản hơn (ví dụ giới hạn độ sâu của cây), nhiều dữ liệu hơn, ít feature hơn.
@@ -288,6 +337,10 @@ Nhớ Tuần 8: kết quả quan sát = quy luật thật + may rủi. Model t�
 - **Ít dữ liệu, nhiều feature** là công thức của overfitting: model có quá nhiều cách để "khớp" một số ít ví dụ.
 - **Overfitting không có nghĩa model vô dụng,** mà nghĩa là **điểm train đánh lừa**. Chỉ tin điểm test.
 - **Có điểm cân bằng:** từ đơn giản đến phức tạp, điểm test thường tốt dần rồi xấu đi. Chọn độ phức tạp ở đỉnh điểm test (dùng validation).
+
+#### Ví dụ minh hoạ
+
+Giống học sinh học thuộc đáp án đề cũ: đề cũ được 10 điểm, đề mới thì không.
 
 #### Ví dụ nghiệp vụ
 
@@ -336,9 +389,7 @@ Leakage là cách phổ biến nhất khiến một model "98%" trên giấy tr�
 
 #### Mô tả
 
-Ví dụ: dự đoán khách sẽ huỷ hợp đồng (churn) với feature "ngày huỷ hợp đồng". Chỉ khách **đã huỷ** mới có ngày huỷ, nên model đoán đúng gần 100%. Nhưng lúc cần dự đoán (trước khi khách huỷ), feature này chưa tồn tại.
-
-Các dạng leakage tinh vi hơn:
+Leakage xảy ra khi model được dùng một thông tin **mà lúc dự đoán thật chưa thể có**. Model học được "đáp án" chứ không học được quy luật, nên điểm test đẹp bất thường rồi sụp khi chạy thật. Các dạng hay gặp:
 
 - **Feature cập nhật sau sự kiện:** "số ngày quá hạn" khi dự đoán khả năng trả nợ; "trạng thái tài khoản = đã khoá" khi dự đoán gian lận.
 - **Feature tính trên toàn bộ dữ liệu:** "doanh số trung bình cả năm" khi dự báo doanh số tháng 3 (có chứa tháng 4–12).
@@ -350,6 +401,10 @@ Các dạng leakage tinh vi hơn:
 - **Câu hỏi kiểm tra:** với mỗi feature, "lúc ra quyết định, mình đã biết giá trị này chưa?"
 - **Leakage không lộ ra trong điểm test,** vì test cũng có feature rò rỉ. Nó chỉ lộ khi chạy thật, nên phải tìm bằng lý lẽ.
 - **Hỏi vendor danh sách feature và thời điểm ghi nhận** của từng feature là yêu cầu hợp lý.
+
+#### Ví dụ minh hoạ
+
+Dự đoán khách sẽ huỷ hợp đồng (churn) với feature "ngày huỷ hợp đồng". Chỉ khách **đã huỷ** mới có ngày huỷ, nên model đoán đúng gần 100%. Nhưng lúc cần dự đoán (trước khi khách huỷ), feature này chưa tồn tại.
 
 #### Ví dụ nghiệp vụ
 
@@ -401,14 +456,16 @@ Chia ngẫu nhiên trộn các ngày với nhau: model được học từ thán
 
 Chia theo thời gian mô phỏng đúng tình huống thật: hôm nay chỉ biết quá khứ, phải đoán ngày mai.
 
-Ví dụ: dữ liệu 2022–2025. Train: 2022–2024. Test: 2025. Điểm test cho biết model làm tốt thế nào trên **một năm chưa từng thấy**.
-
 #### Đặc điểm
 
 - **Áp dụng cho mọi bài toán mà nhãn xảy ra theo thời gian:** churn, doanh số, gian lận, nhu cầu.
 - **Điểm theo thời gian thường thấp hơn điểm chia ngẫu nhiên.** Đó là con số trung thực hơn.
 - **Hành vi thay đổi theo thời gian** (thị trường, sản phẩm, chính sách) nên model cần được chấm lại và học lại định kỳ.
 - **Kết hợp với baseline theo thời gian** ("bằng cùng kỳ năm trước") để so cho công bằng.
+
+#### Ví dụ minh hoạ
+
+Dữ liệu 2022–2025. Train: 2022–2024. Test: 2025. Điểm test cho biết model làm tốt thế nào trên **một năm chưa từng thấy**.
 
 #### Ví dụ nghiệp vụ
 
@@ -476,13 +533,36 @@ Vendor gửi notebook. Bạn không cần hiểu hết thuật toán, chỉ cầ
 
 </Situation>
 
-## Tóm tắt tuần
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Supervised có nhãn (phân loại, hồi quy); unsupervised không có nhãn (clustering).
 - Chấm điểm model trên test, không phải train. Test chỉ dùng một lần.
 - Luôn có baseline. Model phải thắng baseline đủ nhiều. Với lớp hiếm, xem precision và recall, không chỉ accuracy.
 - Train cao, test thấp → overfitting. Dùng model đơn giản hơn.
 - Kết quả đẹp bất thường → nghi leakage. Hỏi: lúc dự báo đã biết feature này chưa? Dự báo tương lai thì chia theo thời gian.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 13; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w12-review" title="Bài test review Tuần 12 (10 câu)" questions={[
+  { q: "Dự đoán doanh số tuần sau (một con số) là loại bài toán nào?", options: ["Phân loại", "Hồi quy", "Clustering"], answer: 1, explain: "Nhãn là một con số → hồi quy (supervised)." },
+  { q: "Chia khách hàng thành các nhóm có hành vi giống nhau khi chưa ai định nghĩa trước các nhóm. Đây là gì?", options: ["Supervised, phân loại", "Unsupervised, clustering", "Hồi quy"], answer: 1, explain: "Không có nhãn sẵn → unsupervised; phân cụm là dạng hay gặp nhất." },
+  { q: "Vì sao phải chấm điểm model trên dữ liệu test chứ không phải train?", options: ["Vì test nhiều dữ liệu hơn", "Vì model đã thấy dữ liệu train; điểm train không đo được năng lực trên dữ liệu mới", "Vì train luôn bị lỗi"], answer: 1, explain: "Giống thi cử: đề thi phải là câu mới để đo năng lực thật." },
+  { q: "3% giao dịch là gian lận. Model đạt accuracy 97,5%. Đánh giá thế nào?", options: ["Rất tốt", "Chỉ hơn baseline 'luôn đoán không gian lận' (97%) 0,5 điểm; cần xem precision và recall", "Tệ hơn baseline"], answer: 1, explain: "Với lớp hiếm, accuracy bị nhóm đông chi phối; phải so với baseline và xem recall." },
+  { q: "1.000 khách, 250 khách thật sự huỷ. Model cảnh báo 200 khách, 150 trong đó đúng là huỷ. Recall là bao nhiêu?", options: ["75%", "60%", "85%"], answer: 1, explain: "Recall = 150 / 250 = 60%: bắt được 60% khách sẽ huỷ." },
+  { q: "Cùng ví dụ trên, precision là bao nhiêu?", options: ["75%", "60%", "20%"], answer: 0, explain: "Precision = 150 / 200 = 75%: cứ 4 cảnh báo thì 3 đúng." },
+  { q: "Model có accuracy train 99%, test 72%. Chẩn đoán?", options: ["Overfitting: model học thuộc noise của train", "Leakage", "Model quá đơn giản"], answer: 0, explain: "Điểm train cao, test thấp hơn hẳn là dấu hiệu overfitting." },
+  { q: "Cách nào giảm overfitting của cây quyết định?", options: ["Bỏ giới hạn độ sâu", "Giới hạn độ sâu cây (model đơn giản hơn)", "Chấm điểm trên train"], answer: 1, explain: "Model đơn giản hơn, thêm dữ liệu hoặc bớt feature giúp model học quy luật thay vì may rủi." },
+  { q: "Model churn đạt 98% nhờ feature 'ngày huỷ hợp đồng'. Vấn đề?", options: ["Không có vấn đề", "Leakage: lúc cần dự đoán, khách chưa huỷ nên chưa có ngày huỷ", "Overfitting"], answer: 1, explain: "Feature chỉ có sau sự kiện cần dự đoán; model 'nhìn trộm đáp án'." },
+  { q: "Dự báo doanh số ngày mai từ dữ liệu 2022–2025. Nên chia train/test thế nào?", options: ["Ngẫu nhiên theo ngày", "Theo thời gian: train 2022–2024, test 2025", "Lấy tất cả làm train"], answer: 1, explain: "Chia theo thời gian mô phỏng đúng tình huống thật: chỉ biết quá khứ, đoán tương lai." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

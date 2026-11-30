@@ -1,7 +1,7 @@
 ---
 week: 10
 title: Kiểm định và A/B test
-minutes: 165
+minutes: 180
 goals:
   - "Đọc đúng confidence interval và p-value, không mắc ngộ nhận 'p là xác suất H0 đúng'."
   - "Phân biệt ý nghĩa thống kê và ý nghĩa thực tế."
@@ -15,6 +15,46 @@ media:
   - kind: audio
     title: Podcast Tuần 10
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 10 trong một câu"
+    points:
+      - "Mục tiêu không phải tự tính tay công thức, mà **đọc đúng** và **viết kết luận đúng** một kết quả A/B test."
+      - "Phần lớn sai lầm đến từ đọc sai p-value, không phải tính sai."
+    takeaway: "Tuần nhiều thuật ngữ nhất khoá: nói lại từng khái niệm bằng lời thường."
+  - lesson: "Bài 10.1"
+    title: "Confidence interval"
+    points:
+      - "Con số từ mẫu luôn \"rung\"; SE của tỷ lệ = √(p(1 − p) / n)."
+      - "CI 95% ≈ ước lượng ± 1,96 × SE; mẫu gấp 4 thì khoảng hẹp một nửa."
+      - "A/B test: đọc **CI của chênh lệch**. Chứa 0? Đầu thấp có đáng làm không?"
+    takeaway: "Báo khoảng, không chỉ báo một con số."
+  - lesson: "Bài 10.2"
+    title: "p-value"
+    points:
+      - "H0 như \"vô tội cho đến khi có đủ bằng chứng\"."
+      - "p = xác suất thấy chênh lệch như vậy **nếu H0 đúng**, không phải xác suất H0 đúng."
+      - "p lớn = chưa đủ bằng chứng, **không** phải đã chứng minh A và B như nhau."
+    takeaway: "Ngộ nhận về p chính là bẫy đảo điều kiện của Tuần 8."
+  - lesson: "Bài 10.3"
+    title: "Ý nghĩa thống kê và ý nghĩa thực tế"
+    points:
+      - "Mẫu đủ lớn thì chênh lệch nhỏ mấy cũng \"có ý nghĩa thống kê\"."
+      - "Báo **độ lớn hiệu ứng kèm CI**, quy ra tiền, so với chi phí."
+    takeaway: "p nhỏ ≠ hiệu ứng lớn ≠ đáng làm."
+  - lesson: "Bài 10.4"
+    title: "Đọc kết quả A/B test"
+    points:
+      - "Thứ tự: metric chính → chia ngẫu nhiên → hiệu ứng và CI → p → guardrail → quyết định."
+      - "Một metric chính; có **guardrail** (biên lợi nhuận, chất lượng khách)."
+      - "Không nhìn trộm rồi dừng sớm khi thấy p dưới 0,05."
+    takeaway: "Thí nghiệm hỏng thì p đẹp đến mấy cũng vô nghĩa."
+  - lesson: "Bài 10.5"
+    title: "Chọn test và sample size"
+    points:
+      - "Mỗi khách có/không → tỷ lệ → **chi-square**; mỗi khách một con số → trung bình → **t-test**."
+      - "Tính cỡ mẫu trước: n ≈ 16 × p(1 − p) / δ² mỗi nhóm."
+      - "Muốn phát hiện chênh lệch nhỏ gấp đôi cần mẫu gấp 4."
+    takeaway: "p = 10%, muốn thấy +2 pp: khoảng 3.600 người mỗi nhóm."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -27,18 +67,19 @@ Tuần 9 dạy rằng muốn chứng minh nhân quả thì nên chia ngẫu nhi�
 
 Đây là tuần có nhiều thuật ngữ thống kê nhất khoá học. Mục tiêu **không** phải là tự tính tay mọi công thức, mà là **đọc đúng** và **viết kết luận đúng** khi ai đó đưa bạn một kết quả A/B test. Phần lớn sai lầm trong thực tế đến từ đọc sai p-value, không phải tính sai.
 
-Mẹo học: sau mỗi khối, thử nói lại bằng **một câu tiếng Việt thường** cho một đồng nghiệp không học thống kê. Nếu chưa nói được, đọc lại phần "Mô tả".
+Mẹo học: sau mỗi khối, thử nói lại bằng **một câu tiếng Việt thường** cho một đồng nghiệp không học thống kê. Nếu chưa nói được, đọc lại phần "Mô tả". Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; hai khung Ví dụ trong mỗi khối cho bạn số để tự kiểm tra cách đọc. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 5 bài lý thuyết (11 khối), tự diễn đạt lại bằng lời | 55 đến 65 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (1 khối) và làm 3 ô code | 40 đến 50 phút |
 | 2 tình huống | 25 phút |
-| Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ 15 phút đến 2 giờ 35 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 50 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -56,13 +97,9 @@ Mọi con số tính từ mẫu đều "rung" một chút: đo lại trên một
 
 #### Mô tả
 
-Bạn đo tỷ lệ chuyển đổi trên 1.000 khách: 10%. Nếu đo lại trên 1.000 khách khác, con số sẽ hơi khác (8,9%, 11,2%…). Ước lượng 10% là **một lần rút thăm** trong rất nhiều lần có thể.
-
-Với một tỷ lệ p đo trên n người:
+Mỗi con số tính từ mẫu chỉ là **một lần rút thăm** trong rất nhiều lần có thể: đo trên một mẫu khác sẽ ra số hơi khác. Mức "rung" đó được đo bằng **sai số chuẩn** (SE). Với một tỷ lệ p đo trên n người:
 
 > SE của tỷ lệ = √(p × (1 − p) / n)
-
-Với p = 10%, n = 1.000: SE = √(0,1 × 0,9 / 1.000) ≈ 0,95 điểm phần trăm (pp).
 
 #### Đặc điểm
 
@@ -70,6 +107,12 @@ Với p = 10%, n = 1.000: SE = √(0,1 × 0,9 / 1.000) ≈ 0,95 điểm phần t
 - **SE chỉ đo sai số ngẫu nhiên.** Nó không đo được bias (Tuần 9): mẫu lệch thì SE nhỏ đến mấy cũng sai.
 - **Tỷ lệ gần 50% dao động nhiều nhất,** tỷ lệ gần 0% hoặc 100% dao động ít hơn (vì p × (1 − p) lớn nhất khi p = 0,5).
 - **"pp" (điểm phần trăm)** là đơn vị chênh lệch giữa hai tỷ lệ: từ 10% lên 12% là +2 pp, tức tăng 20% tương đối. Luôn nói rõ đang dùng đơn vị nào.
+
+#### Ví dụ minh hoạ
+
+Bạn đo tỷ lệ chuyển đổi trên 1.000 khách: 10%. Nếu đo lại trên 1.000 khách khác, con số sẽ hơi khác (8,9%, 11,2%…). Ước lượng 10% là **một lần rút thăm** trong rất nhiều lần có thể.
+
+Với p = 10%, n = 1.000: SE = √(0,1 × 0,9 / 1.000) ≈ 0,95 điểm phần trăm (pp).
 
 #### Ví dụ nghiệp vụ
 
@@ -89,8 +132,6 @@ Với tỷ lệ: CI 95% ≈ p ± 1,96 × √(p × (1 − p) / n)
 
 #### Mô tả
 
-Với p = 10%, n = 1.000: 10% ± 1,9 pp, tức **8,1% đến 11,9%**. Với n = 10.000: 10% ± 0,6 pp, tức **9,4% đến 10,6%**.
-
 Số 1,96 đến từ phân phối normal (Tuần 7): khoảng 95% giá trị nằm trong ± 1,96 độ lệch chuẩn quanh trung bình. Nhờ CLT (Tuần 8), ước lượng từ mẫu đủ lớn có phân phối gần normal.
 
 #### Đặc điểm
@@ -99,6 +140,10 @@ Số 1,96 đến từ phân phối normal (Tuần 7): khoảng 95% giá trị n�
 - **CI 99% rộng hơn CI 95%** (dùng 2,58 thay cho 1,96): muốn chắc hơn thì phải chấp nhận khoảng rộng hơn.
 - **Công thức nhanh này** hoạt động tốt khi n × p và n × (1 − p) đều từ khoảng 10 trở lên. Tỷ lệ rất nhỏ trên mẫu nhỏ cần cách tính khác (thư viện sẽ lo).
 - **Báo cáo con số luôn kèm CI** (hoặc ít nhất kèm cỡ mẫu): "10% (8,1% đến 11,9%, n = 1.000)".
+
+#### Ví dụ minh hoạ
+
+Với p = 10%, n = 1.000: 10% ± 1,9 pp, tức **8,1% đến 11,9%**. Với n = 10.000: 10% ± 0,6 pp, tức **9,4% đến 10,6%**.
 
 #### Ví dụ nghiệp vụ
 
@@ -130,12 +175,7 @@ tests={[
 
 #### Mô tả
 
-Trong A/B test, thứ ta cần là **CI của chênh lệch** B − A. Ví dụ conversion A = 10%, B = 12%:
-
-- n = 1.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **−0,7 đến +4,7 pp**. Khoảng chứa 0: B có thể không hơn A, thậm chí kém hơn.
-- n = 10.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **+1,1 đến +2,9 pp**. Khoảng không chứa 0, và cả đầu thấp vẫn dương.
-
-Hai câu hỏi khi đọc CI của chênh lệch:
+Trong A/B test, thứ ta cần là **CI của chênh lệch** B − A, không phải CI riêng của từng nhóm. Hai câu hỏi khi đọc nó:
 
 1. **Khoảng có chứa 0 không?** Có chứa: chưa đủ bằng chứng có khác biệt.
 2. **Đầu thấp của khoảng có đủ đáng làm không?** Nếu cả trường hợp xấu nhất hợp lý vẫn đáng làm, quyết định dễ.
@@ -145,6 +185,13 @@ Hai câu hỏi khi đọc CI của chênh lệch:
 - **CI cho nhiều thông tin hơn p-value:** vừa cho biết có khác biệt không, vừa cho biết khác biệt **lớn cỡ nào**.
 - **Hai CI của A và B chồng lên nhau** chưa chắc có nghĩa là không khác biệt; muốn kết luận phải nhìn CI **của chênh lệch**.
 - **Không nói "95% xác suất giá trị thật nằm trong khoảng này"** trong văn bản chính thức; nói "khoảng tin cậy 95%" là đủ.
+
+#### Ví dụ minh hoạ
+
+Conversion A = 10%, B = 12%:
+
+- n = 1.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **−0,7 đến +4,7 pp**. Khoảng chứa 0: B có thể không hơn A, thậm chí kém hơn.
+- n = 10.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **+1,1 đến +2,9 pp**. Khoảng không chứa 0, và cả đầu thấp vẫn dương.
 
 #### Ví dụ nghiệp vụ
 
@@ -198,13 +245,15 @@ Thử chính sách đổi trả mới. H0: tỷ lệ mua lại của nhóm có c
 - p nhỏ (thường dưới 0,05): chênh lệch như vậy **khó xảy ra do may rủi** → "có ý nghĩa thống kê".
 - p lớn: chênh lệch có thể chỉ do may rủi → **chưa đủ bằng chứng**. Không có nghĩa là "chứng minh A và B giống nhau".
 
-Hình dung bằng đồng xu (Tuần 8): bạn nghi đồng xu bị lệch. H0: đồng xu cân. Tung 10 lần ra 8 sấp. Nếu đồng xu cân, xác suất ra 8 sấp trở lên (hoặc 8 ngửa trở lên) khoảng 11%. Đó là p-value ≈ 0,11: chưa đủ lạ để kết luận đồng xu lệch. Tung 100 lần ra 80 sấp thì p rất nhỏ: gần như không thể do may rủi.
-
 #### Đặc điểm
 
 - **p phụ thuộc vào cả độ lớn chênh lệch và cỡ mẫu.** Cùng chênh lệch 2 pp, mẫu 1.000 cho p ≈ 0,17, mẫu 10.000 cho p dưới 0,001 (ô code bài 10.4).
 - **0,05 là quy ước,** không phải ranh giới tự nhiên. p = 0,049 và p = 0,051 gần như là cùng một mức bằng chứng.
 - **p-value và CI luôn khớp nhau:** p dưới 0,05 tương ứng với CI 95% của chênh lệch không chứa 0.
+
+#### Ví dụ minh hoạ
+
+Hình dung bằng đồng xu (Tuần 8): bạn nghi đồng xu bị lệch. H0: đồng xu cân. Tung 10 lần ra 8 sấp. Nếu đồng xu cân, xác suất ra 8 sấp trở lên (hoặc 8 ngửa trở lên) khoảng 11%. Đó là p-value ≈ 0,11: chưa đủ lạ để kết luận đồng xu lệch. Tung 100 lần ra 80 sấp thì p rất nhỏ: gần như không thể do may rủi.
 
 #### Ví dụ nghiệp vụ
 
@@ -256,17 +305,21 @@ Bài ngắn nhưng quan trọng nhất tuần. Đây là chỗ thống kê gặp
 
 #### Mô tả
 
-Với 1 triệu user mỗi nhóm, B hơn A 0,01 pp vẫn có thể cho p dưới 0,001. Nhưng 0,01 pp có thể không bù nổi chi phí phát triển và bảo trì tính năng.
+Với mẫu đủ lớn, **mọi** chênh lệch, dù nhỏ đến đâu, cũng sẽ "có ý nghĩa thống kê". Vì vậy câu hỏi thống kê (khác biệt có thật không?) và câu hỏi kinh doanh (khác biệt có đáng làm không?) phải trả lời riêng. Câu thứ hai cần quy hiệu ứng ra tiền và so với chi phí.
 
 <div class="callout">**Ý chính bắt buộc:** p nhỏ chỉ cho biết hiệu ứng khó là ngẫu nhiên, không cho biết hiệu ứng lớn hay đáng làm. Luôn báo **độ lớn hiệu ứng kèm CI**, rồi so với ngưỡng đáng làm về mặt kinh doanh.</div>
-
-Cách quy ra tiền: website có 2 triệu lượt truy cập mỗi tháng, B tăng chuyển đổi 0,1 pp → thêm 2.000.000 × 0,001 = **2.000 đơn/tháng**. Lợi nhuận 50 nghìn mỗi đơn → **100 triệu/tháng**, khoảng 1,2 tỷ/năm. So với chi phí làm B để quyết.
 
 #### Đặc điểm
 
 - **Đặt ngưỡng đáng làm trước khi chạy test:** "chỉ triển khai nếu tăng ít nhất 0,5 pp". Ngưỡng này cũng dùng để tính sample size (bài 10.5).
 - **Bốn trường hợp:** có ý nghĩa thống kê và thực tế (làm); thống kê có, thực tế không (thường không làm); thực tế có nhưng thống kê chưa (cần thêm dữ liệu); cả hai không (dừng).
 - **Chi phí không chỉ là tiền:** độ phức tạp sản phẩm, thời gian bảo trì, rủi ro với trải nghiệm khách.
+
+#### Ví dụ minh hoạ
+
+Với 1 triệu user mỗi nhóm, B hơn A 0,01 pp vẫn có thể cho p dưới 0,001. Nhưng 0,01 pp có thể không bù nổi chi phí phát triển và bảo trì tính năng.
+
+Cách quy ra tiền: website có 2 triệu lượt truy cập mỗi tháng, B tăng chuyển đổi 0,1 pp → thêm 2.000.000 × 0,001 = **2.000 đơn/tháng**. Lợi nhuận 50 nghìn mỗi đơn → **100 triệu/tháng**, khoảng 1,2 tỷ/năm. So với chi phí làm B để quyết.
 
 #### Ví dụ nghiệp vụ
 
@@ -529,7 +582,11 @@ tests={[
 
 </Situation>
 
-## Tóm tắt tuần
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - CI cho khoảng dao động hợp lý; mẫu gấp 4 thì khoảng hẹp một nửa. Với A/B test, đọc CI của chênh lệch.
 - p-value: xác suất thấy chênh lệch như vậy **nếu H0 đúng**. Không phải xác suất H0 đúng.
@@ -537,6 +594,25 @@ tests={[
 - p lớn ≠ không có hiệu ứng. Có thể mẫu quá nhỏ.
 - Một metric chính, có guardrail, không nhìn trộm rồi dừng sớm.
 - Chi-square cho tỷ lệ, t-test cho trung bình. Tính sample size trước khi chạy.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 11; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w10-review" title="Bài test review Tuần 10 (10 câu)" questions={[
+  { q: "Tỷ lệ chuyển đổi 10% đo trên 1.000 khách. Muốn khoảng tin cậy hẹp đi một nửa, cần bao nhiêu khách?", options: ["2.000", "4.000", "10.000"], answer: 1, explain: "SE tỷ lệ với 1 / √n; hẹp một nửa cần n gấp 4." },
+  { q: "A/B test: chênh lệch B − A = +2 pp, CI 95% từ −0,7 đến +4,7 pp. Kết luận?", options: ["B chắc chắn tốt hơn A", "Khoảng chứa 0: chưa đủ bằng chứng B hơn A", "B kém hơn A"], answer: 1, explain: "CI của chênh lệch chứa 0 nghĩa là B có thể không hơn, thậm chí kém A." },
+  { q: "p-value = 0,03 nghĩa là gì?", options: ["3% khả năng H0 đúng", "Nếu H0 đúng, chỉ khoảng 3% khả năng thấy chênh lệch lớn như vậy hoặc hơn", "97% khả năng B tốt hơn A"], answer: 1, explain: "p tính khi giả định H0 đúng; nó không phải xác suất H0 đúng." },
+  { q: "Test cho p = 0,40. Kết luận đúng?", options: ["Đã chứng minh A và B như nhau", "Chưa đủ bằng chứng có khác biệt; có thể mẫu quá nhỏ", "Thí nghiệm bị lỗi"], answer: 1, explain: "Không bác bỏ H0 không có nghĩa là chứng minh H0, giống 'không đủ bằng chứng kết tội' khác 'vô tội'." },
+  { q: "1 triệu user mỗi nhóm, B tăng chuyển đổi 0,01 pp, p dưới 0,001. Nên làm gì?", options: ["Triển khai B ngay vì p rất nhỏ", "Quy 0,01 pp ra tiền và so với chi phí trước khi quyết định", "Bỏ qua vì p quá nhỏ là đáng ngờ"], answer: 1, explain: "Mẫu rất lớn làm chênh lệch nhỏ cũng có ý nghĩa thống kê; ý nghĩa thực tế phải tính riêng." },
+  { q: "Bước nào nên kiểm tra TRƯỚC khi nhìn p-value của một A/B test?", options: ["Metric chính đã định nghĩa trước và chia ngẫu nhiên đúng", "Màu của biểu đồ", "Số lượng metric có p dưới 0,05"], answer: 0, explain: "Thí nghiệm hỏng thì p-value đẹp đến mấy cũng vô nghĩa." },
+  { q: "Theo dõi 10 metric trong một test, thấy 1 metric có p = 0,04. Vấn đề là gì?", options: ["Không có vấn đề", "Theo dõi nhiều metric thì gần như chắc chắn có một metric 'có ý nghĩa' do tình cờ", "Cần thêm metric"], answer: 1, explain: "Vì vậy cần một metric chính định nghĩa trước." },
+  { q: "Nhìn p-value mỗi ngày và dừng test ngay lần đầu p dưới 0,05. Hậu quả?", options: ["Tiết kiệm thời gian mà không ảnh hưởng gì", "Tỷ lệ báo động nhầm tăng lên nhiều lần so với 5%", "Kết quả chính xác hơn"], answer: 1, explain: "p-value dao động khi dữ liệu đổ về; dừng sớm khi thấy p nhỏ là peeking." },
+  { q: "So sánh tỷ lệ khách mua (có/không) giữa hai giao diện. Dùng test nào?", options: ["t-test", "Chi-square test", "Không cần test"], answer: 1, explain: "Mỗi khách là có/không, metric nhóm là tỷ lệ → chi-square." },
+  { q: "Tỷ lệ hiện tại 10%, muốn phát hiện +2 pp. Theo quy tắc nhanh, mỗi nhóm cần khoảng bao nhiêu người?", options: ["1.000", "3.600", "100.000"], answer: 1, explain: "n ≈ 16 × 0,1 × 0,9 / 0,02² = 3.600 người mỗi nhóm." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

@@ -1,7 +1,7 @@
 ---
 week: 9
 title: Tương quan, nhân quả và bias
-minutes: 170
+minutes: 185
 goals:
   - "Phân biệt tương quan và nhân quả; tìm được confounder trong một kết luận."
   - "Nhận ra sampling bias và 4 loại bias hay gặp: selection, survivorship, confirmation, thiếu dữ liệu không ngẫu nhiên."
@@ -18,6 +18,46 @@ media:
     lang: Tiếng Việt
     minutes: 6
     note: Podcast ngắn về tương quan khác nhân quả, các loại bias khi lấy mẫu, regression to the mean và vì sao cần nhóm control. Nghe trước hoặc sau khi đọc bài.
+slides:
+  - title: "Tuần 9 trong một câu"
+    points:
+      - "Thấy \"A làm tăng B\" thì hỏi bốn câu: **đảo chiều?** **biến thứ ba?** **mẫu có đại diện?** **có nhóm so sánh?**"
+      - "Tuần này ít công thức; thứ cần học là một thói quen đặt câu hỏi."
+    takeaway: "Ghi rõ mỗi kết luận là \"tương quan\" hay \"nhân quả\"."
+  - lesson: "Bài 9.1"
+    title: "Tương quan không phải nhân quả"
+    points:
+      - "A và B đi cùng nhau có bốn cách giải thích: A gây B, **B gây A**, **C gây cả hai**, tình cờ."
+      - "Confounder: \"nhóm có A khác nhóm không có A ở những điểm nào khác?\""
+      - "So trước/sau lẫn mùa vụ, hoạt động khác, yếu tố bên ngoài: cần **nhóm so sánh**."
+    takeaway: "Ai quyết định A, và dựa vào đâu? Nếu dựa vào B thì nghi đảo chiều."
+  - lesson: "Bài 9.2"
+    title: "Sampling và bias"
+    points:
+      - "Sai số ngẫu nhiên giảm khi mẫu lớn; **bias thì không**."
+      - "Selection, survivorship, confirmation, thiếu không ngẫu nhiên."
+      - "Mẫu đại diện: mỗi đối tượng có cơ hội được chọn như nhau."
+    takeaway: "Hỏi 50.000 người sai cách vẫn ra kết quả sai."
+  - lesson: "Bài 9.3"
+    title: "Regression to the mean"
+    points:
+      - "Kết quả quan sát = **năng lực thật + may rủi**."
+      - "Chọn nhóm cực đoan là chọn trúng cả may rủi cực đoan; kỳ sau tự quay về gần trung bình."
+      - "\"10 cửa hàng tệ nhất cải thiện sau đào tạo\" chưa chứng minh đào tạo hiệu quả."
+    takeaway: "Chọn đối tượng cực đoan → cần nhóm control."
+  - lesson: "Bài 9.4"
+    title: "Randomization"
+    points:
+      - "Tác động ≈ thay đổi của treatment − thay đổi của control."
+      - "Chia ngẫu nhiên làm mọi confounder, **kể cả thứ không đo được**, phân bổ đều."
+      - "Không thí nghiệm được: liệt kê confounder, tách nhóm, tìm nhóm so sánh tự nhiên."
+    takeaway: "Chia ngẫu nhiên là cách mạnh nhất để kết luận nhân quả."
+  - title: "Thực hành: EDA với Titanic"
+    points:
+      - "Bằng chứng thô: hạng 1 sống sót 63%, hạng 3 chỉ 24%."
+      - "Hỏi confounder: hạng 1 có nhiều nữ hơn. Tách theo giới tính rồi so lại."
+      - "`pivot_table(..., aggfunc=\"mean\")` trên cột 0/1 cho ra tỷ lệ."
+    takeaway: "Giữ cố định confounder rồi mới so sánh."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -32,20 +72,21 @@ Phase 4 chuyển từ "chuyện gì đã xảy ra" sang "**vì sao** nó xảy r
 
 Tuần này không có nhiều công thức. Thứ bạn học là một **thói quen đặt câu hỏi**: mỗi khi thấy "A làm tăng B", hãy dừng lại và hỏi bốn câu: có thể đảo chiều không, có biến thứ ba nào không, mẫu có đại diện không, và có nhóm so sánh không.
 
-Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việc của bạn** (một báo cáo, một cuộc họp gần đây) mà khối đó áp dụng được. Ví dụ tự nghĩ ra nhớ lâu hơn ví dụ đọc được.
+Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việc của bạn** (một báo cáo, một cuộc họp gần đây) mà khối đó áp dụng được. Ví dụ tự nghĩ ra nhớ lâu hơn ví dụ đọc được. Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; trong mỗi khối, phần Mô tả giải thích cơ chế, còn hai khung Ví dụ cho thấy nó xảy ra thế nào. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 5 phần lý thuyết (13 khối), tự nghĩ ví dụ của mình | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | 3 tình huống | 35 phút |
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
-| Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ 45 phút đến 3 giờ** (video tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| **Tổng** | **khoảng 3 giờ đến 3 giờ 15 phút** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -95,13 +136,7 @@ Báo cáo: "Khách xem trang so sánh giá có tỷ lệ mua cao gấp 3 lần."
 
 #### Mô tả
 
-Ví dụ: khách dùng app chi tiêu nhiều hơn khách không dùng app. App làm khách chi nhiều hơn? Có thể, nhưng cũng có thể **khách trung thành** vừa hay cài app vừa hay mua nhiều. "Mức trung thành" là confounder:
-
-- Trung thành → cài app.
-- Trung thành → chi nhiều.
-- Kết quả: cài app và chi nhiều đi cùng nhau, dù app có thể không đóng góp gì.
-
-Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở những điểm nào khác nữa?"** Mỗi điểm khác biệt đó, nếu cũng ảnh hưởng đến B, là một ứng viên confounder.
+Confounder là biến thứ ba tác động lên **cả** A **và** B, khiến hai thứ đi cùng nhau dù A có thể không gây ra B. Nó nguy hiểm vì thường không nằm sẵn trong bảng dữ liệu. Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở những điểm nào khác nữa?"** Mỗi điểm khác biệt đó, nếu cũng ảnh hưởng đến B, là một ứng viên confounder.
 
 #### Đặc điểm
 
@@ -109,6 +144,14 @@ Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở nh
 - **Có confounder đo được và không đo được.** Đo được thì có thể tách nhóm để kiểm tra (như ví dụ Titanic cuối tuần). Không đo được (tính cách, động lực) thì chỉ thí nghiệm chia ngẫu nhiên mới xử lý được.
 - **Tách nhóm theo confounder** là kỹ thuật đơn giản nhất: so sánh A và B **trong từng nhóm** có cùng C. Nếu quan hệ biến mất, C là thủ phạm.
 - **Confounder có thể làm đảo ngược kết luận,** không chỉ phóng đại (nhớ Simpson's paradox ở Tuần 5).
+
+#### Ví dụ minh hoạ
+
+Khách dùng app chi tiêu nhiều hơn khách không dùng app. App làm khách chi nhiều hơn? Có thể, nhưng cũng có thể **khách trung thành** vừa hay cài app vừa hay mua nhiều. "Mức trung thành" là confounder:
+
+- Trung thành → cài app.
+- Trung thành → chi nhiều.
+- Kết quả: cài app và chi nhiều đi cùng nhau, dù app có thể không đóng góp gì.
 
 #### Ví dụ nghiệp vụ
 
@@ -124,12 +167,6 @@ Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở nh
 
 #### Mô tả
 
-Ví dụ thường gặp:
-
-- "Thành phố nhiều cảnh sát thì nhiều tội phạm": nơi nhiều tội phạm được **bố trí** nhiều cảnh sát.
-- "Nhân viên được đào tạo nhiều thì hiệu suất cao": có thể nhân viên giỏi được **chọn** đi đào tạo nhiều hơn.
-- "Khách nhận nhiều cuộc gọi CSKH thì hay rời bỏ": khách sắp rời bỏ thường đang gặp vấn đề, nên **họ** gọi lên nhiều.
-
 Hai câu hỏi phát hiện đảo chiều:
 
 1. **Cái nào xảy ra trước?** Nguyên nhân phải đến trước kết quả.
@@ -140,6 +177,14 @@ Hai câu hỏi phát hiện đảo chiều:
 - **Rất hay gặp khi A là một quyết định quản lý** (ngân sách, nhân sự, ưu đãi), vì quản lý thường phân bổ dựa trên kết quả cũ.
 - **Có thể tồn tại cùng lúc với nhân quả thuận:** quảng cáo làm tăng doanh số **và** doanh số cao kéo theo ngân sách quảng cáo cao. Dữ liệu quan sát trộn lẫn cả hai chiều.
 - **Dữ liệu theo thời gian** (A thay đổi trước rồi B mới đổi) giúp loại bớt đảo chiều, nhưng không loại được confounder.
+
+#### Ví dụ minh hoạ
+
+Ví dụ thường gặp:
+
+- "Thành phố nhiều cảnh sát thì nhiều tội phạm": nơi nhiều tội phạm được **bố trí** nhiều cảnh sát.
+- "Nhân viên được đào tạo nhiều thì hiệu suất cao": có thể nhân viên giỏi được **chọn** đi đào tạo nhiều hơn.
+- "Khách nhận nhiều cuộc gọi CSKH thì hay rời bỏ": khách sắp rời bỏ thường đang gặp vấn đề, nên **họ** gọi lên nhiều.
 
 #### Ví dụ nghiệp vụ
 
@@ -225,14 +270,16 @@ Muốn biết khách nghĩ gì về giá mới, nhóm sản phẩm khảo sát 3
 | **Selection bias** | Cách chọn đối tượng làm kết quả lệch | Khảo sát online về thói quen dùng internet |
 | **Survivorship bias** | Chỉ nhìn những gì "sống sót" | Học bí quyết từ các startup thành công, bỏ qua hàng nghìn startup thất bại làm y hệt |
 
-Ví dụ kinh điển về survivorship: trong Thế chiến II, người ta định gia cố những chỗ trên máy bay trở về có nhiều vết đạn. Abraham Wald chỉ ra: phải gia cố chỗ **không** có vết đạn, vì máy bay trúng đạn ở đó đã không trở về.
-
 #### Đặc điểm
 
 - **Dấu hiệu nhận biết survivorship:** dữ liệu chỉ có "những cái còn lại": khách đang hoạt động, sản phẩm đang bán, cửa hàng đang mở, nhân viên đang làm.
 - **Câu hỏi để kiểm tra:** "Những đối tượng đã rời đi, đóng cửa, bị loại ở đâu trong dữ liệu?"
 - **Hệ quả thường gặp:** kết quả trông **đẹp hơn thực tế** (tỷ lệ hài lòng cao, lợi nhuận trung bình cao) vì cái xấu đã bị lọc ra.
 - **Bảng xếp hạng "top"** thường dính survivorship: chỉ những ai lọt top mới được nghiên cứu.
+
+#### Ví dụ minh hoạ
+
+Ví dụ kinh điển về survivorship: trong Thế chiến II, người ta định gia cố những chỗ trên máy bay trở về có nhiều vết đạn. Abraham Wald chỉ ra: phải gia cố chỗ **không** có vết đạn, vì máy bay trúng đạn ở đó đã không trở về.
 
 #### Ví dụ nghiệp vụ
 
@@ -276,9 +323,7 @@ Trưởng nhóm tin rằng chương trình khách hàng thân thiết hiệu qu�
 
 #### Mô tả
 
-Ví dụ: người thu nhập cao hay bỏ trống câu hỏi thu nhập. Nếu bỏ các dòng thiếu rồi tính thu nhập trung bình, kết quả **thấp hơn thực tế**, vì nhóm bị loại chủ yếu là người thu nhập cao.
-
-Các trường hợp tương tự:
+Khi khả năng bị thiếu phụ thuộc vào chính giá trị bị thiếu, bỏ các dòng thiếu là âm thầm loại đi một nhóm có giá trị đặc biệt, và kết quả lệch theo một hướng đoán trước được. Các trường hợp hay gặp:
 
 - Khách không hài lòng không trả lời khảo sát → điểm hài lòng trung bình bị đẩy lên.
 - Đơn hàng lỗi bị huỷ trước khi ghi nhận thời gian giao → thời gian giao trung bình trông nhanh hơn.
@@ -289,6 +334,10 @@ Các trường hợp tương tự:
 - **Không có công thức tự động sửa** loại thiếu này. Thay missing bằng trung bình hay bỏ dòng đều giữ nguyên lệch.
 - **Việc cần làm:** đếm tỷ lệ thiếu **theo nhóm** (Tuần 5). Nếu một nhóm thiếu nhiều hơn hẳn, thiếu có thể không ngẫu nhiên.
 - **Trong báo cáo,** ghi rõ "tính trên X% dòng có dữ liệu" và nói hướng lệch có thể có.
+
+#### Ví dụ minh hoạ
+
+Người thu nhập cao hay bỏ trống câu hỏi thu nhập. Nếu bỏ các dòng thiếu rồi tính thu nhập trung bình, kết quả **thấp hơn thực tế**, vì nhóm bị loại chủ yếu là người thu nhập cao.
 
 #### Ví dụ nghiệp vụ
 
@@ -316,16 +365,18 @@ Báo cáo "thời gian xử lý khiếu nại trung bình 2 ngày" chỉ tính c
 
 Kết quả quan sát = **năng lực thật** + **may rủi**. Khi chọn ra các đối tượng cực đoan (tệ nhất hoặc tốt nhất), ta chọn trúng cả những đối tượng đang gặp may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên kết quả **tự quay về gần mức trung bình**.
 
-Ví dụ: chọn 10 cửa hàng có doanh số tệ nhất tháng này để đào tạo lại. Tháng sau cả 10 cửa hàng đều cải thiện. Đào tạo có hiệu quả không? **Chưa biết**: một phần (có khi toàn bộ) mức cải thiện là regression to the mean.
-
-Chiều ngược lại cũng đúng: nhân viên xuất sắc nhất quý được khen thưởng, quý sau thường kém hơn một chút. Không phải khen thưởng làm họ tự mãn, mà quý trước họ có thêm may mắn.
-
 #### Đặc điểm
 
 - **Càng nhiều may rủi** trong chỉ số (mẫu nhỏ, giai đoạn ngắn), hiệu ứng càng mạnh.
 - **Xảy ra theo cả hai chiều:** nhóm tệ nhất tự tốt lên, nhóm tốt nhất tự kém đi.
 - **Không có nghĩa mọi thứ đều về trung bình:** phần năng lực thật vẫn giữ nguyên. Cửa hàng yếu thật sự vẫn yếu, chỉ bớt tệ hơn tháng xui.
 - **Dấu hiệu cảnh báo:** một chương trình được áp dụng **chỉ cho nhóm có kết quả cực đoan**, rồi đánh giá bằng so sánh trước/sau.
+
+#### Ví dụ minh hoạ
+
+Chọn 10 cửa hàng có doanh số tệ nhất tháng này để đào tạo lại. Tháng sau cả 10 cửa hàng đều cải thiện. Đào tạo có hiệu quả không? **Chưa biết**: một phần (có khi toàn bộ) mức cải thiện là regression to the mean.
+
+Chiều ngược lại cũng đúng: nhân viên xuất sắc nhất quý được khen thưởng, quý sau thường kém hơn một chút. Không phải khen thưởng làm họ tự mãn, mà quý trước họ có thêm may mắn.
 
 #### Ví dụ nghiệp vụ
 
@@ -369,14 +420,16 @@ Nhóm control trả lời câu hỏi mà so sánh trước/sau không trả lờ
 
 > Tác động của can thiệp ≈ mức thay đổi của treatment − mức thay đổi của control
 
-Trong ví dụ đào tạo cửa hàng: 10 cửa hàng được đào tạo tăng 18%, 10 cửa hàng tệ tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo: khoảng 4 điểm phần trăm, không phải 18%.
-
 #### Đặc điểm
 
 - **Control phải thực sự giống treatment.** Nếu control là "các cửa hàng còn lại" (gồm cả cửa hàng bình thường), nó không giống nhóm tệ nhất và không loại được regression to the mean.
 - **Control phải trải qua cùng giai đoạn:** cùng mùa vụ, cùng khuyến mãi, cùng thị trường. Nhờ vậy nó cũng loại được bẫy trước/sau.
 - **Cách chọn control tốt nhất** là chia ngẫu nhiên (bài tiếp theo).
 - **Giữ một nhóm control đôi khi bị phản đối** ("sao không đào tạo hết?"). Lý lẽ trả lời: không có control thì không biết đào tạo có đáng tiền không.
+
+#### Ví dụ minh hoạ
+
+Trong ví dụ đào tạo cửa hàng: 10 cửa hàng được đào tạo tăng 18%, 10 cửa hàng tệ tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo: khoảng 4 điểm phần trăm, không phải 18%.
 
 #### Ví dụ nghiệp vụ
 
@@ -647,13 +700,36 @@ Muốn biết khách dùng app có mua nhiều hơn thật không, bạn chạy 
 
 <Flashcards deck="tuan-09" />
 
-## Tóm tắt tuần
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Tương quan có thể do nhân quả, đảo chiều, confounder hoặc tình cờ. Ghi rõ "tương quan" hay "nhân quả".
 - So sánh trước/sau không loại được mùa vụ và các thay đổi khác: cần nhóm so sánh.
 - Bias: selection, survivorship, confirmation, thiếu không ngẫu nhiên. Mẫu lớn không sửa được bias.
 - Chọn đối tượng cực đoan → regression to the mean → cần nhóm control.
 - Chia ngẫu nhiên làm confounder phân bổ đều: cách mạnh nhất để kết luận nhân quả. Không thí nghiệm được thì tách nhóm và viết kết luận ở mức tương quan.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 10; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w09-review" title="Bài test review Tuần 9 (10 câu)" questions={[
+  { q: "Khách dùng app chi tiêu nhiều hơn khách không dùng app. Cách giải thích nào cần kiểm tra trước khi kết luận app làm tăng chi tiêu?", options: ["Khách trung thành vừa hay cài app vừa hay mua nhiều (confounder)", "App có giao diện đẹp", "Không cần kiểm tra, tương quan đã đủ"], answer: 0, explain: "Mức trung thành có thể gây ra cả việc cài app lẫn chi nhiều; đó là confounder." },
+  { q: "\"Cửa hàng chạy nhiều quảng cáo thì bán chạy\", nhưng ngân sách quảng cáo được cấp theo doanh số tháng trước. Đây là dấu hiệu gì?", options: ["Nhân quả rõ ràng", "Đảo chiều: bán chạy dẫn đến được cấp quảng cáo", "Survivorship bias"], answer: 1, explain: "Khi A được phân bổ dựa trên B, gần như chắc chắn có đảo chiều." },
+  { q: "\"Sau khi ra mắt tính năng, doanh thu tháng 12 tăng 15%\". Vấn đề lớn nhất của kết luận \"tính năng làm tăng doanh thu\"?", options: ["Thiếu nhóm so sánh: mùa vụ và hoạt động khác cũng có thể gây tăng", "Doanh thu tính sai", "15% quá nhỏ"], answer: 0, explain: "So trước/sau không tách được tác động của tính năng khỏi mùa vụ và các thay đổi khác." },
+  { q: "Một khảo sát hỏi 50.000 người qua website về thói quen dùng internet. Mẫu lớn như vậy có sửa được bias không?", options: ["Có, mẫu càng lớn càng chính xác", "Không: mẫu lớn chỉ giảm sai số ngẫu nhiên, không sửa sai số hệ thống", "Có, nếu trên 10.000 người"], answer: 1, explain: "Người không dùng internet không thể trả lời: selection bias không giảm khi tăng cỡ mẫu." },
+  { q: "Định gia cố những chỗ trên máy bay trở về có nhiều vết đạn. Đây là bẫy gì?", options: ["Confirmation bias", "Survivorship bias", "Regression to the mean"], answer: 1, explain: "Chỉ nhìn máy bay sống sót; máy bay trúng đạn ở chỗ khác đã không trở về." },
+  { q: "Người phân tích kiểm tra dữ liệu thật kỹ khi kết quả không như ý, nhưng chấp nhận ngay khi kết quả như ý. Đây là gì?", options: ["Confirmation bias", "Selection bias", "Sai số ngẫu nhiên"], answer: 0, explain: "Confirmation bias nằm trong cách người phân tích làm việc, không phải trong dữ liệu." },
+  { q: "Khách không hài lòng hay bỏ qua khảo sát. Điểm hài lòng trung bình từ người trả lời sẽ thế nào?", options: ["Thấp hơn thực tế", "Cao hơn thực tế", "Đúng với thực tế"], answer: 1, explain: "Thiếu không ngẫu nhiên: nhóm bị thiếu là nhóm không hài lòng, nên trung bình bị đẩy lên." },
+  { q: "10 cửa hàng tệ nhất tháng 3 được đào tạo lại; tháng 4 cả 10 đều cải thiện. Kết luận đúng?", options: ["Đào tạo chắc chắn hiệu quả", "Chưa biết: một phần hoặc toàn bộ cải thiện có thể là regression to the mean", "Đào tạo vô ích"], answer: 1, explain: "Chọn nhóm cực đoan là chọn trúng cả may rủi xấu; kỳ sau tự quay về gần trung bình. Cần nhóm control." },
+  { q: "Cửa hàng được đào tạo tăng 18%, cửa hàng tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo?", options: ["18%", "Khoảng 4 điểm phần trăm", "32%"], answer: 1, explain: "Tác động ≈ thay đổi của treatment − thay đổi của control = 18% − 14%." },
+  { q: "Vì sao chia ngẫu nhiên vào treatment và control giúp kết luận nhân quả?", options: ["Vì làm hai nhóm có cùng cỡ mẫu", "Vì mọi confounder, kể cả thứ không đo được, được phân bổ gần đều giữa hai nhóm", "Vì loại được sai số ngẫu nhiên hoàn toàn"], answer: 1, explain: "Đồng xu không biết gì về đối tượng, nên khác biệt sau thí nghiệm có thể quy cho can thiệp." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 

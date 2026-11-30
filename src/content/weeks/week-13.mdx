@@ -1,7 +1,7 @@
 ---
 week: 13
 title: Phân loại và hồi quy
-minutes: 165
+minutes: 180
 goals:
   - "Đọc confusion matrix và chỉ ra model hay nhầm ở đâu."
   - "Cân nhắc chi phí của false positive và false negative theo từng bài toán."
@@ -15,6 +15,40 @@ media:
   - kind: audio
     title: Podcast Tuần 13
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 13 trong một câu"
+    points:
+      - "Vẽ đủ **bốn ô**, quy từng ô ra tiền, chọn ngưỡng theo tiền."
+      - "Hai model đơn giản nhất: linear regression cho con số, logistic regression cho phân loại."
+    takeaway: "Ai nói \"model chính xác X%\", hãy vẽ bảng 2 × 2."
+  - lesson: "Bài 13.1"
+    title: "Confusion matrix"
+    points:
+      - "TP, FP (**báo nhầm**), FN (**bỏ sót**), TN. Chữ thứ hai là model nói gì, chữ thứ nhất là đúng hay sai."
+      - "Sàng lọc bệnh sợ FN; lọc spam sợ FP."
+      - "Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP."
+    takeaway: "Model tốt nhất là model rẻ nhất, không nhất thiết accuracy cao nhất."
+  - lesson: "Bài 13.2"
+    title: "Precision, recall và ngưỡng"
+    points:
+      - "Precision: báo \"có\" thì đúng bao nhiêu. Recall: cái \"có\" thật bắt được bao nhiêu."
+      - "Dữ liệu mất cân bằng → accuracy đánh lừa: 1% gian lận thì \"luôn đoán không\" đạt 99%."
+      - "Hạ ngưỡng: recall tăng, precision giảm. **Ngưỡng là quyết định kinh doanh.**"
+    takeaway: "Bỏ sót đắt hơn gọi nhầm thì hạ ngưỡng."
+  - lesson: "Bài 13.3"
+    title: "Linear regression và MAE"
+    points:
+      - "Dự đoán = hằng số + tổng có trọng số các feature; hệ số đọc được bằng lời."
+      - "Bẫy: hệ số **phụ thuộc đơn vị**, và **không phải nhân quả**."
+      - "Báo MAE so với baseline \"đoán trung bình\"."
+    takeaway: "Sai 0,5 điểm có chấp nhận được cho mục đích sử dụng không?"
+  - lesson: "Bài 13.4"
+    title: "Decision tree và logistic regression"
+    points:
+      - "Logistic cho **xác suất** từ 0 đến 1; ngưỡng đổi xác suất thành quyết định."
+      - "Tree cho bộ quy tắc có/không; dễ overfit nếu không giới hạn độ sâu."
+      - "Đơn giản trước; phức tạp chỉ khi thắng rõ trên test và đáng chi phí."
+    takeaway: "Mỗi bậc phức tạp thêm là thêm chi phí giải thích và vận hành."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -27,18 +61,19 @@ Tuần 12 hỏi "model có tốt hơn đoán bừa không?". Tuần này hỏi s
 
 Tuần 12 đã giới thiệu sơ qua precision và recall. Tuần này đi kỹ: vẽ đủ bốn ô, quy từng ô ra tiền, và chọn ngưỡng theo tiền. Sau đó là hai model đơn giản nhất cho hai loại bài toán: linear regression cho con số, logistic regression cho phân loại.
 
-Mẹo học: với mỗi ví dụ số trong khối, **vẽ bảng 2 × 2 ra giấy** và điền số trước khi đọc kết quả. Sau tuần này, bảng 2 × 2 nên trở thành phản xạ mỗi khi ai đó nói "model chính xác X%".
+Mẹo học: với mỗi ví dụ số trong khối, **vẽ bảng 2 × 2 ra giấy** và điền số trước khi đọc kết quả. Sau tuần này, bảng 2 × 2 nên trở thành phản xạ mỗi khi ai đó nói "model chính xác X%". Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; số liệu để tự điền bảng nằm trong hai khung Ví dụ của mỗi khối. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 4 bài lý thuyết (10 khối), tự vẽ bảng 2 × 2 | 50 đến 60 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
-| Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ 15 phút đến 2 giờ 35 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 50 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -61,7 +96,16 @@ Một con số accuracy gộp mọi kiểu đúng và sai làm một. Bài này 
 
 Cách nhớ tên: chữ thứ hai (positive/negative) là **model nói gì**; chữ thứ nhất (true/false) là **model nói đúng hay sai**. False positive = model nói "có" và sai.
 
-Ví dụ model cảnh báo khách huỷ, 1.000 khách:
+#### Đặc điểm
+
+- **Tổng hàng** = số thực tế của mỗi lớp (250 huỷ, 750 không huỷ). **Tổng cột** = số model cảnh báo và không cảnh báo.
+- **Với nhiều lớp** (3 loài hoa), bảng có 3 × 3 ô; đường chéo là đoán đúng, ngoài đường chéo cho biết **nhầm lớp nào với lớp nào**.
+- **Quy ước hàng/cột** khác nhau giữa các công cụ. Trong scikit-learn: hàng là thực tế, cột là dự đoán. Luôn kiểm tra trước khi đọc.
+- **Giống bảng tần suất 1.000 người ở Tuần 8** (bài toán test 99%): cùng một cách tư duy.
+
+#### Ví dụ minh hoạ
+
+Model cảnh báo khách huỷ, 1.000 khách:
 
 | | Cảnh báo huỷ | Không cảnh báo |
 | --- | --- | --- |
@@ -69,13 +113,6 @@ Ví dụ model cảnh báo khách huỷ, 1.000 khách:
 | **Không huỷ (750)** | FP = 50 | TN = 700 |
 
 Accuracy = (150 + 700) / 1.000 = 85%. Nhưng bảng cho thấy thêm: bỏ sót 100 khách, báo nhầm 50 khách.
-
-#### Đặc điểm
-
-- **Tổng hàng** = số thực tế của mỗi lớp (250 huỷ, 750 không huỷ). **Tổng cột** = số model cảnh báo và không cảnh báo.
-- **Với nhiều lớp** (3 loài hoa), bảng có 3 × 3 ô; đường chéo là đoán đúng, ngoài đường chéo cho biết **nhầm lớp nào với lớp nào**.
-- **Quy ước hàng/cột** khác nhau giữa các công cụ. Trong scikit-learn: hàng là thực tế, cột là dự đoán. Luôn kiểm tra trước khi đọc.
-- **Giống bảng tần suất 1.000 người ở Tuần 8** (bài toán test 99%): cùng một cách tư duy.
 
 #### Ví dụ nghiệp vụ
 
@@ -94,12 +131,6 @@ Bộ phận kiểm soát doanh thu dùng model gắn cờ vé có dấu hiệu s
 
 #### Mô tả
 
-| Bài toán | Sai nào tệ hơn | Vì sao |
-| --- | --- | --- |
-| Sàng lọc bệnh | **False negative** | Bỏ sót người bệnh nguy hiểm hơn bắt người khoẻ đi xét nghiệm thêm |
-| Lọc email spam | **False positive** | Chặn nhầm email hợp đồng tệ hơn để lọt vài email rác |
-| Phát hiện gian lận thẻ | Thường là FN | Bỏ sót gian lận gây mất tiền; nhưng FP quá nhiều làm khách khó chịu |
-
 <div class="callout">**Ý chính bắt buộc:** tuỳ bài toán mà ưu tiên giảm loại sai nào. Trước khi chọn model, hỏi: bỏ sót một ca tốn bao nhiêu, báo nhầm một ca tốn bao nhiêu?</div>
 
 Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất" là model có **tổng chi phí thấp nhất**, không nhất thiết là model có accuracy cao nhất.
@@ -110,6 +141,14 @@ Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất
 - **Chi phí FN thường là thiệt hại trực tiếp:** mất khách, mất tiền gian lận, bỏ lỡ bệnh.
 - **Có chi phí khó đo** (khách khó chịu, uy tín): ước lượng thô vẫn tốt hơn bỏ qua.
 - **Người quyết định chi phí là bên kinh doanh,** không phải người xây model. Đây là chỗ người làm business đóng góp nhiều nhất.
+
+#### Ví dụ minh hoạ
+
+| Bài toán | Sai nào tệ hơn | Vì sao |
+| --- | --- | --- |
+| Sàng lọc bệnh | **False negative** | Bỏ sót người bệnh nguy hiểm hơn bắt người khoẻ đi xét nghiệm thêm |
+| Lọc email spam | **False positive** | Chặn nhầm email hợp đồng tệ hơn để lọt vài email rác |
+| Phát hiện gian lận thẻ | Thường là FN | Bỏ sót gian lận gây mất tiền; nhưng FP quá nhiều làm khách khó chịu |
 
 #### Ví dụ nghiệp vụ
 
@@ -130,8 +169,6 @@ Từ bốn ô của confusion matrix, hai tỷ lệ quan trọng nhất là prec
 
 #### Mô tả
 
-Với bảng ở bài 13.1: precision = 150 / (150 + 50) = **75%**; recall = 150 / (150 + 100) = **60%**.
-
 Cách nhớ:
 
 - **Precision nhìn theo cột "Dự đoán: Có"**: mẫu số là mọi ca bị cảnh báo.
@@ -145,6 +182,10 @@ Cách nhớ:
 - **Với nhiều lớp,** mỗi lớp có precision và recall riêng (ô code Iris dưới đây).
 - **F1** là trung bình điều hoà của precision và recall, hay gặp trong báo cáo kỹ thuật. Nó tiện để so model nhưng giấu mất bên nào yếu.
 - **Báo cáo cho người kinh doanh** nên dùng lời: "cứ 4 cảnh báo có 3 đúng; bắt được 6 trong 10 khách sẽ huỷ".
+
+#### Ví dụ minh hoạ
+
+Với bảng ở bài 13.1: precision = 150 / (150 + 50) = **75%**; recall = 150 / (150 + 100) = **60%**.
 
 #### Ví dụ nghiệp vụ
 
@@ -203,7 +244,16 @@ Nhiều model cho ra **điểm** hoặc **xác suất** (0,73 khả năng huỷ)
 
 Thường không tối ưu được cả precision và recall cùng lúc: hạ ngưỡng báo động thì recall tăng nhưng precision giảm. Chọn điểm cân bằng theo chi phí của bài 13.1.
 
-Ví dụ 1.000 khách, 250 sẽ huỷ. Mỗi khách sắp huỷ được gọi giữ chân thì 30% ở lại (giữ được 2 triệu lợi nhuận); mỗi cuộc gọi kèm ưu đãi tốn 100 nghìn.
+#### Đặc điểm
+
+- **Ngưỡng 0,5 chỉ là mặc định,** không có gì đặc biệt về mặt kinh doanh.
+- **Ngưỡng là quyết định kinh doanh,** có thể thay đổi mà không cần xây lại model.
+- **Năng lực xử lý** cũng giới hạn ngưỡng: đội chỉ gọi được 300 khách mỗi tháng thì không thể cảnh báo 350.
+- **Đổi ngưỡng thì phải báo lại precision và recall:** đó là hai con số đi kèm một ngưỡng cụ thể, không phải của model nói chung.
+
+#### Ví dụ minh hoạ
+
+1.000 khách, 250 sẽ huỷ. Mỗi khách sắp huỷ được gọi giữ chân thì 30% ở lại (giữ được 2 triệu lợi nhuận); mỗi cuộc gọi kèm ưu đãi tốn 100 nghìn.
 
 | Ngưỡng | Cảnh báo | Đúng (TP) | Precision | Recall | Lợi ích ròng |
 | --- | --- | --- | --- | --- | --- |
@@ -211,13 +261,6 @@ Ví dụ 1.000 khách, 250 sẽ huỷ. Mỗi khách sắp huỷ được gọi g
 | 0,3 | 350 | 210 | 60% | 84% | 210 × 0,3 × 2 tr − 350 × 0,1 tr = **91 triệu** |
 
 Ngưỡng 0,3 có precision thấp hơn nhưng lời hơn, vì bỏ sót một khách đắt hơn nhiều so với gọi nhầm một khách.
-
-#### Đặc điểm
-
-- **Ngưỡng 0,5 chỉ là mặc định,** không có gì đặc biệt về mặt kinh doanh.
-- **Ngưỡng là quyết định kinh doanh,** có thể thay đổi mà không cần xây lại model.
-- **Năng lực xử lý** cũng giới hạn ngưỡng: đội chỉ gọi được 300 khách mỗi tháng thì không thể cảnh báo 350.
-- **Đổi ngưỡng thì phải báo lại precision và recall:** đó là hai con số đi kèm một ngưỡng cụ thể, không phải của model nói chung.
 
 #### Ví dụ nghiệp vụ
 
@@ -274,9 +317,7 @@ Các trọng số a, b… gọi là **hệ số** (coefficient). Model chọn h�
 
 #### Mô tả
 
-Với Wine Quality: điểm chất lượng ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × sulphates + …
-
-Đọc hệ số của nồng độ cồn: **giữ các feature khác không đổi**, rượu có nồng độ cồn cao hơn 1 điểm phần trăm thì điểm chất lượng dự đoán cao hơn khoảng 0,28 điểm.
+Linear regression đoán con số bằng **một hằng số cộng tổng có trọng số của các feature**. Mỗi hệ số đọc được bằng lời: giữ các feature khác không đổi, feature này tăng 1 đơn vị thì dự đoán đổi bao nhiêu.
 
 Ưu điểm: đơn giản, nhanh, ít overfit (khi số feature không quá nhiều so với số dòng), và giải thích được từng hệ số.
 
@@ -286,6 +327,12 @@ Với Wine Quality: điểm chất lượng ≈ hằng số + 0,28 × nồng đ�
 - **Dùng tốt làm điểm xuất phát:** nhiều model phức tạp chỉ hơn linear regression một chút.
 - **Nhạy với outlier** (Tuần 4): vài điểm cực đoan có thể kéo lệch các hệ số.
 - **Cũng là một baseline mạnh** cho mọi bài toán hồi quy.
+
+#### Ví dụ minh hoạ
+
+Với Wine Quality: điểm chất lượng ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × sulphates + …
+
+Đọc hệ số của nồng độ cồn: **giữ các feature khác không đổi**, rượu có nồng độ cồn cao hơn 1 điểm phần trăm thì điểm chất lượng dự đoán cao hơn khoảng 0,28 điểm.
 
 #### Ví dụ nghiệp vụ
 
@@ -539,7 +586,11 @@ Bạn thay `winequality_red.csv` bằng bảng doanh thu chuyến bay và cột 
 
 </Situation>
 
-## Tóm tắt tuần
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Confusion matrix: TP, FP (báo nhầm), FN (bỏ sót), TN. Quy FP và FN ra chi phí.
 - Precision: báo "có" thì đúng bao nhiêu. Recall: cái "có" thật bắt được bao nhiêu.
@@ -547,6 +598,25 @@ Bạn thay `winequality_red.csv` bằng bảng doanh thu chuyến bay và cột 
 - Ngưỡng là quyết định kinh doanh: chọn theo tổng chi phí sai.
 - Hồi quy: báo MAE so với baseline "đoán trung bình". Hệ số phụ thuộc đơn vị và không phải nhân quả.
 - Đơn giản trước; phức tạp chỉ khi thắng rõ và đáng chi phí.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 14; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w13-review" title="Bài test review Tuần 13 (10 câu)" questions={[
+  { q: "Model cảnh báo khách huỷ nhưng khách đó không huỷ. Ô nào của confusion matrix?", options: ["False positive (báo nhầm)", "False negative (bỏ sót)", "True positive"], answer: 0, explain: "Model nói 'có' (positive) và sai (false)." },
+  { q: "Với sàng lọc bệnh nguy hiểm, nên ưu tiên giảm loại sai nào?", options: ["False positive", "False negative", "Như nhau"], answer: 1, explain: "Bỏ sót người bệnh nguy hiểm hơn bắt người khoẻ đi xét nghiệm thêm." },
+  { q: "Model A có accuracy cao hơn model B, nhưng tổng chi phí sai cao hơn. Nên chọn model nào?", options: ["A, vì accuracy cao hơn", "B, vì tổng chi phí sai thấp hơn", "Không đủ thông tin"], answer: 1, explain: "Model tốt nhất là model có tổng chi phí sai thấp nhất." },
+  { q: "TP = 150, FP = 50, FN = 100. Precision là bao nhiêu?", options: ["75%", "60%", "85%"], answer: 0, explain: "Precision = TP / (TP + FP) = 150 / 200 = 75%." },
+  { q: "Cùng số liệu trên, recall là bao nhiêu?", options: ["75%", "60%", "40%"], answer: 1, explain: "Recall = TP / (TP + FN) = 150 / 250 = 60%." },
+  { q: "Chỉ 1% giao dịch là gian lận. Model 'luôn đoán không gian lận' có accuracy và recall bao nhiêu?", options: ["Accuracy 99%, recall 0", "Accuracy 1%, recall 100%", "Accuracy 99%, recall 99%"], answer: 0, explain: "Accuracy bị lớp đông chi phối; model không bắt được ca gian lận nào." },
+  { q: "Hạ ngưỡng báo động của model churn từ 0,5 xuống 0,3. Thường xảy ra gì?", options: ["Recall tăng, precision giảm", "Cả hai cùng tăng", "Recall giảm, precision tăng"], answer: 0, explain: "Cảnh báo nhiều hơn thì bắt được nhiều ca thật hơn nhưng báo nhầm cũng nhiều hơn." },
+  { q: "Hệ số của density trong model chất lượng rượu là −17,9, lớn nhất bảng. Kết luận đúng?", options: ["Density là yếu tố quan trọng nhất", "Chưa so được: density dao động rất hẹp; cần nhân hệ số với độ lệch chuẩn", "Density làm giảm chất lượng"], answer: 1, explain: "Hệ số phụ thuộc đơn vị; so tầm quan trọng phải quy về cùng thang (× sd)." },
+  { q: "Hệ số dương của nồng độ cồn trong linear regression nghĩa là gì?", options: ["Tăng cồn sẽ làm rượu ngon hơn", "Giữ các feature khác không đổi, rượu nhiều cồn hơn có dự đoán điểm cao hơn; đây là tương quan, không phải nhân quả", "Cồn là feature duy nhất quan trọng"], answer: 1, explain: "Hệ số là tương quan có kiểm soát các feature trong model; confounder ngoài model vẫn có thể đứng sau." },
+  { q: "Model phức tạp thắng linear regression 1% MAE trên test nhưng khó giải thích và khó vận hành. Nên làm gì?", options: ["Luôn chọn model phức tạp", "Quy 1% cải thiện ra tiền và so với chi phí giải thích, vận hành", "Bỏ cả hai"], answer: 1, explain: "Đơn giản trước; phức tạp chỉ khi thắng rõ và đáng chi phí." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 
