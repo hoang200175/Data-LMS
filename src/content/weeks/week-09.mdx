@@ -102,7 +102,7 @@ Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở nh
 - **Confounder thường là các biến "nền":** quy mô (dân số, diện tích cửa hàng), thời gian (mùa vụ), thu nhập, độ tuổi, mức gắn bó của khách.
 - **Có confounder đo được và không đo được.** Đo được thì có thể tách nhóm để kiểm tra (như ví dụ Titanic cuối tuần). Không đo được (tính cách, động lực) thì chỉ thí nghiệm chia ngẫu nhiên mới xử lý được.
 - **Tách nhóm theo confounder** là kỹ thuật đơn giản nhất: so sánh A và B **trong từng nhóm** có cùng C. Nếu quan hệ biến mất, C là thủ phạm.
-- **Confounder có thể làm đảo ngược kết luận,** không chỉ phóng đại (Tuần 10 sẽ gặp Simpson's paradox).
+- **Confounder có thể làm đảo ngược kết luận,** không chỉ phóng đại (nhớ Simpson's paradox ở Tuần 5).
 
 #### Ví dụ nghiệp vụ
 
@@ -162,7 +162,7 @@ So trước/sau mà không có **nhóm so sánh** thì không tách được tá
 
 - **Cách cải thiện đơn giản:** so với **cùng kỳ năm trước** để loại mùa vụ.
 - **Cách tốt hơn:** có một nhóm **không** nhận thay đổi (khu vực khác, nhóm khách khác) và so **mức thay đổi** của hai nhóm. Ví dụ: nhóm có tính năng tăng 15%, nhóm không có tăng 11% → tác động ước lượng khoảng 4 điểm phần trăm.
-- **Cách tốt nhất:** chia ngẫu nhiên ai nhận thay đổi (Bài 9.4, Tuần 11 A/B test).
+- **Cách tốt nhất:** chia ngẫu nhiên ai nhận thay đổi (Bài 9.4, Tuần 10 A/B test).
 
 #### Ví dụ nghiệp vụ
 
@@ -398,7 +398,7 @@ Cách mạnh nhất để chứng minh nhân quả là **thí nghiệm có chia 
 - **Control:** nhóm không nhận can thiệp, nhưng mọi thứ khác giống hệt.
 - **Chia ngẫu nhiên:** đồng xu quyết định nhóm.
 
-Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp (cộng thêm một phần tình cờ, mà Tuần 11 sẽ học cách đo).
+Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp (cộng thêm một phần tình cờ, mà Tuần 10 sẽ học cách đo).
 
 <div class="callout">**Ý chính bắt buộc:** chia ngẫu nhiên làm các confounder phân bổ đều giữa 2 nhóm, nên khác biệt giữa treatment và control có thể quy cho can thiệp.</div>
 
@@ -411,7 +411,7 @@ Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể 
 
 #### Ví dụ nghiệp vụ
 
-Muốn biết email gợi ý sản phẩm có tăng mua lại không, công ty lấy 20.000 khách, chia ngẫu nhiên: 10.000 nhận email, 10.000 không. Sau 30 ngày, tỷ lệ mua lại 9,2% so với 8,0%. Vì hai nhóm được chia ngẫu nhiên, chênh lệch 1,2 điểm có thể quy cho email (sau khi kiểm tra tình cờ ở Tuần 11).
+Muốn biết email gợi ý sản phẩm có tăng mua lại không, công ty lấy 20.000 khách, chia ngẫu nhiên: 10.000 nhận email, 10.000 không. Sau 30 ngày, tỷ lệ mua lại 9,2% so với 8,0%. Vì hai nhóm được chia ngẫu nhiên, chênh lệch 1,2 điểm có thể quy cho email (sau khi kiểm tra tình cờ ở Tuần 10).
 
 </Concept>
 
@@ -596,7 +596,7 @@ Kết hợp với `pd.crosstab(t["pclass"], t["sex"], normalize="index")` (Tuầ
 
 - **`aggfunc="mean"`** là mặc định; có thể dùng `"count"` để xem cỡ mẫu mỗi ô (quan trọng: ô ít người thì tỷ lệ dao động mạnh, LLN Tuần 8).
 - **`.plot(kind="bar")`** trên bảng pivot vẽ cột nhóm ngay, mỗi cột của bảng là một màu.
-- **Tách nhóm hai chiều là bản đơn giản nhất của "kiểm soát confounder".** Nhiều confounder cùng lúc sẽ cần mô hình (Phase 5).
+- **Tách nhóm hai chiều là bản đơn giản nhất của "kiểm soát confounder".** Nhiều confounder cùng lúc cần công cụ nâng cao hơn, ngoài phạm vi khoá này.
 
 #### Ví dụ nghiệp vụ
 
