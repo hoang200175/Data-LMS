@@ -760,3 +760,9 @@ main.app-main.wide { display: block; }
 .gopy-fab { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: var(--gold); color: #3a2a06; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
 .gopy-fab:hover { filter: brightness(1.05); text-decoration: none; }
 .gopy-toggle { font-size: 0.95rem; padding: 6px 14px; border-style: solid; }
+
+/* Mục lục: số phút thành chip rõ ràng, cách xa thanh cuộn */
+.toc-panel { padding-right: 1rem; }
+.toc nav > ol > li > a { column-gap: 0.75rem; }
+.toc nav > ol > li > a .toc-min, .toc-min { align-self: start; margin-top: 0.1em; padding: 0.2em 0.6em; border-radius: 6px; background: color-mix(in srgb, var(--border) 55%, var(--surface)); color: var(--muted); font-size: 0.75rem; font-weight: 500; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (min-width: 1100px) { .toc nav > ol > li > a .toc-min { font-size: 0.78rem; } }
