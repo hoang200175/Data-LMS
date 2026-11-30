@@ -2,6 +2,13 @@
 import '../styles.css';
 const { title, wide = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = Astro.url.pathname;
+const NAV = [
+  { href: base, label: 'Lộ trình', on: path === base || path.startsWith(`${base}tuan/`) },
+  { href: `${base}so-tay/`, label: 'Sổ tay' },
+  { href: `${base}thuat-ngu/`, label: 'Thuật ngữ' },
+  { href: `${base}du-lieu/`, label: 'Dữ liệu' },
+].map((n) => ({ ...n, on: n.on ?? path.startsWith(n.href) }));
 ---
 <!doctype html>
 <html lang="vi">
@@ -10,10 +17,17 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} · Data LMS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   </head>
   <body class:list={[{ wide }]}>
-    <header class="site"><div class="inner"><a class="brand" href={base}>Data LMS</a><nav class="site"><a href={base}>Lộ trình</a><a href={`${base}so-tay/`}>Sổ tay</a><a href={`${base}thuat-ngu/`}>Thuật ngữ</a><a href={`${base}du-lieu/`}>Dữ liệu</a></nav></div></header>
+    <header class="site">
+      <div class="inner">
+        <a class="brand" href={base}><span class="brand-mark" aria-hidden="true"></span>Data LMS</a>
+        <nav class="site">
+          {NAV.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
     <main class:list={[{ wide }]}><slot /></main>
   </body>
 </html>

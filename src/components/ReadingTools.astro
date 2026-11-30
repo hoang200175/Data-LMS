@@ -9,13 +9,16 @@ const { week } = Astro.props;
   <button type="button" class="toc-rail" data-rail aria-label="Mở mục lục" title="Mở mục lục">
     <span aria-hidden="true">☰</span><span class="rail-pct" data-pct>0%</span>
   </button>
+  <div class="toc-head">
+    <span class="toc-title">Mục lục Tuần {week}</span>
+    <button type="button" class="toc-hide" data-hide title="Thu gọn mục lục" aria-label="Thu gọn mục lục">«</button>
+  </div>
   <div class="toc-top">
     <div class="toc-progress">
       <div class="toc-stat"><strong data-count>0/0</strong> phần đã đọc <span class="muted" data-mins></span></div>
       <div class="bar" role="progressbar" aria-label="Tiến độ đọc"><span data-bar></span></div>
     </div>
     <button type="button" class="toc-toggle" data-toggle aria-expanded="false">Mục lục</button>
-    <button type="button" class="toc-hide" data-hide title="Thu gọn mục lục" aria-label="Thu gọn mục lục">«</button>
   </div>
   <div class="toc-panel" data-panel>
     <div class="toc-actions">
@@ -27,7 +30,7 @@ const { week } = Astro.props;
 </aside>
 
 <script>
-  import { loadProgress, update } from '../lib/progress';
+  import { loadProgress, update, LAST_WEEK_KEY } from '../lib/progress';
 
   const WPM = 140; // tốc độ đọc để học (đọc kỹ, có bảng và ví dụ), tính theo số tiếng cách nhau bởi khoảng trắng
 
@@ -36,6 +39,7 @@ const { week } = Astro.props;
     const article = document.querySelector<HTMLElement>('article.lesson');
     if (!toc || !article) return;
     const wk = String(toc.dataset.week).padStart(2, '0');
+    try { localStorage.setItem(LAST_WEEK_KEY, String(toc.dataset.week)); } catch {}
     const key = (id: string) => `read:w${wk}:${id}`;
     const concepts = [...article.querySelectorAll<HTMLDetailsElement>('details[data-concept]')];
     const mins = new Map<string, number>();
