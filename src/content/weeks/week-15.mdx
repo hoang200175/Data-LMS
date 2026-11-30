@@ -1,7 +1,7 @@
 ---
 week: 15
 title: Từ phân tích tới đề xuất
-minutes: 170
+minutes: 185
 goals:
   - "Đi đủ vòng câu hỏi → giả thuyết → phân tích → so-what."
   - "Xây kịch bản what-if có số, nêu rõ giả định của từng kịch bản."
@@ -14,6 +14,38 @@ media:
   - kind: audio
     title: Podcast Tuần 15
     lang: Tiếng Việt
+slides:
+  - title: "Tuần 15 trong một câu"
+    points:
+      - "Ít công thức nhất, gần công việc hằng ngày nhất: biến phân tích thành **quyết định**."
+      - "Ví dụ xuyên suốt: có nên giới hạn mức chiết khấu tối đa không?"
+    takeaway: "Sửa một báo cáo thật của bạn sau mỗi khối."
+  - lesson: "Bài 15.1"
+    title: "Câu hỏi → giả thuyết → phân tích → so-what"
+    points:
+      - "Câu hỏi **gắn với một quyết định**, không phải \"phân tích chiết khấu\"."
+      - "Viết giả thuyết **trước** để tránh confirmation bias; tách thành các phần kiểm tra được."
+      - "So-what 3 dòng: kết luận, đề xuất, tác động."
+    takeaway: "Bài trình bày mở đầu bằng so-what, không phải bằng phương pháp."
+  - lesson: "Bài 15.2"
+    title: "What-if và kịch bản"
+    points:
+      - "Kịch bản gốc, xấu, trung bình/tốt: mỗi kịch bản **có số**."
+      - "Ghi rõ từng giả định, giá trị và nguồn để người đọc tự thay số."
+    takeaway: "Kịch bản là cách trung thực để làm việc với điều dữ liệu chưa trả lời được."
+  - lesson: "Bài 15.3"
+    title: "Độ nhạy và điểm hoà vốn"
+    points:
+      - "Thay giả định chính qua cả dải hợp lý: kết luận **đứng vững** hay **đổi chiều**?"
+      - "Điểm hoà vốn biến tranh cãi thành một câu hỏi dễ: \"có tin vượt 250 khách không?\""
+    takeaway: "Giới hạn chiết khấu 20% tốt hơn hiện tại dù giữ lại 0% hay 100% khách."
+  - lesson: "Bài 15.4"
+    title: "Storytelling với chart"
+    points:
+      - "Một chart, một thông điệp; **title là kết luận**, không phải mô tả."
+      - "Làm nổi bật cái cần thấy, làm mờ phần còn lại, bỏ thứ thừa."
+      - "Thứ tự: **so-what → bằng chứng → giới hạn → đề xuất**."
+    takeaway: "Phân tích tốt có thể thất bại vì cách trình bày."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
@@ -26,18 +58,19 @@ Phase 6 là **đề xuất**: biến phân tích thành quyết định. Một p
 
 Tuần này ít công thức nhất khoá học, nhưng lại gần với công việc hằng ngày nhất. Mọi khối đều xoay quanh một ví dụ xuyên suốt: **có nên giới hạn mức chiết khấu tối đa không**, dùng dữ liệu Superstore bạn đã quen từ Tuần 2.
 
-Mẹo học: chọn **một báo cáo hoặc slide gần đây của chính bạn**. Sau mỗi khối, tự hỏi báo cáo đó đã làm điều khối này nói chưa, và sửa lại một dòng. Cuối tuần, bạn có một phiên bản tốt hơn của tài liệu thật.
+Mẹo học: chọn **một báo cáo hoặc slide gần đây của chính bạn**. Sau mỗi khối, tự hỏi báo cáo đó đã làm điều khối này nói chưa, và sửa lại một dòng. Cuối tuần, bạn có một phiên bản tốt hơn của tài liệu thật. Bắt đầu bằng **slide tóm tắt 80/20** ở đầu trang; phần ví dụ chiết khấu xuyên suốt nằm trong khung Ví dụ của mỗi khối. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
+| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 4 bài lý thuyết (10 khối), áp vào một báo cáo của bạn | 50 đến 60 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống (viết so-what, góp ý slide) | 35 phút |
-| Ôn tóm tắt tuần | 10 phút |
-| **Tổng** | **khoảng 2 giờ 25 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
+| **Tổng** | **khoảng 2 giờ 40 phút đến 3 giờ** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -55,14 +88,6 @@ Bốn bước này là khung chung cho mọi phân tích trong khoá học. Bài
 
 **Câu hỏi business:** cụ thể, gắn với một quyết định. "Có nên giới hạn mức chiết khấu tối đa không?" tốt hơn "Phân tích chiết khấu".
 
-So sánh:
-
-| Câu hỏi mơ hồ | Câu hỏi gắn quyết định |
-| --- | --- |
-| Phân tích chiết khấu | Có nên giới hạn chiết khấu tối đa ở 20% từ quý sau không? |
-| Tìm hiểu khách rời bỏ | Nên dành ngân sách giữ chân cho nhóm khách nào trong 3 nhóm? |
-| Xem doanh số vùng South | Có nên đóng kênh điện thoại ở South không? |
-
 Câu hỏi mơ hồ dẫn tới báo cáo dài, nhiều chart, không ai biết làm gì tiếp. Câu hỏi gắn quyết định cho biết phải tìm bằng chứng gì và khi nào thì dừng.
 
 #### Đặc điểm
@@ -71,6 +96,16 @@ Câu hỏi mơ hồ dẫn tới báo cáo dài, nhiều chart, không ai biết 
 - **Một phân tích, một câu hỏi chính.** Câu hỏi phụ để ở phụ lục hoặc phân tích sau.
 - **Câu hỏi nên có các phương án trả lời rõ:** có/không, chọn A/B/C, mức bao nhiêu.
 - **Ghi lại câu hỏi ở đầu file phân tích** để tự kiểm tra mình có đi lạc không.
+
+#### Ví dụ minh hoạ
+
+So sánh:
+
+| Câu hỏi mơ hồ | Câu hỏi gắn quyết định |
+| --- | --- |
+| Phân tích chiết khấu | Có nên giới hạn chiết khấu tối đa ở 20% từ quý sau không? |
+| Tìm hiểu khách rời bỏ | Nên dành ngân sách giữ chân cho nhóm khách nào trong 3 nhóm? |
+| Xem doanh số vùng South | Có nên đóng kênh điện thoại ở South không? |
 
 #### Ví dụ nghiệp vụ
 
@@ -86,8 +121,6 @@ Giám đốc nhắn: "Xem giúp anh số liệu đường bay Hà Nội – Bang
 
 #### Mô tả
 
-Với câu hỏi chiết khấu: "Các đơn chiết khấu sâu đang lỗ, và phần lớn khách vẫn mua nếu chiết khấu thấp hơn."
-
 Viết trước để tránh confirmation bias (Tuần 9): bạn biết mình đang kiểm tra điều gì, và chấp nhận kết quả bác bỏ.
 
 Tách giả thuyết thành các phần kiểm tra riêng:
@@ -102,6 +135,10 @@ Tách giả thuyết thành các phần kiểm tra riêng:
 - **Nhiều giả thuyết cạnh tranh** tốt hơn một: "lỗ do chiết khấu" và "lỗ do một vài sản phẩm cồng kềnh, chi phí vận chuyển cao".
 - **Ghi rõ phần nào dữ liệu trả lời được, phần nào cần giả định:** đây là nguồn gốc của phân tích kịch bản.
 - **Bị bác bỏ cũng là kết quả tốt:** tiết kiệm được một quyết định sai.
+
+#### Ví dụ minh hoạ
+
+Với câu hỏi chiết khấu: "Các đơn chiết khấu sâu đang lỗ, và phần lớn khách vẫn mua nếu chiết khấu thấp hơn."
 
 #### Ví dụ nghiệp vụ
 
@@ -121,11 +158,7 @@ Doanh thu phụ trợ giảm. Ba giả thuyết viết trước: (a) website đ�
 
 <div class="callout">**Ý chính bắt buộc:** bắt đầu từ câu hỏi gắn với quyết định, viết giả thuyết trước, và kết thúc bằng so-what: ai làm gì, tác động bao nhiêu. Bài trình bày mở đầu bằng so-what, không bằng quy trình.</div>
 
-**So-what 3 dòng** đặt ở đầu mọi bài trình bày:
-
-> 1. **Kết luận:** chiết khấu từ 30% trở lên đang làm lỗ khoảng 47 nghìn USD trong 3 năm.
-> 2. **Đề xuất:** giới hạn chiết khấu tối đa ở 20%.
-> 3. **Tác động:** lợi nhuận tăng khoảng 13–19% tuỳ số khách giữ lại; doanh thu giảm tối đa 19%.
+**So-what 3 dòng** đặt ở đầu mọi bài trình bày: một dòng **kết luận**, một dòng **đề xuất** (ai làm gì), một dòng **tác động** (bao nhiêu, khi nào).
 
 #### Đặc điểm
 
@@ -133,6 +166,12 @@ Doanh thu phụ trợ giảm. Ba giả thuyết viết trước: (a) website đ�
 - **Phát hiện không phải so-what:** "chiết khấu 50% có lợi nhuận âm" là phát hiện; "nên giới hạn ở 20%, lợi nhuận tăng 13–19%" là so-what.
 - **Tác động có số và có khoảng,** kèm cả mặt trái (doanh thu giảm).
 - **Không mở đầu bằng quy trình:** "Em đã lấy dữ liệu 3 năm, làm sạch, rồi…" để ở phần phương pháp hoặc phụ lục.
+
+#### Ví dụ minh hoạ
+
+> 1. **Kết luận:** chiết khấu từ 30% trở lên đang làm lỗ khoảng 47 nghìn USD trong 3 năm.
+> 2. **Đề xuất:** giới hạn chiết khấu tối đa ở 20%.
+> 3. **Tác động:** lợi nhuận tăng khoảng 13–19% tuỳ số khách giữ lại; doanh thu giảm tối đa 19%.
 
 #### Ví dụ nghiệp vụ
 
@@ -158,14 +197,16 @@ Quyết định nào cũng dựa trên giả định về tương lai. **Phân t
 - **Kịch bản xấu:** giả định bất lợi (mất toàn bộ khách đang hưởng chiết khấu sâu).
 - **Kịch bản trung bình / tốt:** giả định hợp lý hơn (giữ được một phần khách).
 
-Với chiết khấu: giả định chưa biết là "nếu giới hạn ở 20%, bao nhiêu phần doanh thu đang hưởng chiết khấu sâu sẽ ở lại?". Kịch bản xấu: 0%. Kịch bản trung bình: 60%. Ô code dưới đây tính cả ba.
-
 #### Đặc điểm
 
 - **3 kịch bản là đủ** cho hầu hết quyết định. Nhiều hơn làm người đọc rối.
 - **Kịch bản xấu phải thật sự xấu,** không phải "hơi kém hơn trung bình". Nếu đề xuất vẫn tốt trong kịch bản xấu, quyết định rất dễ.
 - **Kịch bản khác dự báo:** dự báo nói điều gì **có khả năng** xảy ra; kịch bản nói điều gì **sẽ xảy ra nếu** giả định đúng.
 - **Kết hợp với EV** (Tuần 7) nếu ước lượng được xác suất của từng kịch bản.
+
+#### Ví dụ minh hoạ
+
+Với chiết khấu: giả định chưa biết là "nếu giới hạn ở 20%, bao nhiêu phần doanh thu đang hưởng chiết khấu sâu sẽ ở lại?". Kịch bản xấu: 0%. Kịch bản trung bình: 60%. Ô code dưới đây tính cả ba.
 
 #### Ví dụ nghiệp vụ
 
@@ -183,6 +224,15 @@ Với chiết khấu: giả định chưa biết là "nếu giới hạn ở 20%
 
 Mỗi kịch bản phải ghi rõ **giả định**, để người đọc tự đánh giá và tự thay số của mình.
 
+#### Đặc điểm
+
+- **Tách giả định khỏi tính toán:** đặt các giả định thành biến ở đầu file (như `giu_lai = 0.6`), để thay một chỗ là cả bảng đổi theo.
+- **Ghi nguồn:** dữ liệu nội bộ, báo cáo ngành, ý kiến chuyên gia, hay ước đoán. Người đọc tin mỗi loại ở mức khác nhau.
+- **Giả định quan trọng nhất** là giả định làm kết luận đổi chiều khi thay đổi; tìm nó bằng độ nhạy (bài 15.3).
+- **Giả định có thể kiểm chứng bằng thử nghiệm** (A/B test, thử ở một vùng) trước khi triển khai rộng.
+
+#### Ví dụ minh hoạ
+
 Bảng giả định cho đề xuất chiết khấu:
 
 | Giả định | Giá trị | Lý do / nguồn |
@@ -190,13 +240,6 @@ Bảng giả định cho đề xuất chiết khấu:
 | Tỷ lệ doanh thu chiết khấu sâu giữ lại | 0% / 60% | Không có dữ liệu; 60% là ước đoán của phòng kinh doanh |
 | Margin khi bán ở chiết khấu 20% | Như nhóm 20% hiện tại | Dữ liệu 3 năm của Superstore |
 | Khách bỏ đi không mua sản phẩm khác | Có | Giả định thận trọng |
-
-#### Đặc điểm
-
-- **Tách giả định khỏi tính toán:** đặt các giả định thành biến ở đầu file (như `giu_lai = 0.6`), để thay một chỗ là cả bảng đổi theo.
-- **Ghi nguồn:** dữ liệu nội bộ, báo cáo ngành, ý kiến chuyên gia, hay ước đoán. Người đọc tin mỗi loại ở mức khác nhau.
-- **Giả định quan trọng nhất** là giả định làm kết luận đổi chiều khi thay đổi; tìm nó bằng độ nhạy (bài 15.3).
-- **Giả định có thể kiểm chứng bằng thử nghiệm** (A/B test, thử ở một vùng) trước khi triển khai rộng.
 
 #### Ví dụ nghiệp vụ
 
@@ -245,9 +288,7 @@ Kịch bản trung bình phụ thuộc giả định "giữ lại 60%". Nếu sa
 
 #### Mô tả
 
-Với chiết khấu: thay tỷ lệ giữ lại từ 0% đến 100% (11 mức), tính lợi nhuận ở mỗi mức, vẽ thành đường. So đường đó với lợi nhuận hiện tại.
-
-Hai khả năng:
+Phân tích độ nhạy cho giả định chính chạy qua cả dải giá trị hợp lý, rồi xem kết luận có đổi không. Hai khả năng:
 
 - **Kết luận đứng vững** với mọi giá trị hợp lý: đề xuất **chắc chắn**. Ví dụ chiết khấu: giới hạn 20% tốt hơn hiện tại dù giữ lại 0% hay 100%.
 - **Kết luận đổi chiều** ở một giá trị nào đó: phải nói rõ "đề xuất này đúng nếu giữ được ít nhất X% khách" (khối tiếp theo).
@@ -258,6 +299,10 @@ Hai khả năng:
 - **Bảng độ nhạy nhiều giả định:** mỗi hàng là một giả định, ghi kết quả ở giá trị thấp và cao. Hàng nào làm kết quả dao động mạnh nhất là giả định cần kiểm chứng trước (biểu đồ tornado).
 - **Độ nhạy cho biết nên tốn công thu thập dữ liệu ở đâu:** giả định không ảnh hưởng kết luận thì không cần đo chính xác.
 - **Một chart độ nhạy** thường thuyết phục hơn ba trang lập luận.
+
+#### Ví dụ minh hoạ
+
+Với chiết khấu: thay tỷ lệ giữ lại từ 0% đến 100% (11 mức), tính lợi nhuận ở mỗi mức, vẽ thành đường. So đường đó với lợi nhuận hiện tại.
 
 #### Ví dụ nghiệp vụ
 
@@ -298,11 +343,9 @@ Lưu ý giới hạn: mô hình này giả định khách bỏ đi không mua s�
 
 #### Mô tả
 
-Ví dụ: chương trình khách hàng thân thiết tốn 500 triệu/năm; mỗi khách được giữ lại mang về 2 triệu lợi nhuận/năm. Điểm hoà vốn: 500 / 2 = **250 khách** được giữ lại nhờ chương trình.
+Điểm hoà vốn là giá trị của giả định mà tại đó đề xuất **không lời không lỗ**. Biết nó, ta không cần đoán chính xác giả định, chỉ cần đoán nó nằm bên nào của điểm hoà vốn. Với chương trình khách hàng thân thiết ở ví dụ bên dưới, điểm đó là 250 khách.
 
 Thay vì tranh cãi "chương trình giữ được 200 hay 400 khách?", câu hỏi trở thành: "**có tin chương trình giữ được trên 250 khách không?**" Câu hỏi này dễ trả lời hơn nhiều, và thường đã có ý kiến rõ.
-
-Với ví dụ chiết khấu, không có điểm hoà vốn trong khoảng 0% đến 100%: ngay cả mất toàn bộ khách, đề xuất vẫn tốt hơn. Đó là trường hợp hiếm và rất mạnh.
 
 #### Đặc điểm
 
@@ -310,6 +353,12 @@ Với ví dụ chiết khấu, không có điểm hoà vốn trong khoảng 0% �
 - **So điểm hoà vốn với bằng chứng sẵn có:** thử nghiệm trước đây giữ được 180 khách → điểm hoà vốn khó đạt.
 - **Điểm hoà vốn gần giá trị kỳ vọng** nghĩa là quyết định sát nút; nên thử nghiệm nhỏ trước.
 - **Áp dụng được cho mọi giả định:** giá, tỷ lệ chuyển đổi, chi phí, thời gian.
+
+#### Ví dụ minh hoạ
+
+Chương trình khách hàng thân thiết tốn 500 triệu/năm; mỗi khách được giữ lại mang về 2 triệu lợi nhuận/năm. Điểm hoà vốn: 500 / 2 = **250 khách** được giữ lại nhờ chương trình.
+
+Với ví dụ chiết khấu, không có điểm hoà vốn trong khoảng 0% đến 100%: ngay cả mất toàn bộ khách, đề xuất vẫn tốt hơn. Đó là trường hợp hiếm và rất mạnh.
 
 #### Ví dụ nghiệp vụ
 
@@ -330,12 +379,6 @@ Phân tích tốt có thể thất bại vì cách trình bày. Bài cuối nố
 
 #### Mô tả
 
-| Title mô tả | Title kết luận |
-| --- | --- |
-| Lợi nhuận theo mức chiết khấu | Chiết khấu từ 30% trở lên làm lỗ |
-| Doanh thu theo tháng 2025 | Doanh thu giảm 3 tháng liên tiếp từ tháng 9 |
-| Hệ số ghế theo đường bay | 3 đường bay dưới mức hoà vốn 64% |
-
 Người xem đọc title trước, rồi nhìn chart để kiểm chứng. Title kết luận cho họ biết **nhìn vào đâu**. Title mô tả bắt họ tự tìm thông điệp, và mỗi người có thể tìm ra một thông điệp khác.
 
 #### Đặc điểm
@@ -344,6 +387,14 @@ Người xem đọc title trước, rồi nhìn chart để kiểm chứng. Titl
 - **Title kết luận phải đúng với chart:** nói "giảm 3 tháng liên tiếp" thì chart phải cho thấy rõ 3 tháng đó.
 - **Chart chứa quá nhiều chiều** (vùng × quý × kênh) thường là dấu hiệu chưa biết mình muốn nói gì.
 - **Chú thích nguồn và đơn vị** ở dưới chart, nhỏ.
+
+#### Ví dụ minh hoạ
+
+| Title mô tả | Title kết luận |
+| --- | --- |
+| Lợi nhuận theo mức chiết khấu | Chiết khấu từ 30% trở lên làm lỗ |
+| Doanh thu theo tháng 2025 | Doanh thu giảm 3 tháng liên tiếp từ tháng 9 |
+| Hệ số ghế theo đường bay | 3 đường bay dưới mức hoà vốn 64% |
 
 #### Ví dụ nghiệp vụ
 
@@ -363,14 +414,16 @@ Slide báo cáo tháng có 6 chart với title "Doanh thu", "Khách", "Giá vé"
 - **Làm nổi bật** phần cần chú ý (màu khác cho cột lỗ), làm mờ phần còn lại.
 - **Bỏ thứ thừa:** đường lưới đậm, 3D, chú thích không cần thiết.
 
-Ví dụ chart chiết khấu: các cột lỗ (30%, 50%) màu đỏ, các cột khác màu xám. Người xem không cần đọc legend vẫn biết cột đỏ là vấn đề. Bỏ khung viền trên và phải, thêm đường 0 để thấy rõ cột nào dưới 0.
-
 #### Đặc điểm
 
 - **Màu là công cụ đắt:** mỗi màu thêm vào là một thứ người xem phải giải mã. Mặc định xám, chỉ tô màu cho điều quan trọng.
 - **3D làm sai lệch độ dài cột** và khó đọc giá trị: không bao giờ dùng cho chart kinh doanh.
 - **Ghi số trực tiếp trên cột** thường tốt hơn bắt người xem dò trục.
 - **Bảng số lớn để ở phụ lục,** slide chính chỉ giữ chart và vài con số then chốt.
+
+#### Ví dụ minh hoạ
+
+Chart chiết khấu: các cột lỗ (30%, 50%) màu đỏ, các cột khác màu xám. Người xem không cần đọc legend vẫn biết cột đỏ là vấn đề. Bỏ khung viền trên và phải, thêm đường 0 để thấy rõ cột nào dưới 0.
 
 #### Ví dụ nghiệp vụ
 
@@ -528,12 +581,35 @@ tests={[
 
 </Situation>
 
-## Tóm tắt tuần
+## Review cuối tuần
+
+<div class="review">
+
+### Tóm tắt
 
 - Câu hỏi gắn với quyết định → giả thuyết viết trước → phân tích → so-what.
 - Kịch bản có số, giả định ghi rõ; độ nhạy cho giả định chính; điểm hoà vốn biến tranh cãi thành một câu hỏi dễ trả lời.
 - Chart: một thông điệp, title là kết luận, làm nổi bật cái cần thấy.
 - Trình bày: so-what → bằng chứng → giới hạn → đề xuất.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 16; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w15-review" title="Bài test review Tuần 15 (10 câu)" questions={[
+  { q: "Câu hỏi business nào tốt nhất để bắt đầu một phân tích?", options: ["Phân tích chiết khấu", "Có nên giới hạn chiết khấu tối đa ở 20% từ quý sau không?", "Tìm hiểu dữ liệu bán hàng"], answer: 1, explain: "Câu hỏi gắn với một quyết định cho biết phải tìm bằng chứng gì và khi nào dừng." },
+  { q: "Vì sao nên viết giả thuyết trước khi phân tích?", options: ["Để báo cáo dài hơn", "Để tránh confirmation bias: biết mình kiểm tra điều gì và chấp nhận kết quả bác bỏ", "Để không cần dữ liệu"], answer: 1, explain: "Giả thuyết viết trước giữ người phân tích trung thực với kết quả." },
+  { q: "So-what 3 dòng gồm những gì?", options: ["Kết luận, đề xuất, tác động", "Dữ liệu, phương pháp, kết quả", "Câu hỏi, giả thuyết, chart"], answer: 0, explain: "Ai làm gì, tác động bao nhiêu: đặt ở đầu mọi bài trình bày." },
+  { q: "Đề xuất dựa trên giả định 'giữ lại 60% doanh thu' mà chưa có dữ liệu. Cách làm trung thực nhất?", options: ["Bỏ giả định đi", "Lập kịch bản xấu, trung bình, tốt có số và ghi rõ giả định, nguồn", "Chỉ báo kịch bản tốt"], answer: 1, explain: "Kịch bản có số và giả định ghi rõ cho người đọc tự đánh giá và tự thay số." },
+  { q: "Thay tỷ lệ giữ lại từ 0% đến 100%, đề xuất vẫn tốt hơn hiện tại ở mọi mức. Kết luận?", options: ["Đề xuất chắc chắn, không phụ thuộc giả định này", "Cần thêm kịch bản", "Phân tích bị lỗi"], answer: 0, explain: "Kết luận đứng vững với mọi giá trị hợp lý là trường hợp rất mạnh." },
+  { q: "Chương trình tốn 500 triệu/năm, mỗi khách giữ lại mang về 2 triệu. Điểm hoà vốn?", options: ["250 khách", "1.000 khách", "2.500 khách"], answer: 0, explain: "500 / 2 = 250 khách." },
+  { q: "Lợi ích chính của điểm hoà vốn khi trình bày?", options: ["Không cần dữ liệu", "Biến tranh cãi về con số chính xác thành câu hỏi dễ: có tin vượt điểm hoà vốn không?", "Làm chart đẹp hơn"], answer: 1, explain: "Người ra quyết định chỉ cần đoán giả định nằm bên nào của điểm hoà vốn." },
+  { q: "Title chart nào tốt nhất?", options: ["Lợi nhuận theo mức chiết khấu", "Chiết khấu từ 30% trở lên làm lỗ", "Biểu đồ 1"], answer: 1, explain: "Title là kết luận cho người xem biết nhìn vào đâu." },
+  { q: "Chart chiết khấu có 8 cột, 2 cột lỗ. Cách làm nổi bật tốt nhất?", options: ["Mỗi cột một màu", "Cột lỗ màu đỏ, các cột khác màu xám", "Thêm hiệu ứng 3D"], answer: 1, explain: "Làm nổi bật phần cần chú ý, làm mờ phần còn lại." },
+  { q: "Thứ tự trình bày nên là gì?", options: ["Phương pháp → dữ liệu → kết quả → kết luận", "So-what → bằng chứng → giới hạn → đề xuất", "Chart → bảng → kết luận"], answer: 1, explain: "Người nghe cần biết kết luận trước, rồi mới đến bằng chứng." }
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 
