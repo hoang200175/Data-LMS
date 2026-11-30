@@ -1,7 +1,7 @@
 ---
 week: 5
 title: Data quality, join và bẫy trung bình
-minutes: 270
+minutes: 190
 goals:
   - "Kiểm tra dữ liệu theo 5 chiều chất lượng: đủ, đúng, nhất quán, kịp thời, duy nhất."
   - "Nhận ra và chặn lỗi nhân dòng (fan-out) khi merge."
@@ -26,10 +26,38 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Flashcards from '../../components/Flashcards.astro';
+import Concept from '../../components/Concept.astro';
 
-Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo.
+## Cách học tuần này
+
+Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo. Đây là tuần nặng nhất của Phase 2, với 6 ô code đan xen trong bài: đọc khối lý thuyết của bài nào thì làm ô code của bài đó luôn.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Xem video tóm tắt (đầu trang) | 10 phút |
+| Đọc 6 phần lý thuyết (16 khối) | 40 đến 50 phút |
+| Câu hỏi nhanh | 5 phút |
+| Đọc phần nền Python (2 khối) và làm 6 ô code | 60 đến 70 phút |
+| 2 tình huống | 25 phút |
+| Thẻ ghi nhớ và tóm tắt | 15 phút |
+| Podcast (không bắt buộc) | 7 phút |
+| **Tổng** | **khoảng 3 giờ** |
+
+</div>
 
 ## Bài 5.1. Năm chiều chất lượng dữ liệu <span class="badge lvl7">[7]</span>
+
+Mọi phân tích đều đứng trên giả định "dữ liệu đúng". Bài này biến giả định đó thành một danh sách kiểm tra cụ thể gồm 5 chiều, chạy được trong vài phút mỗi khi nhận dữ liệu mới.
+
+<Concept id="c-dq" title="Chất lượng dữ liệu và bộ kiểm tra 5 chiều" summary="Đủ, đúng, nhất quán, kịp thời, duy nhất. Chạy bộ kiểm tra mỗi khi nhận dữ liệu mới, trước khi tính bất cứ con số nào.">
+
+#### Khái niệm
+
+**Chất lượng dữ liệu** (data quality) là mức độ dữ liệu **phù hợp để dùng** cho mục đích phân tích. Thay vì cảm tính "dữ liệu có vẻ ổn", ta đánh giá theo **5 chiều**, mỗi chiều một câu hỏi kiểm tra được.
+
+#### Mô tả
 
 | Chiều | Câu hỏi kiểm tra | Ví dụ lỗi | Check bằng pandas |
 | --- | --- | --- | --- |
@@ -39,7 +67,161 @@ Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không b�
 | **Kịp thời** (timeliness) | Dữ liệu có cập nhật đến kỳ cần không? | Báo cáo tháng 6 nhưng dữ liệu chỉ đến 20/6 | `df["Order Date"].max()` |
 | **Duy nhất** (uniqueness) | Có dòng trùng không? | Một dòng bị nhập 2 lần | `df.duplicated().sum()` |
 
-Thói quen: **chạy bộ kiểm tra này mỗi khi nhận dữ liệu mới**, trước khi tính bất cứ con số nào. Ghi lại lỗi tìm được và cách xử lý.
+Thói quen: **chạy bộ kiểm tra này mỗi khi nhận dữ liệu mới**, trước khi tính bất cứ con số nào. Ghi lại lỗi tìm được và cách xử lý vào một "nhật ký dữ liệu" (data log).
+
+#### Đặc điểm
+
+- **Lỗi dữ liệu hiếm khi báo đỏ.** Python và Excel vẫn tính ra con số; chỉ bộ kiểm tra mới phát hiện được.
+- **Lỗi càng phát hiện sớm càng rẻ.** Phát hiện trước khi làm báo cáo mất 5 phút; phát hiện sau khi sếp đã trình lên ban giám đốc thì mất uy tín.
+- **Không phải mọi lỗi đều phải sửa ngay,** nhưng mọi lỗi đều phải **biết** và **ghi lại**, kèm đánh giá ảnh hưởng tới con số.
+- 5 khối tiếp theo đi sâu từng chiều.
+
+#### Ví dụ nghiệp vụ
+
+Bạn nhận file doanh thu tháng từ ba chi nhánh. Chạy bộ kiểm tra: chi nhánh A thiếu 2 ngày cuối tháng (kịp thời), chi nhánh B có 15 dòng trùng do xuất file hai lần (duy nhất), chi nhánh C ghi đơn vị nghìn đồng thay vì đồng (nhất quán). Ba lỗi, ba email trong 10 phút, trước khi một con số sai nào được gửi đi.
+
+</Concept>
+
+<Concept id="c-dq-complete" title="Chiều 'Đủ' (completeness)" summary="Có thiếu dòng, thiếu cột, thiếu giá trị không? Đếm ô trống theo cột và so số dòng với kỳ vọng.">
+
+#### Khái niệm
+
+**Tính đầy đủ** đánh giá dữ liệu **có thiếu gì so với kỳ vọng không**: thiếu giá trị trong ô (missing values), thiếu dòng (cả một ngày, một chi nhánh không có), hoặc thiếu cột cần cho phân tích.
+
+#### Mô tả
+
+Hai loại thiếu cần kiểm tra:
+
+- **Thiếu giá trị:** ô trống trong một cột. Đếm bằng `df.isna().sum()` cho từng cột. Cột Region trống 3% nghĩa là 3% doanh thu sẽ "biến mất" khỏi báo cáo theo vùng.
+- **Thiếu dòng:** khó phát hiện hơn, vì không có gì để đếm. Cách kiểm tra là **so với kỳ vọng**: mỗi ngày phải có dữ liệu, mỗi chi nhánh phải có mặt, tổng doanh thu phải gần với số kế toán.
+
+#### Đặc điểm
+
+- **Thiếu dòng nguy hiểm hơn thiếu ô,** vì không để lại dấu vết trong file.
+- **Kiểm tra thiếu dòng bằng nghiệp vụ:** đếm số ngày có dữ liệu trong tháng, đếm số chi nhánh, so tổng với nguồn khác.
+- **Ô trống không phải lúc nào cũng là lỗi:** cột "Ngày huỷ" trống với đơn không huỷ là đúng. Phải hiểu ý nghĩa trước khi xử lý (Bài 5.5).
+- Ghi rõ tỷ lệ thiếu theo từng cột vào nhật ký dữ liệu.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo doanh thu tuần đột nhiên giảm 14%. Kiểm tra số ngày có dữ liệu theo từng cửa hàng: một cửa hàng không có dữ liệu ngày thứ Bảy vì máy POS mất kết nối, dữ liệu chưa đồng bộ lên. Doanh thu thật không giảm.
+
+</Concept>
+
+<Concept id="c-dq-valid" title="Chiều 'Đúng' (validity, accuracy)" summary="Giá trị có hợp lệ và hợp lý không? Kiểm tra miền giá trị, quan hệ logic giữa các cột, và so với nguồn đối chiếu.">
+
+#### Khái niệm
+
+**Tính đúng** gồm hai mức:
+
+- **Hợp lệ** (validity): giá trị nằm trong **miền cho phép** theo quy tắc. Quantity phải là số nguyên dương; Discount từ 0 đến 1; ngày giao không trước ngày đặt.
+- **Chính xác** (accuracy): giá trị **khớp với thực tế**. Đơn ghi 2 cái ghế thì khách thật sự mua 2 cái.
+
+#### Mô tả
+
+Hợp lệ kiểm tra được bằng quy tắc:
+
+- **Miền giá trị:** `(df["Sales"] <= 0).sum()`, `df["Discount"].between(0, 1).all()`.
+- **Quan hệ giữa các cột:** `(df["Ship Date"] < df["Order Date"]).sum()` phải bằng 0.
+- **Min, max từ `describe()`** (Tuần 4): tuổi 250, giá âm là lỗi rõ ràng.
+
+Chính xác thì khó hơn: cần **đối chiếu với nguồn khác** (tổng doanh thu so với sổ kế toán, tồn kho so với kiểm kê) hoặc kiểm tra mẫu ngẫu nhiên vài dòng với chứng từ gốc.
+
+#### Đặc điểm
+
+- **Hợp lệ chưa chắc chính xác:** "Quantity = 20" hợp lệ nhưng có thể là nhập nhầm từ 2.
+- **Quy tắc hợp lệ đến từ nghiệp vụ,** nên cần hỏi người vận hành: chiết khấu tối đa là bao nhiêu? giá có bao giờ bằng 0 không (hàng tặng)?
+- **Outlier ở Tuần 4** là một công cụ phát hiện giá trị nghi sai chính xác.
+- Ghi rõ số dòng vi phạm từng quy tắc, và quyết định xử lý.
+
+#### Ví dụ nghiệp vụ
+
+Kiểm tra bảng lương: 3 nhân viên có ngày nghỉ việc trước ngày vào làm. Không phải gian lận, mà người nhập đã gõ nhầm năm (2025 thành 2052 ở ngày vào làm). Một quy tắc đơn giản về quan hệ giữa hai cột đã bắt được lỗi.
+
+</Concept>
+
+<Concept id="c-dq-consistent" title="Chiều 'Nhất quán' (consistency)" summary="Cùng một thứ có được ghi giống nhau ở mọi nơi không? Một mã hai tên, nhiều cách viết, đơn vị lẫn lộn đều phá vỡ tổng hợp.">
+
+#### Khái niệm
+
+**Tính nhất quán** đánh giá **cùng một thực thể hoặc cùng một khái niệm có được ghi giống nhau** trong bảng và giữa các bảng không.
+
+#### Mô tả
+
+Các dạng bất nhất hay gặp:
+
+| Dạng | Ví dụ | Hậu quả |
+| --- | --- | --- |
+| Một mã nhiều tên | FUR-CH-001 vừa là "Office Chair" vừa là "Ergonomic Chair" | Fan-out khi merge (Bài 5.2) |
+| Nhiều cách viết một nhãn | "HN", "Ha Noi", "Hà Nội" | Đếm thành 3 thành phố |
+| Đơn vị lẫn lộn | Có dòng ghi đồng, có dòng nghìn đồng | Tổng sai cả bậc độ lớn |
+| Định nghĩa khác nhau giữa nguồn | Doanh thu trước và sau thuế | Hai báo cáo không khớp |
+
+Kiểm tra "một mã một tên": `df.groupby("Product ID")["Product Name"].nunique()` rồi xem mã nào lớn hơn 1. Kiểm tra nhãn: `df["City"].value_counts()` và đọc lướt danh sách.
+
+#### Đặc điểm
+
+- **Bất nhất là hệ quả của dữ liệu lặp** (denormalization, Tuần 2): thông tin chép ở nhiều nơi thì có nơi sửa, có nơi quên.
+- **Chuẩn hoá nhãn trước khi tổng hợp:** viết hoa/thường, bỏ khoảng trắng thừa, quy về một bảng mã chuẩn.
+- **Bất nhất giữa nguồn** thường không phải lỗi dữ liệu mà là khác **định nghĩa** (Tuần 1). Hỏi định nghĩa trước khi "sửa".
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo khách hàng theo tỉnh có 71 tỉnh, trong khi cả nước chỉ có 34 tỉnh thành sau sáp nhập. Lý do: dữ liệu cũ dùng tên tỉnh trước sáp nhập, cộng thêm các cách viết khác nhau. Cần một bảng quy đổi chuẩn trước khi làm báo cáo.
+
+</Concept>
+
+<Concept id="c-dq-timely" title="Chiều 'Kịp thời' (timeliness)" summary="Dữ liệu đã cập nhật đến kỳ cần phân tích chưa? Kiểm tra ngày lớn nhất, và độ trễ của từng nguồn.">
+
+#### Khái niệm
+
+**Tính kịp thời** đánh giá dữ liệu **đã được cập nhật đến thời điểm cần dùng chưa**, và **độ trễ** giữa lúc sự việc xảy ra và lúc dữ liệu có mặt.
+
+#### Mô tả
+
+Báo cáo tháng 6 nhưng ngày lớn nhất trong file là 20/6: 10 ngày cuối tháng bị thiếu, doanh thu tháng 6 trông như giảm 30%. Kiểm tra nhanh: `df["Order Date"].max()` và `df["Order Date"].min()`.
+
+Độ trễ khác nhau theo loại dữ liệu: đơn hàng có ngay trong ngày, nhưng **hàng trả lại** có thể về sau 2 tuần, và **lợi nhuận** chỉ chốt sau khi kế toán phân bổ chi phí cuối tháng. Báo cáo lợi nhuận tháng làm vào ngày 2 tháng sau sẽ khác báo cáo làm vào ngày 15.
+
+#### Đặc điểm
+
+- **Kỳ cuối cùng thường chưa đầy đủ.** Đừng so tháng hiện tại (chưa hết) với tháng trước (đã đủ) mà không quy về mỗi ngày.
+- **Mỗi nguồn có lịch cập nhật riêng.** Ghép hai nguồn có độ trễ khác nhau dễ ra con số "lệch kỳ".
+- **Ghi rõ "dữ liệu tính đến ngày…"** trên mọi báo cáo.
+- Liên quan tới **base effect** (Tuần 3): kỳ chưa đủ dữ liệu là một kỳ gốc bất thường.
+
+#### Ví dụ nghiệp vụ
+
+Dashboard sáng thứ Hai cho thấy tỷ lệ hoàn hàng tháng này chỉ 2%, thấp kỷ lục. Thực ra hàng hoàn thường về sau 10 đến 14 ngày, nên các đơn của tháng này chưa kịp hoàn. Báo cáo đúng cần ghi chú độ trễ hoặc chỉ tính tỷ lệ hoàn cho các đơn đã qua 14 ngày.
+
+</Concept>
+
+<Concept id="c-dq-unique" title="Chiều 'Duy nhất' (uniqueness)" summary="Có dòng nào bị ghi hai lần không? Dòng trùng làm tổng phóng đại. Kiểm tra trùng toàn dòng và trùng theo khoá.">
+
+#### Khái niệm
+
+**Tính duy nhất** đánh giá **mỗi thực thể hoặc sự kiện chỉ được ghi đúng một lần**. Dòng trùng (duplicate) làm phóng đại mọi phép đếm và phép cộng.
+
+#### Mô tả
+
+Hai mức kiểm tra:
+
+- **Trùng toàn dòng:** mọi cột giống hệt nhau. `df.duplicated().sum()` đếm số dòng trùng (không tính bản đầu tiên). Thường do xuất file hai lần, nhập hai lần, ghép file bị lặp.
+- **Trùng theo khoá:** cùng khoá chính (Row ID, Order ID + Product ID) nhưng các cột khác có thể khác. `df["Row ID"].duplicated().sum()`. Đây là dấu hiệu grain không như bạn nghĩ (Tuần 2), hoặc có bản ghi được sửa mà bản cũ không bị xoá.
+
+Superstore có **1 dòng trùng hoàn toàn** (Row ID 11), bạn đã gặp ở Tuần 2.
+
+#### Đặc điểm
+
+- **Trùng toàn dòng** thường xoá an toàn bằng `drop_duplicates()`, **sau khi** xác nhận không phải hai sự kiện thật giống hệt nhau (khách mua cùng món hai lần trong cùng đơn có thể ghi thành hai dòng giống nhau nếu thiếu Row ID).
+- **Trùng theo khoá** cần hiểu nguyên nhân trước: giữ bản mới nhất? gộp? hỏi nguồn?
+- **Ghi lại số dòng đã xoá** và mức chênh lệch tổng (khối đối soát cuối tuần).
+
+#### Ví dụ nghiệp vụ
+
+Danh sách khách tham dự hội nghị gộp từ form online và danh sách giấy: 840 dòng, nhưng 95 người đăng ký cả hai kênh. Báo cáo "840 khách tham dự" phóng đại 13%. Kiểm tra trùng theo số điện thoại cho con số đúng: 745.
+
+</Concept>
 
 <PythonCell client:visible id="w05-py-dq" title="Bộ kiểm tra chất lượng cho Superstore" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv")
@@ -77,16 +259,90 @@ Bộ kiểm tra tìm ra 2 lỗi thật: **1 dòng trùng** (Row ID 11) và **1 P
 
 ## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7">[7]</span>
 
-Bạn có bảng **fact** (mỗi dòng là một sản phẩm trong một đơn) và bảng **dimension** sản phẩm (mỗi mã một dòng). Merge hai bảng để lấy tên sản phẩm là việc làm hằng ngày.
+Tuần 2 bạn đã biết dữ liệu được tách thành bảng fact và bảng dimension, nối với nhau qua khoá. Bài này nói về việc **ghép chúng lại** (join, merge) và lỗi nguy hiểm nhất khi ghép.
 
-Vấn đề: nếu bảng dimension có **khóa bị trùng** (một mã xuất hiện 2 dòng), mỗi dòng fact khớp với mã đó sẽ bị **nhân đôi**. Tổng Sales tăng lên mà không có lỗi nào được báo.
+<Concept id="c-join" title="Join (merge): ghép hai bảng qua khoá" summary="Mỗi dòng bảng trái tìm dòng khớp khoá ở bảng phải rồi ghép cột. Left join giữ mọi dòng bên trái; inner join chỉ giữ dòng khớp.">
+
+#### Khái niệm
+
+**Join** (trong pandas gọi là **merge**) là thao tác **ghép hai bảng thành một** bằng cách khớp giá trị của **cột khoá** chung. Mỗi dòng bảng trái được nối với dòng có cùng khoá ở bảng phải, và nhận thêm các cột của bảng phải.
+
+#### Mô tả
+
+Fact (mỗi dòng một sản phẩm trong đơn) có Product ID; DimProduct (mỗi mã một dòng) có Product ID, Product Name, Category. Join hai bảng theo Product ID: mỗi dòng fact nhận thêm tên và Category. Ý tưởng giống hệt VLOOKUP trong Excel (Tuần 2), nhưng lấy được nhiều cột một lúc.
+
+| Kiểu join | Giữ dòng nào | Khi nào dùng |
+| --- | --- | --- |
+| **Left** | Mọi dòng bảng trái; không khớp thì cột phải để trống | Fact sang dimension: không được mất giao dịch nào |
+| **Inner** | Chỉ dòng có khoá ở cả hai bảng | Chỉ quan tâm phần chung |
+| **Outer** | Mọi dòng của cả hai bảng | Đối chiếu hai danh sách xem thiếu bên nào |
+
+#### Đặc điểm
+
+- **Từ fact sang dimension nên dùng left join**, để giao dịch có mã "mồ côi" (không có trong danh mục) vẫn được giữ, chỉ trống cột mô tả.
+- **Inner join có thể âm thầm làm mất dòng** khi danh mục thiếu mã. Tổng doanh thu giảm mà không có cảnh báo.
+- **Quan hệ khoá quyết định số dòng sau join:** nhiều – một (fact sang dimension) thì số dòng giữ nguyên; nếu bên phải có khoá trùng thì số dòng **tăng** (khối tiếp theo).
+- Tên cột khoá ở hai bảng có thể khác nhau; pandas cho chỉ định `left_on`, `right_on`.
+
+#### Ví dụ nghiệp vụ
+
+Ghép bảng doanh số với danh mục nhân viên để lấy tên trưởng nhóm. Dùng inner join, 3 nhân viên mới chưa có trong danh mục bị loại, mất 4% doanh số. Đổi sang left join, 3 nhân viên này vẫn còn với ô "trưởng nhóm" trống, và bạn biết cần cập nhật danh mục.
+
+</Concept>
+
+<Concept id="c-fanout" title="Fan-out: nhân dòng do khoá bị trùng" summary="Bảng dimension có một mã xuất hiện hai dòng → mỗi dòng fact khớp mã đó bị nhân đôi → tổng bị phóng đại, không có lỗi nào được báo.">
+
+#### Khái niệm
+
+**Fan-out** (nhân dòng) xảy ra khi **bảng được ghép vào có khoá không duy nhất**: một giá trị khoá xuất hiện ở nhiều dòng. Mỗi dòng bên kia khớp với khoá đó sẽ được **nhân lên** theo số dòng trùng, làm số dòng tăng và mọi tổng bị phóng đại.
+
+#### Mô tả
+
+DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, lỗi nhất quán ở Bài 5.1). Fact có 150 dòng bán mã này. Sau left join, 150 dòng đó trở thành **300 dòng**, mỗi dòng gốc xuất hiện hai lần với hai tên khác nhau. Sales của sản phẩm này bị **nhân đôi**, và tổng Sales công ty tăng theo.
+
+Điều nguy hiểm: pandas, Excel hay SQL **không báo lỗi gì**. Join vẫn "thành công", con số trông vẫn hợp lý.
 
 <div class="callout">**Ý chính bắt buộc:** join với bảng có khóa trùng → nhân dòng → tổng bị phóng đại.</div>
 
-Hai cách chặn:
+#### Đặc điểm
 
-1. `assert len(sau) == len(truoc)` ngay sau merge (với left join từ fact sang dimension).
-2. `pd.merge(..., validate="many_to_one")`: pandas báo lỗi ngay nếu bảng bên phải có khóa trùng.
+- **Nguyên nhân gốc luôn là khoá không duy nhất** ở bảng được ghép: dữ liệu bất nhất, danh mục có lịch sử (một mã nhiều phiên bản), hoặc join sai cột.
+- **Mức phóng đại phụ thuộc số dòng trùng** và độ "nặng" của các dòng bị nhân. Có khi chỉ +0,5%, có khi gấp đôi.
+- **Họ hàng của lỗi trộn grain** (Tuần 2): cả hai đều do một dòng bị tính nhiều lần.
+- **Join nhiều – nhiều** (cả hai bên đều trùng khoá) là trường hợp cực đoan, số dòng có thể bùng nổ.
+
+#### Ví dụ nghiệp vụ
+
+Bảng giá sản phẩm lưu lịch sử thay đổi giá (mỗi lần đổi giá thêm một dòng). Ai đó join bảng bán hàng với bảng giá chỉ theo mã sản phẩm, không theo ngày hiệu lực. Sản phẩm đổi giá 4 lần thì mỗi giao dịch bị nhân 4. Doanh thu "tăng" gần gấp ba trong báo cáo.
+
+</Concept>
+
+<Concept id="c-fanout-guard" title="Chặn fan-out: kiểm tra khoá, validate, assert số dòng" summary="Trước merge: khoá bên phải phải duy nhất. Khi merge: validate='many_to_one'. Sau merge: số dòng và tổng không đổi.">
+
+#### Khái niệm
+
+**Chặn fan-out** là bộ ba thói quen kiểm tra **trước, trong và sau** mỗi lần join, để lỗi nhân dòng không bao giờ lọt vào báo cáo.
+
+#### Mô tả
+
+1. **Trước:** kiểm tra khoá bảng phải là duy nhất. `dim["Product ID"].is_unique` phải là `True`. Nếu không, tìm và xử lý mã trùng trước.
+2. **Trong:** `pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")`. pandas sẽ **báo lỗi ngay** nếu bảng phải có khoá trùng.
+3. **Sau:** `assert len(sau) == len(truoc)` và tổng measure không đổi: `assert abs(sau["Sales"].sum() - truoc["Sales"].sum()) < 1e-6`.
+
+Xử lý mã trùng là **quyết định nghiệp vụ**: giữ tên mới nhất, tên trong hệ thống gốc, hay hỏi bộ phận quản lý danh mục. Quan trọng là phát hiện được và ghi lại.
+
+#### Đặc điểm
+
+- **Rẻ:** ba dòng code, chạy trong tích tắc.
+- **`validate` có các mức:** `"one_to_one"`, `"one_to_many"`, `"many_to_one"`, `"many_to_many"`. Fact sang dimension là `"many_to_one"`.
+- **Assert là "chốt chặn":** nếu điều kiện sai, code dừng lại và báo lỗi, thay vì âm thầm tính tiếp.
+- **Trong Excel:** sau VLOOKUP, kiểm tra danh mục có mã trùng bằng COUNTIF trước khi tin kết quả.
+
+#### Ví dụ nghiệp vụ
+
+Một nhóm phân tích quy định: mọi notebook có merge phải có dòng `validate=` và assert số dòng ngay sau đó. Sau 6 tháng, quy định này bắt được 4 lần danh mục bị lỗi trùng do hệ thống nguồn, cả 4 lần đều trước khi báo cáo được gửi đi.
+
+</Concept>
 
 <PythonCell client:visible id="w05-py-fanout" title="Tự tạo và chặn fan-out" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
@@ -115,6 +371,20 @@ Trong thực tế, chọn tên nào cho mã bị trùng là quyết định nghi
 
 ## Bài 5.3. Weighted average và average of averages <span class="badge lvl7">[7]</span>
 
+Tỷ lệ (margin, tỷ lệ chuyển đổi, tỷ lệ huỷ) là loại measure "không cộng được" (Tuần 2). Khi gộp tỷ lệ của nhiều nhóm thành một con số chung, có một cách đúng và một cách sai rất phổ biến.
+
+<Concept id="c-weighted" title="Weighted average (trung bình có trọng số)" summary="Mỗi giá trị được tính nặng nhẹ theo quy mô của nó. Với tỷ lệ: cộng tử số, cộng mẫu số, rồi mới chia.">
+
+#### Khái niệm
+
+**Trung bình có trọng số** (weighted average) là trung bình mà **mỗi giá trị được nhân với một trọng số** thể hiện mức quan trọng (thường là quy mô) của nó:
+
+> Weighted average = Σ (giá trị × trọng số) / Σ trọng số
+
+Với tỷ lệ, công thức này tương đương với cách đơn giản hơn: **tỷ lệ tổng = tổng tử số / tổng mẫu số**.
+
+#### Mô tả
+
 Hai cửa hàng:
 
 | Cửa hàng | Doanh thu | Lợi nhuận | Margin |
@@ -122,12 +392,49 @@ Hai cửa hàng:
 | A | 1.000 | 200 | 20% |
 | B | 100 | 0 | 0% |
 
-- **Average of averages:** (20% + 0%) / 2 = **10%**.
-- **Tỷ lệ tổng (weighted average):** (200 + 0) / (1.000 + 100) = **18,2%**.
+**Tỷ lệ tổng:** (200 + 0) / (1.000 + 100) = **18,2%**. Hoặc tính theo trọng số doanh thu: (20% × 1.000 + 0% × 100) / 1.100 = 18,2%. Hai cách ra cùng một kết quả.
 
-Margin của cả công ty là 18,2%. Con số 10% coi cửa hàng nhỏ B nặng ngang cửa hàng lớn A. Khi các nhóm có **quy mô khác nhau**, trung bình của các tỷ lệ không bằng tỷ lệ tổng.
+Đây là margin thật của cả công ty: cứ 100 đồng doanh thu thì lãi 18,2 đồng.
+
+#### Đặc điểm
+
+- **Trọng số phải đúng với mẫu số của tỷ lệ:** margin = lợi nhuận / doanh thu, nên trọng số là doanh thu (không phải số đơn, số cửa hàng).
+- **Kết quả luôn nằm giữa** giá trị nhỏ nhất và lớn nhất, và **gần nhóm lớn hơn**.
+- **Cách an toàn nhất:** giữ tử số và mẫu số ở dạng số tuyệt đối khi tổng hợp (roll-up), chỉ chia ở bước cuối cùng.
+- Giá trung bình mỗi sản phẩm, lương trung bình theo phòng, điểm trung bình học kỳ (theo số tín chỉ) đều là weighted average.
+
+#### Ví dụ nghiệp vụ
+
+Tỷ lệ chuyển đổi của chuỗi 3 cửa hàng: A có 10.000 khách vào, 300 mua (3%); B 1.000 vào, 60 mua (6%); C 500 vào, 40 mua (8%). Tỷ lệ chung = 400 / 11.500 = **3,5%**, không phải (3 + 6 + 8) / 3 = 5,7%.
+
+</Concept>
+
+<Concept id="c-avg-avg" title="Average of averages: bẫy trung bình của các tỷ lệ" summary="Lấy trung bình cộng các tỷ lệ của từng nhóm coi nhóm nhỏ nặng ngang nhóm lớn. Chỉ đúng khi các nhóm cùng quy mô.">
+
+#### Khái niệm
+
+**Average of averages** (trung bình của các trung bình, hay của các tỷ lệ) là việc **lấy trung bình cộng đơn giản** các tỷ lệ của từng nhóm, **bỏ qua quy mô** của nhóm.
+
+#### Mô tả
+
+Với hai cửa hàng ở khối trước: (20% + 0%) / 2 = **10%**. Con số này coi cửa hàng B (doanh thu 100) **nặng ngang** cửa hàng A (doanh thu 1.000). Kết quả 10% không phải margin của ai cả: không phải của A, không phải của B, không phải của công ty.
 
 <div class="callout">**Ý chính bắt buộc:** trung bình của các tỷ lệ ≠ tỷ lệ tổng, khi các nhóm có quy mô khác nhau. Muốn tỷ lệ tổng: cộng tử số, cộng mẫu số, rồi mới chia.</div>
+
+Bẫy này hay xuất hiện ở hai chỗ: (1) tính trung bình cột "margin" hay "tỷ lệ" trong Excel bằng AVERAGE; (2) tính tỷ lệ cho **từng dòng** rồi lấy mean theo nhóm, như "Cách 1" ở ô code dưới đây.
+
+#### Đặc điểm
+
+- **Chỉ đúng khi mọi nhóm có cùng quy mô** (cùng mẫu số).
+- **Lệch về phía các nhóm nhỏ.** Nhóm nhỏ thường có tỷ lệ cực đoan hơn (cao bất thường hoặc thấp bất thường), nên kết quả hay bị méo.
+- **Có lúc vẫn hữu ích,** khi câu hỏi là về "nhóm điển hình": "một cửa hàng điển hình có margin bao nhiêu?" (dù khi đó median thường tốt hơn). Nhưng không bao giờ dùng nó làm tỷ lệ của tổng thể.
+- **Dấu hiệu nhận biết trong báo cáo:** một cột tỷ lệ có dòng "Trung bình" ở cuối, tính bằng AVERAGE.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo "tỷ lệ hoàn thành KPI trung bình của các phòng là 92%" lấy trung bình 8 phòng. Nhưng phòng lớn nhất (60% nhân sự) chỉ đạt 78%. Tính theo tổng chỉ tiêu và tổng thực hiện, công ty đạt 83%. Hai con số dẫn tới hai quyết định thưởng rất khác nhau.
+
+</Concept>
 
 <PythonCell client:visible id="w05-py-margin" title="Profit margin theo Region: 2 cách" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
@@ -150,15 +457,69 @@ Cách 2 là margin thật của mỗi vùng. Cách 1 thấp hơn vì các dòng 
 
 ## Bài 5.4. Simpson's paradox <span class="badge lvl7">[7]</span>
 
-**Simpson's paradox:** một xu hướng đúng trong **từng nhóm** lại đảo ngược khi **gộp** các nhóm lại.
+Bài trước cho thấy trung bình có thể bị méo bởi quy mô các nhóm. Bài này đi thêm một bước: quy mô và cơ cấu các nhóm có thể làm **đảo ngược hoàn toàn** kết luận.
+
+<Concept id="c-simpson" title="Simpson's paradox (nghịch lý Simpson)" summary="Một xu hướng đúng trong từng nhóm lại đảo ngược khi gộp các nhóm lại, do tỷ trọng (mix) giữa các nhóm khác nhau.">
+
+#### Khái niệm
+
+**Simpson's paradox** (nghịch lý Simpson) là hiện tượng **một xu hướng đúng trong từng nhóm** lại **biến mất hoặc đảo ngược khi gộp** các nhóm lại.
+
+#### Mô tả
 
 Ví dụ nổi tiếng là tuyển sinh sau đại học UC Berkeley năm 1973. Tính chung, tỷ lệ đỗ của nam là 44,5%, của nữ là 30,4%. Nhìn vào thì có vẻ trường phân biệt giới tính. Nhưng khi tách theo khoa, ở phần lớn các khoa tỷ lệ đỗ của nữ **bằng hoặc cao hơn** nam.
 
-Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi chỗ họ nộp đơn, không phải bởi việc họ bị chấm khắt hơn.
+Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi **chỗ họ nộp đơn**, không phải bởi việc họ bị chấm khắt hơn.
 
 <div class="callout">**Ý chính bắt buộc:** xu hướng trong từng nhóm đảo ngược khi gộp, do tỷ trọng (mix) giữa các nhóm khác nhau.</div>
 
-Trong business: "giá trung bình mỗi đơn giảm" có thể chỉ vì tỷ trọng khách mua hàng rẻ tăng, trong khi giá ở **mọi** phân khúc đều tăng. Trước khi kết luận từ một con số gộp, hãy tách theo nhóm chính.
+#### Đặc điểm
+
+- **Cần đủ hai điều kiện:** (1) các nhóm con có mức nền rất khác nhau (khoa dễ và khoa khó); (2) hai bên so sánh phân bố **khác nhau** vào các nhóm con.
+- **Không có con số nào "sai"**: tỷ lệ chung đúng, tỷ lệ từng nhóm cũng đúng. Câu hỏi là **con số nào trả lời đúng câu hỏi của bạn**. "Trường có chấm khắt với nữ không?" cần so trong từng khoa.
+- **Không phải cứ tách nhóm là đúng hơn.** Tách theo biến nào phải dựa vào hiểu biết nghiệp vụ (học kỹ ở Tuần 9 với khái niệm confounder).
+- Là trường hợp cực đoan của bẫy weighted average ở Bài 5.3.
+
+#### Ví dụ nghiệp vụ
+
+Bệnh viện A có tỷ lệ tử vong chung cao hơn bệnh viện B. Nhưng tách theo mức độ bệnh, A có tỷ lệ thấp hơn B ở **cả** ca nhẹ lẫn ca nặng. Lý do: A là bệnh viện tuyến cuối, nhận phần lớn ca nặng. Kết luận "B tốt hơn" từ con số chung là sai hoàn toàn.
+
+</Concept>
+
+<Concept id="c-mix" title="Mix: đọc con số gộp bằng cách tách theo nhóm" summary="Con số gộp thay đổi vì hai lý do: giá trị trong từng nhóm đổi, hoặc tỷ trọng các nhóm đổi. Tách ra để biết lý do nào.">
+
+#### Khái niệm
+
+**Mix** (cơ cấu, tỷ trọng) là **phần trăm mà mỗi nhóm chiếm trong tổng thể**. Mọi con số gộp (trung bình, tỷ lệ chung) đều chịu tác động của **hai yếu tố**: giá trị bên trong từng nhóm, và mix giữa các nhóm.
+
+#### Mô tả
+
+"Giá trung bình mỗi đơn giảm từ khoảng 500 xuống khoảng 400 nghìn". Hai khả năng hoàn toàn khác nhau:
+
+1. **Giá trong từng phân khúc giảm** (tín hiệu xấu về giá bán).
+2. **Giá mọi phân khúc vẫn tăng, nhưng tỷ trọng khách mua hàng rẻ tăng lên** (ví dụ chiến dịch thu hút sinh viên). Đây là **hiệu ứng mix**, và có thể là tín hiệu tốt.
+
+Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **giá trị từng nhóm** và **tỷ trọng từng nhóm** qua hai kỳ.
+
+| Phân khúc | Giá kỳ trước | Giá kỳ này | Tỷ trọng đơn kỳ trước | Tỷ trọng đơn kỳ này |
+| --- | --- | --- | --- | --- |
+| Doanh nghiệp | 1.000 | 1.050 | 40% | 25% |
+| Cá nhân | 170 | 180 | 60% | 75% |
+| **Chung** | **502** | **398** | | |
+
+Cả hai phân khúc tăng giá khoảng 5%, nhưng giá chung giảm 21% vì đơn cá nhân chiếm nhiều hơn.
+
+#### Đặc điểm
+
+- **Trước khi kết luận từ một con số gộp, hãy tách theo các nhóm chính.** Đây là phản xạ quan trọng nhất của Bài 5.3 và 5.4.
+- **Mix thay đổi là bình thường** trong kinh doanh: mùa vụ, chiến dịch, mở thị trường mới đều làm đổi cơ cấu.
+- **Tuần 11 sẽ học cách phân rã chính xác** một thay đổi thành phần do giá, do sản lượng và do mix (PVM).
+
+#### Ví dụ nghiệp vụ
+
+Tỷ lệ nợ xấu toàn ngân hàng tăng 0,3 pp. Tách theo sản phẩm: tỷ lệ nợ xấu của từng sản phẩm đều ổn định hoặc giảm. Nguyên nhân: tỷ trọng cho vay tiêu dùng (vốn có nợ xấu cao hơn thế chấp) tăng từ 20% lên 30%. Vấn đề nằm ở chiến lược cơ cấu, không phải ở chất lượng thẩm định.
+
+</Concept>
 
 <Quiz client:visible id="w05-q-traps" questions={[
   { q: "Merge bảng đơn hàng (5.000 dòng) với bảng khách hàng, kết quả có 5.240 dòng. Khả năng cao nhất là gì?", options: ["Bảng khách hàng có Customer ID bị trùng", "Bảng đơn hàng có dòng trùng", "Merge đúng, không có vấn đề"], answer: 0, explain: "Left join từ fact sang dimension không được làm tăng số dòng. Tăng nghĩa là khóa bên dimension bị trùng: fan-out." },
@@ -198,17 +559,69 @@ Thêm một bước: tính tỷ lệ đỗ chung của từng khoa và tỷ tr�
 
 ## Bài 5.5. Missing values: hỏi "vì sao thiếu?" trước <span class="badge">[6]</span>
 
-Có ba kiểu thiếu, và cách xử lý phụ thuộc vào kiểu:
+Ô trống có mặt trong gần như mọi bộ dữ liệu thật. Phản xạ phổ biến là xoá đi hoặc điền đại một con số. Bài này cho thấy vì sao phản xạ đó có thể làm sai lệch toàn bộ kết luận.
+
+<Concept id="c-missing-types" title="Ba kiểu dữ liệu thiếu" summary="Thiếu hoàn toàn ngẫu nhiên, thiếu theo một biến đã biết, và thiếu do chính giá trị bị thiếu. Kiểu thứ ba làm lệch nặng khi xoá.">
+
+#### Khái niệm
+
+Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra việc thiếu**:
 
 | Kiểu thiếu | Ý nghĩa | Ví dụ | Xoá (dropna) có sao không? |
 | --- | --- | --- | --- |
-| **Ngẫu nhiên hoàn toàn** | Thiếu không liên quan đến gì cả | Lỗi đường truyền mất vài dòng | Ít ảnh hưởng, chỉ mất cỡ mẫu |
-| **Ngẫu nhiên theo biến khác** | Thiếu liên quan đến một biến **đã quan sát** | Khách online hay bỏ trống số điện thoại | Lệch nếu không tách theo biến đó |
-| **Không ngẫu nhiên** | Thiếu liên quan đến **chính giá trị bị thiếu** | Người thu nhập cao không khai thu nhập | **Lệch nặng**: mẫu còn lại không đại diện |
+| **Ngẫu nhiên hoàn toàn** (MCAR) | Thiếu không liên quan đến gì cả | Lỗi đường truyền mất vài dòng | Ít ảnh hưởng, chỉ mất cỡ mẫu |
+| **Ngẫu nhiên theo biến khác** (MAR) | Thiếu liên quan đến một biến **đã quan sát** | Khách online hay bỏ trống số điện thoại | Lệch nếu không tách theo biến đó |
+| **Không ngẫu nhiên** (MNAR) | Thiếu liên quan đến **chính giá trị bị thiếu** | Người thu nhập cao không khai thu nhập | **Lệch nặng**: mẫu còn lại không đại diện |
+
+#### Mô tả
+
+Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập (kiểu thứ ba). Xoá các dòng trống, những người còn lại nghiêng về thu nhập thấp, và **trung bình bị kéo xuống**. Kết luận "thu nhập trung bình của khách hàng là X" sẽ thấp hơn thực tế, dù phép tính không có lỗi. Ô code mô phỏng dưới đây cho bạn thấy mức lệch cụ thể.
+
+Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoại, phân tích "khách có để lại số điện thoại" sẽ nghiêng về khách tại cửa hàng. Tách theo kênh sẽ giảm lệch.
+
+#### Đặc điểm
+
+- **Không có phép thử nào chắc chắn** cho biết dữ liệu thuộc kiểu nào. Phải dựa vào **hiểu biết về quy trình** tạo dữ liệu (DGP, Tuần 1).
+- **Kiểm tra gợi ý:** so sánh các biến khác giữa nhóm "thiếu" và nhóm "không thiếu". Nếu khác nhau rõ, việc thiếu không ngẫu nhiên hoàn toàn.
+- **Tỷ lệ thiếu thấp chưa chắc an toàn:** 5% thiếu nhưng toàn là khách lớn nhất vẫn làm lệch tổng nhiều.
+- Gắn liền với câu hỏi "dữ liệu đại diện cho ai?" ở Tuần 1.
+
+#### Ví dụ nghiệp vụ
+
+Khảo sát hài lòng sau dịch vụ có 35% không trả lời. Ai không trả lời? Thường là khách rất bận, hoặc khách quá thất vọng đã bỏ đi. Kết luận "92% hài lòng" từ những người trả lời có thể tô hồng thực tế đáng kể.
+
+</Concept>
+
+<Concept id="c-missing-handle" title="Các cách xử lý dữ liệu thiếu" summary="Xoá dòng, điền giá trị (median, theo nhóm, bằng 0 khi thiếu nghĩa là 'không có'), hoặc giữ và báo cáo riêng. Chọn sau khi biết vì sao thiếu.">
+
+#### Khái niệm
+
+**Xử lý dữ liệu thiếu** là quyết định làm gì với các ô trống trước khi phân tích. Không có cách đúng cho mọi trường hợp; cách đúng phụ thuộc vào **kiểu thiếu** và **câu hỏi phân tích**.
+
+#### Mô tả
+
+| Cách | Lệnh pandas | Hợp khi | Rủi ro |
+| --- | --- | --- | --- |
+| Xoá dòng | `df.dropna(subset=["cột"])` | Thiếu ngẫu nhiên hoàn toàn, tỷ lệ nhỏ | Lệch nếu thiếu không ngẫu nhiên |
+| Điền median/mean | `df["cột"].fillna(df["cột"].median())` | Cần giữ cỡ mẫu, thiếu ít | Làm hẹp độ phân tán giả tạo |
+| Điền theo nhóm | `fillna(df.groupby("Segment")["cột"].transform("median"))` | Thiếu theo biến khác đã biết | Vẫn giả định trong nhóm là ngẫu nhiên |
+| Điền 0 | `df["cột"].fillna(0)` | Thiếu **nghĩa là** "không có" (không có chiết khấu) | Sai nặng nếu thiếu là "không biết" |
+| Giữ và báo riêng | Nhóm "Không xác định" | Thiếu nhiều, không rõ nguyên nhân | Báo cáo phức tạp hơn |
 
 Hai câu hỏi bắt buộc trước khi xử lý: **vì sao thiếu? Xoá đi thì mẫu còn đại diện không?** Ghi câu trả lời ra trước, rồi mới viết code.
 
-Các cách xử lý thường gặp: xoá dòng (`dropna`), điền giá trị (`fillna` bằng median, bằng giá trị theo nhóm, hoặc bằng 0 khi thiếu nghĩa là "không có"), hoặc giữ nguyên và báo cáo riêng nhóm thiếu.
+#### Đặc điểm
+
+- **"Thiếu" khác "bằng 0".** Doanh thu trống vì chưa cập nhật khác với doanh thu bằng 0 vì không bán được gì.
+- **Mọi cách điền đều là giả định.** Ghi rõ giả định đó trong báo cáo.
+- **Kiểm tra độ nhạy:** tính kết quả theo hai cách xử lý khác nhau. Nếu kết luận đổi, phải báo cáo cả hai và nói rõ sự không chắc chắn.
+- `dropna()` không chỉ định `subset` sẽ xoá dòng thiếu **bất kỳ cột nào**, có thể mất nhiều dòng hơn bạn nghĩ.
+
+#### Ví dụ nghiệp vụ
+
+Cột "Chiết khấu" trống ở 40% dòng. Hỏi phòng bán hàng: hệ thống chỉ ghi khi có chiết khấu. Vậy trống nghĩa là "không chiết khấu", điền 0 là đúng. Cùng tình huống nhưng cột "Ngày giao" trống thì không được điền gì: trống nghĩa là chưa giao, và đó là thông tin quan trọng.
+
+</Concept>
 
 <PythonCell client:visible id="w05-py-missing" title="Mô phỏng: khi thiếu không ngẫu nhiên" code={`import numpy as np
 import pandas as pd
@@ -234,7 +647,100 @@ tests={[
 
 ## Thực hành: pipeline có đối soát <span class="badge lvl7">[7]</span>
 
+Phần cuối gom mọi bài học của tuần vào một quy trình. Đọc 3 khối dưới đây, rồi làm ô code pipeline.
+
+<Concept id="c-reconcile" title="Đối soát tổng sau mỗi bước biến đổi" summary="Sau mỗi bước lọc, xoá trùng, merge, groupby, pivot: kiểm tra số dòng và tổng measure. Nếu đổi, phải giải thích được chênh lệch.">
+
+#### Khái niệm
+
+**Đối soát tổng** (reconciliation) là việc **so sánh số dòng và tổng các measure trước và sau mỗi bước biến đổi dữ liệu**, để chắc chắn không có dòng nào bị mất hoặc bị nhân lên ngoài ý muốn.
+
+#### Mô tả
+
 Mỗi bước biến đổi (lọc, xoá trùng, merge, groupby, pivot) đều có thể làm mất hoặc nhân dòng. **Đối soát tổng** sau từng bước là cách rẻ nhất để bắt lỗi. Nếu tổng thay đổi, bạn phải giải thích được vì sao.
+
+| Bước | Tổng Sales nên | Nếu khác thì |
+| --- | --- | --- |
+| Đổi kiểu dữ liệu | Không đổi | Có giá trị bị chuyển thành trống |
+| Xoá dòng trùng | Giảm đúng bằng Sales của các dòng trùng | Xoá nhầm dòng thật |
+| Merge fact sang dimension | Không đổi | Fan-out hoặc mất dòng do inner join |
+| Groupby, pivot | Tổng các ô = tổng ban đầu | Dòng có dimension trống bị bỏ |
+
+#### Đặc điểm
+
+- **Viết đối soát bằng `assert`** để code tự dừng khi có lỗi, thay vì phải nhìn bằng mắt.
+- **Chênh lệch "giải thích được"** là chấp nhận được: xoá 1 dòng trùng thì tổng giảm đúng bằng Sales dòng đó.
+- **So sánh số thực dùng sai số nhỏ** (`abs(a − b) < 1e-6`), vì máy tính làm tròn số thực.
+- **Đối soát với nguồn ngoài** (tổng doanh thu kế toán) ở bước cuối giúp phát hiện lỗi từ chính nguồn dữ liệu.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo doanh thu tháng có 6 bước xử lý. Bạn in một bảng nhỏ ở cuối: số dòng và tổng Sales sau mỗi bước. Sếp hỏi "con số này có tin được không?", bạn chỉ vào bảng: tổng khớp với kế toán, chênh lệch duy nhất là 1 dòng trùng đã xoá, giá trị X đồng.
+
+</Concept>
+
+<Concept id="c-py-merge" title="pd.merge trong thực hành" summary="pd.merge(trái, phải, on=khoá, how='left', validate='many_to_one'); kiểm tra is_unique trước và assert số dòng sau.">
+
+#### Khái niệm
+
+`pd.merge` là lệnh join của pandas. Các tham số chính: hai bảng, cột khoá (`on`), kiểu join (`how`), và kiểm tra quan hệ khoá (`validate`).
+
+#### Mô tả
+
+```python
+assert dim["Product ID"].is_unique, "Danh mục có mã trùng"
+truoc = len(fact)
+ket_qua = pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")
+assert len(ket_qua) == truoc, "Số dòng thay đổi sau merge"
+# Dòng nào không khớp được danh mục?
+mo_coi = ket_qua[ket_qua["Product Name"].isna()]
+```
+
+Cũng có thể viết `fact.merge(dim, on=..., how=...)`, hai cách như nhau.
+
+#### Đặc điểm
+
+- `how` nhận `"left"`, `"inner"`, `"right"`, `"outer"`. Mặc định là `"inner"`, nên **luôn ghi rõ** `how="left"` khi ghép fact với dimension.
+- `indicator=True` thêm cột `_merge` cho biết dòng khớp ở cả hai bên hay chỉ một bên: tiện cho việc đối chiếu hai danh sách.
+- Cột trùng tên ở hai bảng (ngoài khoá) sẽ được thêm hậu tố `_x`, `_y`. Đổi tên trước hoặc dùng `suffixes=`.
+- Ghép theo nhiều cột khoá: `on=["Order ID", "Product ID"]`.
+
+#### Ví dụ nghiệp vụ
+
+Ô code số 2 cho bạn tự tạo một lần fan-out thật trên Superstore (số dòng và tổng Sales tăng sau merge), rồi sửa bằng cách bỏ trùng danh mục và thêm `validate`.
+
+</Concept>
+
+<Concept id="c-py-na" title="Tìm và xử lý ô trống trong pandas" summary="isna().sum() đếm ô trống theo cột; dropna, fillna để xoá hoặc điền; luôn đếm lại sau khi xử lý.">
+
+#### Khái niệm
+
+pandas biểu diễn ô trống bằng `NaN` (với số) hoặc `None`/`NaT` (với chữ, ngày). Bộ lệnh `isna`, `dropna`, `fillna` dùng để **tìm, xoá và điền** các ô này.
+
+#### Mô tả
+
+```python
+df.isna().sum()                     # số ô trống theo từng cột
+df.isna().mean()                    # tỷ lệ ô trống theo từng cột
+df[df["Region"].isna()]             # xem các dòng thiếu Region
+df.dropna(subset=["Region"])        # xoá dòng thiếu Region
+df["Discount"].fillna(0)            # điền 0
+```
+
+Ô code số 5 mô phỏng 2.000 người trả lời khảo sát thu nhập, trong đó người thu nhập cao hay bỏ trống. Bạn sẽ đo được trung bình sau `dropna` lệch khỏi trung bình thật bao nhiêu.
+
+#### Đặc điểm
+
+- **`NaN` không bằng chính nó:** `df["x"] == np.nan` luôn sai. Phải dùng `isna()`.
+- **Các phép tính tự bỏ qua NaN** (`mean`, `sum`), nghĩa là pandas đã âm thầm "dropna" cho bạn. Kiểm tra `count` để biết.
+- **Chuỗi rỗng `""` hay chữ "N/A" không phải NaN** với pandas. Cần quy đổi trước: `df.replace({"": None, "N/A": None})`.
+- Sau mỗi lần xử lý, **đếm lại** `isna().sum()` và số dòng để đối soát.
+
+#### Ví dụ nghiệp vụ
+
+File khách hàng có cột Email với 12% ô là "không có", 5% là ô trống thật. `isna()` chỉ thấy 5%. Quy đổi "không có" thành trống, tỷ lệ thiếu thật là 17%: con số đúng để báo cho bộ phận marketing trước chiến dịch email.
+
+</Concept>
 
 <PythonCell client:visible id="w05-py-pipeline" title="Đọc → làm sạch → tổng hợp → pivot" code={`import pandas as pd
 
@@ -302,9 +808,19 @@ tests={[
 
 ## Tóm tắt tuần
 
-- Nhận dữ liệu mới → chạy bộ kiểm tra 5 chiều chất lượng → ghi lỗi.
-- Merge: kiểm tra khóa dimension duy nhất, `validate="many_to_one"`, assert số dòng.
+- Nhận dữ liệu mới → chạy bộ kiểm tra 5 chiều chất lượng (đủ, đúng, nhất quán, kịp thời, duy nhất) → ghi lỗi.
+- Merge: left join từ fact sang dimension, kiểm tra khóa dimension duy nhất, `validate="many_to_one"`, assert số dòng.
 - Tỷ lệ tổng = cộng tử, cộng mẫu, rồi chia. Không lấy trung bình các tỷ lệ.
-- Con số gộp đi ngược con số từng nhóm → nghĩ đến mix (Simpson).
-- Missing: hỏi "vì sao thiếu?" trước khi dropna hay fillna.
+- Con số gộp đi ngược con số từng nhóm → nghĩ đến mix (Simpson). Tách theo nhóm chính trước khi kết luận.
+- Missing: hỏi "vì sao thiếu?" trước khi dropna hay fillna. Thiếu khác bằng 0.
 - Đối soát tổng sau mỗi bước; chênh lệch phải giải thích được.
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://en.wikipedia.org/wiki/Simpson%27s_paradox" target="_blank" rel="noopener">Wikipedia: Simpson's paradox</a>: nhiều ví dụ, kể cả số liệu UC Berkeley 1973.</li>
+<li><a href="https://en.wikipedia.org/wiki/Missing_data" target="_blank" rel="noopener">Wikipedia: Missing data</a>: ba kiểu MCAR, MAR, MNAR và các cách xử lý.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/merging.html" target="_blank" rel="noopener">pandas: Merge, join, concatenate</a>: tài liệu chính thức, có mục về tham số validate.</li>
+</ul>

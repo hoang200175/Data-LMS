@@ -1,7 +1,7 @@
 ---
 week: 6
 title: Tư duy metric, funnel, cohort và Pareto
-minutes: 270
+minutes: 175
 goals:
   - "Định nghĩa một metric rõ ràng: tử số, mẫu số, kỳ, bộ lọc."
   - "Phân biệt rate và count; nhận ra Goodhart's law và đặt metric đối trọng."
@@ -19,36 +19,124 @@ media:
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
+import Concept from '../../components/Concept.astro';
 
-Tuần cuối của Phase 2 chuyển từ "tính đúng con số" sang "**chọn đúng con số**". Một metric định nghĩa mơ hồ sẽ làm hai phòng ban cãi nhau dù cả hai đều tính đúng.
+## Cách học tuần này
+
+Tuần cuối của Phase 2 chuyển từ "tính đúng con số" sang "**chọn đúng con số**". Một metric định nghĩa mơ hồ sẽ làm hai phòng ban cãi nhau dù cả hai đều tính đúng. Tuần này cũng là tuần **Checkpoint 2**, tổng kết Phase 2 (Tuần 4 đến 6).
+
+Cách học như các tuần trước: lướt tiêu đề các khối, mở từng khối đọc kỹ, tích "Đã đọc xong". Mỗi bài có ô code đi kèm, làm ngay sau khi đọc xong bài đó.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Đọc 4 bài lý thuyết (9 khối) | 30 đến 40 phút |
+| Câu hỏi nhanh | 5 phút |
+| Đọc phần nền Python (3 khối) và làm 5 ô code | 60 đến 70 phút |
+| 2 tình huống | 25 phút |
+| Ôn cho Checkpoint 2 (tóm tắt, Sổ tay Phase 2) | 30 phút |
+| **Tổng** | **khoảng 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+
+</div>
 
 ## Bài 6.1. Tư duy metric <span class="badge lvl7">[7]</span>
 
-### Định nghĩa đủ 4 phần
+**Metric** (chỉ số) là một con số được định nghĩa rõ để theo dõi một khía cạnh của kinh doanh qua thời gian. Bài này dạy ba thói quen để metric của bạn không bị hiểu sai và không bị "chơi".
 
-Mỗi metric cần ghi rõ:
+<Concept id="c-metric-def" title="Định nghĩa metric đủ 4 phần" summary="Tử số, mẫu số, kỳ, bộ lọc. Thiếu một phần là hai người tính cùng một 'tỷ lệ' ra hai con số khác nhau.">
+
+#### Khái niệm
+
+Một **metric được định nghĩa đầy đủ** khi ghi rõ bốn phần:
 
 1. **Tử số:** đếm hoặc cộng cái gì? (số đơn bị huỷ)
 2. **Mẫu số:** so với cái gì? (số đơn đặt, hay số đơn đã xác nhận?)
 3. **Kỳ:** theo ngày đặt hay ngày huỷ? Tháng nào?
 4. **Bộ lọc:** có loại đơn test, đơn nội bộ, đơn trùng không?
 
-"Tỷ lệ huỷ đơn tháng 6 là 8%" chưa phải là một định nghĩa. "Số đơn đặt trong tháng 6 bị huỷ trước khi giao, chia cho tổng số đơn đặt trong tháng 6, đã loại đơn test" mới là định nghĩa.
+#### Mô tả
 
-### Rate và count
+"Tỷ lệ huỷ đơn tháng 6 là 8%" chưa phải là một định nghĩa. "Số đơn **đặt trong tháng 6** bị huỷ trước khi giao, chia cho tổng số đơn **đặt trong tháng 6**, **đã loại đơn test**" mới là định nghĩa.
 
-- **Count** (số tuyệt đối): 500 khiếu nại. Cho biết **quy mô** công việc.
-- **Rate** (tỷ lệ): 500 khiếu nại / 100.000 đơn = 0,5%. Cho biết **chất lượng**, so sánh được giữa các kỳ và các nhóm có quy mô khác nhau.
+Cùng dữ liệu, chỉ đổi mẫu số từ "đơn đặt" sang "đơn đã xác nhận" (bỏ những đơn huỷ ngay khi đặt), tỷ lệ huỷ có thể từ 8% xuống 3%. Cả hai đều tính đúng; chúng chỉ trả lời **hai câu hỏi khác nhau**. Tình huống "hai định nghĩa tỷ lệ huỷ đơn" cuối tuần đi sâu vào ví dụ này.
 
-Count tăng có thể chỉ vì quy mô tăng. Luôn hỏi: con số này nên là count hay rate? Thường nên báo **cả hai**.
+#### Đặc điểm
 
-### Goodhart's law
+- **Mỗi phần là một lựa chọn,** và mỗi lựa chọn làm đổi con số. Không có lựa chọn "đúng" chung; chỉ có lựa chọn **phù hợp với câu hỏi** và **nhất quán qua các kỳ**.
+- **Kỳ theo ngày nào** rất hay bị bỏ qua: đơn đặt ngày 30/6, huỷ ngày 2/7 thuộc tháng nào?
+- **Ghi định nghĩa thành văn bản** ("từ điển metric") và dùng chung cho cả công ty. Đây là cách chấm dứt các cuộc họp "số của ai đúng".
+- Liên quan tới "cột tính ra luôn có một định nghĩa đằng sau" ở Tuần 1.
+
+#### Ví dụ nghiệp vụ
+
+Phòng Kinh doanh báo "tỷ lệ khách quay lại 45%", phòng Marketing báo 28%. Hoá ra Kinh doanh lấy mẫu số là khách mua trong năm (ai mua 2 lần là quay lại), Marketing lấy mẫu số là khách mua lần đầu trong quý 1 và đếm ai mua lại trong 90 ngày. Viết ra 4 phần của mỗi định nghĩa, hai bên thấy ngay khác biệt.
+
+</Concept>
+
+<Concept id="c-rate-count" title="Rate và count" summary="Count cho biết quy mô, rate cho biết chất lượng. Count tăng có thể chỉ vì quy mô tăng. Thường nên báo cả hai.">
+
+#### Khái niệm
+
+- **Count** (số tuyệt đối): đếm hoặc cộng. Ví dụ 500 khiếu nại.
+- **Rate** (tỷ lệ): count chia cho một mẫu số thể hiện quy mô. Ví dụ 500 khiếu nại / 100.000 đơn = 0,5%.
+
+#### Mô tả
+
+Hai tháng liên tiếp: tháng 5 có 400 khiếu nại trên 80.000 đơn (0,5%); tháng 6 có 500 khiếu nại trên 125.000 đơn (0,4%). Count tăng 25%, nghe như dịch vụ tệ đi. Rate giảm 0,1 pp: chất lượng thực ra **tốt lên**, số khiếu nại tăng chỉ vì số đơn tăng mạnh hơn.
+
+- **Count** trả lời: khối lượng công việc bao nhiêu? cần bao nhiêu người xử lý khiếu nại?
+- **Rate** trả lời: chất lượng thế nào? so sánh được giữa các kỳ và các nhóm có quy mô khác nhau không?
+
+#### Đặc điểm
+
+- **Count tăng có thể chỉ vì quy mô tăng.** Luôn hỏi: con số này nên là count hay rate?
+- **Rate che mất quy mô:** tỷ lệ lỗi 50% của một sản phẩm bán 2 cái và tỷ lệ lỗi 2% của sản phẩm bán 10.000 cái cần xử lý rất khác nhau.
+- **Rate của nhóm nhỏ dao động mạnh** (1 khiếu nại trên 20 đơn là 5%). Kèm count để người đọc biết độ tin cậy.
+- **Thường nên báo cả hai:** "500 khiếu nại (0,4% số đơn, giảm 0,1 pp)".
+- Rate gộp nhiều nhóm phải tính bằng tổng tử / tổng mẫu (Tuần 5).
+
+#### Ví dụ nghiệp vụ
+
+So sánh an toàn giữa hai nhà máy: nhà máy A có 12 tai nạn, B có 4. Nhưng A có 3.000 công nhân, B có 400. Tính trên 1.000 công nhân: A là 4, B là 10. Nhà máy B cần được ưu tiên kiểm tra an toàn, điều mà con số tuyệt đối che mất.
+
+</Concept>
+
+<Concept id="c-goodhart" title="Goodhart's law và metric đối trọng" summary="Khi một thước đo trở thành mục tiêu, nó không còn là thước đo tốt. Đặt metric đối trọng để chặn cách 'chơi' metric.">
+
+#### Khái niệm
+
+**Goodhart's law** (định luật Goodhart):
 
 > Khi một thước đo trở thành mục tiêu, nó không còn là thước đo tốt nữa.
 
-Ví dụ: KPI là "số cuộc gọi xử lý mỗi giờ" → nhân viên cúp máy sớm, khách phải gọi lại. KPI là "số dòng code" → code dài dòng. Cách giảm rủi ro: đặt **metric đối trọng** (counter-metric) đi kèm, ví dụ số cuộc gọi kèm tỷ lệ khách gọi lại trong 7 ngày.
+**Metric đối trọng** (counter-metric, guardrail metric) là một metric đi kèm, được chọn để **phát hiện** khi metric chính bị cải thiện bằng cách gây hại ở chỗ khác.
+
+#### Mô tả
+
+Khi người ta được thưởng theo một con số, họ sẽ tìm cách đẩy con số đó lên, kể cả bằng cách không giúp gì cho mục tiêu thật:
+
+| KPI | Cách "chơi" | Metric đối trọng |
+| --- | --- | --- |
+| Số cuộc gọi xử lý mỗi giờ | Cúp máy sớm, khách phải gọi lại | Tỷ lệ khách gọi lại trong 7 ngày |
+| Số ticket đóng mỗi ngày | Đóng ticket chưa xử lý xong | Tỷ lệ ticket bị mở lại |
+| Doanh số tháng | Chiết khấu sâu, kéo đơn tháng sau về | Margin, doanh số tháng kế tiếp |
+| Thời gian giao hàng trung bình | Ưu tiên đơn dễ, bỏ đơn xa | P90 thời gian giao, tỷ lệ đơn trễ |
 
 <div class="callout">**Ý chính bắt buộc:** định nghĩa rõ tử số và mẫu số; phân biệt rate và count; Goodhart's law: metric thành mục tiêu thì bị "chơi", nên luôn có metric đối trọng.</div>
+
+#### Đặc điểm
+
+- **Người "chơi" metric thường không gian lận,** họ chỉ làm đúng điều được đo. Lỗi nằm ở thiết kế metric.
+- **Metric đối trọng đo cái có thể bị hy sinh:** chất lượng, chi phí, trải nghiệm khách, kết quả dài hạn.
+- **Một bộ nhỏ metric cân bằng** (2 đến 4) tốt hơn một con số duy nhất.
+- **Xem lại KPI định kỳ:** khi metric cải thiện quá nhanh, hãy kiểm tra metric đối trọng trước khi ăn mừng.
+
+#### Ví dụ nghiệp vụ
+
+Bộ phận thu hồi nợ được thưởng theo "số tiền thu hồi trong tháng". Kết quả: tập trung vào khoản dễ thu, gia hạn và xoá phạt quá mức để khách trả ngay. Thêm metric đối trọng "tỷ lệ khách tái nợ quá hạn trong 3 tháng" và "tổng tiền phạt đã miễn" giúp cân bằng lại.
+
+</Concept>
 
 <Quiz client:visible id="w06-q-metric" questions={[
   { q: "Số khiếu nại tháng này tăng 20% so với tháng trước. Câu hỏi đầu tiên nên hỏi là gì?", options: ["Ai chịu trách nhiệm?", "Số đơn hàng có tăng không: tỷ lệ khiếu nại trên đơn thay đổi thế nào?", "Khiếu nại về sản phẩm nào?"], answer: 1, explain: "Count tăng có thể chỉ do quy mô tăng. Quy về rate trước rồi mới kết luận chất lượng xấu đi." },
@@ -58,7 +146,13 @@ Ví dụ: KPI là "số cuộc gọi xử lý mỗi giờ" → nhân viên cúp 
 
 ## Bài 6.2. Tương quan và scatter plot <span class="badge">[6]</span>
 
-**Scatter plot** đặt mỗi quan sát thành một điểm theo hai biến. **Hệ số tương quan** (Pearson, ký hiệu r) đo mức độ hai biến cùng tăng giảm **theo đường thẳng**, từ −1 đến 1:
+Tuần 4 bạn đã gặp scatter plot như một loại chart. Bài này đo mối quan hệ trên scatter bằng một con số: hệ số tương quan. Con số này rất hay bị đọc quá mức, nên phần "không nói được gì" quan trọng ngang phần định nghĩa.
+
+<Concept id="c-corr" title="Hệ số tương quan (Pearson r)" summary="Con số từ −1 đến 1 đo hai biến cùng tăng giảm theo đường thẳng chặt đến đâu. Dấu cho hướng, độ lớn cho độ chặt.">
+
+#### Khái niệm
+
+**Hệ số tương quan Pearson** (ký hiệu **r**) đo mức độ **hai biến số cùng tăng giảm theo một đường thẳng**. Giá trị nằm trong khoảng **−1 đến 1**:
 
 | r | Đọc là |
 | --- | --- |
@@ -66,11 +160,55 @@ Ví dụ: KPI là "số cuộc gọi xử lý mỗi giờ" → nhân viên cúp 
 | gần 0 | Không có quan hệ **tuyến tính** (có thể vẫn có quan hệ cong) |
 | gần −1 | Một biến tăng thì biến kia giảm |
 
-Ba điều tương quan **không** nói được:
+#### Mô tả
 
-1. **Nhân quả.** Bán kem và số vụ đuối nước cùng tăng vào mùa hè; kem không gây đuối nước.
-2. **Quan hệ phi tuyến.** r ≈ 0 vẫn có thể là đường cong rất rõ (nhớ Anscombe bộ II).
-3. **Độ lớn tác động.** r = −0,5 không có nghĩa "tăng chiết khấu 1% thì lợi nhuận giảm 0,5".
+Nhìn trên scatter plot:
+
+- **r ≈ 0,9:** các điểm nằm sát một đường thẳng đi lên.
+- **r ≈ 0,5:** có xu hướng đi lên nhưng các điểm tản ra khá rộng.
+- **r ≈ 0:** đám mây điểm không có hướng rõ ràng.
+- **r ≈ −0,5:** xu hướng đi xuống vừa phải.
+
+Quy ước đọc thô (chỉ để tham khảo, tuỳ lĩnh vực): |r| dưới 0,3 là yếu, 0,3 đến 0,7 là vừa, trên 0,7 là mạnh.
+
+#### Đặc điểm
+
+- **Dấu cho biết hướng**, **độ lớn tuyệt đối cho biết độ chặt** quanh đường thẳng.
+- **Không có đơn vị:** đổi doanh thu từ đồng sang triệu đồng không làm r thay đổi.
+- **Đối xứng:** tương quan của A với B bằng của B với A.
+- **Nhạy với outlier:** một điểm xa có thể tạo ra hoặc xoá đi tương quan (nhớ Anscombe bộ III và IV ở Tuần 4).
+- Trong pandas: `df["Discount"].corr(df["Profit"])`; cả bảng: `df[["Sales", "Discount", "Profit"]].corr()`.
+
+#### Ví dụ nghiệp vụ
+
+Trong dữ liệu 50 cửa hàng, tương quan giữa diện tích và doanh thu là r = 0,72. Có thể nói: cửa hàng rộng hơn thường có doanh thu cao hơn, và quan hệ khá chặt. Đây là thông tin hữu ích khi ước lượng doanh thu cho một mặt bằng mới, kèm lưu ý ở khối tiếp theo.
+
+</Concept>
+
+<Concept id="c-corr-limits" title="Ba điều tương quan không nói được" summary="Không nói nhân quả, không thấy quan hệ cong, không cho biết mức tác động. Luôn vẽ scatter và viết câu diễn giải cẩn trọng.">
+
+#### Khái niệm
+
+Hệ số tương quan chỉ mô tả **mức độ cùng biến động theo đường thẳng** trong **dữ liệu đã quan sát**. Nó có ba giới hạn quan trọng mà người đọc báo cáo hay bỏ qua.
+
+#### Mô tả
+
+1. **Không nói nhân quả.** Bán kem và số vụ đuối nước cùng tăng vào mùa hè; kem không gây đuối nước. Cả hai cùng do một yếu tố thứ ba (thời tiết nóng). Tuần 9 sẽ học kỹ về yếu tố gây nhiễu (confounder).
+2. **Không thấy quan hệ phi tuyến.** r ≈ 0 vẫn có thể là đường cong rất rõ (nhớ Anscombe bộ II). Ví dụ chiết khấu từ 0 đến 10% làm tăng lợi nhuận nhờ bán nhiều hơn, nhưng trên 20% thì làm giảm: đường cong hình chữ U ngược có thể cho r gần 0.
+3. **Không cho biết mức tác động.** r = −0,5 không có nghĩa "tăng chiết khấu 1% thì lợi nhuận giảm 0,5". Mức tác động cần phương pháp khác (hồi quy, Tuần 13; thí nghiệm, Tuần 10).
+
+#### Đặc điểm
+
+- **Luôn vẽ scatter** trước khi đọc r. Con số mà không có hình dễ dẫn tới diễn giải sai.
+- **Viết câu diễn giải cẩn trọng:** "trong dữ liệu, X cao thường đi kèm Y thấp" thay vì "X làm giảm Y".
+- **Hỏi "còn yếu tố nào cùng tác động lên cả hai?"** trước khi đề xuất hành động.
+- **Tương quan vẫn rất hữu ích** để phát hiện mối quan hệ đáng điều tra và để dự đoán (khi không cần biết nguyên nhân).
+
+#### Ví dụ nghiệp vụ
+
+Bạn tìm thấy r ≈ −0,47 giữa Discount và Profit ở ô code dưới đây. Câu viết tốt: "Trong dữ liệu, các dòng chiết khấu sâu có lợi nhuận thấp hơn rõ rệt (r ≈ −0,47). Con số này **chưa chứng minh** chiết khấu gây lỗ: có thể sản phẩm khó bán mới bị giảm giá sâu. Cần thử nghiệm có kiểm soát trước khi đổi chính sách chiết khấu."
+
+</Concept>
 
 <PythonCell client:visible id="w06-py-corr" title="Discount và Profit" code={`import pandas as pd
 import matplotlib.pyplot as plt
@@ -95,13 +233,73 @@ Viết một câu cho con số này. Ví dụ: "Trong dữ liệu, các dòng ch
 
 ## Bài 6.3. Funnel và cohort <span class="badge">[6]</span>
 
-### Funnel (phễu)
+Hai công cụ này đều theo dõi **khách hàng qua thời gian**, nhưng theo hai hướng khác nhau: funnel theo các bước trong một hành trình, cohort theo các nhóm khách bắt đầu cùng lúc.
 
-Funnel theo dõi người dùng qua **các bước nối tiếp**: truy cập → thêm vào giỏ → checkout → mua.
+<Concept id="c-funnel" title="Funnel (phễu chuyển đổi)" summary="Theo dõi số người qua từng bước nối tiếp. Tỷ lệ tổng = tích các tỷ lệ từng bước; bước rơi rụng lớn nhất thường là chỗ cần sửa trước.">
+
+#### Khái niệm
+
+**Funnel** (phễu) theo dõi **số người (hoặc số đơn, số hồ sơ) đi qua các bước nối tiếp** của một quy trình, ví dụ: truy cập → thêm vào giỏ → checkout → mua. Ở mỗi bước một phần rơi rụng, nên số lượng nhỏ dần như hình cái phễu.
+
+#### Mô tả
+
+| Bước | Số người | Tỷ lệ so với bước trước | Tỷ lệ so với bước đầu |
+| --- | --- | --- | --- |
+| Truy cập | 10.000 | | 100% |
+| Thêm vào giỏ | 3.000 | 30% | 30% |
+| Checkout | 1.200 | 40% | 12% |
+| Mua | 900 | 75% | 9% |
 
 - **Tỷ lệ từng bước** = số ở bước sau / số ở bước trước.
-- **Tỷ lệ tổng** = số ở bước cuối / số ở bước đầu = **tích** các tỷ lệ từng bước.
-- Bước có tỷ lệ thấp nhất là chỗ rơi rụng lớn nhất, thường là nơi nên cải thiện trước.
+- **Tỷ lệ tổng** = số ở bước cuối / số ở bước đầu = **tích** các tỷ lệ từng bước: 30% × 40% × 75% = 9%.
+- **Bước có tỷ lệ thấp nhất** (ở đây là từ truy cập sang thêm vào giỏ, 30%) là chỗ rơi rụng lớn nhất.
+
+#### Đặc điểm
+
+- **Cải thiện bước yếu nhất thường hiệu quả nhất,** nhưng còn phải xét chi phí cải thiện và giới hạn tự nhiên (không phải ai truy cập cũng có ý định mua).
+- **Vì tỷ lệ tổng là tích,** cải thiện 10% ở bất kỳ bước nào cũng làm tỷ lệ tổng tăng 10% tương đối.
+- **Định nghĩa từng bước phải rõ** (Bài 6.1): đếm người hay đếm lượt? trong khoảng thời gian nào?
+- **Tách funnel theo nhóm** (kênh, thiết bị, khách mới/cũ) để tìm nơi rơi rụng bất thường; cẩn thận hiệu ứng mix (Tuần 5).
+- Funnel không chỉ cho bán hàng online: tuyển dụng (ứng tuyển → phỏng vấn → offer → nhận việc), xử lý hồ sơ vay, phễu bán hàng B2B.
+
+#### Ví dụ nghiệp vụ
+
+Phễu tuyển dụng: 400 hồ sơ → 80 phỏng vấn (20%) → 20 offer (25%) → 8 nhận việc (40%). Bước offer sang nhận việc chỉ 40% là bất thường so với thị trường. Tìm hiểu thì mức lương offer thấp hơn mặt bằng. Sửa chính sách lương hiệu quả hơn tăng số hồ sơ đầu vào.
+
+</Concept>
+
+<Concept id="c-cohort" title="Cohort (nhóm khách cùng mốc bắt đầu)" summary="Nhóm khách theo thời điểm bắt đầu (tháng, năm mua lần đầu), rồi theo dõi mỗi nhóm còn quay lại bao nhiêu ở các kỳ sau.">
+
+#### Khái niệm
+
+**Cohort** là **nhóm đối tượng có chung một mốc bắt đầu**, ví dụ cùng tháng đăng ký, cùng năm mua lần đầu, cùng đợt tuyển dụng. **Phân tích cohort** theo dõi hành vi của từng nhóm qua các kỳ sau mốc đó.
+
+#### Mô tả
+
+Bảng cohort giữ chân khách (retention):
+
+| Cohort (năm mua đầu) | Năm 0 | Năm 1 | Năm 2 |
+| --- | --- | --- | --- |
+| 2023 | 100% | 60% | 45% |
+| 2024 | 100% | 52% | |
+| 2025 | 100% | | |
+
+Đọc theo hàng: cohort 2023 sau một năm còn 60% quay lại mua, sau hai năm còn 45%. Đọc theo cột: tỷ lệ quay lại năm thứ nhất giảm từ 60% (cohort 2023) xuống 52% (cohort 2024). Khách mới gần đây **ít gắn bó hơn**.
+
+Vì sao cần cohort: tổng số khách hoạt động có thể tăng nhờ khách mới, che mất việc khách cũ đang rời bỏ. Cohort tách hai hiện tượng đó ra.
+
+#### Đặc điểm
+
+- **Hàng** = một cohort; **cột** = số kỳ kể từ mốc bắt đầu (không phải năm dương lịch). Bảng có hình tam giác vì cohort mới chưa có đủ kỳ.
+- **Đo theo tỷ lệ** (so với quy mô ban đầu của cohort) để so sánh được các cohort có quy mô khác nhau (rate, không phải count).
+- **So sánh theo cột** cho biết chất lượng khách mới có thay đổi không; **đọc theo hàng** cho biết tốc độ rời bỏ.
+- Mốc thời gian chọn theo nhịp kinh doanh: app dùng ngày/tuần, bán lẻ dùng tháng, B2B dùng quý hoặc năm.
+
+#### Ví dụ nghiệp vụ
+
+Một ngân hàng thấy số thẻ tín dụng hoạt động tăng 15% năm nay. Bảng cohort cho thấy thẻ mở trong chiến dịch khuyến mãi quý 3 có tỷ lệ còn dùng sau 6 tháng chỉ 30%, so với 65% của các cohort trước. Chiến dịch thu hút được nhiều khách, nhưng là khách "săn khuyến mãi".
+
+</Concept>
 
 <PythonCell client:visible id="w06-py-funnel" title="Tính funnel" code={`import pandas as pd
 
@@ -119,12 +317,6 @@ tests={[
   { code: "assert abs(ty_le_buoc.prod() - ty_le_tong) < 1e-9, 'Tích các bước phải bằng tỷ lệ tổng'", message: "Tỷ lệ tổng = tích các tỷ lệ từng bước" },
   { code: "assert buoc_roi_nhieu_nhat == 'Thêm vào giỏ', f'Đang ra {buoc_roi_nhieu_nhat}'", message: "Rơi rụng lớn nhất: từ Truy cập sang Thêm vào giỏ (30%)" },
 ]} />
-
-### Cohort
-
-**Cohort** là nhóm khách có chung một mốc bắt đầu, ví dụ cùng năm mua lần đầu. Bảng cohort cho biết mỗi nhóm còn quay lại bao nhiêu % ở các kỳ sau.
-
-Vì sao cần cohort: tổng số khách hoạt động có thể tăng nhờ khách mới, che mất việc khách cũ đang rời bỏ. Cohort tách hai hiện tượng đó ra.
 
 <PythonCell client:visible id="w06-py-cohort" title="Cohort theo năm mua đầu tiên" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
@@ -148,10 +340,68 @@ tests={[
 
 ## Bài 6.4. Pareto: mức độ tập trung <span class="badge">[6]</span>
 
-**Nguyên lý Pareto (80/20):** một phần nhỏ nguyên nhân tạo ra phần lớn kết quả. 80/20 chỉ là hình ảnh; con số thật cần đo. Câu hỏi business: top 20% khách hàng (sản phẩm, cửa hàng) đóng góp bao nhiêu % doanh thu?
+Không phải khách hàng nào, sản phẩm nào cũng quan trọng như nhau. Bài này dạy cách đo xem kết quả kinh doanh **tập trung** vào một nhóm nhỏ đến mức nào, và rút ra hệ quả cho chiến lược và rủi ro.
 
-- Tập trung cao: tập trung chăm sóc nhóm đầu, nhưng **rủi ro** lớn nếu mất vài khách.
-- Tập trung thấp: doanh thu phân tán, ít phụ thuộc, nhưng khó ưu tiên.
+<Concept id="c-pareto" title="Nguyên lý Pareto (80/20)" summary="Một phần nhỏ nguyên nhân tạo ra phần lớn kết quả. 80/20 chỉ là hình ảnh; con số thật cần đo trên dữ liệu.">
+
+#### Khái niệm
+
+**Nguyên lý Pareto** (quy tắc 80/20): trong nhiều hiện tượng, **một phần nhỏ nguyên nhân tạo ra phần lớn kết quả**. Ví dụ quen thuộc: 20% khách hàng tạo ra 80% doanh thu, 20% lỗi gây ra 80% sự cố.
+
+#### Mô tả
+
+80/20 chỉ là **hình ảnh minh hoạ**, không phải định luật. Con số thật có thể là 90/10, 70/30, hay 39/20 như trong dữ liệu mẫu Superstore. Câu hỏi business đúng là: **top 20% khách hàng (sản phẩm, cửa hàng) đóng góp bao nhiêu % doanh thu?**, và câu trả lời phải **đo** từ dữ liệu.
+
+Cách đo:
+
+1. Tính tổng measure (doanh thu) cho từng đối tượng (khách).
+2. Sắp xếp giảm dần.
+3. Tính tỷ trọng từng đối tượng và **tỷ trọng tích luỹ**.
+4. Đọc tỷ trọng tích luỹ tại 20% số đối tượng đầu tiên.
+
+#### Đặc điểm
+
+- **Phân phối lệch phải** (Tuần 4) là lý do Pareto xuất hiện: vài đối tượng có giá trị rất lớn.
+- **Đừng mặc định 80/20;** hãy đo. Mức tập trung khác nhau rất nhiều giữa ngành, giữa sản phẩm.
+- **Pareto áp dụng cho cả "vấn đề":** 20% loại lỗi chiếm phần lớn khiếu nại → ưu tiên sửa nhóm lỗi đó.
+- **Kết quả phụ thuộc grain:** đo theo khách hàng, theo đơn hay theo sản phẩm cho các con số khác nhau.
+
+#### Ví dụ nghiệp vụ
+
+Phân tích khiếu nại quý: 3 trong 25 loại lỗi (12%) chiếm 64% số khiếu nại. Đội cải tiến tập trung vào 3 loại này trước, thay vì dàn trải nỗ lực cho cả 25 loại.
+
+</Concept>
+
+<Concept id="c-concentration" title="Đường tích luỹ và rủi ro tập trung" summary="Đường Pareto (tỷ trọng tích luỹ) cho thấy mức tập trung. Tập trung cao: dễ ưu tiên nhưng rủi ro lớn; tập trung thấp: an toàn nhưng khó ưu tiên.">
+
+#### Khái niệm
+
+**Đường tích luỹ** (Pareto curve) vẽ **tỷ trọng tích luỹ của kết quả** (trục dọc) theo **tỷ lệ tích luỹ số đối tượng** đã sắp xếp giảm dần (trục ngang). **Mức độ tập trung** là đường này cong lên nhanh đến đâu.
+
+#### Mô tả
+
+- Nếu mọi khách đóng góp như nhau, đường tích luỹ là **đường chéo thẳng**: 20% khách đóng góp 20% doanh thu.
+- Đường **cong vồng lên** càng mạnh thì càng tập trung: 20% khách đầu đã chiếm 80%.
+
+Hệ quả kinh doanh:
+
+| Mức tập trung | Cơ hội | Rủi ro |
+| --- | --- | --- |
+| Cao (vài khách chiếm phần lớn) | Tập trung chăm sóc nhóm đầu, hiệu quả cao | Mất 1 đến 2 khách lớn là doanh thu sụt mạnh; khách lớn có sức ép đàm phán |
+| Thấp (doanh thu phân tán) | Ít phụ thuộc, ổn định | Khó ưu tiên; chi phí phục vụ nhiều khách nhỏ |
+
+#### Đặc điểm
+
+- **Theo dõi mức tập trung qua thời gian:** tập trung tăng dần có thể là dấu hiệu đang mất khách nhỏ, hoặc khách lớn đang lớn thêm.
+- **Báo cáo kèm tên:** "top 5 khách chiếm 35% doanh thu" kèm danh sách giúp lãnh đạo hình dung rủi ro.
+- **Kết hợp với cohort và margin:** khách lớn chưa chắc lãi nhiều (chiết khấu sâu), nên đo Pareto theo cả doanh thu và lợi nhuận.
+- Pandas: `cumsum()` cho tỷ trọng tích luỹ (ô code dưới đây).
+
+#### Ví dụ nghiệp vụ
+
+Một nhà phân phối có top 3 khách hàng chiếm 55% doanh thu. Khi một trong ba khách chuyển sang nhà cung cấp khác, doanh thu năm giảm 20%. Bài học được đưa vào kế hoạch: đặt mục tiêu không khách nào vượt 15% doanh thu, và đầu tư phát triển nhóm khách tầm trung.
+
+</Concept>
 
 <PythonCell client:visible id="w06-py-pareto" title="Top 20% khách hàng đóng góp bao nhiêu?" code={`import pandas as pd
 import matplotlib.pyplot as plt
@@ -178,10 +428,126 @@ Với dữ liệu mẫu, top 20% khách chỉ đóng góp khoảng 39% Sales: **
 
 ## Thực hành Python: pivot, melt, datetime, rolling <span class="badge">[6]</span>
 
-- **pivot / pivot_table**: dạng dài → dạng rộng (mỗi Category một cột). Dễ đọc cho người xem.
-- **melt**: dạng rộng → dạng dài. Dễ groupby, dễ vẽ.
-- **datetime**: `.dt.year`, `.dt.month`, `.dt.to_period("M")`, `.dt.day_name()`.
-- **rolling**: trung bình trượt, làm mượt nhiễu để thấy xu hướng.
+Ba khối nền dưới đây giới thiệu các công cụ biến đổi bảng và xử lý thời gian. Đọc xong thì làm ô code cuối cùng của tuần.
+
+<Concept id="c-py-pivot" title="Dạng dài và dạng rộng: pivot và melt" summary="Dạng dài (mỗi dòng một quan sát) dễ groupby và vẽ; dạng rộng (mỗi nhóm một cột) dễ đọc. pivot_table: dài → rộng; melt: rộng → dài.">
+
+#### Khái niệm
+
+Cùng một dữ liệu có thể trình bày theo hai dạng:
+
+- **Dạng dài** (long): mỗi dòng là **một quan sát** gồm (tháng, Category, Sales). Dễ lọc, groupby, vẽ.
+- **Dạng rộng** (wide): mỗi dòng là một tháng, **mỗi Category một cột**. Dễ đọc cho người xem, giống pivot table của Excel.
+
+#### Mô tả
+
+```python
+# Dài → rộng: giống Pivot Table trong Excel
+rong = df.pivot_table(index="thang", columns="Category", values="Sales", aggfunc="sum")
+# Rộng → dài
+dai = rong.reset_index().melt(id_vars="thang", var_name="Category", value_name="Sales")
+```
+
+Dạng dài:
+
+| thang | Category | Sales |
+| --- | --- | --- |
+| 2025-01 | Furniture | 120 |
+| 2025-01 | Technology | 300 |
+
+Dạng rộng (cùng dữ liệu):
+
+| thang | Furniture | Technology |
+| --- | --- | --- |
+| 2025-01 | 120 | 300 |
+
+#### Đặc điểm
+
+- **`pivot_table` có `aggfunc`** (sum, mean, count) để gộp khi một ô có nhiều dòng; `pivot` thì không gộp và báo lỗi nếu trùng.
+- **Ô không có dữ liệu thành NaN** trong dạng rộng; dùng `fill_value=0` nếu "không có" nghĩa là 0.
+- **Đối soát:** tổng mọi ô của bảng rộng phải bằng tổng Sales ban đầu (Tuần 5).
+- **Bảng cohort** ở Bài 6.3 chính là một bảng pivot: index = cohort, columns = kỳ, values = số khách.
+
+#### Ví dụ nghiệp vụ
+
+Sếp muốn bảng "doanh thu theo tháng, mỗi vùng một cột" để dán vào slide: dùng `pivot_table`. Bạn muốn vẽ 4 đường cho 4 vùng hoặc tính tăng trưởng theo vùng bằng groupby: giữ hoặc đưa về dạng dài bằng `melt`.
+
+</Concept>
+
+<Concept id="c-py-datetime" title="Làm việc với ngày tháng (datetime)" summary="pd.to_datetime chuyển chữ thành ngày; .dt.year, .dt.month, .dt.to_period('M') trích thành phần; trừ hai ngày ra số ngày.">
+
+#### Khái niệm
+
+Cột ngày đọc từ CSV thường ở dạng **chữ** (object). `pd.to_datetime` chuyển chúng thành kiểu **datetime**, sau đó bạn trích được năm, tháng, thứ, và tính khoảng cách giữa hai ngày.
+
+#### Mô tả
+
+```python
+df["Order Date"] = pd.to_datetime(df["Order Date"])
+df["nam"] = df["Order Date"].dt.year
+df["thang"] = df["Order Date"].dt.to_period("M")       # 2025-03
+df["thu"] = df["Order Date"].dt.day_name()             # Monday...
+df["so_ngay_giao"] = (df["Ship Date"] - df["Order Date"]).dt.days
+```
+
+| Mục đích | Lệnh |
+| --- | --- |
+| Năm, tháng, ngày | `.dt.year`, `.dt.month`, `.dt.day` |
+| Kỳ theo tháng/quý | `.dt.to_period("M")`, `.dt.to_period("Q")` |
+| Thứ trong tuần | `.dt.day_name()`, `.dt.dayofweek` (0 = thứ Hai) |
+| Khoảng cách | `(ngay2 - ngay1).dt.days` |
+
+#### Đặc điểm
+
+- **Ngày là thang interval** (Tuần 1): trừ hai ngày ra số ngày (ratio), nhưng không cộng hai ngày.
+- **Định dạng ngày Việt Nam** (ngày/tháng/năm) cần `dayfirst=True` hoặc `format="%d/%m/%Y"`, nếu không 03/04 có thể bị hiểu là 4 tháng 3.
+- **`to_period("M")` gom mọi ngày trong tháng** thành một kỳ, tiện cho groupby theo tháng; `.dt.to_timestamp()` đổi lại thành ngày để vẽ.
+- Kiểm tra `min()` và `max()` của cột ngày sau khi chuyển (chiều "kịp thời" ở Tuần 5).
+
+#### Ví dụ nghiệp vụ
+
+Phân tích "khách đặt hàng nhiều nhất vào thứ mấy?": thêm cột thứ bằng `day_name()`, rồi đếm đơn theo thứ. Kết quả giúp bộ phận kho sắp xếp ca làm việc.
+
+</Concept>
+
+<Concept id="c-py-rolling" title="Trung bình trượt (rolling)" summary="Trung bình của k kỳ gần nhất, tính lại cho từng kỳ. Làm mượt nhiễu để thấy xu hướng; k càng lớn càng mượt nhưng càng trễ.">
+
+#### Khái niệm
+
+**Trung bình trượt** (moving average, rolling mean) với cửa sổ k kỳ là, tại mỗi kỳ, **trung bình của k kỳ gần nhất** (kể cả kỳ đó). Cửa sổ "trượt" dần theo thời gian.
+
+#### Mô tả
+
+Doanh thu 6 tháng: 100, 140, 90, 130, 170, 120. Trung bình trượt 3 tháng:
+
+| Tháng | Doanh thu | TB trượt 3 tháng |
+| --- | --- | --- |
+| 1 | 100 | (chưa đủ) |
+| 2 | 140 | (chưa đủ) |
+| 3 | 90 | (100 + 140 + 90) / 3 = 110 |
+| 4 | 130 | (140 + 90 + 130) / 3 = 120 |
+| 5 | 170 | (90 + 130 + 170) / 3 = 130 |
+| 6 | 120 | (130 + 170 + 120) / 3 = 140 |
+
+Doanh thu từng tháng lên xuống thất thường, nhưng đường trung bình trượt cho thấy **xu hướng tăng đều**.
+
+```python
+theo_thang["tb_3_thang"] = theo_thang["Sales"].rolling(3).mean()
+```
+
+#### Đặc điểm
+
+- **Làm mượt nhiễu** để thấy xu hướng trong time series (Tuần 3).
+- **k càng lớn càng mượt nhưng càng trễ:** đường trung bình 12 tháng phản ứng chậm với thay đổi mới.
+- **Các kỳ đầu chưa đủ k giá trị sẽ là NaN;** dùng `min_periods=` nếu muốn tính với ít kỳ hơn.
+- **Trung bình trượt 12 tháng loại bỏ mùa vụ năm,** vì mỗi cửa sổ chứa đủ một vòng mùa vụ.
+- Tuần 14 sẽ dùng trung bình trượt như một phương pháp dự báo đơn giản.
+
+#### Ví dụ nghiệp vụ
+
+Số ca nhiễm cúm theo ngày dao động mạnh theo thứ trong tuần (cuối tuần ít người đi khám). Báo chí thường đăng "trung bình 7 ngày" để loại dao động theo thứ, giúp thấy dịch đang lên hay xuống.
+
+</Concept>
 
 <PythonCell client:visible id="w06-py-reshape" title="Pivot, melt và trung bình trượt 3 tháng" code={`import pandas as pd
 import matplotlib.pyplot as plt
@@ -239,8 +605,21 @@ tests={[
 
 - Metric = tử số + mẫu số + kỳ + bộ lọc. Báo cả count và rate.
 - Mỗi KPI cần một metric đối trọng (Goodhart).
-- Tương quan: hướng và độ chặt của quan hệ tuyến tính; không phải nhân quả.
+- Tương quan: hướng và độ chặt của quan hệ tuyến tính; không phải nhân quả, không thấy quan hệ cong, không đo mức tác động. Luôn vẽ scatter.
 - Funnel: tỷ lệ tổng = tích tỷ lệ từng bước; tìm bước rơi rụng lớn nhất.
-- Cohort tách khách mới và khách cũ; Pareto: đo, đừng mặc định 80/20.
+- Cohort tách khách mới và khách cũ; đọc theo hàng và theo cột.
+- Pareto: đo, đừng mặc định 80/20; tập trung cao là cơ hội và cũng là rủi ro.
+- pandas: `pivot_table`/`melt` đổi dạng bảng, `.dt` cho ngày tháng, `rolling` cho trung bình trượt.
 
 <div class="callout">**Checkpoint 2** (cuối tuần này): phần A giải thích 5 khái niệm [7] (mean và median, Simpson, fan-out, average of averages, tư duy metric) closed-book; phần B 10 bài thực hành trên Superstore, đã có ở các ô code tuần 4–6; phần C 5 tình huống (Berkeley, Anscombe, tỷ lệ huỷ, KPI ticket, dropna). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 2.</div>
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://en.wikipedia.org/wiki/Goodhart%27s_law" target="_blank" rel="noopener">Wikipedia: Goodhart's law</a>: nguồn gốc và nhiều ví dụ metric bị "chơi".</li>
+<li><a href="https://en.wikipedia.org/wiki/Pareto_principle" target="_blank" rel="noopener">Wikipedia: Pareto principle</a>: nguyên lý 80/20 và các ứng dụng.</li>
+<li><a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener">Spurious Correlations</a>: bộ sưu tập các tương quan "vô lý" giữa những thứ không liên quan.</li>
+<li><a href="https://pandas.pydata.org/docs/user_guide/reshaping.html" target="_blank" rel="noopener">pandas: Reshaping and pivot tables</a>: tài liệu chính thức về pivot, melt.</li>
+</ul>
