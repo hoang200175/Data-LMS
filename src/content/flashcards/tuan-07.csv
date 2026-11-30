@@ -1,0 +1,18 @@
+front,back,tag
+"Xác suất 0,2 nghĩa là gì theo cách hiểu tần suất dài hạn?","Nếu lặp lại rất nhiều lần, sự kiện xảy ra khoảng 1 trong 5 lần. Xác suất là số từ 0 đến 1.",tuan-07
+"Phân phối xác suất là gì?","Danh sách mọi kết quả có thể xảy ra kèm xác suất của từng kết quả. Histogram của dữ liệu là hình ảnh gần đúng của phân phối.",tuan-07
+"Phân phối long tail có đặc điểm gì?","Phần lớn giá trị nhỏ, vài giá trị rất lớn kéo đuôi dài về bên phải; mean lớn hơn median, có khi gấp nhiều lần. Phần lớn dữ liệu kinh doanh (doanh thu theo khách, giá trị đơn) có dạng này.",tuan-07
+"Nhóm 10 người thu nhập trung bình 15 triệu, median 14 triệu. Một người thu nhập 5 tỷ/tháng gia nhập. Mean mới? Nên báo con số nào?","Mean = (10 × 15 + 5.000) / 11 ≈ 468 triệu, không mô tả được ai. Median gần như không đổi (khoảng 14–15 triệu). Báo median, ghi chú có một giá trị cực lớn.",tuan-07
+"Báo cáo dữ liệu long tail thế nào cho đúng?","Báo median kèm percentile (P25, P75, P90), tách nhóm đầu ra riêng, đo mức tập trung; chỉ dùng mean khi câu hỏi là về tổng.",tuan-07
+"""Doanh thu trung bình mỗi khách 8,4 triệu, tăng 12%."" Cần hỏi gì trước khi dùng để đặt mục tiêu?","Median là bao nhiêu? Mức tăng đến từ số đông hay từ vài khách lớn? Bỏ top vài khách thì còn tăng không? Dữ liệu long tail nên mean dễ gây hiểu lầm.",tuan-07
+"Phân phối normal có đặc điểm gì?","Hình chuông đối xứng quanh mean; mean = median. Mô tả đủ bằng hai con số: mean và độ lệch chuẩn (sd).",tuan-07
+"Quy tắc 68–95–99,7?","Với phân phối normal: khoảng 68% giá trị nằm trong mean ± 1 sd, 95% trong ± 2 sd, 99,7% trong ± 3 sd.",tuan-07
+"Dữ liệu nào thường gần normal, dữ liệu nào không?","Gần normal: chiều cao, sai số đo, điểm thi. Không normal: doanh thu, thu nhập, thời gian chờ (lệch phải). Kiểm tra bằng histogram và so mean với median.",tuan-07
+"Expected value (EV) là gì?","Trung bình các kết quả có trọng số theo xác suất: EV = Σ (kết quả × xác suất). Là kết quả trung bình mỗi lần nếu lặp lại quyết định rất nhiều lần.",tuan-07
+"A chắc chắn lãi 100 triệu. B: 50% lãi 300 triệu, 50% lỗ 50 triệu. EV mỗi phương án?","EV(A) = 100. EV(B) = 0,5 × 300 − 0,5 × 50 = 125 triệu. B có EV cao hơn.",tuan-07
+"EV cao hơn đã đủ để chọn chưa? Còn phải cân nhắc gì?","Chưa. Cần xem khả năng chịu lỗ (một lần lỗ có gây hậu quả lớn không), độ tin cậy của xác suất (từ dữ liệu hay cảm tính), và quyết định làm một lần hay lặp lại nhiều lần.",tuan-07
+"Phân phối binomial mô tả gì?","Số lần ""thành công"" trong n lần thử độc lập, mỗi lần cùng xác suất p. Ví dụ số khách mua trong 10 khách, mỗi khách mua với xác suất 0,5.",tuan-07
+"P(ít nhất 8/10 khách mua) khi p = 0,5 là khoảng 5,5%. Đọc con số này thế nào?","Khoảng 1 trong 18 lần (1 / 0,055): nếu khả năng mua thật chỉ 50%, cứ khoảng 18 ngày mới có 1 ngày đạt 8/10. Hiếm nhưng không phải không thể; một lần chưa đủ kết luận.",tuan-07
+"100 cửa hàng, mỗi cửa hàng 5,5% khả năng có một ngày ""đặc biệt"". Mỗi ngày có khoảng bao nhiêu cửa hàng như vậy?","Khoảng 100 × 0,055 ≈ 5,5 cửa hàng. Sự kiện hiếm vẫn xảy ra thường xuyên khi có nhiều cơ hội, nên đừng vội khen hay phạt một cửa hàng vì một ngày bất thường.",tuan-07
+"Python: sinh số ngẫu nhiên có thể lặp lại với numpy?","rng = np.random.default_rng(42); rồi rng.normal(mean, sd, n), rng.binomial(n, p, size), rng.integers(...), rng.random(n).",tuan-07
+"Python: ước lượng xác suất bằng mô phỏng theo 3 bước?","Sinh dữ liệu (ví dụ x = rng.binomial(10, 0.5, 100_000)), tạo điều kiện True/False (x >= 8), lấy .mean() để ra tỷ lệ (≈ 0,055).",tuan-07
