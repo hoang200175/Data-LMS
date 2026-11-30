@@ -1,7 +1,7 @@
 ---
 week: 16
 title: Capstone và nhìn lại
-minutes: 240
+minutes: 600
 goals:
   - "Làm một phân tích hoàn chỉnh đi đủ 4 bước: mô tả → chẩn đoán → dự báo → đề xuất."
   - "Tự rà các bẫy đã học trên chính bài của mình."
@@ -23,18 +23,21 @@ Tuần cuối không có kiến thức mới. Bạn dùng mọi thứ đã học
 
 Các khối dưới đây không dạy khái niệm mới. Mỗi khối là **hướng dẫn cho một bước** của capstone: cần làm gì, thế nào là đạt, và nhắc lại tuần nào đã học công cụ đó. Mở từng khối khi bạn bắt đầu bước tương ứng, không cần đọc hết trước.
 
-Mẹo học: **giữ phạm vi nhỏ.** Một câu hỏi, một bộ dữ liệu, 4 bước, 5 đến 7 slide. Một capstone gọn mà đúng có giá trị hơn một capstone đồ sộ dở dang. Nếu dùng dữ liệu công việc thật, hãy ẩn thông tin nhạy cảm trước.
+Mẹo học: **chia capstone thành nhiều buổi**, mỗi buổi một bước, và giữ một câu hỏi chính xuyên suốt. Làm đủ sâu từng bước quan trọng hơn mở rộng thêm câu hỏi phụ. Nếu dùng dữ liệu công việc thật, hãy ẩn thông tin nhạy cảm trước.
 
 <div class="timebox">
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc hướng dẫn (6 khối), chọn đề bài, viết câu hỏi và giả thuyết | 30 phút |
-| Làm 4 bước phân tích trên ô code khung | 1 giờ 30 phút đến 2 giờ |
-| Rà bẫy, viết so-what, làm 5 đến 7 slide | 40 phút |
-| Trình bày 15 phút trước team và hỏi đáp | 25 phút |
-| Làm lại 12 tình huống Tuần 0 và tự nhìn lại (2 khối) | 30 phút |
-| **Tổng** | **khoảng 3 giờ 35 phút đến 4 giờ 5 phút** |
+| Đọc hướng dẫn (6 khối), chọn đề bài, viết câu hỏi và giả thuyết | 45 phút |
+| Bước 1: mô tả (grain, data quality, đối soát, metric) | 1 giờ đến 1 giờ 30 phút |
+| Bước 2: chẩn đoán (phân rã, tách nhóm theo confounder) | 1 giờ 30 phút |
+| Bước 3: dự báo (baseline, model nếu có, khoảng) | 1 giờ 30 phút |
+| Bước 4: đề xuất (kịch bản, độ nhạy, so-what) | 1 giờ 30 phút |
+| Rà bẫy, làm slide, tập nói thử | 1 giờ 30 phút |
+| Trình bày 15 phút trước team và hỏi đáp | 30 phút |
+| Làm lại 12 tình huống Tuần 0 và tự nhìn lại (2 khối) | 45 phút |
+| **Tổng** | **khoảng 9 giờ 30 phút đến 10 giờ**, nên chia thành 3 đến 4 buổi |
 
 </div>
 
@@ -71,7 +74,7 @@ Ba dòng cần viết trước khi chạy dòng code đầu tiên:
 - **Câu hỏi có phương án trả lời rõ:** có/không, chọn mức nào, chọn nhóm nào.
 - **Giả thuyết có thể sai:** nếu không có kết quả nào bác bỏ được, giả thuyết quá chung chung.
 - **Ghi phần dữ liệu không trả lời được** (khách có mua ở mức chiết khấu thấp hơn không?) để xử lý bằng kịch bản ở bước 4.
-- **Thời gian:** bước này 10 đến 15 phút. Đừng bỏ qua dù vội.
+- **Thời gian:** bước này khoảng 30 phút. Đừng bỏ qua dù vội.
 
 #### Ví dụ nghiệp vụ
 
@@ -106,7 +109,7 @@ Việc cần làm, theo thứ tự:
 - **Ghi lại mọi thao tác làm sạch** và số dòng bị ảnh hưởng: "xoá 1 dòng trùng hoàn toàn".
 - **Đối soát là bằng chứng,** không phải thủ tục: khi bị hỏi "vì sao tin con số này?", đây là câu trả lời đầu tiên.
 - **Tiêu chí đạt:** grain viết ra, assert đối soát pass, metric định nghĩa rõ (dòng 2 của checklist tự chấm).
-- **Thời gian:** 20 đến 30 phút.
+- **Thời gian:** 1 giờ đến 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
@@ -133,7 +136,7 @@ Việc cần làm:
 - **Một phân rã là đủ** cho capstone. Chọn cái trả lời trực tiếp câu hỏi.
 - **Mỗi câu "vì" trong slide** cần đi kèm confounder đã xét hoặc giới hạn.
 - **Tiêu chí đạt:** dòng 3 của checklist tự chấm.
-- **Thời gian:** 25 đến 35 phút.
+- **Thời gian:** 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
@@ -162,7 +165,7 @@ Với Superstore chỉ có 3 năm, một baseline kèm khoảng trung thực có
 - **Nói rõ giới hạn dữ liệu:** 3 điểm năm là rất ít; khoảng dự báo chỉ mang tính tham khảo.
 - **Không feature nào được biết sau thời điểm dự báo** (leakage).
 - **Tiêu chí đạt:** dòng 4 của checklist tự chấm.
-- **Thời gian:** 20 đến 30 phút.
+- **Thời gian:** 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
@@ -191,7 +194,7 @@ So-what mẫu: "Kết luận: chiết khấu từ 30% làm lỗ khoảng 47 ngh�
 - **Kịch bản xấu phải thật sự xấu.** Đề xuất mạnh nhất là đề xuất vẫn tốt trong kịch bản xấu.
 - **Đề xuất kèm cách đo:** thử ở một vùng, có nhóm so sánh (Tuần 9, 10).
 - **Tiêu chí đạt:** dòng 5 của checklist tự chấm.
-- **Thời gian:** 25 đến 35 phút.
+- **Thời gian:** 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
@@ -341,7 +344,7 @@ Khi xong, tự hỏi: câu nào mình đã thay đổi cách nghĩ? Câu nào m�
 - **Trả lời trung thực trước khi xem câu cũ:** trang sẽ không cho sửa sau khi nộp, đúng như Tuần 0.
 - **Lý do quan trọng hơn đáp án:** viết lý do bằng thuật ngữ đã học (confounder, base rate, mix…).
 - **Một bẫy còn sót là bình thường.** Mục tiêu khoá học là nhận ra bẫy nhanh hơn, không phải không bao giờ mắc.
-- **Thời gian:** 20 đến 30 phút.
+- **Thời gian:** khoảng 45 phút.
 
 #### Ví dụ nghiệp vụ
 
