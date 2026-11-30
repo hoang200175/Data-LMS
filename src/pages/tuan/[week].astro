@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Media from '../../components/Media.astro';
+import ReadingTools from '../../components/ReadingTools.astro';
 import { WEEKS, PHASES, pad } from '../../lib/curriculum';
 
 export async function getStaticPaths() {
@@ -16,7 +17,9 @@ const { Content } = await render(entry);
 const meta = WEEKS.find((w) => w.week === entry.data.week)!;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Base title={`Tuần ${meta.week}: ${entry.data.title}`}>
+<Base title={`Tuần ${meta.week}: ${entry.data.title}`} wide>
+  <div class="lesson-layout">
+  <article class="lesson">
   <p class="muted"><a href={base}>← Tất cả các tuần</a> · Phase {meta.phase}: {PHASES[meta.phase].name}{entry.data.minutes ? ` · khoảng ${entry.data.minutes} phút` : ''}</p>
   <h1>Tuần {meta.week}: {entry.data.title}</h1>
   {entry.data.review === 'nhap'
@@ -27,6 +30,9 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   )}
   {entry.data.media?.map((m) => <Media {...m} />)}
   <Content />
+  </article>
+  <ReadingTools week={meta.week} />
+  </div>
   <nav class="lesson-nav">
     <span>{prev && <a href={`${base}tuan/${pad(prev.week)}/`}>← Tuần {prev.week}: {prev.title}</a>}</span>
     <span>{next && <a href={`${base}tuan/${pad(next.week)}/`}>Tuần {next.week}: {next.title} →</a>}</span>
