@@ -1,14 +1,23 @@
 ---
+// Khung chung của mọi trang: sidebar trái + thanh tìm kiếm + nội dung (+ cột phải ở trang chủ).
+// wide: trang tuần (mục lục bài + nội dung rộng), menu chính thu thành dải icon.
+// app: trang chủ dashboard, có slot "right" cho cột tiến độ.
 import '../styles.css';
+import AppSidebar from '../components/AppSidebar.astro';
+import AppTopbar from '../components/AppTopbar.astro';
+import { ICON } from '../lib/icons';
 const { title, wide = false, app = false } = Astro.props;
+const hasRight = Astro.slots.has('right');
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const path = Astro.url.pathname;
-const NAV = [
-  { href: base, label: 'Lộ trình', on: path === base || path.startsWith(`${base}tuan/`) },
-  { href: `${base}so-tay/`, label: 'Sổ tay' },
-  { href: `${base}thuat-ngu/`, label: 'Thuật ngữ' },
-  { href: `${base}du-lieu/`, label: 'Dữ liệu' },
-].map((n) => ({ ...n, on: n.on ?? path.startsWith(n.href) }));
+// Thanh điều hướng dưới đáy trên điện thoại (trang tuần không có, vì đã có nút tuần trước/sau).
+const MOBILE = [
+  { href: base, icon: 'home', label: 'Trang chủ', on: path === base },
+  { href: `${base}#lo-trinh`, icon: 'route', label: 'Lộ trình' },
+  { href: `${base}so-tay/`, icon: 'book', label: 'Sổ tay', on: path.startsWith(`${base}so-tay/`) },
+  { href: `${base}thuat-ngu/`, icon: 'abc', label: 'Thuật ngữ', on: path.startsWith(`${base}thuat-ngu/`) },
+  { href: `${base}du-lieu/`, icon: 'table', label: 'Dữ liệu', on: path.startsWith(`${base}du-lieu/`) },
+];
 ---
 <!doctype html>
 <html lang="vi">
@@ -19,15 +28,19 @@ const NAV = [
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" />
   </head>
-  <body class:list={[{ wide, app }]}>
-    {!app && <header class="site">
-      <div class="inner">
-        <a class="brand" href={base}><span class="brand-mark" aria-hidden="true"></span>Data LMS</a>
-        <nav class="site">
-          {NAV.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}>{n.label}</a>)}
-        </nav>
+  <body class:list={['app', { wide, home: app }]}>
+    <div class:list={['app-shell', { rail: wide, 'has-right': hasRight }]} id="top">
+      <AppSidebar rail={wide} />
+      <div class="app-col">
+        <AppTopbar />
+        <main class:list={['app-main', { wide, page: !app && !wide }]}><slot /></main>
       </div>
-    </header>}
-    {app ? <slot /> : <main class:list={[{ wide }]}><slot /></main>}
+      {hasRight && <aside class="app-right" id="tien-do"><slot name="right" /></aside>}
+    </div>
+    {!wide && (
+      <nav class="mobile-nav no-print" aria-label="Điều hướng">
+        {MOBILE.map((n) => <a href={n.href} aria-current={n.on ? 'page' : undefined}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[n.icon]} /></svg><span>{n.label}</span></a>)}
+      </nav>
+    )}
   </body>
 </html>

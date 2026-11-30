@@ -1,0 +1,110 @@
+---
+// Sidebar chung cho mọi trang. rail = chỉ còn icon (trang tuần, để nhường chỗ cho mục lục bài),
+// người học bấm nút « / » để bung hoặc thu; lựa chọn được nhớ trên máy.
+import { ICON } from '../lib/icons';
+type Props = { rail?: boolean };
+const { rail = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = Astro.url.pathname;
+const home = path === base;
+const NAV = [
+  { href: home ? '#top' : base, icon: 'home', label: 'Trang chủ', on: home },
+  { href: `${base}#lo-trinh`, icon: 'route', label: 'Lộ trình', on: path.startsWith(`${base}tuan/`) },
+  { href: `${base}#ky-nang`, icon: 'dumbbell', label: 'Luyện tập' },
+  { href: `${base}#tien-do`, icon: 'chart', label: 'Tiến độ' },
+  { href: `${base}so-tay/`, icon: 'book', label: 'Sổ tay', on: path.startsWith(`${base}so-tay/`) },
+  { href: `${base}thuat-ngu/`, icon: 'abc', label: 'Thuật ngữ', on: path.startsWith(`${base}thuat-ngu/`) },
+  { href: `${base}du-lieu/`, icon: 'table', label: 'Dữ liệu', on: path.startsWith(`${base}du-lieu/`) },
+].map((n) => (home && n.href.startsWith(`${base}#`) ? { ...n, href: n.href.slice(base.length) } : n));
+---
+<aside class="app-side no-print" data-rail-default={rail ? '1' : '0'}>
+  <div class="side-head">
+    <a class="app-brand" href={base}>
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong>Data LMS</strong><small>Học · Thực hành · Ứng dụng</small></span>
+    </a>
+    {rail && <button type="button" class="side-toggle" data-side-toggle aria-label="Bung hoặc thu menu" title="Bung hoặc thu menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>}
+  </div>
+  <nav class="app-nav" aria-label="Điều hướng chính">
+    {NAV.map((n) => (
+      <a href={n.href} aria-current={n.on ? 'page' : undefined} title={n.label}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON[n.icon]} /></svg><span>{n.label}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="toolkit">
+    <strong>Bộ công cụ Data</strong>
+    <p>Bộ dữ liệu CSV, sổ tay ôn tập và bảng thuật ngữ.</p>
+    <a class="btn" href={`${base}du-lieu/`}>Mở thư viện</a>
+  </div>
+  <details class="device">
+    <summary>
+      <span class="device-avatar" aria-hidden="true">MÁY</span>
+      <span class="device-text"><strong>Máy này</strong><small data-goal-label>Mục tiêu 20 phút/ngày</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.gear} /></svg>
+    </summary>
+    <div class="device-panel">
+      <label>Mục tiêu mỗi ngày
+        <select data-goal>
+          {[10, 15, 20, 30, 45, 60].map((m) => <option value={m}>{m} phút</option>)}
+        </select>
+      </label>
+      <p class="muted small">Tiến độ chỉ lưu trên trình duyệt này. Sao lưu để chuyển sang máy khác.</p>
+      <div class="device-actions">
+        <button type="button" data-export>Sao lưu tiến độ</button>
+        <label class="as-btn">Khôi phục<input type="file" accept="application/json" data-import hidden /></label>
+      </div>
+    </div>
+  </details>
+</aside>
+
+<script>
+  import { loadActivity, setGoal, dayKey } from '../lib/activity';
+  const side = document.querySelector<HTMLElement>('.app-side')!;
+  const shell = side.closest<HTMLElement>('.app-shell')!;
+
+  // Trang tuần: menu chính là dải icon; nút ☰ bung menu đầy đủ phủ lên nội dung (không đẩy bài đọc).
+  if (side.dataset.railDefault === '1') {
+    const btn = side.querySelector<HTMLButtonElement>('[data-side-toggle]')!;
+    const set = (on: boolean) => { shell.classList.toggle('side-open', on); btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!shell.classList.contains('side-open')); });
+    document.addEventListener('click', (e) => { if (!side.contains(e.target as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  }
+
+  const goalSel = side.querySelector<HTMLSelectElement>('[data-goal]')!;
+  const showGoal = () => {
+    const a = loadActivity();
+    goalSel.value = String(a.goal);
+    side.querySelector('[data-goal-label]')!.textContent = `Mục tiêu ${a.goal} phút/ngày`;
+  };
+  showGoal();
+  goalSel.addEventListener('change', () => {
+    setGoal(Number(goalSel.value));
+    showGoal();
+    window.dispatchEvent(new CustomEvent('data-lms:activity'));
+  });
+
+  // Sao lưu / khôi phục mọi dữ liệu của site trên máy này
+  side.querySelector('[data-export]')!.addEventListener('click', () => {
+    const out: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i)!; if (k.startsWith('data-lms')) out[k] = localStorage.getItem(k)!; }
+    const blob = new Blob([JSON.stringify({ app: 'data-lms', at: new Date().toISOString(), data: out }, null, 1)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `data-lms-tien-do-${dayKey()}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  side.querySelector<HTMLInputElement>('[data-import]')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const j = JSON.parse(await f.text());
+      if (j.app !== 'data-lms' || typeof j.data !== 'object') throw new Error();
+      if (!confirm('Khôi phục sẽ thay tiến độ hiện tại trên máy này bằng bản sao lưu. Tiếp tục?')) return;
+      for (const [k, v] of Object.entries(j.data)) if (k.startsWith('data-lms') && typeof v === 'string') localStorage.setItem(k, v);
+      location.reload();
+    } catch { alert('File không phải bản sao lưu tiến độ Data LMS.'); }
+  });
+</script>
