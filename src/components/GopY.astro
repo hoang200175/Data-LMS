@@ -1,0 +1,112 @@
+---
+// Ô góp ý nội dung cho Tổ trưởng. Chỉ hiện khi máy chủ bật (/api/gop-y trả enabled: true),
+// tức là trên bản dev có token GitHub; bản chính không bao giờ hiện.
+// Mỗi khối khái niệm có nút "Góp ý" riêng, cuối trang có ô góp ý chung.
+type Props = { page: string };
+const { page } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<section class="gopy-page no-print" data-gopy-root data-page={page} data-api={`${base}api/gop-y`} hidden>
+  <h2>Góp ý cho trang này</h2>
+  <p class="muted small">Bản dev dành cho Tổ trưởng. Góp ý được lưu lại, Claude đọc, sửa và ghi rõ đã sửa gì; nếu chưa rõ ý, Claude sẽ hỏi lại ngay dưới góp ý.</p>
+  <div data-gopy-slot data-block="" data-title=""></div>
+</section>
+<script>
+  type Reply = { who: string; mine: boolean; text: string; at: string };
+  type Item = { number: number; block: string; name: string; text: string; state: string; at: string; replies: Reply[] };
+  const root = document.querySelector<HTMLElement>('[data-gopy-root]');
+  const NAME_KEY = 'data-lms:gopy-name';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const fmt = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
+  const when = (s: string) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+
+  function status(it: Item) {
+    if (it.state === 'closed') return ['good', 'Đã xử lý'];
+    const last = it.replies[it.replies.length - 1];
+    if (last?.mine) return ['gold', 'Claude đã trả lời, chờ anh/chị xem'];
+    return ['', 'Chờ Claude xử lý'];
+  }
+
+  async function init() {
+    if (!root) return;
+    const api = root.dataset.api!;
+    const page = root.dataset.page!;
+    let items: Item[] = [];
+    try {
+      const r = await fetch(`${api}?page=${encodeURIComponent(page)}`);
+      if (!r.ok) return;
+      const d = await r.json();
+      if (!d.enabled) return;
+      items = d.items || [];
+    } catch { return; }
+    root.hidden = false;
+
+    // Gắn một ô góp ý vào cuối mỗi khối khái niệm
+    for (const c of document.querySelectorAll<HTMLElement>('[data-concept]')) {
+      const slot = document.createElement('div');
+      slot.dataset.gopySlot = '';
+      slot.dataset.block = c.id;
+      slot.dataset.title = c.querySelector('.c-title')?.textContent ?? '';
+      slot.className = 'gopy-block no-print';
+      c.querySelector('.c-foot')?.after(slot);
+    }
+    for (const slot of document.querySelectorAll<HTMLElement>('[data-gopy-slot]')) render(slot);
+
+    function render(slot: HTMLElement) {
+      const block = slot.dataset.block!;
+      const mine = items.filter((i) => i.block === block);
+      const open = mine.filter((i) => i.state !== 'closed').length;
+      const label = block ? `💬 Góp ý cho khối này${mine.length ? ` (${mine.length}${open ? `, ${open} đang mở` : ''})` : ''}` : '';
+      slot.innerHTML = `
+        ${block ? `<button type="button" class="gopy-toggle">${label}</button>` : ''}
+        <div class="gopy-body"${block ? ' hidden' : ''}>
+          ${mine.map((it) => {
+            const [cls, txt] = status(it);
+            return `<div class="gopy-item">
+              <p class="gopy-meta"><strong>${esc(it.name)}</strong> <span class="muted">${when(it.at)}</span> <span class="badge ${cls}">${txt}</span></p>
+              <div class="gopy-text">${fmt(it.text)}</div>
+              ${it.replies.map((r) => `<div class="gopy-reply${r.mine ? ' mine' : ''}"><p class="gopy-meta"><strong>${esc(r.who)}</strong> <span class="muted">${when(r.at)}</span></p><div>${fmt(r.text)}</div></div>`).join('')}
+              <form class="gopy-form" data-number="${it.number}"><textarea rows="2" placeholder="Trả lời trong góp ý này…" required></textarea><button type="submit">Trả lời</button></form>
+            </div>`;
+          }).join('')}
+          <form class="gopy-form gopy-new">
+            <input type="text" placeholder="Tên của anh/chị" maxlength="60" />
+            <textarea rows="3" placeholder="${block ? 'Góp ý cho khối này: chỗ nào sai, khó hiểu, nên thêm ví dụ gì…' : 'Góp ý chung cho cả trang…'}" required></textarea>
+            <button type="submit" class="primary">Gửi góp ý</button>
+            <span class="gopy-msg muted small"></span>
+          </form>
+        </div>`;
+      const body = slot.querySelector<HTMLElement>('.gopy-body')!;
+      slot.querySelector('.gopy-toggle')?.addEventListener('click', () => (body.hidden = !body.hidden));
+      const nameInput = slot.querySelector<HTMLInputElement>('.gopy-new input')!;
+      try { nameInput.value = localStorage.getItem(NAME_KEY) || ''; } catch {}
+      for (const f of slot.querySelectorAll<HTMLFormElement>('form')) {
+        f.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const text = f.querySelector('textarea')!.value.trim();
+          const name = nameInput.value.trim() || (() => { try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; } })();
+          try { if (nameInput.value.trim()) localStorage.setItem(NAME_KEY, nameInput.value.trim()); } catch {}
+          const btn = f.querySelector('button')!;
+          btn.disabled = true;
+          const payload = f.dataset.number
+            ? { number: Number(f.dataset.number), name, text }
+            : { page, block, blockTitle: slot.dataset.title, name, text };
+          try {
+            const r = await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+            const d = await r.json();
+            if (!r.ok) throw new Error(d.error || `Lỗi ${r.status}`);
+            const g = await fetch(`${api}?page=${encodeURIComponent(page)}`).then((x) => x.json());
+            items = g.items || items;
+            render(slot);
+            slot.querySelector<HTMLElement>('.gopy-body')!.hidden = false;
+          } catch (err) {
+            const m = f.querySelector('.gopy-msg');
+            if (m) m.textContent = `Chưa gửi được: ${(err as Error).message}`;
+            btn.disabled = false;
+          }
+        });
+      }
+    }
+  }
+  init();
+</script>

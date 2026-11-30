@@ -1,0 +1,61 @@
+---
+// Slide tóm tắt 80/20 của tuần, đặt ngay dưới video: mỗi bài một slide với vài ý cốt lõi
+// (20% nội dung mang lại 80% giá trị) và một câu "nhớ mang theo". Lật bằng nút, chấm hoặc phím mũi tên.
+type Slide = { lesson?: string; title: string; points: string[]; takeaway?: string };
+type Props = { week: number; slides: Slide[] };
+const { week, slides } = Astro.props;
+const md = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>');
+---
+<section class="slides no-print-controls" data-slides aria-roledescription="carousel" aria-label={`Slide tóm tắt Tuần ${week}`}>
+  <header class="slides-head">
+    <div>
+      <p class="slides-kicker">Tóm tắt 80/20</p>
+      <p class="slides-sub muted">Những ý cốt lõi nhất của tuần. Xem trước khi đọc, xem lại trước khi làm Review.</p>
+    </div>
+    <span class="slides-count muted" data-count>1/{slides.length}</span>
+  </header>
+  <div class="slides-track" data-track tabindex="0">
+    {slides.map((s, i) => (
+      <article class="slide" data-slide aria-label={`${i + 1}/${slides.length}`} hidden={i > 0}>
+        {s.lesson && <p class="slide-lesson">{s.lesson}</p>}
+        <h3 class="slide-title">{s.title}</h3>
+        <ul class="slide-points">{s.points.map((p) => <li set:html={md(p)} />)}</ul>
+        {s.takeaway && <p class="slide-take"><span>Nhớ mang theo</span><span set:html={md(s.takeaway)} /></p>}
+      </article>
+    ))}
+  </div>
+  <footer class="slides-nav">
+    <button type="button" data-prev aria-label="Slide trước">←</button>
+    <span class="slides-dots">{slides.map((_, i) => <button type="button" data-dot={i} aria-label={`Slide ${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</span>
+    <button type="button" data-next aria-label="Slide sau">→</button>
+  </footer>
+</section>
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-slides]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const count = root.querySelector('[data-count]')!;
+    let i = 0;
+    const go = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => (s.hidden = k !== i));
+      dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      count.textContent = `${i + 1}/${slides.length}`;
+    };
+    root.querySelector('[data-prev]')!.addEventListener('click', () => go(i - 1));
+    root.querySelector('[data-next]')!.addEventListener('click', () => go(i + 1));
+    dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+    root.querySelector('[data-track]')!.addEventListener('keydown', (e) => {
+      const k = (e as KeyboardEvent).key;
+      if (k === 'ArrowRight') go(i + 1);
+      if (k === 'ArrowLeft') go(i - 1);
+    });
+    let x0 = 0;
+    root.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>

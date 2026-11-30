@@ -1,7 +1,7 @@
 ---
 week: 2
 title: Grain và cách tổ chức dữ liệu
-minutes: 190
+minutes: 195
 goals:
   - "Trả lời được \"một dòng là gì?\" cho bất kỳ bảng nào, và phát hiện lỗi đếm trùng do sai grain."
   - "Phân biệt measure và dimension; roll-up và drill-down một con số."
@@ -20,6 +20,53 @@ media:
     lang: Tiếng Việt
     minutes: 6
     note: Podcast ngắn về grain, fact và dimension, star schema. Nghe trước hoặc sau khi đọc bài.
+slides:
+  - title: "Tuần 2 trong một câu"
+    points:
+      - "Trước khi đếm hay cộng bất cứ thứ gì, hỏi: **một dòng ở đây là gì?**"
+      - "Báo cáo = **measure** (tính cái gì) theo **dimension** (chia, lọc theo cái gì)."
+      - "Dữ liệu thật được tách thành **fact** và **dimension**, nối bằng **khoá**."
+    takeaway: "Sai grain là lỗi không báo đỏ: công thức chạy, con số trông hợp lý, nhưng sai."
+  - lesson: "Bài 2.1"
+    title: "Grain: một dòng là gì?"
+    points:
+      - "Phát biểu grain thành câu: \"một dòng là một sản phẩm trong một đơn\"."
+      - "Kiểm tra bằng khoá: số dòng = số tổ hợp khoá khác nhau thì đúng grain."
+      - "Cột ở grain thô (phí giao của cả đơn) lặp trên grain mịn: cộng thẳng là phóng đại."
+    takeaway: "Muốn đếm đơn, đếm Order ID khác nhau, đừng đếm dòng."
+  - lesson: "Bài 2.2"
+    title: "Measure, dimension, roll-up, drill-down"
+    points:
+      - "Measure có ba loại: cộng được, cộng một phần (tồn kho), không cộng được (tỷ lệ)."
+      - "Tỷ lệ chung = tổng tử số / tổng mẫu số, không lấy trung bình các tỷ lệ."
+      - "Roll-up để thấy tổng, drill-down để khoanh vùng chỗ thay đổi."
+    takeaway: "Sau mỗi lần roll-up hay drill-down: tổng các phần phải bằng tổng ban đầu."
+  - lesson: "Bài 2.3"
+    title: "Fact, dimension, khoá chính, khoá ngoại"
+    points:
+      - "Fact: mỗi dòng một sự kiện, chứa measure và khoá. Dài, hẹp, tăng liên tục."
+      - "Dimension: mỗi dòng một đối tượng, chứa thuộc tính để chia nhóm. Mỗi đối tượng đúng một dòng."
+      - "Khoá chính định danh duy nhất; khoá ngoại trỏ sang khoá chính bảng khác (như VLOOKUP)."
+    takeaway: "Khoá dimension bị trùng thì mọi phép nối đều nhân đôi số liệu."
+  - lesson: "Bài 2.4"
+    title: "Star schema"
+    points:
+      - "Một fact ở giữa, các dimension xung quanh, nối bằng cặp khoá ngoại – khoá chính."
+      - "Đường đi của mọi câu hỏi: lấy measure từ fact, đi ra cánh sao lấy dimension, rồi roll-up."
+    takeaway: "Hỏi IT: grain của fact là gì, có những dimension nào?"
+  - lesson: "Bài 2.5"
+    title: "Normalization và denormalization"
+    points:
+      - "Normalization: mỗi thông tin một chỗ, tránh bất nhất. Dùng ở hệ thống giao dịch."
+      - "Denormalization: gộp thành bảng rộng để đọc nhanh, chấp nhận lặp. File Superstore là ví dụ."
+    takeaway: "Bảng rộng dùng để đọc, không phải nơi sửa dữ liệu gốc."
+  - lesson: "Python"
+    title: "pandas tuần này"
+    points:
+      - "`len(df)` đếm dòng, `nunique()` đếm giá trị khác nhau."
+      - "`drop_duplicates()` tách bảng dimension từ bảng rộng."
+      - "`groupby(...).sum()` là roll-up; luôn đối soát tổng sau khi gộp."
+    takeaway: "Đếm đúng thứ cần đếm, rồi mới tính."
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import AnswerFirst from '../../components/AnswerFirst.tsx';
@@ -28,13 +75,20 @@ import Situation from '../../components/Situation.tsx';
 import Flashcards from '../../components/Flashcards.astro';
 import StarSchema from '../../components/StarSchema.astro';
 import Concept from '../../components/Concept.astro';
+import Example from '../../components/Example.astro';
 import DatasetCard from '../../components/DatasetCard.astro';
 
 ## Cách học tuần này
 
-Đây là tuần quan trọng nhất của Phase 1. Sai grain là lỗi phổ biến nhất trong báo cáo thực tế, và nó âm thầm làm sai mọi con số phía sau. Tuần này có 5 bài lý thuyết ngắn và một phần Python đầu tiên với pandas.
+Nếu phải chọn một tuần quan trọng nhất của Phase 1, tôi chọn tuần này. Sai grain là lỗi gặp nhiều nhất khi rà soát báo cáo của người mới, và nó nguy hiểm vì không báo lỗi: công thức vẫn chạy, con số vẫn trông hợp lý, chỉ có điều nó sai. Tuần này gồm 5 bài lý thuyết ngắn và phần Python đầu tiên với pandas.
 
-Cách học giống Tuần 1: lướt tiêu đề và câu tóm tắt của các khối để thấy bức tranh chung, rồi mở từng khối đọc kỹ (Khái niệm, Mô tả, Đặc điểm, Ví dụ nghiệp vụ). Đọc xong thì tích **"Đã đọc xong phần này"**. Nên mở sẵn file Superstore ở khung dưới đây bằng Excel để vừa đọc vừa đối chiếu.
+Trình tự tôi khuyên bạn đi:
+
+1. Xem video, rồi lật qua **slide tóm tắt 80/20** ngay dưới video để biết tuần này "đáng tiền" ở đâu.
+2. Đọc từng khối: phần **Khái niệm** và **Mô tả** để hiểu, phần **Đặc điểm** để nhớ quy tắc, hai khung **Ví dụ** (minh hoạ bằng số và tình huống nghiệp vụ) để thấy nó chạy thế nào. Đọc xong tích **"Đã đọc xong phần này"**.
+3. Làm phần Python và tình huống, rồi kết thúc bằng **Review cuối tuần**. Đạt 8/10 trở lên là bạn sẵn sàng sang tuần sau.
+
+Nên mở sẵn file Superstore ở khung dưới bằng Excel để vừa đọc vừa đối chiếu.
 
 <DatasetCard file="superstore_sample.csv" />
 
@@ -42,30 +96,42 @@ Cách học giống Tuần 1: lướt tiêu đề và câu tóm tắt của các
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Xem video tóm tắt (đầu trang) | 10 phút |
+| Xem video và slide tóm tắt (đầu trang) | 15 phút |
 | Đọc 5 bài lý thuyết (14 khối) | 35 đến 45 phút |
 | Câu hỏi nhanh | 10 phút |
 | Đọc phần nền pandas (4 khối) và làm 6 ô code (lần đầu dùng pandas) | 60 đến 70 phút |
 | 2 tình huống | 25 phút |
-| Thẻ ghi nhớ và tóm tắt | 15 phút |
+| Thẻ ghi nhớ | 10 phút |
+| Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 6 phút |
-| **Tổng** | **khoảng 2 giờ 45 phút đến 3 giờ** |
+| **Tổng** | **khoảng 3 giờ đến 3 giờ 15 phút** |
 
 </div>
 
 ## Bài 2.1. Grain: một dòng là gì? <span class="badge lvl7">[7]</span>
 
-Sếp hỏi: "Năm nay mình có bao nhiêu đơn hàng?". Bạn mở file bán hàng, thấy 3.039 dòng và trả lời 3.039 đơn. Nhưng mỗi dòng của file này là **một sản phẩm trong một đơn**, không phải một đơn. Con số đúng nhỏ hơn nhiều. Lỗi này gọi là **sai grain**, và bài này giúp bạn không bao giờ mắc nó.
+Sếp hỏi: "Năm nay mình có bao nhiêu đơn hàng?". Bạn mở file bán hàng, thấy 3.039 dòng và trả lời 3.039 đơn. Câu trả lời này sai, vì mỗi dòng của file là **một sản phẩm trong một đơn**, không phải một đơn. Người làm data có kinh nghiệm không bao giờ đếm hay cộng trước khi trả lời được một câu: **một dòng ở đây là gì?** Bài này biến câu hỏi đó thành phản xạ của bạn.
 
 <Concept id="c-grain" title="Grain (độ hạt) của bảng" summary="Grain trả lời câu: một dòng trong bảng đại diện cho cái gì? Một đơn, một sản phẩm trong đơn, một khách trong một ngày…">
 
 #### Khái niệm
 
-**Grain** (độ hạt, độ chi tiết) của một bảng là câu trả lời cho câu hỏi: **mỗi dòng trong bảng đại diện cho cái gì?** Grain được phát biểu bằng một câu đầy đủ, ví dụ "một dòng là **một sản phẩm** trong **một đơn hàng**", hay "một dòng là **một cửa hàng** trong **một ngày**".
+**Grain** (độ hạt, độ chi tiết) của một bảng là câu trả lời cho câu hỏi: **mỗi dòng trong bảng đại diện cho cái gì?** Hãy tập phát biểu grain bằng một câu đầy đủ, ví dụ "một dòng là **một sản phẩm** trong **một đơn hàng**", hay "một dòng là **một cửa hàng** trong **một ngày**". Nói được thành câu thì bạn mới thật sự hiểu bảng.
 
 #### Mô tả
 
-Cùng là dữ liệu bán hàng, nhưng có thể được ghi ở nhiều mức chi tiết khác nhau:
+Cùng một hoạt động bán hàng có thể được ghi ở nhiều mức chi tiết. Grain càng **mịn** (chi tiết) thì bảng càng nhiều dòng và trả lời được càng nhiều câu hỏi. Grain càng **thô** (tổng hợp) thì bảng gọn nhưng mất chi tiết. Quy tắc một chiều cần nhớ: **từ grain mịn luôn tính được grain thô, còn chiều ngược lại thì không**.
+
+Grain của Superstore là **một sản phẩm trong một đơn hàng** (còn gọi là một "dòng đơn", order line). Một đơn có 3 sản phẩm chiếm 3 dòng.
+
+#### Đặc điểm
+
+- **Mỗi bảng chỉ nên có một grain.** Bảng trộn dòng chi tiết với dòng tổng cộng (như dòng "Tổng" ở cuối file Excel) là bảng lỗi grain.
+- **Grain quyết định cách đếm:** đếm dòng chỉ đúng khi bạn muốn đếm đúng thứ mà một dòng đại diện.
+- **Grain hiếm khi được ghi ra.** Bạn phải tự suy ra từ dữ liệu (khối tiếp theo) hoặc hỏi người tạo bảng.
+- Grain gắn chặt với **data-generating process** ở Tuần 1: quy trình ghi dữ liệu thế nào thì một dòng là thế ấy.
+
+<Example kind="minh-hoa">
 
 | Bảng | Grain | Số dòng (ước lượng) |
 | --- | --- | --- |
@@ -74,20 +140,15 @@ Cùng là dữ liệu bán hàng, nhưng có thể được ghi ở nhiều mứ
 | Doanh thu ngày theo cửa hàng | Một cửa hàng trong một ngày | Ít hơn nữa |
 | Doanh thu tháng | Một tháng | 12 dòng mỗi năm |
 
-Grain càng **mịn** (chi tiết) thì bảng càng nhiều dòng, và càng trả lời được nhiều câu hỏi. Grain càng **thô** (tổng hợp) thì bảng gọn hơn, nhưng mất chi tiết. Từ bảng chi tiết đơn hàng, bạn tính được doanh thu tháng. Từ bảng doanh thu tháng, bạn không thể biết sản phẩm nào bán chạy.
+Từ bảng chi tiết đơn hàng, bạn tính được doanh thu tháng. Từ bảng doanh thu tháng, bạn không thể biết sản phẩm nào bán chạy.
 
-Grain của Superstore là **một sản phẩm trong một đơn hàng** (còn gọi là một "dòng đơn", order line). Một đơn có 3 sản phẩm sẽ chiếm 3 dòng.
+</Example>
 
-#### Đặc điểm
+<Example kind="nghiep-vu">
 
-- **Mỗi bảng chỉ nên có một grain.** Bảng trộn dòng chi tiết với dòng tổng cộng (như dòng "Tổng" ở cuối file Excel) là bảng lỗi grain.
-- **Grain quyết định cách đếm:** đếm dòng chỉ đúng khi bạn muốn đếm đúng thứ mà một dòng đại diện.
-- **Grain thường không được ghi ra.** Bạn phải tự suy ra từ dữ liệu (xem khối tiếp theo) hoặc hỏi người tạo bảng.
-- Grain liên quan chặt với **data-generating process** ở Tuần 1: quy trình ghi dữ liệu thế nào thì một dòng là thế ấy.
+Phòng nhân sự có hai file: "Danh sách nhân viên" (một dòng là một người) và "Lịch sử chức danh" (một dòng là một lần thay đổi chức danh của một người). Đếm dòng file thứ hai để báo "số nhân viên" sẽ ra con số lớn hơn thực tế, vì người được thăng chức hai lần có ba dòng.
 
-#### Ví dụ nghiệp vụ
-
-Phòng nhân sự có hai file: "Danh sách nhân viên" (một dòng là một người) và "Lịch sử chức danh" (một dòng là một lần thay đổi chức danh của một người). Đếm dòng file thứ hai để báo "số nhân viên" sẽ ra con số lớn hơn thực tế, vì người nào được thăng chức hai lần sẽ có ba dòng.
+</Example>
 
 </Concept>
 
@@ -95,17 +156,26 @@ Phòng nhân sự có hai file: "Danh sách nhân viên" (một dòng là một 
 
 #### Khái niệm
 
-**Khoá** (key) của bảng là **một cột, hoặc một tổ hợp cột**, mà giá trị của nó **không lặp lại** giữa các dòng. Khoá chính là cách viết grain bằng cột: nếu khoá là (Ngày, Cửa hàng) thì grain là "một cửa hàng trong một ngày".
+**Khoá** (key) của bảng là **một cột, hoặc một tổ hợp cột**, mà giá trị của nó **không lặp lại** giữa các dòng. Khoá là cách viết grain bằng cột: nếu khoá là (Ngày, Cửa hàng) thì grain là "một cửa hàng trong một ngày".
 
 #### Mô tả
 
-Cách kiểm tra grain gồm ba bước:
+Đừng tin grain bằng cảm giác; hãy kiểm tra. Quy trình ba bước tôi luôn dùng khi nhận một file mới:
 
-1. **Đoán** grain từ tên cột và vài dòng đầu. Ví dụ: "có vẻ mỗi dòng là một sản phẩm trong một đơn, khoá là (Order ID, Product ID)".
+1. **Đoán** grain từ tên cột và vài dòng đầu, rồi viết ra khoá tương ứng. Ví dụ: "mỗi dòng là một sản phẩm trong một đơn, khoá là (Order ID, Product ID)".
 2. **Đếm** số dòng của bảng, và số tổ hợp khác nhau của các cột khoá.
-3. **So sánh.** Bằng nhau thì đoán đúng. Số dòng lớn hơn thì khoá đoán còn thiếu cột, hoặc bảng có dòng trùng.
+3. **So sánh.** Bằng nhau thì đoán đúng. Số dòng lớn hơn thì khoá còn thiếu cột, hoặc bảng có dòng trùng.
 
-Ví dụ 3 dòng:
+Kết luận của bước 3 quyết định cách bạn đếm: muốn đếm đơn thì đếm **giá trị khác nhau** của Order ID, không đếm dòng.
+
+#### Đặc điểm
+
+- Khoá có thể là **một cột** (Row ID, Customer ID) hoặc **nhiều cột ghép** (Ngày + Cửa hàng).
+- Kiểm tra trên dữ liệu chỉ chứng minh khoá **đúng với dữ liệu hiện có**. Dữ liệu tháng sau có thể phá vỡ nó, nên vẫn cần hiểu nghiệp vụ.
+- Nếu số dòng lớn hơn số tổ hợp khoá **dù bạn đã chắc về nghiệp vụ**, rất có thể bảng có **dòng trùng**: lỗi chất lượng dữ liệu cần xử lý trước khi cộng.
+- Trong pandas: `len(df)` cho số dòng, `df["Order ID"].nunique()` cho số giá trị khác nhau. Bạn sẽ làm ở ô code số 2 và 3.
+
+<Example kind="minh-hoa">
 
 | Order ID | Category | Sales | Profit |
 | --- | --- | --- | --- |
@@ -113,18 +183,15 @@ Ví dụ 3 dòng:
 | O-01 | Office Supplies | 50 | 10 |
 | O-02 | Furniture | 100 | −5 |
 
-Order ID có 2 giá trị khác nhau, bảng có 3 dòng: Order ID **không phải** khoá. Tổ hợp (Order ID, Category) có 3 giá trị khác nhau = 3 dòng: đây có thể là khoá. Kết luận: 3 dòng nhưng chỉ **2 đơn**. Muốn đếm đơn, phải đếm **Order ID khác nhau**, không đếm dòng.
+Order ID có 2 giá trị khác nhau, bảng có 3 dòng: Order ID **không phải** khoá. Tổ hợp (Order ID, Category) có 3 giá trị khác nhau = 3 dòng: đây có thể là khoá. Kết luận: 3 dòng nhưng chỉ **2 đơn**.
 
-#### Đặc điểm
+</Example>
 
-- Khoá có thể là **một cột** (Row ID, Customer ID) hoặc **nhiều cột ghép** (Ngày + Cửa hàng).
-- Kiểm tra trên dữ liệu chỉ chứng minh được khoá **đúng với dữ liệu hiện có**. Dữ liệu tháng sau có thể phá vỡ nó, nên cần hiểu nghiệp vụ.
-- Nếu số dòng lớn hơn số tổ hợp khoá **dù bạn đã chắc chắn về nghiệp vụ**, rất có thể bảng có **dòng trùng**: một lỗi chất lượng dữ liệu cần xử lý trước khi cộng.
-- Trong pandas: `len(df)` cho số dòng, `df["Order ID"].nunique()` cho số giá trị khác nhau. Bạn sẽ làm ở ô code số 2 và 3.
-
-#### Ví dụ nghiệp vụ
+<Example kind="nghiep-vu">
 
 Bảng chấm công xuất từ máy có cột Mã NV, Ngày, Giờ vào, Giờ ra. Bạn đoán khoá là (Mã NV, Ngày). Kiểm tra thấy số dòng nhiều hơn số tổ hợp 2%. Xem kỹ: những ngày nhân viên quẹt thẻ hai lần thì có hai dòng. Grain thật là "một lần quẹt thẻ", và phải gộp lại trước khi tính số ngày công.
+
+</Example>
 
 </Concept>
 
@@ -132,11 +199,23 @@ Bảng chấm công xuất từ máy có cột Mã NV, Ngày, Giờ vào, Giờ 
 
 #### Khái niệm
 
-**Lỗi trộn grain** xảy ra khi một cột mang thông tin ở **grain thô hơn** (ví dụ cấp đơn hàng) được đặt trong bảng có **grain mịn hơn** (cấp dòng sản phẩm), rồi bị cộng hoặc đếm như thể nó thuộc grain mịn.
+**Lỗi trộn grain** xảy ra khi một cột mang thông tin ở **grain thô hơn** (ví dụ cấp đơn hàng) nằm trong bảng có **grain mịn hơn** (cấp dòng sản phẩm), rồi bị cộng hoặc đếm như thể nó thuộc grain mịn.
 
 #### Mô tả
 
-Giả sử bảng chi tiết đơn có thêm cột "Phí giao hàng của đơn":
+Cơ chế của lỗi rất đơn giản: con số của cả đơn được chép lại trên mỗi dòng sản phẩm của đơn đó, nên cộng cả cột là cộng một đơn nhiều lần. Với phép đếm cũng vậy: "số khách hàng" đếm bằng số dòng sẽ phóng đại nếu một khách có nhiều dòng; phải đếm **giá trị khác nhau** của Customer ID.
+
+Điều khiến lỗi này đáng sợ là nó **không báo đỏ**. Excel hay Python đều trả về một con số trông hợp lý. Chỉ người hiểu grain mới bắt được nó.
+
+#### Đặc điểm
+
+- **Dấu hiệu nhận biết:** một cột có giá trị **giống hệt nhau trên mọi dòng cùng Order ID** (hoặc cùng Customer ID). Đó là cột ở grain thô.
+- **Cách xử lý đúng:** đưa bảng về đúng grain của cột đó trước khi cộng (lấy một dòng cho mỗi đơn rồi mới cộng phí giao hàng), hoặc đếm giá trị khác nhau thay vì đếm dòng.
+- Lỗi này là họ hàng của **fan-out** khi nối bảng (cuối tuần này và Tuần 5).
+
+<Example kind="minh-hoa">
+
+Bảng chi tiết đơn có thêm cột "Phí giao hàng của đơn":
 
 | Order ID | Product | Sales | Phí giao hàng của đơn |
 | --- | --- | --- | --- |
@@ -144,26 +223,21 @@ Giả sử bảng chi tiết đơn có thêm cột "Phí giao hàng của đơn"
 | O-01 | Paper | 50 | 30 |
 | O-02 | Desk | 100 | 20 |
 
-Phí giao hàng là của **cả đơn**, nhưng bị lặp lại trên mỗi dòng sản phẩm. Cộng thẳng cột này ra 80, trong khi phí thật là 30 + 20 = 50. Tổng bị **phóng đại** 60%.
+Cộng thẳng cột phí ra 80, trong khi phí thật là 30 + 20 = 50. Tổng bị **phóng đại** 60%.
 
-Tương tự, "số khách hàng" đếm bằng số dòng sẽ phóng đại nếu một khách có nhiều dòng. Phải đếm **giá trị khác nhau** của Customer ID.
+</Example>
 
-#### Đặc điểm
-
-- **Dấu hiệu nhận biết:** một cột có giá trị **giống hệt nhau trên mọi dòng cùng Order ID** (hoặc cùng Customer ID). Đó là cột ở grain thô.
-- **Cách xử lý đúng:** đưa bảng về đúng grain của cột đó trước khi cộng (lấy một dòng cho mỗi đơn rồi mới cộng phí giao hàng), hoặc đếm giá trị khác nhau thay vì đếm dòng.
-- **Lỗi không báo đỏ.** Excel hay Python đều tính ra một con số trông hợp lý. Chỉ người phân tích hiểu grain mới phát hiện được.
-- Lỗi này là họ hàng của **fan-out** khi nối bảng (cuối tuần này và Tuần 5).
-
-#### Ví dụ nghiệp vụ
+<Example kind="nghiep-vu">
 
 Báo cáo marketing cộng "Ngân sách chiến dịch" trên bảng có grain "một chiến dịch trong một ngày". Chiến dịch chạy 30 ngày bị cộng ngân sách 30 lần, và chi phí marketing trong báo cáo cao gấp hàng chục lần thực tế. Câu hỏi "một dòng là gì?" lẽ ra đã cứu được bản báo cáo này.
+
+</Example>
 
 </Concept>
 
 ## Bài 2.2. Measure, dimension, roll-up và drill-down <span class="badge lvl7">[7]</span>
 
-Mọi báo cáo bạn từng đọc, từ bảng Excel tới dashboard, đều được ghép từ hai loại "nguyên liệu": con số để tính và nhãn để chia nhóm. Bài này đặt tên cho chúng, rồi đi qua hai thao tác cơ bản nhất trên báo cáo: gộp lên và đi sâu xuống.
+Mọi báo cáo, từ bảng Excel tới dashboard, đều ghép từ hai loại nguyên liệu: **con số để tính** và **nhãn để chia nhóm**. Khi nhận một yêu cầu báo cáo, việc đầu tiên người làm nghề làm là tách nó thành hai loại nguyên liệu này. Bài này đặt tên cho chúng, rồi đi qua hai thao tác cơ bản nhất: gộp lên và đi sâu xuống.
 
 <Concept id="c-measure" title="Measure (chỉ tiêu đo lường)" summary="Con số để cộng, lấy trung bình, so sánh. Ví dụ Sales, Profit, Quantity. Không phải measure nào cũng cộng được.">
 
@@ -173,9 +247,9 @@ Mọi báo cáo bạn từng đọc, từ bảng Excel tới dashboard, đều �
 
 #### Mô tả
 
-Trong Superstore, các measure là **Sales, Quantity, Discount, Profit**. Đây là những con số trả lời câu "bao nhiêu": bán được bao nhiêu tiền, bao nhiêu cái, lãi bao nhiêu.
+Trong Superstore, các measure là **Sales, Quantity, Discount, Profit**: những con số trả lời câu "bao nhiêu".
 
-Không phải measure nào cũng **cộng** được như nhau. Có ba nhóm:
+Điểm mà người mới hay bỏ qua: **không phải measure nào cũng cộng được như nhau**. Trước khi tổng hợp một measure, hãy xếp nó vào một trong ba nhóm:
 
 | Nhóm | Ý nghĩa | Ví dụ | Cách tổng hợp đúng |
 | --- | --- | --- | --- |
@@ -186,13 +260,21 @@ Không phải measure nào cũng **cộng** được như nhau. Có ba nhóm:
 #### Đặc điểm
 
 - Measure thường nằm ở **bảng fact** (Bài 2.3).
-- **Tỷ lệ không cộng được.** Hai đơn chiết khấu 10% và 20% không có nghĩa là "chiết khấu 30%". Muốn tỷ lệ chung, tính lại: tổng tiền giảm chia tổng tiền trước giảm. Tuần 5 sẽ học kỹ (weighted average).
-- **Tồn kho không cộng theo thời gian.** Tồn cuối ngày 1 là 100, cuối ngày 2 là 100 thì tồn "cả hai ngày" vẫn là 100, không phải 200.
-- Mỗi measure nên có **đơn vị** và **định nghĩa** rõ ràng (USD hay VNĐ, trước hay sau chiết khấu).
+- **Tỷ lệ không cộng được.** Muốn tỷ lệ chung, tính lại: tổng tử số chia tổng mẫu số. Tuần 5 sẽ học kỹ (weighted average).
+- **Tồn kho không cộng theo thời gian.**
+- Mỗi measure cần **đơn vị** và **định nghĩa** rõ ràng (USD hay VNĐ, trước hay sau chiết khấu). Hai người dùng cùng tên "doanh thu" với hai định nghĩa khác nhau là nguồn tranh cãi kinh điển trong các cuộc họp.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Hai đơn chiết khấu 10% và 20% không có nghĩa là "chiết khấu 30%". Tồn cuối ngày 1 là 100, cuối ngày 2 là 100 thì tồn "cả hai ngày" vẫn là 100, không phải 200.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Báo cáo tuần của chuỗi cửa hàng có ba measure: doanh thu (cộng được), số khách vào cửa hàng (cộng được theo ngày và cửa hàng), tỷ lệ chuyển đổi = số khách mua / số khách vào (không cộng được). Tỷ lệ chuyển đổi của cả chuỗi phải tính lại bằng tổng số khách mua chia tổng số khách vào, không lấy trung bình tỷ lệ của các cửa hàng.
+
+</Example>
 
 </Concept>
 
@@ -206,24 +288,28 @@ Báo cáo tuần của chuỗi cửa hàng có ba measure: doanh thu (cộng đ�
 
 Trong Superstore, các dimension gồm: Region, City (ở đâu); Order Date, Ship Date (khi nào); Customer ID, Segment (ai); Product ID, Category, Sub-Category (cái gì); Ship Mode (giao thế nào).
 
-Một báo cáo luôn có dạng **measure theo dimension**:
-
-- "Sales theo Region" = measure Sales, chia theo dimension Region.
-- "Profit theo tháng và Category" = measure Profit, chia theo hai dimension.
-- "Số đơn của khách Corporate năm 2025" = measure số đơn, **lọc** theo Segment và năm.
-
-Khi ai đó nhờ bạn làm báo cáo, hãy tách yêu cầu thành hai phần: **tính cái gì** (measure) và **chia theo cái gì, lọc cái gì** (dimension).
+Công thức tôi muốn bạn thuộc lòng: **báo cáo = measure theo dimension**. Một yêu cầu báo cáo luôn tách được thành hai phần: **tính cái gì** (measure) và **chia theo cái gì, lọc cái gì** (dimension). Tách xong là bạn đã thiết kế xong báo cáo, trước cả khi mở Excel.
 
 #### Đặc điểm
 
 - Dimension thường là biến **categorical** (Region, Segment) hoặc **ngày tháng**.
 - Dimension có thể có **phân cấp** (hierarchy): Category → Sub-Category → Product; Năm → Quý → Tháng → Ngày; Region → City. Phân cấp là đường đi của roll-up và drill-down.
 - Một cột số vẫn có thể dùng làm dimension nếu bạn chia nhóm theo nó: "Sales theo mức Discount (0%, 10%, 20%)".
-- Dimension càng nhiều giá trị khác nhau (như Customer ID) thì báo cáo theo nó càng dài; thường phải kèm "top 10" hay lọc.
+- Dimension càng nhiều giá trị khác nhau (như Customer ID) thì báo cáo càng dài; thường phải kèm "top 10" hay bộ lọc.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
 
-Sếp nói: "Cho anh xem doanh thu quý 3 của mảng doanh nghiệp, chia theo vùng và theo tháng." Tách ra: measure là doanh thu; lọc theo quý 3 và Segment = Corporate; chia theo Region và tháng. Viết được như vậy là bạn đã thiết kế xong báo cáo trước khi mở Excel.
+- "Sales theo Region" = measure Sales, chia theo dimension Region.
+- "Profit theo tháng và Category" = measure Profit, chia theo hai dimension.
+- "Số đơn của khách Corporate năm 2025" = measure số đơn, **lọc** theo Segment và năm.
+
+</Example>
+
+<Example kind="nghiep-vu">
+
+Sếp nói: "Cho anh xem doanh thu quý 3 của mảng doanh nghiệp, chia theo vùng và theo tháng." Tách ra: measure là doanh thu; lọc theo quý 3 và Segment = Corporate; chia theo Region và tháng.
+
+</Example>
 
 </Concept>
 
@@ -235,23 +321,27 @@ Sếp nói: "Cho anh xem doanh thu quý 3 của mảng doanh nghiệp, chia theo
 
 #### Mô tả
 
-Từ 3 dòng chi tiết ở Bài 2.1:
-
-- Roll-up lên **Category**: Furniture = 200 + 100 = 300; Office Supplies = 50.
-- Roll-up lên **toàn bộ**: tổng Sales = 350.
-
 Roll-up đi dọc theo phân cấp của dimension: Product → Sub-Category → Category → Tất cả. Mỗi bước lên là một lần cộng gộp. Trong pandas, roll-up chính là `groupby(...).sum()` mà bạn gặp ở ô code số 4.
+
+Thói quen nghề nghiệp đi kèm roll-up là **đối soát**: sau khi gộp, tổng các nhóm phải bằng tổng toàn bộ. Nếu không khớp, có dòng bị mất (giá trị dimension trống) hoặc bị đếm trùng. Bước kiểm tra mất ba mươi giây này cứu bạn khỏi rất nhiều lần phải đính chính báo cáo.
 
 #### Đặc điểm
 
 - Roll-up **làm mất chi tiết** nhưng giúp thấy bức tranh chung.
-- Chỉ dùng phép **cộng** cho measure cộng được. Với tỷ lệ, phải roll-up tử số và mẫu số riêng rồi chia lại.
-- Sau khi roll-up, **tổng phải khớp**: tổng các Category phải bằng tổng toàn bộ. Nếu không khớp, có dòng bị mất (giá trị dimension trống) hoặc bị đếm trùng. Đây là bước đối soát đơn giản mà rất hiệu quả.
+- Chỉ dùng phép **cộng** cho measure cộng được. Với tỷ lệ, roll-up tử số và mẫu số riêng rồi chia lại.
 - Dòng có dimension **trống** (không có Category) dễ bị bỏ sót khi roll-up. Nên giữ chúng thành nhóm "Không xác định".
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Từ 3 dòng chi tiết ở Bài 2.1: roll-up lên **Category** được Furniture = 200 + 100 = 300 và Office Supplies = 50; roll-up lên **toàn bộ** được tổng Sales = 350. Đối soát: 300 + 50 = 350, khớp.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Ban giám đốc chỉ cần một con số: doanh thu quý theo miền Bắc, Trung, Nam. Bạn roll-up từ bảng giao dịch (hàng trăm nghìn dòng) lên 3 dòng. Trước khi gửi, kiểm tra tổng 3 miền bằng tổng doanh thu toàn công ty trong báo cáo kế toán.
+
+</Example>
 
 </Concept>
 
@@ -263,20 +353,26 @@ Ban giám đốc chỉ cần một con số: doanh thu quý theo miền Bắc, T
 
 #### Mô tả
 
-Tổng Sales 350 → drill-down theo Category: Furniture 300, Office Supplies 50 → drill-down tiếp Furniture theo đơn: O-01 là 200, O-02 là 100.
-
-Drill-down là công cụ đầu tiên khi trả lời câu "**vì sao?**". Khi sếp hỏi "vì sao doanh thu tháng này giảm 10%?", bạn lần lượt drill-down theo từng dimension (vùng, sản phẩm, kênh, nhóm khách) để **khoanh vùng** chỗ giảm. Nếu 90% mức giảm nằm ở vùng West và Category Technology, bạn biết phải tìm hiểu tiếp ở đâu.
+Drill-down là công cụ đầu tiên khi trả lời câu "**vì sao?**". Khi sếp hỏi "vì sao doanh thu tháng này giảm 10%?", người phân tích không đoán; họ lần lượt drill-down theo từng dimension (vùng, sản phẩm, kênh, nhóm khách) để **khoanh vùng** chỗ giảm. Nếu 90% mức giảm nằm ở vùng West và Category Technology, bạn biết phải tìm hiểu tiếp ở đâu.
 
 #### Đặc điểm
 
 - Drill-down **khoanh vùng** chứ chưa **giải thích**. Biết "West giảm" chưa cho biết vì sao West giảm. Câu hỏi nguyên nhân sẽ học ở Phase 4.
-- Nên drill-down theo **nhiều dimension khác nhau**, mỗi lần một dimension, rồi chọn dimension nào tách bạch rõ nhất.
+- Drill-down theo **nhiều dimension khác nhau**, mỗi lần một dimension, rồi chọn dimension tách bạch rõ nhất.
 - So sánh **mức thay đổi tuyệt đối**, không chỉ phần trăm: nhóm nhỏ giảm 50% có thể đóng góp ít hơn nhóm lớn giảm 5% (Tuần 3).
 - Tổng các phần sau drill-down phải bằng con số ban đầu, giống quy tắc đối soát của roll-up.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Tổng Sales 350 → drill-down theo Category: Furniture 300, Office Supplies 50 → drill-down tiếp Furniture theo đơn: O-01 là 200, O-02 là 100.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Tỷ lệ khiếu nại tăng từ 2% lên 3%. Drill-down theo kênh: không khác biệt. Theo vùng: không khác biệt. Theo đơn vị giao hàng: một đơn vị mới ký hợp đồng chiếm gần hết số khiếu nại tăng thêm. Ba lần drill-down đưa bạn từ "khiếu nại tăng" tới "cần làm việc với đơn vị giao hàng X".
+
+</Example>
 
 </Concept>
 
@@ -288,7 +384,7 @@ Tỷ lệ khiếu nại tăng từ 2% lên 3%. Drill-down theo kênh: không kh�
 
 ## Bài 2.3. Fact, dimension, khoá chính và khoá ngoại <span class="badge">[6]</span>
 
-Trong hệ thống thật, dữ liệu không nằm trong một bảng to mà được tách thành nhiều bảng nối với nhau. Bài này giới thiệu hai loại bảng và hai loại khoá dùng để nối chúng. Đây là ngôn ngữ chung khi bạn làm việc với bộ phận IT.
+Trong hệ thống thật, dữ liệu không nằm trong một bảng to mà được tách thành nhiều bảng nối với nhau. Bài này giới thiệu hai loại bảng và hai loại khoá dùng để nối chúng. Nắm được bốn khái niệm này, bạn nói chuyện với bộ phận IT bằng cùng một ngôn ngữ, và đó là kỹ năng giúp bạn lấy đúng dữ liệu ngay lần đầu.
 
 <Concept id="c-fact" title="Fact table (bảng sự kiện)" summary="Mỗi dòng là một sự kiện đã xảy ra (một lần bán, một lần giao), chứa measure và các khoá trỏ sang bảng mô tả.">
 
@@ -298,24 +394,30 @@ Trong hệ thống thật, dữ liệu không nằm trong một bảng to mà đ
 
 #### Mô tả
 
-Bảng FactSales của Superstore: mỗi dòng là một dòng đơn hàng. Các cột gồm:
+Bảng fact chỉ giữ những gì thuộc về **sự kiện**: khi nào, bao nhiêu, và mã của những đối tượng tham gia. Thông tin mô tả đối tượng (tên khách, Segment, tên sản phẩm, Category) **không** nằm ở đây mà ở bảng dimension, và được lấy qua khoá khi cần. Cách nghĩ này giúp bạn đọc nhanh bất kỳ hệ thống nào: tìm bảng fact trước, vì đó là nơi các con số sống.
+
+#### Đặc điểm
+
+- **Dài và hẹp:** rất nhiều dòng (mỗi sự kiện một dòng), tương đối ít cột.
+- **Tăng liên tục:** mỗi ngày thêm sự kiện mới, thêm dòng mới. Dòng cũ hầu như không sửa.
+- **Có grain rõ ràng:** mỗi bảng fact chỉ có một grain, ví dụ "một dòng đơn hàng".
+- Một doanh nghiệp có **nhiều bảng fact**: bán hàng, tồn kho, chấm công, cuộc gọi tổng đài. Mỗi bảng ứng với một loại sự kiện.
+
+<Example kind="minh-hoa">
+
+Bảng FactSales của Superstore, mỗi dòng là một dòng đơn hàng:
 
 - **Khoá:** Line ID (định danh dòng), Order ID, Customer ID, Product ID.
 - **Ngày:** Order Date, Ship Date.
 - **Measure:** Sales, Quantity, Discount, Profit.
 
-Bảng fact **không** chứa tên khách, Segment, tên sản phẩm hay Category. Những thông tin đó nằm ở bảng dimension, và được lấy qua khoá khi cần.
+</Example>
 
-#### Đặc điểm
-
-- **Dài và hẹp:** rất nhiều dòng (mỗi sự kiện một dòng), tương đối ít cột.
-- **Tăng liên tục:** mỗi ngày có thêm sự kiện mới, thêm dòng mới. Dòng cũ hầu như không sửa.
-- **Có grain rõ ràng:** mỗi bảng fact chỉ có một grain, ví dụ "một dòng đơn hàng".
-- Một doanh nghiệp có **nhiều bảng fact**: bán hàng, tồn kho, chấm công, cuộc gọi tổng đài. Mỗi bảng ứng với một loại sự kiện.
-
-#### Ví dụ nghiệp vụ
+<Example kind="nghiep-vu">
 
 Ở ngân hàng, bảng giao dịch tài khoản là bảng fact: mỗi dòng là một lần chuyển hoặc rút tiền, với số tiền, thời điểm, mã tài khoản, mã kênh (ATM, app, quầy). Tên chủ tài khoản và địa chỉ chi nhánh nằm ở bảng khác.
+
+</Example>
 
 </Concept>
 
@@ -327,22 +429,28 @@ Bảng fact **không** chứa tên khách, Segment, tên sản phẩm hay Catego
 
 #### Mô tả
 
-- **DimCustomer:** mỗi dòng một khách. Cột: Customer ID, Customer Name, Segment.
-- **DimProduct:** mỗi dòng một sản phẩm. Cột: Product ID, Product Name, Category, Sub-Category.
-- **DimDate** (thường gặp): mỗi dòng một ngày. Cột: ngày, thứ, tuần, tháng, quý, năm, có phải ngày lễ không.
-
-Khi cần "Sales theo Category", hệ thống lấy Product ID từ bảng fact, tra sang DimProduct để biết Category, rồi nhóm theo Category.
+Bảng dimension là "danh mục" của doanh nghiệp. Khi cần "Sales theo Category", hệ thống lấy Product ID từ bảng fact, tra sang bảng sản phẩm để biết Category, rồi nhóm theo Category. Mọi câu "chia theo…" trong báo cáo đều đi qua một bảng dimension.
 
 #### Đặc điểm
 
 - **Ngắn và rộng:** ít dòng (số khách, số sản phẩm) nhưng có thể nhiều cột mô tả.
 - **Ít thay đổi:** thêm khách mới, sửa Segment của khách, nhưng không tăng mỗi giây như bảng fact.
-- **Mỗi đối tượng đúng một dòng.** Nếu một Product ID xuất hiện hai lần trong DimProduct, mọi phép nối sẽ bị nhân đôi (fan-out). Ô code số 6 cho bạn thấy lỗi này trong dữ liệu thật.
-- Cùng một bảng dimension (như DimDate, DimProduct) có thể dùng chung cho nhiều bảng fact.
+- **Mỗi đối tượng đúng một dòng.** Đây là quy tắc sống còn: nếu một Product ID xuất hiện hai lần trong bảng sản phẩm, mọi phép nối sẽ bị nhân đôi (fan-out). Ô code số 6 cho bạn thấy lỗi này trong dữ liệu thật.
+- Cùng một bảng dimension (như bảng ngày, bảng sản phẩm) có thể dùng chung cho nhiều bảng fact.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+- **DimCustomer:** mỗi dòng một khách. Cột: Customer ID, Customer Name, Segment.
+- **DimProduct:** mỗi dòng một sản phẩm. Cột: Product ID, Product Name, Category, Sub-Category.
+- **DimDate** (thường gặp): mỗi dòng một ngày. Cột: ngày, thứ, tuần, tháng, quý, năm, có phải ngày lễ không.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Danh mục cửa hàng của chuỗi bán lẻ: mã cửa hàng, tên, tỉnh, diện tích, ngày khai trương, cửa hàng trưởng. Mọi báo cáo doanh thu, tồn kho, nhân sự đều tra về danh mục này để chia theo tỉnh hay theo cửa hàng mới/cũ.
+
+</Example>
 
 </Concept>
 
@@ -354,22 +462,28 @@ Danh mục cửa hàng của chuỗi bán lẻ: mã cửa hàng, tên, tỉnh, d
 
 #### Mô tả
 
-- DimCustomer: khoá chính là **Customer ID**. Hai khách có thể trùng tên, nhưng không trùng mã.
-- DimProduct: khoá chính là **Product ID**.
-- FactSales: khoá chính là **Line ID** (trong file Superstore là Row ID). **Order ID không làm khoá chính được**, vì một đơn có nhiều dòng sản phẩm nên Order ID bị lặp.
-
-Khoá chính chính là cách viết **grain** của bảng bằng cột, như bạn đã thấy ở Bài 2.1.
+Khoá chính chính là cách viết **grain** của bảng bằng cột, như bạn đã thấy ở Bài 2.1. Vì thế, khi nhận một bảng mới, câu hỏi "khoá chính là gì?" và câu hỏi "một dòng là gì?" thực chất là một. Hãy chọn khoá là **mã**, không phải **tên**: tên có thể trùng, có thể đổi; mã thì không.
 
 #### Đặc điểm
 
 - **Duy nhất:** không có hai dòng cùng giá trị khoá chính.
 - **Không trống:** mọi dòng đều phải có khoá chính.
-- **Ổn định:** không đổi theo thời gian. Vì thế người ta dùng mã (CU-0039) thay vì tên (tên có thể đổi, có thể trùng).
+- **Ổn định:** không đổi theo thời gian.
 - **Là nhãn, không phải số:** khoá chính thuộc thang **nominal** (Tuần 1), không bao giờ cộng hay lấy trung bình.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+- DimCustomer: khoá chính là **Customer ID**. Hai khách có thể trùng tên, nhưng không trùng mã.
+- DimProduct: khoá chính là **Product ID**.
+- FactSales: khoá chính là **Line ID** (trong file Superstore là Row ID). **Order ID không làm khoá chính được**, vì một đơn có nhiều dòng sản phẩm nên Order ID bị lặp.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Số CCCD là khoá chính tự nhiên của danh sách công dân; mã nhân viên là khoá chính của bảng nhân sự; số hoá đơn là khoá chính của bảng hoá đơn. Khi hai file khách hàng từ hai hệ thống dùng hai kiểu mã khác nhau, việc ghép chúng trở nên rất khó. Đây là lý do doanh nghiệp cần "mã khách hàng dùng chung".
+
+</Example>
 
 </Concept>
 
@@ -381,9 +495,7 @@ Số CCCD là khoá chính tự nhiên của danh sách công dân; mã nhân vi
 
 #### Mô tả
 
-Trong FactSales, cột **Product ID** là khoá ngoại trỏ tới khoá chính Product ID của DimProduct; cột **Customer ID** là khoá ngoại trỏ tới DimCustomer.
-
-Nhờ khoá ngoại, dòng fact không cần chép lại tên sản phẩm, Category, Sub-Category. Nó chỉ cần giữ Product ID, và khi cần thì **tra** sang DimProduct. Nếu bạn quen Excel, đây chính là ý tưởng của **VLOOKUP/XLOOKUP**: dùng mã để tra thông tin từ bảng danh mục.
+Nhờ khoá ngoại, dòng fact không cần chép lại tên sản phẩm hay Category. Nó chỉ giữ mã, và khi cần thì **tra** sang bảng danh mục. Nếu bạn quen Excel, đây chính là ý tưởng của **VLOOKUP/XLOOKUP**: dùng mã để tra thông tin từ bảng danh mục. Hiểu khoá ngoại là hiểu vì sao một lần tra sai mã có thể làm "mất" doanh thu khỏi báo cáo.
 
 #### Đặc điểm
 
@@ -392,15 +504,23 @@ Nhờ khoá ngoại, dòng fact không cần chép lại tên sản phẩm, Cate
 - Quan hệ thường là **nhiều – một**: nhiều dòng fact trỏ tới một dòng dimension.
 - Một bảng có thể có **nhiều khoá ngoại** (Customer ID, Product ID, Store ID…), mỗi cái trỏ tới một bảng dimension.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Trong FactSales, cột **Product ID** là khoá ngoại trỏ tới khoá chính Product ID của DimProduct; cột **Customer ID** là khoá ngoại trỏ tới DimCustomer.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Bảng lương tháng có cột Mã phòng ban (khoá ngoại) trỏ tới danh mục phòng ban (tên phòng, trưởng phòng, khối). Khi phòng "Kinh doanh 2" đổi tên, chỉ cần sửa một dòng trong danh mục, mọi bảng lương tự hiển thị tên mới.
+
+</Example>
 
 </Concept>
 
 ## Bài 2.4. Star schema <span class="badge">[6]</span>
 
-Khi đã có bảng fact, bảng dimension và khoá, câu hỏi tiếp theo là sắp xếp chúng thế nào cho phân tích thuận tiện. Cách phổ biến nhất có tên là star schema.
+Có fact, có dimension, có khoá, câu hỏi tiếp theo là sắp xếp chúng thế nào cho phân tích thuận tiện. Cách phổ biến nhất trong ngành có tên là star schema, và gần như mọi kho dữ liệu bạn sẽ gặp đều dựa trên nó.
 
 <Concept id="c-star" title="Star schema (lược đồ hình sao)" summary="Một bảng fact ở giữa, các bảng dimension xung quanh như cánh sao, nối với nhau qua khoá.">
 
@@ -412,26 +532,32 @@ Khi đã có bảng fact, bảng dimension và khoá, câu hỏi tiếp theo là
 
 <StarSchema />
 
-Đọc sơ đồ: mỗi dòng của FactSales là một sản phẩm được bán. Muốn biết Segment của khách, nối qua Customer ID sang DimCustomer. Muốn "Sales theo Category", nối qua Product ID sang DimProduct rồi nhóm theo Category.
-
-Mỗi câu hỏi phân tích đều đi theo cùng một đường: **bắt đầu từ fact** (lấy measure), **đi ra một hoặc vài cánh sao** (lấy dimension để chia nhóm, lọc), rồi **roll-up**.
+Mỗi câu hỏi phân tích trên star schema đều đi theo cùng một đường: **bắt đầu từ fact** (lấy measure), **đi ra một hoặc vài cánh sao** (lấy dimension để chia nhóm, lọc), rồi **roll-up**. Thuộc đường đi này, bạn dịch được bất kỳ câu hỏi nghiệp vụ nào thành các bước lấy dữ liệu.
 
 #### Đặc điểm
 
-- **Đơn giản và dễ hiểu:** chỉ có hai tầng (fact và dimension), không có dimension nối tiếp dimension.
+- **Đơn giản:** chỉ có hai tầng (fact và dimension), không có dimension nối tiếp dimension.
 - **Mỗi cánh sao một chủ đề:** ai (khách), cái gì (sản phẩm), khi nào (ngày), ở đâu (vùng, thành phố).
-- **Dimension được để "rộng"**: Category và Sub-Category nằm luôn trong DimProduct, không tách thêm bảng Category riêng. Chấp nhận lặp một chút để truy vấn nhanh. (Nếu tách tiếp thành nhiều tầng, ta có "snowflake schema", không cần học ở lộ trình này.)
+- **Dimension được để "rộng":** Category và Sub-Category nằm luôn trong DimProduct, không tách thêm bảng Category riêng. Chấp nhận lặp một chút để truy vấn nhanh. (Nếu tách tiếp thành nhiều tầng, ta có "snowflake schema", không cần học ở lộ trình này.)
 - Hầu hết công cụ báo cáo (Excel Power Pivot, các công cụ BI) đều được thiết kế để làm việc tốt với star schema.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Đọc sơ đồ trên: mỗi dòng của FactSales là một sản phẩm được bán. Muốn biết Segment của khách, nối qua Customer ID sang DimCustomer. Muốn "Sales theo Category", nối qua Product ID sang DimProduct rồi nhóm theo Category.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Ngồi họp với IT về "kho dữ liệu bán hàng", bạn có thể hỏi những câu đúng trọng tâm: "Grain của bảng fact là gì? Có những dimension nào? Bảng ngày có cột ngày lễ không? Nếu một sản phẩm đổi Category thì DimProduct lưu thế nào?". Đó là ngôn ngữ của star schema.
+
+</Example>
 
 </Concept>
 
 ## Bài 2.5. Normalization và denormalization <span class="badge lvl7">[7]</span>
 
-Vì sao hệ thống bán hàng tách dữ liệu thành nhiều bảng, còn file bạn nhận được lại là một bảng to? Hai khái niệm dưới đây trả lời câu đó, và giải thích vì sao bạn cần cẩn thận mỗi khi ghép bảng.
+Vì sao hệ thống bán hàng tách dữ liệu thành nhiều bảng, còn file bạn nhận được lại là một bảng to? Hai khái niệm dưới đây trả lời câu đó. Quan trọng hơn, chúng giải thích vì sao mỗi lần ghép bảng bạn phải cẩn thận.
 
 <Concept id="c-normal" title="Normalization (chuẩn hoá)" summary="Tách bảng để mỗi thông tin chỉ lưu ở một chỗ. Sửa một lần là đúng khắp nơi, tránh bất nhất.">
 
@@ -441,9 +567,7 @@ Vì sao hệ thống bán hàng tách dữ liệu thành nhiều bảng, còn fi
 
 #### Mô tả
 
-Hãy tưởng tượng Segment của khách CU-0039 được ghi lặp trên 50 dòng giao dịch. Khách đổi từ Consumer sang Corporate, người sửa dữ liệu sửa được 48 dòng và sót 2 dòng. Giờ cùng một khách có hai Segment: dữ liệu **bất nhất**.
-
-Normalization ngăn chuyện này: Segment chỉ nằm trong DimCustomer, mỗi khách một dòng. Sửa một chỗ là xong, mọi giao dịch tự "thấy" Segment mới qua Customer ID.
+Khi một thông tin được chép ở nhiều nơi, sớm muộn sẽ có lúc các bản chép không còn giống nhau: dữ liệu **bất nhất**. Normalization chặn vấn đề này từ gốc: mỗi thông tin chỉ có một "nhà", sửa một chỗ là mọi nơi tham chiếu tới nó tự thấy giá trị mới qua khoá.
 
 #### Đặc điểm
 
@@ -452,9 +576,17 @@ Normalization ngăn chuyện này: Segment chỉ nằm trong DimCustomer, mỗi 
 - **Thường thấy ở hệ thống giao dịch** (bán hàng, kế toán, ngân hàng), nơi dữ liệu được ghi và sửa liên tục, cần chính xác tuyệt đối.
 - Có nhiều "mức" chuẩn hoá với tên gọi kỹ thuật (1NF, 2NF, 3NF). Lộ trình này chỉ cần nắm ý chính: mỗi thông tin một chỗ.
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+Segment của khách CU-0039 được ghi lặp trên 50 dòng giao dịch. Khách đổi từ Consumer sang Corporate, người sửa dữ liệu sửa được 48 dòng và sót 2 dòng. Giờ cùng một khách có hai Segment. Nếu Segment chỉ nằm trong DimCustomer (mỗi khách một dòng), sửa một chỗ là xong.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Phần mềm kế toán lưu danh mục nhà cung cấp riêng (mã, tên, mã số thuế, địa chỉ), và mỗi hoá đơn mua hàng chỉ ghi mã nhà cung cấp. Khi nhà cung cấp đổi địa chỉ, kế toán sửa một lần trong danh mục, không phải lục lại hàng nghìn hoá đơn.
+
+</Example>
 
 </Concept>
 
@@ -466,7 +598,7 @@ Phần mềm kế toán lưu danh mục nhà cung cấp riêng (mã, tên, mã s
 
 #### Mô tả
 
-File Superstore bạn đang dùng chính là một bảng đã denormalize: Customer Name, Segment, Product Name, Category đều nằm ngay trên mỗi dòng giao dịch. Bạn lọc, nhóm, làm pivot table mà không cần nối bảng nào. Cái giá là Segment của một khách bị lặp lại trên mọi dòng của khách đó.
+Đây là chiều ngược lại của normalization, và là dạng dữ liệu bạn sẽ nhận nhiều nhất trong công việc: bảng rộng, lọc và làm pivot được ngay mà không cần nối bảng. Cái giá phải trả là thông tin bị lặp, nên bảng này dùng để **đọc**, không phải nơi **sửa** dữ liệu gốc.
 
 | | Normalization | Denormalization |
 | --- | --- | --- |
@@ -476,14 +608,22 @@ File Superstore bạn đang dùng chính là một bảng đã denormalize: Cust
 
 #### Đặc điểm
 
-- **Bảng denormalize thường là bản "xuất ra" để đọc**, không phải nơi sửa dữ liệu gốc. Sửa trên file xuất không làm hệ thống gốc thay đổi.
+- **Bảng denormalize thường là bản "xuất ra" để đọc.** Sửa trên file xuất không làm hệ thống gốc thay đổi.
 - **Thông tin ở grain thô bị lặp** trên các dòng grain mịn (Segment lặp theo dòng đơn), nên dễ mắc lỗi trộn grain ở Bài 2.1 nếu cộng hoặc đếm sai cột.
 - **Bạn có thể tách ngược** bảng denormalize thành các bảng dimension bằng cách chọn cột rồi bỏ dòng trùng. Đó là việc của ô code số 5 và 6.
 - **Bẫy khi gộp:** nếu bảng dimension có khoá bị trùng, mỗi dòng fact khi nối sẽ bị nhân lên (xem khung bẫy dưới đây).
 
-#### Ví dụ nghiệp vụ
+<Example kind="minh-hoa">
+
+File Superstore bạn đang dùng chính là một bảng đã denormalize: Customer Name, Segment, Product Name, Category đều nằm ngay trên mỗi dòng giao dịch. Segment của một khách bị lặp lại trên mọi dòng của khách đó.
+
+</Example>
+
+<Example kind="nghiep-vu">
 
 Bộ phận IT gửi bạn file "Báo cáo bán hàng tổng hợp" mỗi tuần: một bảng rộng 40 cột, đã ghép sẵn thông tin khách, sản phẩm, cửa hàng, nhân viên bán. Rất tiện để làm pivot. Nhưng khi thấy cùng một mã khách mang hai tên khác nhau, bạn biết lỗi nằm ở bước ghép, và cần báo IT kiểm tra bảng danh mục khách hàng gốc.
+
+</Example>
 
 </Concept>
 
@@ -766,14 +906,38 @@ tests={[
 
 <Flashcards deck="tuan-02" />
 
-## Tóm tắt tuần
+## Review cuối tuần
 
-- **Trước khi đếm hay cộng, hỏi: một dòng là gì?**
-- Báo cáo = measure theo dimension. Roll-up để thấy tổng, drill-down để tìm nguyên nhân.
-- Star schema: fact ở giữa chứa measure, dimension xung quanh chứa mô tả, nối bằng khoá.
+<div class="review">
+
+### Tóm tắt
+
+- **Trước khi đếm hay cộng, hỏi: một dòng là gì?** Kiểm tra grain bằng khoá: số dòng phải bằng số tổ hợp khoá khác nhau.
+- Cột ở grain thô lặp trên grain mịn thì không cộng thẳng; đếm đối tượng bằng giá trị khác nhau, không đếm dòng.
+- Báo cáo = measure theo dimension. Tỷ lệ không cộng được: tính lại từ tử số và mẫu số. Tồn kho không cộng theo thời gian.
+- Roll-up để thấy tổng, drill-down để khoanh vùng nguyên nhân. Sau mỗi lần, đối soát tổng.
+- Star schema: fact ở giữa chứa measure, dimension xung quanh chứa mô tả, nối bằng khoá chính và khoá ngoại.
 - Normalization tránh bất nhất; denormalization đọc nhanh. Khoá dimension bị trùng sẽ gây fan-out.
-- Measure không phải lúc nào cũng cộng được: tỷ lệ phải tính lại từ tử số và mẫu số; tồn kho không cộng theo thời gian.
-- pandas: `nunique()` để đếm đúng, `drop_duplicates()` để tách dimension, `groupby()` để roll-up. Sau roll-up luôn đối soát tổng.
+- pandas: `nunique()` để đếm đúng, `drop_duplicates()` để tách dimension, `groupby()` để roll-up.
+
+### Bài test review
+
+Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 3; dưới 8, đọc lại các khối có câu sai rồi làm lại.
+
+<Quiz client:visible id="w02-review" title="Bài test review Tuần 2 (10 câu)" questions={[
+  { q: "File bán hàng có 3.039 dòng, mỗi dòng là một sản phẩm trong một đơn. Cách đúng để biết số đơn hàng là gì?", options: ["Đếm số dòng: 3.039 đơn", "Đếm số giá trị Order ID khác nhau", "Cộng cột Quantity"], answer: 1, explain: "Grain là dòng sản phẩm, một đơn có thể chiếm nhiều dòng. Số đơn = số Order ID khác nhau." },
+  { q: "Bạn đoán khoá của bảng là (Mã NV, Ngày). Bảng có 10.200 dòng nhưng chỉ có 10.000 tổ hợp (Mã NV, Ngày) khác nhau. Kết luận hợp lý nhất?", options: ["Khoá đoán đúng", "Khoá còn thiếu cột, hoặc bảng có dòng trùng", "Bảng bị thiếu 200 dòng"], answer: 1, explain: "Số dòng lớn hơn số tổ hợp khoá nghĩa là có tổ hợp lặp: hoặc grain mịn hơn bạn nghĩ, hoặc có dòng trùng." },
+  { q: "Bảng có grain 'một chiến dịch trong một ngày' và cột 'Ngân sách chiến dịch' lặp lại mỗi ngày. Cộng cả cột để ra tổng ngân sách sẽ thế nào?", options: ["Đúng tổng ngân sách", "Phóng đại theo số ngày chạy", "Thấp hơn thực tế"], answer: 1, explain: "Ngân sách ở grain chiến dịch bị lặp ở grain ngày. Cộng thẳng là cộng mỗi chiến dịch nhiều lần." },
+  { q: "Cửa hàng A có tỷ lệ chuyển đổi 10% (1.000 khách vào), cửa hàng B có 30% (100 khách vào). Tỷ lệ chuyển đổi chung của hai cửa hàng là bao nhiêu?", options: ["20%", "Khoảng 11,8%", "40%"], answer: 1, explain: "Tính lại từ tử số và mẫu số: (100 + 30) / (1.000 + 100) = 130 / 1.100 ≈ 11,8%. Tỷ lệ là measure không cộng được và không lấy trung bình đơn giản." },
+  { q: "Measure nào sau đây là cộng được một phần (semi-additive)?", options: ["Doanh thu", "Số dư tài khoản cuối ngày", "Số lượng bán"], answer: 1, explain: "Số dư cộng được theo tài khoản nhưng không cộng theo thời gian: lấy giá trị cuối kỳ hoặc trung bình." },
+  { q: "Yêu cầu: 'Lợi nhuận năm 2025 của khách Corporate, chia theo vùng'. Đâu là measure?", options: ["Lợi nhuận", "Vùng", "Segment Corporate"], answer: 0, explain: "Lợi nhuận là con số để tính. Năm 2025 và Corporate là bộ lọc, vùng là dimension để chia nhóm." },
+  { q: "Bạn roll-up Sales theo Category và thấy tổng các Category nhỏ hơn tổng Sales toàn bộ. Nguyên nhân thường gặp nhất?", options: ["Có dòng Category trống bị bỏ sót", "Roll-up luôn làm giảm tổng", "Sales là measure không cộng được"], answer: 0, explain: "Đối soát tổng không khớp thường do dòng có dimension trống bị loại khi nhóm. Nên giữ chúng thành nhóm 'Không xác định'." },
+  { q: "Trong FactSales của Superstore, vì sao Order ID không làm khoá chính được?", options: ["Vì Order ID là chữ, không phải số", "Vì một đơn có nhiều dòng sản phẩm nên Order ID bị lặp", "Vì Order ID là khoá ngoại"], answer: 1, explain: "Khoá chính phải duy nhất trên mỗi dòng. Grain của FactSales là dòng đơn, nên khoá chính là Line ID (Row ID)." },
+  { q: "Bảng DimProduct có một Product ID xuất hiện hai lần. Nối FactSales với DimProduct để tính Sales theo Category sẽ ra sao?", options: ["Không ảnh hưởng gì", "Sales của sản phẩm đó bị nhân đôi (fan-out)", "Sản phẩm đó bị mất khỏi báo cáo"], answer: 1, explain: "Mỗi dòng fact của sản phẩm đó khớp với hai dòng dimension, nên bị nhân đôi. Dimension phải mỗi đối tượng đúng một dòng." },
+  { q: "Lệnh pandas nào dùng để tách bảng khách hàng (Customer ID, Customer Name, Segment) từ file Superstore?", options: ["df.groupby('Customer ID').sum()", "df[['Customer ID', 'Customer Name', 'Segment']].drop_duplicates()", "len(df)"], answer: 1, explain: "Chọn các cột mô tả khách rồi bỏ dòng trùng để mỗi khách còn một dòng. Sau đó kiểm tra Customer ID có còn trùng không." },
+]} />
+
+</div>
 
 ## Đọc thêm (không bắt buộc)
 
