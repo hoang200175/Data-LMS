@@ -13,13 +13,17 @@ media:
     title: Video tóm tắt Tuần 8
     lang: Tiếng Việt
   - kind: audio
-    title: Podcast Tuần 8
+    title: "Podcast: Xác suất có điều kiện, base rate, LLN và CLT"
+    src: audio/tuan-08.mp3
     lang: Tiếng Việt
+    minutes: 7
+    note: Podcast ngắn về P(A|B) khác P(B|A), bẫy base rate, luật số lớn và định lý giới hạn trung tâm. Nghe trước hoặc sau khi đọc bài.
 ---
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 
 ## Cách học tuần này
 
@@ -35,8 +39,10 @@ Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự v�
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 40 đến 50 phút |
 | 2 tình huống | 25 phút |
+| Nghe podcast | 7 phút |
+| Ôn 15 thẻ ghi nhớ | 10 phút |
 | Ôn cho Checkpoint 3 (tóm tắt, Sổ tay Phase 3) | 30 phút |
-| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 50 phút đến 3 giờ 5 phút** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -474,6 +480,12 @@ tests={[
 - Trong công việc: "3 tháng liền doanh số thấp, tháng này chắc phải cao" là suy luận sai nếu các tháng không liên quan nhau. Phải tìm nguyên nhân, không chờ "cân bằng lại".
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+15 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-08" />
 
 ## Tóm tắt tuần và chuẩn bị Checkpoint 3
 
