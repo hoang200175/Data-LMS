@@ -1,7 +1,7 @@
 ---
 week: 9
 title: Tương quan, nhân quả và bias
-minutes: 270
+minutes: 170
 goals:
   - "Phân biệt tương quan và nhân quả; tìm được confounder trong một kết luận."
   - "Nhận ra sampling bias và 4 loại bias hay gặp: selection, survivorship, confirmation, thiếu dữ liệu không ngẫu nhiên."
@@ -19,36 +19,276 @@ media:
 import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
+import Concept from '../../components/Concept.astro';
+import DatasetCard from '../../components/DatasetCard.astro';
 
 Phase 4 chuyển từ "chuyện gì đã xảy ra" sang "**vì sao** nó xảy ra" và "**có thật** không". Đây là phase quan trọng nhất cho người làm business: phần lớn quyết định sai đến từ một kết luận nhân quả không có cơ sở.
 
+## Cách học tuần này
+
+Tuần này không có nhiều công thức. Thứ bạn học là một **thói quen đặt câu hỏi**: mỗi khi thấy "A làm tăng B", hãy dừng lại và hỏi bốn câu: có thể đảo chiều không, có biến thứ ba nào không, mẫu có đại diện không, và có nhóm so sánh không.
+
+Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việc của bạn** (một báo cáo, một cuộc họp gần đây) mà khối đó áp dụng được. Ví dụ tự nghĩ ra nhớ lâu hơn ví dụ đọc được.
+
+<div class="timebox">
+
+| Phần | Thời gian dự kiến |
+| --- | --- |
+| Đọc 5 phần lý thuyết (13 khối), tự nghĩ ví dụ của mình | 50 đến 60 phút |
+| Câu hỏi nhanh | 5 phút |
+| Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
+| 3 tình huống | 35 phút |
+| Ôn tóm tắt tuần | 10 phút |
+| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
+
+</div>
+
 ## Bài 9.1. Tương quan không phải nhân quả <span class="badge lvl7">[7]</span>
 
-Hai biến cùng tăng giảm (tương quan) có thể vì:
+Hai con số cùng tăng giảm với nhau là chuyện rất hay gặp trong báo cáo. Bài này giúp bạn liệt kê **mọi cách giải thích** cho hiện tượng đó, trước khi chọn cách giải thích "A gây ra B".
+
+<Concept id="c-corr-cause" title="Tương quan và nhân quả: bốn cách giải thích" summary="Hai biến đi cùng nhau có thể do A gây ra B, B gây ra A, một biến C gây ra cả hai, hoặc tình cờ. Nhân quả chỉ là một trong bốn.">
+
+#### Khái niệm
+
+**Tương quan** (correlation): hai biến có xu hướng thay đổi cùng nhau. Khi A cao thì B thường cao (tương quan thuận), hoặc thường thấp (tương quan nghịch).
+
+**Nhân quả** (causation): thay đổi A **làm** B thay đổi. Nếu ta can thiệp vào A (tăng ngân sách, đổi giá), B sẽ đổi theo.
+
+Tương quan chỉ nói "đi cùng nhau". Nhân quả nói "nếu tôi làm A, B sẽ đổi". Quyết định kinh doanh cần cái thứ hai.
+
+#### Mô tả
+
+Khi thấy A và B đi cùng nhau, có bốn cách giải thích:
 
 1. **A gây ra B** (nhân quả thật).
 2. **B gây ra A** (đảo chiều): cửa hàng bán chạy nên được cấp thêm ngân sách quảng cáo, chứ không phải quảng cáo làm bán chạy.
-3. **Một biến thứ ba C gây ra cả A và B**: đây là **confounder** (biến gây nhiễu).
+3. **Một biến thứ ba C gây ra cả A và B**: đây là **confounder** (biến gây nhiễu), khối tiếp theo.
 4. **Tình cờ**, nhất là khi dữ liệu ít hoặc thử rất nhiều cặp biến.
-
-Ví dụ confounder: khách dùng app chi tiêu nhiều hơn khách không dùng app. App làm khách chi nhiều hơn? Có thể, nhưng cũng có thể **khách trung thành** vừa hay cài app vừa hay mua nhiều. "Mức trung thành" là confounder.
 
 <div class="callout">**Ý chính bắt buộc:** tương quan không chứng minh nhân quả. Trước khi nói "A làm tăng B", hỏi: có biến C nào gây ra cả hai không (confounder)? Mỗi kết luận phải ghi rõ là "tương quan" hay "nhân quả".</div>
 
-**Bẫy so sánh trước/sau:** "sau khi ra mắt tính năng, doanh thu tăng 15%". Nhưng trong cùng giai đoạn còn có mùa vụ, khuyến mãi khác, đối thủ thay đổi giá… So trước/sau mà không có nhóm so sánh thì không tách được tác động của tính năng.
+#### Đặc điểm
+
+- **Tương quan dễ tìm, nhân quả khó chứng minh.** Một dòng `df.corr()` cho ra hàng chục tương quan; mỗi kết luận nhân quả cần lý lẽ và thường cần thí nghiệm.
+- **Tương quan vẫn có ích:** để dự báo (khách có hành vi X thường rời đi), để khoanh vùng nơi cần điều tra.
+- **Thử càng nhiều cặp biến,** càng chắc chắn gặp vài tương quan "đẹp" do tình cờ. Một tương quan bất ngờ cần được kiểm tra lại trên dữ liệu khác.
+- **Ngôn ngữ phải khớp bằng chứng:** "đi kèm với", "liên quan đến" cho tương quan; "làm tăng", "nhờ", "do" cho nhân quả.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo: "Khách xem trang so sánh giá có tỷ lệ mua cao gấp 3 lần." Câu viết đúng là "khách xem trang so sánh giá **đi kèm với** tỷ lệ mua cao hơn". Rất có thể khách đã gần quyết định mua mới đi so sánh giá (đảo chiều). Đưa trang so sánh lên trang chủ chưa chắc tăng được doanh số.
+
+</Concept>
+
+<Concept id="c-confounder" title="Confounder: biến thứ ba gây ra cả hai" summary="Một biến C ảnh hưởng đến cả A và B làm A và B trông như có quan hệ nhân quả. Hỏi: nhóm có A khác nhóm không có A ở điểm nào khác nữa?">
+
+#### Khái niệm
+
+**Confounder** (biến gây nhiễu) là một biến C ảnh hưởng **cả** đến A (thứ ta nghĩ là nguyên nhân) **và** đến B (kết quả). Nó tạo ra tương quan giữa A và B, kể cả khi A hoàn toàn không ảnh hưởng đến B.
+
+#### Mô tả
+
+Ví dụ: khách dùng app chi tiêu nhiều hơn khách không dùng app. App làm khách chi nhiều hơn? Có thể, nhưng cũng có thể **khách trung thành** vừa hay cài app vừa hay mua nhiều. "Mức trung thành" là confounder:
+
+- Trung thành → cài app.
+- Trung thành → chi nhiều.
+- Kết quả: cài app và chi nhiều đi cùng nhau, dù app có thể không đóng góp gì.
+
+Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở những điểm nào khác nữa?"** Mỗi điểm khác biệt đó, nếu cũng ảnh hưởng đến B, là một ứng viên confounder.
+
+#### Đặc điểm
+
+- **Confounder thường là các biến "nền":** quy mô (dân số, diện tích cửa hàng), thời gian (mùa vụ), thu nhập, độ tuổi, mức gắn bó của khách.
+- **Có confounder đo được và không đo được.** Đo được thì có thể tách nhóm để kiểm tra (như ví dụ Titanic cuối tuần). Không đo được (tính cách, động lực) thì chỉ thí nghiệm chia ngẫu nhiên mới xử lý được.
+- **Tách nhóm theo confounder** là kỹ thuật đơn giản nhất: so sánh A và B **trong từng nhóm** có cùng C. Nếu quan hệ biến mất, C là thủ phạm.
+- **Confounder có thể làm đảo ngược kết luận,** không chỉ phóng đại (Tuần 10 sẽ gặp Simpson's paradox).
+
+#### Ví dụ nghiệp vụ
+
+"Cửa hàng có máy pha cà phê tự phục vụ có doanh số cao hơn 40%." Nhưng máy chỉ được lắp ở cửa hàng **lớn, vị trí đẹp**. Quy mô và vị trí là confounder. So sánh công bằng hơn: chỉ so các cửa hàng **cùng hạng diện tích và cùng loại vị trí**, có máy và không có máy.
+
+</Concept>
+
+<Concept id="c-reverse" title="Nhân quả đảo chiều" summary="Có khi B gây ra A chứ không phải A gây ra B. Hỏi: cái nào xảy ra trước, và ai quyết định A?">
+
+#### Khái niệm
+
+**Nhân quả đảo chiều** (reverse causation): ta nghĩ A gây ra B, nhưng thực ra **B gây ra A**.
+
+#### Mô tả
+
+Ví dụ thường gặp:
+
+- "Thành phố nhiều cảnh sát thì nhiều tội phạm": nơi nhiều tội phạm được **bố trí** nhiều cảnh sát.
+- "Nhân viên được đào tạo nhiều thì hiệu suất cao": có thể nhân viên giỏi được **chọn** đi đào tạo nhiều hơn.
+- "Khách nhận nhiều cuộc gọi CSKH thì hay rời bỏ": khách sắp rời bỏ thường đang gặp vấn đề, nên **họ** gọi lên nhiều.
+
+Hai câu hỏi phát hiện đảo chiều:
+
+1. **Cái nào xảy ra trước?** Nguyên nhân phải đến trước kết quả.
+2. **Ai quyết định A, và dựa vào đâu?** Nếu A được phân bổ **dựa trên** B (ngân sách cấp theo doanh số), đảo chiều gần như chắc chắn có mặt.
+
+#### Đặc điểm
+
+- **Rất hay gặp khi A là một quyết định quản lý** (ngân sách, nhân sự, ưu đãi), vì quản lý thường phân bổ dựa trên kết quả cũ.
+- **Có thể tồn tại cùng lúc với nhân quả thuận:** quảng cáo làm tăng doanh số **và** doanh số cao kéo theo ngân sách quảng cáo cao. Dữ liệu quan sát trộn lẫn cả hai chiều.
+- **Dữ liệu theo thời gian** (A thay đổi trước rồi B mới đổi) giúp loại bớt đảo chiều, nhưng không loại được confounder.
+
+#### Ví dụ nghiệp vụ
+
+Phân tích cho thấy khách hàng doanh nghiệp được giao **account manager riêng** có doanh thu cao gấp 4 lần. Đề xuất: giao account manager cho mọi khách. Nhưng công ty vốn chỉ giao account manager cho khách **đã** có doanh thu lớn. Con số "gấp 4" chủ yếu phản ánh quy tắc phân bổ, không phải tác dụng của account manager.
+
+</Concept>
+
+<Concept id="c-before-after" title="Bẫy so sánh trước và sau" summary="'Sau khi ra mắt, doanh thu tăng 15%' chưa chứng minh gì: mùa vụ, khuyến mãi, đối thủ cũng thay đổi cùng lúc. Cần nhóm so sánh.">
+
+#### Khái niệm
+
+**So sánh trước/sau** (before/after) là đo chỉ số trước và sau một thay đổi, rồi quy toàn bộ chênh lệch cho thay đổi đó. Đây là cách đánh giá phổ biến nhất trong doanh nghiệp, và cũng dễ sai nhất.
+
+#### Mô tả
+
+"Sau khi ra mắt tính năng, doanh thu tăng 15%." Nhưng trong cùng giai đoạn còn có:
+
+- **Mùa vụ:** tháng 11–12 doanh thu vốn tăng.
+- **Hoạt động khác:** một đợt khuyến mãi, một chiến dịch quảng cáo chạy cùng lúc.
+- **Bên ngoài:** đối thủ tăng giá, thời tiết, tin tức.
+- **Regression to the mean:** nếu tính năng được ra mắt **vì** doanh thu đang tệ bất thường (Bài 9.3).
+
+So trước/sau mà không có **nhóm so sánh** thì không tách được tác động của tính năng khỏi những thứ trên.
+
+#### Đặc điểm
+
+- **Cách cải thiện đơn giản:** so với **cùng kỳ năm trước** để loại mùa vụ.
+- **Cách tốt hơn:** có một nhóm **không** nhận thay đổi (khu vực khác, nhóm khách khác) và so **mức thay đổi** của hai nhóm. Ví dụ: nhóm có tính năng tăng 15%, nhóm không có tăng 11% → tác động ước lượng khoảng 4 điểm phần trăm.
+- **Cách tốt nhất:** chia ngẫu nhiên ai nhận thay đổi (Bài 9.4, Tuần 11 A/B test).
+
+#### Ví dụ nghiệp vụ
+
+Phòng marketing báo cáo: "Sau khi đổi bao bì mới tháng 6, doanh số tháng 7 tăng 12%." Bạn kiểm tra: tháng 7 năm ngoái (bao bì cũ) doanh số cũng tăng 10% so với tháng 6, do mùa hè. Phần có thể gán cho bao bì mới chỉ khoảng 2 điểm, và vẫn cần thêm bằng chứng.
+
+</Concept>
 
 ## Bài 9.2. Sampling và các loại bias <span class="badge lvl7">[7]</span>
 
-**Sampling** (lấy mẫu) là chọn một phần để suy ra toàn bộ. Mẫu chỉ đáng tin khi nó **đại diện** cho tổng thể. **Sampling bias** xảy ra khi cách chọn mẫu làm mẫu khác tổng thể một cách có hệ thống. Mẫu lớn **không** sửa được sampling bias.
+Phần lớn dữ liệu ta có là một **phần** của thực tế: khách trả lời khảo sát, đơn hàng trong hệ thống, cửa hàng còn hoạt động. Bài này hỏi: phần đó có đại diện cho toàn bộ không?
+
+<Concept id="c-sampling" title="Sampling và sampling bias" summary="Mẫu chỉ đáng tin khi đại diện cho tổng thể. Sampling bias làm mẫu lệch có hệ thống, và mẫu lớn không sửa được lệch này.">
+
+#### Khái niệm
+
+**Tổng thể** (population): toàn bộ đối tượng ta muốn kết luận (mọi khách hàng, mọi đơn hàng). **Mẫu** (sample): phần ta thực sự quan sát.
+
+**Sampling bias** (sai lệch lấy mẫu): cách chọn mẫu làm mẫu **khác tổng thể một cách có hệ thống**, không phải do ngẫu nhiên.
+
+#### Mô tả
+
+Có hai loại sai số khi dùng mẫu:
+
+- **Sai số ngẫu nhiên:** mẫu này hơi cao, mẫu khác hơi thấp. Mẫu **càng lớn càng nhỏ** (LLN, CLT Tuần 8).
+- **Sai số hệ thống (bias):** mẫu luôn lệch về một phía. Mẫu lớn **không** sửa được. Hỏi 50.000 người đọc trang tin công nghệ về thói quen dùng internet thì có 50.000 câu trả lời lệch.
+
+Cách chuẩn để có mẫu đại diện: **lấy mẫu ngẫu nhiên**, mỗi đối tượng trong tổng thể có cơ hội được chọn như nhau.
+
+#### Đặc điểm
+
+- **Câu hỏi then chốt:** "Ai có cơ hội vào mẫu, ai không?" Nhóm không có cơ hội vào mẫu là nhóm kết luận không áp dụng được.
+- **Kênh thu thập quyết định mẫu:** khảo sát online bỏ sót người ít dùng internet; khảo sát tại quầy bỏ sót khách mua online.
+- **Tỷ lệ phản hồi thấp** là cảnh báo: người trả lời thường khác người không trả lời (quá vui hoặc quá bực).
+- **Một mẫu nhỏ ngẫu nhiên** thường tốt hơn một mẫu lớn bị lệch.
+
+#### Ví dụ nghiệp vụ
+
+Muốn biết khách nghĩ gì về giá mới, nhóm sản phẩm khảo sát 3.000 khách trong fanpage. Fanpage chủ yếu là khách trẻ và khách trung thành. Kết quả "80% chấp nhận giá mới" không áp dụng được cho khách lớn tuổi hay khách mua lẻ thỉnh thoảng. Cách tốt hơn: chọn ngẫu nhiên 400 khách từ toàn bộ danh sách mua hàng 12 tháng qua.
+
+</Concept>
+
+<Concept id="c-selection-survivor" title="Selection bias và survivorship bias" summary="Selection: cách chọn đối tượng làm kết quả lệch. Survivorship: chỉ nhìn những gì 'sống sót', bỏ qua những gì đã biến mất khỏi dữ liệu.">
+
+#### Khái niệm
+
+**Selection bias** (thiên lệch chọn mẫu): cách đối tượng được chọn vào dữ liệu có liên quan đến chính kết quả đang đo.
+
+**Survivorship bias** (thiên lệch kẻ sống sót): một dạng selection bias, khi dữ liệu chỉ còn những đối tượng "sống sót" qua một quá trình lọc, còn những đối tượng thất bại đã biến mất.
+
+#### Mô tả
 
 | Bias | Là gì | Ví dụ |
 | --- | --- | --- |
 | **Selection bias** | Cách chọn đối tượng làm kết quả lệch | Khảo sát online về thói quen dùng internet |
 | **Survivorship bias** | Chỉ nhìn những gì "sống sót" | Học bí quyết từ các startup thành công, bỏ qua hàng nghìn startup thất bại làm y hệt |
-| **Confirmation bias** | Chỉ tìm bằng chứng ủng hộ điều mình đã tin | Chỉ đọc phản hồi tích cực về sản phẩm mình làm |
-| **Thiếu dữ liệu không ngẫu nhiên** | Dữ liệu thiếu liên quan đến chính giá trị bị thiếu | Người thu nhập cao bỏ trống câu hỏi thu nhập (tuần 5) |
 
 Ví dụ kinh điển về survivorship: trong Thế chiến II, người ta định gia cố những chỗ trên máy bay trở về có nhiều vết đạn. Abraham Wald chỉ ra: phải gia cố chỗ **không** có vết đạn, vì máy bay trúng đạn ở đó đã không trở về.
+
+#### Đặc điểm
+
+- **Dấu hiệu nhận biết survivorship:** dữ liệu chỉ có "những cái còn lại": khách đang hoạt động, sản phẩm đang bán, cửa hàng đang mở, nhân viên đang làm.
+- **Câu hỏi để kiểm tra:** "Những đối tượng đã rời đi, đóng cửa, bị loại ở đâu trong dữ liệu?"
+- **Hệ quả thường gặp:** kết quả trông **đẹp hơn thực tế** (tỷ lệ hài lòng cao, lợi nhuận trung bình cao) vì cái xấu đã bị lọc ra.
+- **Bảng xếp hạng "top"** thường dính survivorship: chỉ những ai lọt top mới được nghiên cứu.
+
+#### Ví dụ nghiệp vụ
+
+"Các cửa hàng mở từ 5 năm trở lên có lợi nhuận trung bình cao gấp đôi cửa hàng mới." Kết luận "cửa hàng càng lâu năm càng lời" bỏ qua những cửa hàng lỗ đã **đóng cửa** trước năm thứ 5. Muốn so sánh đúng: theo dõi tất cả cửa hàng mở cùng năm, kể cả cửa hàng đã đóng.
+
+</Concept>
+
+<Concept id="c-confirmation" title="Confirmation bias" summary="Chỉ tìm và tin bằng chứng ủng hộ điều mình đã tin. Đây là bias của người phân tích, không phải của dữ liệu.">
+
+#### Khái niệm
+
+**Confirmation bias** (thiên lệch xác nhận): xu hướng **tìm, chú ý và tin** những bằng chứng ủng hộ điều mình đã tin sẵn, và bỏ qua hoặc giải thích cho qua những bằng chứng ngược lại.
+
+#### Mô tả
+
+Khác với selection hay survivorship (nằm trong cách thu thập dữ liệu), confirmation bias nằm trong **cách người phân tích làm việc**:
+
+- Chỉ chạy những phân tích có khả năng ra kết quả mong muốn.
+- Khi kết quả không như ý, kiểm tra lại dữ liệu thật kỹ; khi kết quả như ý, chấp nhận ngay.
+- Thử nhiều cách cắt dữ liệu, rồi chỉ báo cáo cách cắt cho kết quả đẹp.
+
+#### Đặc điểm
+
+- **Ai cũng mắc,** kể cả người giỏi, nhất là khi mình là người đề xuất dự án.
+- **Cách chống thứ nhất:** viết **giả thuyết và cách kiểm tra trước** khi nhìn dữ liệu (quy trình EDA cuối tuần).
+- **Cách chống thứ hai:** chủ động hỏi "bằng chứng nào sẽ cho thấy tôi sai?" rồi đi tìm bằng chứng đó.
+- **Cách chống thứ ba:** nhờ người không liên quan đọc lại phân tích.
+- Kiểm tra kỹ mọi kết quả **như nhau**, dù nó vui hay buồn.
+
+#### Ví dụ nghiệp vụ
+
+Trưởng nhóm tin rằng chương trình khách hàng thân thiết hiệu quả. Nhóm phân tích 6 chỉ số, 2 chỉ số tăng, 4 không đổi. Slide báo cáo chỉ có 2 chỉ số tăng. Báo cáo trung thực phải trình bày cả 6, và nói rõ 4 chỉ số không đổi.
+
+</Concept>
+
+<Concept id="c-mnar" title="Dữ liệu thiếu không ngẫu nhiên" summary="Khi dữ liệu thiếu liên quan đến chính giá trị bị thiếu, phần còn lại bị lệch. Bỏ dòng thiếu không phải là cách 'trung lập'.">
+
+#### Khái niệm
+
+**Thiếu dữ liệu không ngẫu nhiên** (missing not at random): khả năng một giá trị bị thiếu **phụ thuộc vào chính giá trị đó**. Đã gặp ở Tuần 5 khi xử lý missing.
+
+#### Mô tả
+
+Ví dụ: người thu nhập cao hay bỏ trống câu hỏi thu nhập. Nếu bỏ các dòng thiếu rồi tính thu nhập trung bình, kết quả **thấp hơn thực tế**, vì nhóm bị loại chủ yếu là người thu nhập cao.
+
+Các trường hợp tương tự:
+
+- Khách không hài lòng không trả lời khảo sát → điểm hài lòng trung bình bị đẩy lên.
+- Đơn hàng lỗi bị huỷ trước khi ghi nhận thời gian giao → thời gian giao trung bình trông nhanh hơn.
+- Nhân viên nghỉ việc không có điểm đánh giá cuối năm → điểm trung bình trông cao hơn.
+
+#### Đặc điểm
+
+- **Không có công thức tự động sửa** loại thiếu này. Thay missing bằng trung bình hay bỏ dòng đều giữ nguyên lệch.
+- **Việc cần làm:** đếm tỷ lệ thiếu **theo nhóm** (Tuần 5). Nếu một nhóm thiếu nhiều hơn hẳn, thiếu có thể không ngẫu nhiên.
+- **Trong báo cáo,** ghi rõ "tính trên X% dòng có dữ liệu" và nói hướng lệch có thể có.
+
+#### Ví dụ nghiệp vụ
+
+Báo cáo "thời gian xử lý khiếu nại trung bình 2 ngày" chỉ tính các khiếu nại **đã đóng**. 15% khiếu nại còn mở, phần lớn là ca khó đã kéo dài hơn 10 ngày. Thời gian thực tế cao hơn 2 ngày. Báo cáo đúng cần nêu cả số ca còn mở và tuổi của chúng.
+
+</Concept>
 
 <Quiz client:visible id="w09-q-bias" questions={[
   { q: "Khảo sát độ hài lòng chỉ gửi cho khách đã mua lại lần 2. Kết quả 95% hài lòng. Đây là bias gì?", options: ["Confirmation bias", "Survivorship / selection bias: khách không hài lòng đã rời đi", "Không có bias"], answer: 1, explain: "Mẫu chỉ gồm những khách 'sống sót', nên không đại diện cho toàn bộ khách." },
@@ -58,9 +298,34 @@ Ví dụ kinh điển về survivorship: trong Thế chiến II, người ta đ�
 
 ## Bài 9.3. Regression to the mean <span class="badge lvl7">[7]</span>
 
-Kết quả quan sát = **năng lực thật** + **may rủi**. Khi chọn ra các đối tượng **cực đoan** (tệ nhất hoặc tốt nhất), ta chọn trúng cả những đối tượng đang gặp may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên kết quả **tự quay về gần mức trung bình**, dù không ai làm gì cả.
+Đây là hiện tượng khiến nhiều chương trình "cải thiện nhóm yếu nhất" trông hiệu quả dù không làm được gì. Nó không cần ai sai, chỉ cần có may rủi trong dữ liệu.
+
+<Concept id="c-rtm" title="Regression to the mean" summary="Chọn ra nhóm cực đoan là chọn trúng cả may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên nhóm đó tự quay về gần trung bình.">
+
+#### Khái niệm
+
+**Regression to the mean** (hồi quy về trung bình): các đối tượng được chọn vì có kết quả **cực đoan** ở lần đo này thường có kết quả **gần trung bình hơn** ở lần đo sau, dù không có can thiệp nào.
+
+#### Mô tả
+
+Kết quả quan sát = **năng lực thật** + **may rủi**. Khi chọn ra các đối tượng cực đoan (tệ nhất hoặc tốt nhất), ta chọn trúng cả những đối tượng đang gặp may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên kết quả **tự quay về gần mức trung bình**.
 
 Ví dụ: chọn 10 cửa hàng có doanh số tệ nhất tháng này để đào tạo lại. Tháng sau cả 10 cửa hàng đều cải thiện. Đào tạo có hiệu quả không? **Chưa biết**: một phần (có khi toàn bộ) mức cải thiện là regression to the mean.
+
+Chiều ngược lại cũng đúng: nhân viên xuất sắc nhất quý được khen thưởng, quý sau thường kém hơn một chút. Không phải khen thưởng làm họ tự mãn, mà quý trước họ có thêm may mắn.
+
+#### Đặc điểm
+
+- **Càng nhiều may rủi** trong chỉ số (mẫu nhỏ, giai đoạn ngắn), hiệu ứng càng mạnh.
+- **Xảy ra theo cả hai chiều:** nhóm tệ nhất tự tốt lên, nhóm tốt nhất tự kém đi.
+- **Không có nghĩa mọi thứ đều về trung bình:** phần năng lực thật vẫn giữ nguyên. Cửa hàng yếu thật sự vẫn yếu, chỉ bớt tệ hơn tháng xui.
+- **Dấu hiệu cảnh báo:** một chương trình được áp dụng **chỉ cho nhóm có kết quả cực đoan**, rồi đánh giá bằng so sánh trước/sau.
+
+#### Ví dụ nghiệp vụ
+
+Hãng bay đưa 5 đường bay có hệ số sử dụng ghế thấp nhất quý 1 vào chương trình khuyến mãi đặc biệt. Quý 2, cả 5 đường tăng trung bình 8 điểm. Trước khi kết luận, cần xem: 5 đường bay thấp nhất quý 1 **năm trước** có tự tăng ở quý 2 không? Có những đường bay thấp tương tự nhưng không khuyến mãi để so sánh không?
+
+</Concept>
 
 <div class="callout">**Ý chính bắt buộc:** giá trị cực đoan tự quay về mức trung bình → muốn kết luận một can thiệp có hiệu quả, cần **nhóm control**: các đối tượng cực đoan tương tự nhưng không được can thiệp.</div>
 
@@ -86,17 +351,69 @@ tests={[
   { code: "assert thay_doi_tot < -10", message: "Nhóm tốt nhất tự giảm: regression to the mean theo cả hai chiều" },
 ]} />
 
+<Concept id="c-control" title="Nhóm control" summary="Nhóm control giống nhóm được can thiệp ở mọi mặt trừ can thiệp. Nó cho biết 'nếu không làm gì thì chuyện gì xảy ra'.">
+
+#### Khái niệm
+
+**Nhóm control** (nhóm đối chứng): nhóm **không** nhận can thiệp, nhưng giống nhóm được can thiệp ở mọi mặt khác. Nhóm nhận can thiệp gọi là **treatment**.
+
+#### Mô tả
+
+Nhóm control trả lời câu hỏi mà so sánh trước/sau không trả lời được: **"Nếu không làm gì, chuyện gì sẽ xảy ra?"**
+
+> Tác động của can thiệp ≈ mức thay đổi của treatment − mức thay đổi của control
+
+Trong ví dụ đào tạo cửa hàng: 10 cửa hàng được đào tạo tăng 18%, 10 cửa hàng tệ tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo: khoảng 4 điểm phần trăm, không phải 18%.
+
+#### Đặc điểm
+
+- **Control phải thực sự giống treatment.** Nếu control là "các cửa hàng còn lại" (gồm cả cửa hàng bình thường), nó không giống nhóm tệ nhất và không loại được regression to the mean.
+- **Control phải trải qua cùng giai đoạn:** cùng mùa vụ, cùng khuyến mãi, cùng thị trường. Nhờ vậy nó cũng loại được bẫy trước/sau.
+- **Cách chọn control tốt nhất** là chia ngẫu nhiên (bài tiếp theo).
+- **Giữ một nhóm control đôi khi bị phản đối** ("sao không đào tạo hết?"). Lý lẽ trả lời: không có control thì không biết đào tạo có đáng tiền không.
+
+#### Ví dụ nghiệp vụ
+
+Ngân hàng gửi tin nhắn nhắc nợ cho 1.000 khách trễ hạn, giữ 200 khách trễ hạn tương tự không nhắn. Sau 2 tuần, 60% nhóm được nhắn đã trả, nhóm không nhắn là 48% (nhiều khách tự trả). Tác động của tin nhắn khoảng 12 điểm, chứ không phải 60%.
+
+</Concept>
+
 ## Bài 9.4. Randomization: nhóm control và treatment <span class="badge lvl7">[7]</span>
+
+Có nhóm control rồi, câu hỏi tiếp theo là: **ai** vào nhóm nào? Câu trả lời mạnh nhất là để may rủi quyết định.
+
+<Concept id="c-randomization" title="Chia ngẫu nhiên (randomization)" summary="Tung đồng xu quyết định ai vào treatment, ai vào control. Nhờ đó mọi confounder, kể cả thứ không đo được, chia đều giữa hai nhóm.">
+
+#### Khái niệm
+
+**Randomization** (chia ngẫu nhiên): mỗi đối tượng được **tung đồng xu** để vào nhóm treatment hoặc control. Không ai (kể cả người làm thí nghiệm, kể cả đối tượng) chọn nhóm.
+
+Thí nghiệm có chia ngẫu nhiên là cách mạnh nhất để chứng minh nhân quả.
+
+#### Mô tả
 
 Cách mạnh nhất để chứng minh nhân quả là **thí nghiệm có chia ngẫu nhiên**:
 
 - **Treatment:** nhóm nhận can thiệp (được đào tạo, thấy giao diện mới).
 - **Control:** nhóm không nhận can thiệp, nhưng mọi thứ khác giống hệt.
-- **Chia ngẫu nhiên** (randomization): mỗi đối tượng được tung đồng xu để vào nhóm nào.
+- **Chia ngẫu nhiên:** đồng xu quyết định nhóm.
 
-Vì chia ngẫu nhiên, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp.
+Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp (cộng thêm một phần tình cờ, mà Tuần 11 sẽ học cách đo).
 
 <div class="callout">**Ý chính bắt buộc:** chia ngẫu nhiên làm các confounder phân bổ đều giữa 2 nhóm, nên khác biệt giữa treatment và control có thể quy cho can thiệp.</div>
+
+#### Đặc điểm
+
+- **Tự chọn không phải ngẫu nhiên:** khách tự cài app, cửa hàng tự đăng ký chương trình, nhân viên tự xin đi học. Người tự chọn thường khác người không chọn.
+- **Người quản lý chọn cũng không phải ngẫu nhiên:** họ thường chọn đối tượng "có triển vọng" hoặc "cần giúp nhất".
+- **Ngẫu nhiên phải đủ lớn** mới cân bằng: với 10 đối tượng, hai nhóm vẫn có thể lệch do tình cờ; với vài nghìn, lệch rất nhỏ (LLN Tuần 8).
+- **Trên máy tính:** `rng.random(n) < 0.5` cho mỗi đối tượng một lần tung đồng xu.
+
+#### Ví dụ nghiệp vụ
+
+Muốn biết email gợi ý sản phẩm có tăng mua lại không, công ty lấy 20.000 khách, chia ngẫu nhiên: 10.000 nhận email, 10.000 không. Sau 30 ngày, tỷ lệ mua lại 9,2% so với 8,0%. Vì hai nhóm được chia ngẫu nhiên, chênh lệch 1,2 điểm có thể quy cho email (sau khi kiểm tra tình cờ ở Tuần 11).
+
+</Concept>
 
 <PythonCell client:visible id="w09-py-random" title="Tự chọn nhóm và chia ngẫu nhiên" code={`import numpy as np
 rng = np.random.default_rng(1)
@@ -120,16 +437,75 @@ tests={[
   { code: "assert lech_tu_chon > 5", message: "Tự chọn: hai nhóm lệch nhau rõ (confounder)" },
 ]} />
 
+<Concept id="c-observational" title="Khi không thể thí nghiệm: dữ liệu quan sát" summary="Nhiều câu hỏi không chia ngẫu nhiên được. Khi đó tách nhóm theo confounder, so với nhóm tương tự, và viết kết luận ở mức 'tương quan'.">
+
+#### Khái niệm
+
+**Dữ liệu quan sát** (observational data): dữ liệu ghi lại những gì đã xảy ra tự nhiên, không có ai chia nhóm ngẫu nhiên. Phần lớn dữ liệu doanh nghiệp (doanh số, giao dịch, hành vi khách) là dữ liệu quan sát.
+
+#### Mô tả
+
+Có nhiều câu hỏi **không thể** hoặc **không nên** thí nghiệm: không thể chia ngẫu nhiên khách vào "trung thành" và "không trung thành"; không nên tăng giá ngẫu nhiên cho một nửa khách trong một tháng nếu điều đó gây phản ứng.
+
+Khi đó, cách làm cẩn thận gồm:
+
+1. **Liệt kê confounder** có thể có (khối confounder ở trên).
+2. **Tách nhóm** theo các confounder đo được, so sánh trong từng nhóm (như ví dụ Titanic dưới đây).
+3. **Tìm nhóm so sánh tự nhiên:** khu vực chưa triển khai, giai đoạn trước, nhóm khách tương tự.
+4. **Viết kết luận ở mức "tương quan"** và nêu các confounder chưa loại được.
+
+#### Đặc điểm
+
+- **Tách nhóm chỉ xử lý confounder đo được.** Confounder không đo được vẫn còn.
+- **Nhiều nguồn bằng chứng cùng hướng** (tách nhóm, so khu vực, cơ chế hợp lý) làm kết luận mạnh hơn, dù chưa phải chứng minh.
+- **Thứ bậc bằng chứng:** thí nghiệm chia ngẫu nhiên > so sánh có nhóm control tự nhiên > so sánh trước/sau > một tương quan đơn lẻ.
+
+#### Ví dụ nghiệp vụ
+
+Không thể chia ngẫu nhiên khu vực nào bị đối thủ mở cửa hàng mới. Để ước lượng tác động, bạn so doanh số các cửa hàng **gần** cửa hàng đối thủ mới với cửa hàng **cùng quy mô, cùng thành phố** nhưng ở xa, trước và sau ngày đối thủ khai trương. Kết luận ghi: "ước lượng từ dữ liệu quan sát, có thể còn yếu tố khu vực chưa loại được".
+
+</Concept>
+
 ## Thực hành: EDA end-to-end với Titanic <span class="badge lvl7">[7]</span>
 
-**EDA** (exploratory data analysis) là quy trình khám phá có kỷ luật:
+Phần này ghép tất cả lại thành một quy trình. Dữ liệu Titanic có ưu điểm: ai cũng biết câu chuyện, nên bạn tập trung vào **cách suy luận** thay vì nghiệp vụ.
+
+<DatasetCard file="titanic.csv" />
+
+<Concept id="c-eda" title="Quy trình EDA: câu hỏi, giả thuyết, bằng chứng, kết luận" summary="Khám phá dữ liệu có kỷ luật: viết câu hỏi và giả thuyết trước, tìm bằng chứng, rồi kết luận có ghi rõ tương quan hay nhân quả.">
+
+#### Khái niệm
+
+**EDA** (exploratory data analysis, phân tích khám phá) là bước tìm hiểu dữ liệu để trả lời một câu hỏi. EDA có kỷ luật đi theo bốn bước:
 
 1. **Câu hỏi:** điều gì liên quan đến khả năng sống sót?
 2. **Giả thuyết:** "phụ nữ và trẻ em được ưu tiên lên xuồng", "hạng vé cao gần xuồng cứu sinh hơn".
 3. **Bằng chứng:** tính tỷ lệ, so sánh nhóm, vẽ chart.
 4. **Kết luận:** ghi rõ đây là **tương quan** hay có cơ sở **nhân quả**, và confounder nào có thể có.
 
+#### Mô tả
+
 Dữ liệu: `titanic.csv`, 891 hành khách. Cột chính: `survived` (1 = sống sót), `pclass` (hạng vé 1–3), `sex`, `age`, `fare`.
+
+Áp dụng bốn bước với hạng vé:
+
+- **Bằng chứng thô:** tỷ lệ sống sót hạng 1 là 63%, hạng 3 là 24%.
+- **Câu hỏi confounder:** hạng 1 và hạng 3 khác nhau ở điểm nào khác? Tỷ lệ nữ: hạng 1 có 44% nữ, hạng 3 chỉ 29%. Mà nữ sống sót nhiều hơn hẳn (74% so với 19%).
+- **Tách nhóm:** so hạng vé **trong cùng giới tính**. Nữ hạng 1: 97%, nữ hạng 3: 50%. Nam hạng 1: 37%, nam hạng 3: 14%.
+- **Kết luận:** một phần chênh lệch theo hạng vé do giới tính, nhưng trong cùng giới tính hạng vé vẫn liên quan rõ. Vẫn là **tương quan**: hạng vé đi kèm vị trí cabin, sự giàu có, tiếng nói… ta không tách được nguyên nhân cụ thể.
+
+#### Đặc điểm
+
+- **Viết câu hỏi và giả thuyết trước** khi chạy code: chống confirmation bias.
+- **Luôn có bước "nhóm này khác nhóm kia ở điểm nào khác?"**: đây là bước tìm confounder.
+- **Kết luận có ba phần:** điều tìm thấy, mức độ (tương quan hay nhân quả), và những gì chưa loại được.
+- **EDA không có điểm kết thúc tự nhiên.** Dừng khi đã trả lời được câu hỏi ban đầu, đừng chạy tiếp để "tìm thêm cái hay" (dễ gặp tương quan tình cờ).
+
+#### Ví dụ nghiệp vụ
+
+Câu hỏi: "Vì sao tỷ lệ huỷ đơn tăng trong quý 3?" Giả thuyết viết trước: (a) do thời gian giao lâu hơn, (b) do thêm nhiều khách mới, (c) do một ngành hàng cụ thể. Bằng chứng: tỷ lệ huỷ theo thời gian giao, theo khách mới/cũ, theo ngành hàng. Kết luận: "tỷ lệ huỷ tăng chủ yếu ở đơn giao trên 5 ngày (tương quan); khách mới và khách cũ tăng như nhau nên (b) không giải thích được".
+
+</Concept>
 
 <PythonCell client:visible id="w09-py-titanic" title="Titanic: giới tính, hạng vé và confounder" code={`import pandas as pd
 import matplotlib.pyplot as plt
@@ -155,7 +531,78 @@ tests={[
   { code: "assert bang.loc[1, 'male'] > bang.loc[3, 'male'] and bang.loc[1, 'female'] > bang.loc[3, 'female']", message: "Trong cùng giới tính, hạng 1 vẫn sống sót nhiều hơn hạng 3" },
 ]} />
 
-Viết kết luận của bạn trước khi đọc tiếp. Gợi ý: hạng 1 có tỷ lệ nữ cao hơn hạng 3, nên một phần chênh lệch theo hạng vé là do **giới tính** (confounder). Nhưng ngay cả khi tách theo giới tính, hạng 1 vẫn sống sót nhiều hơn, nên hạng vé có liên quan riêng. Đây vẫn là **tương quan**: hạng vé đi kèm vị trí cabin, sự giàu có, tiếng nói… ta không tách được nguyên nhân cụ thể.
+Viết kết luận của bạn (3 đến 4 câu, theo đủ ba phần: điều tìm thấy, mức độ, điều chưa loại được), rồi so với phần "Mô tả" trong khối EDA ở trên.
+
+## Nền tảng Python tuần này
+
+Ba ô code dùng vài công cụ mới của numpy và pandas. Hai khối dưới đây giải thích chúng.
+
+<Concept id="c-py-argsort" title="np.argsort và mặt nạ True/False" summary="argsort trả về vị trí đã sắp xếp, dùng để lấy 'top N'. Mảng True/False chọn phần tử, dấu ~ đảo ngược để lấy nhóm còn lại.">
+
+#### Khái niệm
+
+**`np.argsort(mang)`** trả về **vị trí** (index) của các phần tử theo thứ tự từ nhỏ đến lớn, không phải các giá trị.
+
+**Mặt nạ True/False** (boolean mask): một mảng cùng độ dài, True ở vị trí muốn chọn. `mang[mat_na]` lấy các phần tử ở vị trí True. **`~mat_na`** đảo True thành False và ngược lại.
+
+#### Mô tả
+
+```python
+doanh_so = np.array([120, 80, 150, 95])
+np.argsort(doanh_so)          # array([1, 3, 0, 2]): vị trí 1 nhỏ nhất (80)
+np.argsort(doanh_so)[:2]      # 2 vị trí nhỏ nhất: [1, 3]
+np.argsort(doanh_so)[-2:]     # 2 vị trí lớn nhất: [0, 2]
+
+nhom = np.array([True, False, True, False])
+doanh_so[nhom]                # array([120, 150])
+doanh_so[~nhom]               # array([80, 95])
+```
+
+Lợi ích của argsort: lấy được **vị trí** của 10 cửa hàng tệ nhất tháng 1, rồi dùng chính vị trí đó để xem tháng 2 của **cùng** 10 cửa hàng: `thang_2[te_nhat]`.
+
+#### Đặc điểm
+
+- **`[:10]`** lấy 10 phần tử đầu (nhỏ nhất); **`[-10:]`** lấy 10 phần tử cuối (lớn nhất).
+- **`rng.random(n) < 0.5`** tạo mặt nạ True/False ngẫu nhiên: mỗi phần tử có 50% là True. Đây là cách tung đồng xu cho n đối tượng.
+- **Phép trừ giữa hai mảng cùng độ dài** làm theo từng vị trí: `thang_2 - thang_1` cho mức thay đổi của từng cửa hàng.
+- **`.mean()`** trên mảng True/False cho tỷ lệ True (True = 1, False = 0).
+
+#### Ví dụ nghiệp vụ
+
+Bạn có mảng điểm hài lòng của 300 chi nhánh hai năm liền. `np.argsort(nam_1)[:20]` lấy 20 chi nhánh thấp nhất năm 1; `(nam_2[idx] - nam_1[idx]).mean()` cho biết chúng tự thay đổi bao nhiêu sang năm 2, trước khi bạn đánh giá bất kỳ chương trình cải thiện nào.
+
+</Concept>
+
+<Concept id="c-py-pivot" title="pivot_table để tách nhóm theo hai chiều" summary="pivot_table(index=..., columns=..., values=..., aggfunc='mean') cho bảng tỷ lệ theo hai biến cùng lúc: công cụ chính để kiểm tra confounder.">
+
+#### Khái niệm
+
+**`df.pivot_table(index="A", columns="B", values="Y", aggfunc="mean")`** tạo bảng có hàng là các giá trị của A, cột là các giá trị của B, ô là trung bình của Y trong nhóm (A, B) tương ứng. Đã gặp pivot ở Tuần 6.
+
+#### Mô tả
+
+Khi Y là cột 0/1 (như `survived`), trung bình chính là **tỷ lệ**. Vì vậy:
+
+```python
+t.pivot_table(index="pclass", columns="sex",
+              values="survived", aggfunc="mean")
+```
+
+cho tỷ lệ sống sót của từng ô hạng vé × giới tính. Đọc **theo cột** (cùng giới tính, khác hạng) để xem hạng vé còn tác động không khi đã giữ cố định giới tính.
+
+Kết hợp với `pd.crosstab(t["pclass"], t["sex"], normalize="index")` (Tuần 8) để xem **cơ cấu**: mỗi hạng có bao nhiêu phần trăm nữ. Hai bảng cùng nhau cho thấy confounder hoạt động thế nào.
+
+#### Đặc điểm
+
+- **`aggfunc="mean"`** là mặc định; có thể dùng `"count"` để xem cỡ mẫu mỗi ô (quan trọng: ô ít người thì tỷ lệ dao động mạnh, LLN Tuần 8).
+- **`.plot(kind="bar")`** trên bảng pivot vẽ cột nhóm ngay, mỗi cột của bảng là một màu.
+- **Tách nhóm hai chiều là bản đơn giản nhất của "kiểm soát confounder".** Nhiều confounder cùng lúc sẽ cần mô hình (Phase 5).
+
+#### Ví dụ nghiệp vụ
+
+Muốn biết khách dùng app có mua nhiều hơn thật không, bạn chạy `pivot_table(index="hang_thanh_vien", columns="dung_app", values="so_don", aggfunc="mean")`. Nếu trong từng hạng thành viên, chênh lệch giữa có app và không app nhỏ đi nhiều, phần lớn chênh lệch ban đầu là do mức trung thành.
+
+</Concept>
 
 ## Luyện tập tình huống
 
@@ -191,6 +638,18 @@ Viết kết luận của bạn trước khi đọc tiếp. Gợi ý: hạng 1 c
 ## Tóm tắt tuần
 
 - Tương quan có thể do nhân quả, đảo chiều, confounder hoặc tình cờ. Ghi rõ "tương quan" hay "nhân quả".
+- So sánh trước/sau không loại được mùa vụ và các thay đổi khác: cần nhóm so sánh.
 - Bias: selection, survivorship, confirmation, thiếu không ngẫu nhiên. Mẫu lớn không sửa được bias.
 - Chọn đối tượng cực đoan → regression to the mean → cần nhóm control.
-- Chia ngẫu nhiên làm confounder phân bổ đều: cách mạnh nhất để kết luận nhân quả.
+- Chia ngẫu nhiên làm confounder phân bổ đều: cách mạnh nhất để kết luận nhân quả. Không thí nghiệm được thì tách nhóm và viết kết luận ở mức tương quan.
+
+## Đọc thêm (không bắt buộc)
+
+Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiếng Anh, dành cho ai muốn đào sâu.
+
+<ul class="further">
+<li><a href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener">Spurious Correlations</a>: bộ sưu tập tương quan tình cờ buồn cười.</li>
+<li><a href="https://en.wikipedia.org/wiki/Survivorship_bias" target="_blank" rel="noopener">Wikipedia: Survivorship bias</a>: câu chuyện Abraham Wald và nhiều ví dụ khác.</li>
+<li><a href="https://en.wikipedia.org/wiki/Regression_toward_the_mean" target="_blank" rel="noopener">Wikipedia: Regression toward the mean</a>: lịch sử và ví dụ.</li>
+<li><a href="https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.pivot_table.html" target="_blank" rel="noopener">pandas: pivot_table</a>: tài liệu chính thức.</li>
+</ul>
