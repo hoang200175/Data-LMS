@@ -1,0 +1,17 @@
+front,back,tag
+"Vì sao một tỷ lệ đo trên mẫu luôn dao động?","Mỗi mẫu là một lần rút thăm; rút lần khác ra số khác. Sai số chuẩn (SE) đo độ dao động đó và nhỏ đi theo căn bậc hai cỡ mẫu.",tuan-10
+"Confidence interval 95% tính nhanh thế nào?","CI 95% ≈ ước lượng ± 1,96 × SE. Khoảng càng hẹp, ước lượng càng chắc. Mẫu gấp 4 thì khoảng hẹp còn một nửa.",tuan-10
+"CI 95% có nghĩa là ""95% xác suất giá trị thật nằm trong khoảng này"" không?","Không hẳn. CI nói về cách tính: nếu lặp lại việc lấy mẫu nhiều lần, khoảng 95% các khoảng tính ra sẽ chứa giá trị thật.",tuan-10
+"Với A/B test, nhìn CI của chênh lệch để làm gì?","Xem CI có chứa 0 không (chưa chắc có khác biệt), và đầu thấp của CI có đủ lớn để đáng triển khai không.",tuan-10
+"H0 và H1 trong kiểm định là gì?","H0: không có khác biệt, mọi chênh lệch do may rủi. H1: có khác biệt. Kiểm định hỏi dữ liệu có đủ mâu thuẫn với H0 để bác bỏ nó không.",tuan-10
+"p-value là gì?","Nếu H0 đúng, xác suất thấy chênh lệch lớn bằng hoặc hơn mức quan sát được. p nhỏ: khó là may rủi. p lớn: chưa đủ bằng chứng.",tuan-10
+"Ba ngộ nhận về p-value?","(1) p không phải xác suất H0 đúng. (2) p nhỏ không có nghĩa hiệu ứng lớn. (3) p lớn không có nghĩa không có hiệu ứng.",tuan-10
+"Ý nghĩa thống kê khác ý nghĩa thực tế thế nào?","Ý nghĩa thống kê: hiệu ứng khó là ngẫu nhiên (p nhỏ). Ý nghĩa thực tế: hiệu ứng đủ lớn để đáng làm so với chi phí. Mẫu rất lớn có thể làm hiệu ứng tí hon cũng ""có ý nghĩa thống kê"".",tuan-10
+"A/B test 1 triệu user/nhóm: B tăng chuyển đổi 5,00% → 5,01%, p < 0,001, chi phí 2 tỷ/năm. Triển khai ngay?","Chưa. Có ý nghĩa thống kê nhưng hiệu ứng 0,01 pp rất nhỏ. Quy ra tiền so với 2 tỷ/năm, xem CI của hiệu ứng và guardrail; chỉ làm nếu lợi ích vượt chi phí với biên an toàn.",tuan-10
+"Email cá nhân hoá: 150 vs 150 khách, mua 8% vs 6%, p = 0,50. Kết luận ""không có tác dụng"" đúng không?","Sai. p = 0,50 là chưa đủ bằng chứng, không phải chứng minh không tác dụng. Mẫu quá nhỏ: cần khoảng 16 × 0,07 × 0,93 / 0,02² ≈ 2.600 người mỗi nhóm.",tuan-10
+"5 bước đọc một A/B test?","(1) Metric định nghĩa trước. (2) Chia ngẫu nhiên đúng. (3) Độ lớn hiệu ứng kèm CI. (4) p-value. (5) Có đáng triển khai không, guardrail có xấu đi không.",tuan-10
+"Guardrail metric là gì?","Metric theo dõi để chắc thay đổi không làm hỏng chỗ khác, ví dụ tốc độ trang, tỷ lệ huỷ đơn, khiếu nại, trong khi metric chính tăng.",tuan-10
+"Bẫy ""nhìn trộm"" (peeking) trong A/B test là gì?","Xem kết quả liên tục và dừng ngay khi thấy p < 0,05. Làm vậy tăng mạnh khả năng kết luận sai. Chốt cỡ mẫu/thời gian chạy trước và chạy đủ.",tuan-10
+"Khi nào dùng chi-square, khi nào dùng t-test?","Metric là tỷ lệ (có/không, ví dụ mua hay không): chi-square. Metric là số liên tục (giá trị đơn, thời gian): t-test so trung bình.",tuan-10
+"Quy tắc nhanh tính sample size mỗi nhóm?","n ≈ 16 × p × (1 − p) / δ², với p là tỷ lệ nền, δ là chênh lệch muốn phát hiện. Chênh lệch nhỏ đi một nửa thì cần mẫu gấp 4.",tuan-10
+"Python: chạy chi-square và t-test bằng scipy?","from scipy import stats; chi2, p, dof, expected = stats.chi2_contingency(bang_2x2) (p là giá trị thứ hai). stats.ttest_ind(a, b).pvalue cho t-test.",tuan-10

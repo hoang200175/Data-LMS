@@ -1,7 +1,7 @@
 ---
 week: 10
 title: Kiểm định và A/B test
-minutes: 180
+minutes: 190
 goals:
   - "Đọc đúng confidence interval và p-value, không mắc ngộ nhận 'p là xác suất H0 đúng'."
   - "Phân biệt ý nghĩa thống kê và ý nghĩa thực tế."
@@ -11,10 +11,15 @@ goals:
 media:
   - kind: video
     title: Video tóm tắt Tuần 10
+    src: https://youtu.be/XKF16rC3w9k
     lang: Tiếng Việt
+    note: Video tóm tắt cả tuần (tạo bằng NotebookLM). Xem trước khi đọc để nắm bức tranh chung.
   - kind: audio
-    title: Podcast Tuần 10
+    title: "Podcast: Bẫy p-value trong A/B test"
+    src: audio/tuan-10.mp3
     lang: Tiếng Việt
+    minutes: 7
+    note: Podcast ngắn về confidence interval, cách đọc đúng p-value, ý nghĩa thống kê khác ý nghĩa thực tế và các bẫy khi đọc kết quả A/B test. Nghe trước hoặc sau khi đọc bài.
 slides:
   - title: "Tuần 10 trong một câu"
     points:
@@ -60,6 +65,7 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 
 Tuần 9 dạy rằng muốn chứng minh nhân quả thì nên chia ngẫu nhiên. Tuần này dạy cách **đọc kết quả** của thí nghiệm đó: khác biệt quan sát được là thật hay chỉ do may rủi, và có đáng để hành động không.
 
@@ -73,13 +79,15 @@ Mẹo học: sau mỗi khối, thử nói lại bằng **một câu tiếng Vi�
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Lật slide tóm tắt 80/20 (đầu trang) | 5 phút |
 | Đọc 5 bài lý thuyết (11 khối), tự diễn đạt lại bằng lời | 55 đến 65 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (1 khối) và làm 3 ô code | 40 đến 50 phút |
 | 2 tình huống | 25 phút |
+| Xem video và slide tóm tắt | 15 phút |
+| Nghe podcast | 7 phút |
+| Ôn 16 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 50 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ đến 3 giờ 20 phút** |
 
 </div>
 
@@ -581,6 +589,12 @@ tests={[
 - **Đề xuất:** tính sample size trước, chạy lại với đủ mẫu; nếu không đủ khách, nói rõ thí nghiệm chưa kết luận được.
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+16 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-10" />
 
 ## Review cuối tuần
 
