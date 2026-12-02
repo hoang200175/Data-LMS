@@ -1,0 +1,16 @@
+front,back,tag
+"Confusion matrix gồm 4 ô nào?","So thực tế với dự đoán: TP (bắt đúng), FP (báo nhầm), FN (bỏ sót), TN (bỏ qua đúng). Mọi chỉ số phân loại đều tính từ bốn ô này.",tuan-13
+"FP và FN khác nhau thế nào? Ví dụ?","FP: báo ""có"" nhưng thật là ""không"" (chặn nhầm email quan trọng). FN: báo ""không"" nhưng thật là ""có"" (bỏ sót ca gian lận). Hai loại sai thường có chi phí rất khác nhau.",tuan-13
+"Precision tính thế nào, đo loại sai nào?","Precision = TP / (TP + FP): trong số bị báo ""có"", bao nhiêu đúng. Đo mức báo nhầm.",tuan-13
+"Recall tính thế nào, đo loại sai nào?","Recall = TP / (TP + FN): trong số ""có"" thật, bắt được bao nhiêu. Đo mức bỏ sót.",tuan-13
+"Model gian lận báo accuracy 99%, tỷ lệ gian lận thực tế 1%. Đã đủ tốt chưa?","Chưa: baseline ""luôn đoán không gian lận"" cũng đạt 99%. Cần xem recall và precision của lớp gian lận, confusion matrix đầy đủ, và quy chi phí hai loại sai ra tiền.",tuan-13
+"Sàng lọc sớm bệnh nguy hiểm: ưu tiên giảm FP hay FN? Theo dõi chỉ số nào?","Giảm FN (không bỏ sót người bệnh), theo dõi recall. Báo nhầm chỉ tốn thêm một lần xét nghiệm.",tuan-13
+"Lọc email spam cho công ty: ưu tiên giảm FP hay FN? Theo dõi chỉ số nào?","Giảm FP (không chặn nhầm email quan trọng), theo dõi precision của lớp spam. Lọt vài email rác chỉ gây phiền.",tuan-13
+"Hạ ngưỡng cảnh báo thì precision và recall thay đổi thế nào?","Cảnh báo nhiều hơn: recall tăng (bắt được nhiều hơn), precision giảm (báo nhầm nhiều hơn). Chọn ngưỡng cho tổng chi phí sai thấp nhất, không mặc định 0,5.",tuan-13
+"Linear regression là gì?","Dự đoán một con số bằng tổng có trọng số của các feature. Đơn giản, nhanh, dễ giải thích, và thường là đối thủ khó thắng.",tuan-13
+"Hệ số hồi quy lớn có nghĩa feature đó quan trọng nhất không?","Chưa chắc: hệ số phụ thuộc đơn vị đo (đổi đồng sang triệu đồng là hệ số đổi). Hệ số cũng chỉ là tương quan có kiểm soát các feature khác, không phải nhân quả.",tuan-13
+"Đánh giá một model hồi quy bằng MAE thế nào?","Tính MAE (độ lệch tuyệt đối trung bình, cùng đơn vị với thứ cần đoán), so với baseline ""luôn đoán trung bình"", rồi hỏi khoản cải thiện có đủ dùng cho mục đích không.",tuan-13
+"Logistic regression dùng cho bài toán gì?","Phân loại, dù tên có ""regression"". Nó cho ra xác suất thuộc lớp ""có""; chọn ngưỡng để đổi xác suất thành quyết định.",tuan-13
+"Nên chọn model đơn giản hay phức tạp?","Bắt đầu bằng baseline và model đơn giản. Chỉ dùng model phức tạp khi nó thắng rõ trên test và khoản thắng đáng chi phí giải thích, vận hành.",tuan-13
+"Python: đọc ô TP và cả cột ""dự đoán có"" trong confusion matrix numpy?","Với cm = confusion_matrix(y_test, y_pred) (hàng là thực tế, cột là dự đoán, lớp 1 ở vị trí 1): cm[1, 1] là TP; cm[:, 1] là cả cột dự đoán ""có""; cm[1, :] là cả hàng thực tế ""có"".",tuan-13
+"Python: hồi quy tuyến tính và baseline trung bình?","model = LinearRegression().fit(X_train, y_train); model.coef_ là các hệ số; baseline = np.full(len(y_test), y_train.mean()); so mean_absolute_error của hai cái.",tuan-13
