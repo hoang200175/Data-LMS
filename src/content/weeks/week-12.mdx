@@ -1,7 +1,7 @@
 ---
 week: 12
 title: Nguyên lý machine learning
-minutes: 165
+minutes: 175
 goals:
   - "Giải thích vì sao phải chia train/test, và chia đúng cách."
   - "Nhận ra overfitting qua chênh lệch điểm train và test."
@@ -58,6 +58,7 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 import DatasetCard from '../../components/DatasetCard.astro';
 
 Phase 5 là **dự báo**. Mục tiêu không phải để bạn tự xây model phức tạp, mà để bạn **đánh giá được** một model người khác đưa ra: nó có thật sự tốt không, có đáng tin không, có bị "ăn gian" không. Code model ở phase này phần lớn là code mẫu; phần quan trọng là cách đọc kết quả.
@@ -77,8 +78,9 @@ Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con
 | Đọc phần nền Python (1 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 1 tình huống | 15 phút |
+| Ôn 16 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 15 phút đến 2 giờ 35 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 25 phút đến 2 giờ 45 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -532,6 +534,12 @@ Vendor gửi notebook. Bạn không cần hiểu hết thuật toán, chỉ cầ
 - **Yêu cầu:** bỏ mọi feature ghi nhận sau thời điểm dự báo; chia train/test **theo thời gian** (train bằng quá khứ, test bằng giai đoạn sau); báo precision/recall cho lớp "huỷ", không chỉ accuracy.
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+16 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-12" />
 
 ## Review cuối tuần
 

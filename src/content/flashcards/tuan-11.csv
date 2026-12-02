@@ -1,0 +1,18 @@
+front,back,tag
+"Driver tree là gì?","Viết một chỉ tiêu thành tích hoặc tổng của các thành phần nhỏ hơn (driver), mỗi thành phần có người chịu trách nhiệm và có thể tác động. Ví dụ doanh thu = số đơn × số dòng mỗi đơn × giá trị mỗi dòng.",tuan-11
+"Driver tree doanh thu hay gặp ở bán lẻ và hàng không?","Bán lẻ: số khách × tần suất mua × giá trị mỗi lần mua. Hàng không: số ghế × hệ số sử dụng ghế × giá vé trung bình.",tuan-11
+"Điều kiện bắt buộc của một phép tách driver tree?","Phải đúng như một đẳng thức: nhân (hoặc cộng) các driver phải ra đúng chỉ tiêu, và mỗi driver có tử số, mẫu số rõ ràng.",tuan-11
+"Tính đóng góp của từng driver bằng cách nào?","Thay lần lượt từng driver từ kỳ cũ sang kỳ mới, giữ các driver chưa thay ở kỳ cũ. Tổng các đóng góp đúng bằng tổng chênh lệch.",tuan-11
+"Kỳ 0: 1.000 đơn × 2 dòng × 500 nghìn. Kỳ 1: 1.100 đơn × 2 dòng × 400 nghìn. Đóng góp từng driver?","Chênh −120 triệu (1 tỷ → 880 triệu). Số đơn +100 triệu; số dòng/đơn 0; giá trị/dòng 1.100 × 2 × (−100 nghìn) = −220 triệu. Tổng +100 + 0 − 220 = −120.",tuan-11
+"Phân rã driver cho biết điều gì, chưa cho biết điều gì?","Cho biết thay đổi nằm ở đâu (driver nào). Chưa cho biết vì sao; phải đào sâu driver lớn nhất theo sản phẩm, khu vực, kênh.",tuan-11
+"Thứ tự thay driver có ảnh hưởng kết quả không?","Có, khi các driver cùng thay đổi lớn. Giữ một thứ tự cố định và ghi rõ trong báo cáo; khi thay đổi nhỏ thì gần như không đáng kể.",tuan-11
+"PVM gồm ba phần nào?","Volume: bán nhiều hay ít đơn vị hơn. Mix: cơ cấu dịch sang nhóm đắt hay rẻ. Price: giá từng nhóm thay đổi. Ba phần cộng lại bằng tổng chênh lệch doanh thu.",tuan-11
+"Doanh thu giảm 10%, số đơn không đổi, tổng số lượng còn tăng, khách chuyển từ Technology sang Office Supplies. Phần nào của PVM gây giảm?","Mix: cơ cấu dịch sang nhóm rẻ hơn. Kết luận ""đội bán hàng kém"" là vội vàng; cần hỏi tiếp vì sao Technology giảm (giá đối thủ, hết hàng, chính sách chiết khấu…).",tuan-11
+"Leading khác lagging indicator thế nào?","Lagging đo kết quả đã xảy ra: chính xác nhưng muộn (doanh thu, lợi nhuận). Leading báo hiệu trước kết quả: kịp hành động (lượt tìm kiếm, đơn đặt trước). Bộ KPI tốt cần cả hai.",tuan-11
+"Làm sao biết một chỉ số thật sự là leading?","Kiểm chứng bằng dữ liệu: so chỉ số với kết quả của kỳ sau (không phải cùng kỳ) xem nó có đi trước kết quả không.",tuan-11
+"Ba thành phần của chuỗi thời gian?","Trend: xu hướng dài hạn. Seasonality: mẫu hình lặp lại theo chu kỳ cố định. Nhiễu: phần dao động còn lại. Cần ít nhất 2–3 năm dữ liệu mới thấy rõ mùa vụ.",tuan-11
+"Dữ liệu có mùa vụ thì nên so với kỳ nào?","So cùng kỳ năm trước (YoY), không so với tháng liền trước (MoM). Muốn đo tác động của một hành động thì cần nhóm control.",tuan-11
+"Tháng 12 doanh số tăng 30% so với tháng 11 sau chiến dịch, nhưng 3 năm trước tháng 12 luôn cao hơn tháng 11 khoảng 25%. Chiến dịch thành công?","Chưa chắc: phần lớn mức tăng là mùa vụ, phần ""thêm"" chỉ khoảng vài điểm %. So với tháng 12 năm trước, tốt hơn là có nhóm control; tính lợi nhuận thêm so với chi phí trước khi tăng ngân sách.",tuan-11
+"Feedback loop là gì?","Metric làm thay đổi hành động, hành động lại làm thay đổi chính metric. Ví dụ chỉ nhập hàng mặt hàng bán chạy thì mặt hàng khác càng ít bán. Dữ liệu khi đó phản ánh quyết định cũ, không chỉ nhu cầu thật.",tuan-11
+"Python/pandas: tổng hợp nhiều cột có tên trong một lần groupby?","df.groupby('nam').agg(O=('Order ID', 'nunique'), N=('Sales', 'size'), S=('Sales', 'sum')); .loc[2023] lấy một dòng theo nhãn; unstack() xoay một cấp index thành cột.",tuan-11
+"Python/pandas: xem mùa vụ theo tháng?","Với Series có index ngày: s.groupby(s.index.month).mean() gom các tháng giống nhau qua các năm; idxmax() trả về tháng cao nhất.",tuan-11

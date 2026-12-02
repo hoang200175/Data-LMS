@@ -1,7 +1,7 @@
 ---
 week: 11
 title: Phân rã driver
-minutes: 195
+minutes: 210
 goals:
   - "Phân rã một chỉ tiêu thành driver tree và tính đóng góp của từng driver."
   - "Tách thay đổi doanh thu thành price, volume và mix."
@@ -13,8 +13,11 @@ media:
     title: Video tóm tắt Tuần 11
     lang: Tiếng Việt
   - kind: audio
-    title: Podcast Tuần 11
+    title: "Podcast: Nghịch lý dữ liệu kinh doanh"
+    src: audio/tuan-11.mp3
     lang: Tiếng Việt
+    minutes: 6
+    note: Podcast ngắn về driver tree, tách doanh thu thành price, volume và mix, leading và lagging indicator, trend và seasonality, và feedback loop. Nghe trước hoặc sau khi đọc bài.
 slides:
   - title: "Tuần 11 trong một câu"
     points:
@@ -58,6 +61,7 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 
 "Doanh thu giảm 10%, vì sao?" là câu hỏi người làm data nhận nhiều nhất. Tuần này cho bạn một cách trả lời có cấu trúc: **tách chỉ tiêu thành các thành phần**, đo thành phần nào đóng góp bao nhiêu, rồi mới đi tìm nguyên nhân.
 
@@ -76,9 +80,11 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
+| Nghe podcast | 6 phút |
+| Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 4 (Sổ tay Phase 4) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 55 phút đến 3 giờ 15 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -593,6 +599,12 @@ Bạn có doanh số theo tháng 3 năm. `doanh_so.pct_change(12)` cho cột YoY
 - Kết luận "đội bán hàng kém" là vội vàng khi chưa xem các yếu tố này.
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+17 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-11" />
 
 ## Review cuối tuần
 
