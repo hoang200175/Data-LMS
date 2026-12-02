@@ -1,7 +1,7 @@
 ---
 week: 14
 title: Dự báo chuỗi thời gian
-minutes: 190
+minutes: 200
 goals:
   - "Chia train/test theo thời gian: train bằng quá khứ, test bằng tương lai."
   - "Dựng và so sánh các baseline: naive, seasonal naive, moving average."
@@ -52,6 +52,7 @@ import PythonCell from '../../components/PythonCell.tsx';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 import Concept from '../../components/Concept.astro';
+import Flashcards from '../../components/Flashcards.astro';
 import DatasetCard from '../../components/DatasetCard.astro';
 
 Dự báo doanh số, số khách, lượng hàng cần nhập là việc hằng ngày của nhiều phòng ban. Tuần này dùng **AirPassengers**: số hành khách đi máy bay quốc tế mỗi tháng (nghìn người) từ 1949 đến 1960, một chuỗi có cả trend và seasonality rõ.
@@ -73,9 +74,10 @@ Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và 
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
+| Ôn 14 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 5 (Sổ tay Phase 5) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 45 phút đến 3 giờ 5 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 55 phút đến 3 giờ 15 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -585,6 +587,12 @@ tests={[
 - **Nên dùng:** mua hàng quyết định mức đặt dựa trên chi phí thiếu hàng so với chi phí tồn kho (ví dụ đặt 1.100 nếu thiếu hàng tốn kém hơn).
 
 </Situation>
+
+## Ôn bằng thẻ ghi nhớ
+
+14 thẻ ôn lại các khái niệm của tuần. Thẻ "chưa nhớ" sẽ quay lại cuối lượt.
+
+<Flashcards deck="tuan-14" />
 
 ## Review cuối tuần
 

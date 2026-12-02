@@ -1,0 +1,16 @@
+front,back,tag
+"Câu hỏi business tốt có đặc điểm gì?","Gắn với một quyết định và người ra quyết định. ""Có nên giới hạn chiết khấu tối đa không?"" tốt hơn ""Phân tích chiết khấu"".",tuan-15
+"Vì sao phải viết giả thuyết trước khi mở dữ liệu?","Ghi ra điều mình nghĩ là đúng và bằng chứng nào xác nhận hay bác bỏ nó. Chống confirmation bias và giúp phân tích có hướng.",tuan-15
+"So-what 3 dòng gồm gì? Đặt ở đâu?","Kết luận, đề xuất (ai làm gì), tác động (bao nhiêu). Đặt ở đầu bài trình bày, không phải cuối.",tuan-15
+"Khách từ giới thiệu: chi phí 8 USD, quay lại 41%. Khách từ quảng cáo: 12 USD, quay lại 18%. Ngân sách 100.000 USD chia 80/20 so với 50/50 thì số khách quay lại?","80/20: 6.667 × 18% + 2.500 × 41% ≈ 2.225. 50/50: 4.167 × 18% + 6.250 × 41% ≈ 3.313. Cần thử nghiệm có control vì kênh giới thiệu có thể không mở rộng tuyến tính.",tuan-15
+"Lỗi hay gặp khi viết so-what?","Mở đầu bằng ""Em đã phân tích dữ liệu 6 tháng…""; đề xuất không có số; bỏ qua giới hạn của phân tích.",tuan-15
+"Phân tích kịch bản (what-if) là gì?","Đặt các giả định về tương lai thành vài phiên bản có số (gốc, xấu, tốt) để người quyết định thấy phạm vi kết quả, không chỉ một con số.",tuan-15
+"Vì sao phải ghi giả định minh bạch?","Ghi rõ từng giả định, con số, nguồn hoặc lý do chọn. Người đọc tự đánh giá và thay số của mình, thay vì phải tin hoặc bác cả phân tích.",tuan-15
+"Phân tích độ nhạy là gì?","Thay đổi từng giả định trong khoảng hợp lý, xem kết luận có đổi không. Đứng vững với mọi giá trị hợp lý thì đề xuất chắc chắn.",tuan-15
+"Điểm hoà vốn của giả định dùng thế nào?","Tìm giá trị của giả định mà tại đó đề xuất chỉ vừa bằng hiện tại. Viết đề xuất thành ""đúng nếu giả định vượt X""; người quyết định chỉ cần đánh giá X.",tuan-15
+"Title của chart nên viết thế nào?","Thành câu kết luận (""Chiết khấu từ 30% trở lên làm lỗ""), không phải mô tả (""Lợi nhuận theo chiết khấu""). Mỗi chart nói đúng một điều.",tuan-15
+"Làm nổi bật trên chart thế nào?","Dùng màu cho chỗ cần nhìn, phần còn lại để xám. Bỏ 3D, lưới đậm, viền và chú thích không cần thiết.",tuan-15
+"Slide đề xuất đóng kênh điện thoại ở South nhưng có chart cột 3D 4 vùng × 8 quý × 3 kênh và bảng 96 ô. Góp ý gì?","Một chart một thông điệp: chỉ vẽ lợi nhuận kênh điện thoại South theo quý; title kết luận (""Kênh điện thoại ở South lỗ 6/8 quý gần nhất""); bỏ 3D, đưa bảng vào phụ lục; tô màu kênh đó, còn lại xám.",tuan-15
+"Thứ tự trình bày một phân tích?","So-what → bằng chứng đủ để tin → giới hạn nói thẳng → đề xuất và bước tiếp theo. Chi tiết để phụ lục.",tuan-15
+"Python: tính kết quả cho nhiều kịch bản cùng lúc?","ty_le = np.linspace(0, 1, 11) tạo 11 giá trị cách đều; phép tính trên mảng (ví dụ khach = ty_le * a + (1 - ty_le) * b) cho kết quả mọi kịch bản, không cần vòng lặp.",tuan-15
+"Python/matplotlib: dọn chart cho báo cáo?","Màu có điều kiện bằng list comprehension (['tab:red' if v < 0 else 'lightgray' for v in vals]); ẩn viền bằng ax.spines[['top', 'right']].set_visible(False); ax.set_title('Kết luận…', loc='left').",tuan-15
