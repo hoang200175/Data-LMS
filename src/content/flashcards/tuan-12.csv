@@ -1,0 +1,17 @@
+front,back,tag
+"Machine learning là gì? Feature và nhãn là gì?","Model học quy luật từ ví dụ cũ để đoán cho trường hợp mới. Feature là thông tin đầu vào (tuổi, số đơn, khu vực); nhãn là đáp án cần đoán (có huỷ hay không, doanh số).",tuan-12
+"Supervised khác unsupervised learning thế nào?","Supervised: có đáp án sẵn để học, gồm phân loại (đoán nhóm) và hồi quy (đoán con số). Unsupervised: không có đáp án, model tự tìm nhóm (ví dụ phân cụm khách hàng).",tuan-12
+"Đoán khách có huỷ hợp đồng không, và đoán doanh số tháng sau: mỗi bài thuộc loại nào?","Đoán huỷ hay không: phân loại (supervised). Đoán doanh số: hồi quy (supervised), vì đáp án là một con số.",tuan-12
+"Vì sao phải chia train và test?","Model đoán tốt trên dữ liệu đã thấy là chuyện dễ. Giấu một phần làm test, chỉ dùng một lần ở cuối, để ước lượng hiệu quả thật trên dữ liệu mới.",tuan-12
+"Baseline là gì? Ví dụ?","Cách đoán ngây thơ để so: luôn đoán lớp phổ biến nhất, luôn đoán trung bình, hoặc ""tháng sau bằng tháng này"". Model chỉ có giá trị khi thắng baseline đủ nhiều.",tuan-12
+"Tỷ lệ khách huỷ là 25%. Baseline ""luôn đoán không huỷ"" đạt accuracy bao nhiêu?","75%. Một model accuracy 80% chỉ hơn baseline 5 điểm, không phải ""đúng 80%"" như nghe có vẻ ấn tượng.",tuan-12
+"Accuracy, precision, recall khác nhau thế nào?","Accuracy: tỷ lệ đoán đúng trên tổng. Precision: trong số bị cảnh báo, bao nhiêu đúng. Recall: trong số thật sự xảy ra, bắt được bao nhiêu.",tuan-12
+"Vì sao accuracy dễ gây hiểu lầm khi lớp cần bắt hiếm?","Khi lớp hiếm (gian lận 1%), đoán ""không bao giờ gian lận"" đã đạt 99% accuracy nhưng bắt được 0 ca. Phải xem precision và recall của lớp cần bắt.",tuan-12
+"MAE là gì?","Mean absolute error: trung bình độ lệch tuyệt đối giữa dự báo và thực tế, cùng đơn vị với dữ liệu. Dùng cho bài toán đoán con số.",tuan-12
+"Decision tree hoạt động thế nào? Độ sâu nghĩa là gì?","Hỏi lần lượt các câu có/không về feature cho đến khi ra dự đoán. Độ sâu là số câu hỏi tối đa: càng sâu càng chi tiết, càng dễ học thuộc nhiễu.",tuan-12
+"Overfitting là gì? Nhận ra thế nào?","Model học thuộc cả nhiễu trong train: điểm train rất cao, điểm test thấp hơn hẳn. Luôn so điểm train với điểm test.",tuan-12
+"Data leakage là gì?","Model dùng thông tin mà lúc cần dự báo chưa thể có. Test đẹp bất thường, chạy thật thì sụp. Hỏi với mỗi feature: lúc ra quyết định đã biết giá trị này chưa?",tuan-12
+"Vendor khoe model churn accuracy 98%, feature quan trọng nhất là ""ngày huỷ hợp đồng"", tỷ lệ huỷ thực tế 25%. Mua không?","Không. Đây là data leakage: lúc dự báo chưa biết ngày huỷ. Yêu cầu bỏ feature ghi nhận sau thời điểm dự báo, chia train/test theo thời gian, báo precision/recall lớp ""huỷ"" và so với baseline 75%.",tuan-12
+"Model dùng để dự báo tương lai thì chia train/test thế nào?","Theo thời gian: train bằng giai đoạn trước, test bằng giai đoạn sau. Chia ngẫu nhiên sẽ lén cho model nhìn thấy tương lai.",tuan-12
+"Python: khuôn chung của mọi model scikit-learn?","X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0); model.fit(X_train, y_train); y_pred = model.predict(X_test); rồi chấm bằng accuracy_score hoặc mean_absolute_error.",tuan-12
+"Python: kiểm tra overfitting của decision tree?","So model.score(X_train, y_train) với model.score(X_test, y_test) ở vài giá trị max_depth; độ sâu tốt là nơi điểm test cao nhất, không phải điểm train.",tuan-12

@@ -1,0 +1,13 @@
+front,back,tag
+"Capstone bước 0 làm gì?","Thu hẹp đề bài thành một câu hỏi gắn với quyết định, một giả thuyết có thể sai, và bằng chứng sẽ xác nhận hay bác bỏ nó. Làm trước khi mở dữ liệu.",tuan-16
+"Capstone bước 1 (mô tả) gồm những kiểm tra nào?","Xác định grain, kiểm tra trùng và thiếu, đối soát tổng sau mỗi bước biến đổi, định nghĩa metric có tử số và mẫu số. Sai ở đây thì mọi bước sau sai theo.",tuan-16
+"Capstone bước 2 (chẩn đoán) làm gì?","Phân rã chỉ tiêu bằng driver tree hoặc PVM để biết thay đổi nằm ở đâu, tách nhóm để kiểm tra confounder, và ghi rõ kết luận nào chỉ là tương quan.",tuan-16
+"Capstone bước 3 (dự báo) có những yêu cầu nào?","Chia theo thời gian, chạy baseline trước, chỉ dùng model nếu thắng baseline, và luôn đưa dự báo kèm khoảng lấy từ sai số quá khứ.",tuan-16
+"Capstone bước 4 (đề xuất) cần những gì?","Ít nhất 2 kịch bản what-if có số, giả định ghi rõ, một chart độ nhạy cho giả định chính, rồi so-what 3 dòng: kết luận, đề xuất, tác động.",tuan-16
+"Trình bày capstone 15 phút nên có cấu trúc thế nào?","5–7 slide theo thứ tự so-what, bằng chứng, giới hạn, đề xuất. Chuẩn bị sẵn câu trả lời cho ""vì sao tin con số này?"".",tuan-16
+"Trả lời câu hỏi ""vì sao tin con số này?"" bằng gì?","Đối soát tổng (con số khớp nguồn), so với baseline (model thật sự hơn cách đoán ngây thơ), và độ nhạy (kết luận vẫn đứng khi đổi giả định).",tuan-16
+"Làm lại bài Tuần 0 thì đọc kết quả thế nào?","Không chỉ đếm câu đúng. Tìm câu đã đổi cách nghĩ, câu vẫn mắc cùng một bẫy, và câu đúng nhưng vì lý do sai. Mỗi loại dẫn đến một việc ôn khác nhau.",tuan-16
+"Câu ""đúng nhưng vì lý do sai"" nguy hiểm thế nào?","Lần sau gặp tình huống khác một chút sẽ sai. Cần ôn lại khái niệm gốc, không coi là đã biết.",tuan-16
+"Sau khoá học nên làm gì tiếp?","Áp checklist ""trước khi gửi một con số"" cho báo cáo thật, ôn Sổ tay ở chỗ còn yếu, rồi mới học công cụ mới như SQL, BI hay AI. Tư duy đi trước công cụ.",tuan-16
+"Checklist nhanh trước khi gửi một con số đi?","Grain là gì; tổng có khớp nguồn không; metric có tử số, mẫu số, kỳ, bộ lọc rõ chưa; so với gì (cùng kỳ, baseline); có khoảng hoặc độ nhạy chưa; kết luận là tương quan hay nhân quả.",tuan-16
+"Bẫy nào trong khoá học hay quay lại nhất khi làm báo cáo thật?","Đếm dòng thay vì đơn (grain), trung bình của tỷ lệ (weighted average), so tháng liền trước khi có mùa vụ, kết luận nhân quả từ tương quan, và dự báo không kèm khoảng.",tuan-16

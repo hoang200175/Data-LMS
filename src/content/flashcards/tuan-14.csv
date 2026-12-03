@@ -1,0 +1,15 @@
+front,back,tag
+"Chia train/test cho chuỗi thời gian thế nào?","Chọn một mốc: mọi thứ trước là train, mọi thứ sau là test. Chia ngẫu nhiên cho model ""nhìn thấy tương lai"" và làm điểm test đẹp giả.",tuan-14
+"Analyst chia ngẫu nhiên 80/20 dữ liệu doanh số theo ngày, dùng feature ""doanh số ngày hôm sau"", MAE test rất thấp. Sai ở đâu?","Chia ngẫu nhiên để model dùng thông tin tương lai, và feature ""ngày hôm sau"" là data leakage rõ ràng. Làm lại: chia theo thời gian, chỉ dùng feature có tại lúc dự báo, so với seasonal naive.",tuan-14
+"Tầm dự báo ảnh hưởng sai số thế nào?","Càng xa càng sai nhiều: dự báo 1 tháng tới thường chính xác hơn 12 tháng tới. Đo sai số theo từng tầm và trình bày đúng tầm người dùng cần.",tuan-14
+"Baseline naive là gì? Khi nào thua?","Mọi kỳ tương lai bằng kỳ cuối đã biết. Khó thắng với chuỗi ổn định, nhưng thua xa khi có mùa vụ hoặc trend.",tuan-14
+"Baseline seasonal naive là gì? Điểm yếu?","Mỗi tháng tương lai bằng cùng tháng năm gần nhất. Nắm được mùa vụ nhưng bỏ qua trend, nên đoán thấp khi chuỗi đang tăng.",tuan-14
+"Baseline moving average là gì? Đánh đổi khi chọn N?","Đoán bằng trung bình N kỳ gần nhất. Làm mượt nhiễu, nhưng N càng lớn càng chậm phản ứng, và không tự nắm được mùa vụ.",tuan-14
+"Exponential smoothing hoạt động thế nào?","Dự báo bằng trung bình có trọng số của quá khứ, trọng số giảm dần theo thời gian (gần thì nặng ký hơn). Một tham số quyết định model ""nhớ"" xa đến đâu.",tuan-14
+"Holt-Winters tách chuỗi thành những phần nào?","Ba phần: mức hiện tại, trend và mùa vụ. Mùa vụ có thể dạng cộng (biên độ cố định) hoặc nhân (biên độ tăng theo mức).",tuan-14
+"Vì sao dự báo phải kèm khoảng?","Một con số dự báo gần như chắc chắn sai; câu hỏi là sai bao nhiêu. Trình bày ""dự kiến X, 80% khả năng trong khoảng A đến B"".",tuan-14
+"Backtest là gì?","Đứng ở một mốc quá khứ, dự báo giai đoạn đã biết đáp án và đo sai số. Phân phối sai số đó cho ra khoảng dự báo thực tế.",tuan-14
+"Dự báo ""tháng sau 1.000 đơn"", sai số backtest 12 tháng là ±15%. Mua hàng đặt đúng 1.000 bộ. Vấn đề?","Thiếu khoảng: thực tế có thể khoảng 850–1.150 đơn. Nên trình bày ""dự kiến 1.000, 80% trong 850–1.150"" và để mua hàng chọn mức đặt theo chi phí thiếu so với chi phí thừa.",tuan-14
+"Dùng khoảng dự báo để chọn mức đặt hàng thế nào?","So chi phí thiếu hàng với chi phí tồn kho. Thiếu đắt hơn thừa thì chọn gần cận trên của khoảng, ngược lại thì chọn gần cận dưới.",tuan-14
+"Python/pandas: đọc chuỗi thời gian và cắt theo năm?","s = pd.read_csv(f, parse_dates=['Month'], index_col='Month')['Passengers']; train = s[:'1958']; test = s['1959':]; s.iloc[-12:] lấy 12 kỳ cuối.",tuan-14
+"Python: Holt-Winters và khoảng dự báo từ sai số?","ExponentialSmoothing(train, trend='add', seasonal='mul', seasonal_periods=12).fit().forecast(12); lấy np.quantile(sai_so, [0.1, 0.9]) cộng vào dự báo để có khoảng 80%.",tuan-14
