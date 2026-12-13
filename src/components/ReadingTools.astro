@@ -1,6 +1,6 @@
 ---
-// Mục lục dính + thanh tiến độ đọc + nút Mở hết/Thu hết cho trang tuần.
-// Dựng mục lục từ các <h2> và khối <Concept> trong bài. Trạng thái "đã đọc" lưu trên máy
+// Mục lục dính + thanh tiến độ đọc + chia trang cho trang tuần: mỗi mục nhỏ là một trang, có nút Trước/Tiếp.
+// Cách chia trang nằm ở lib/lesson-pages.ts. Trạng thái "đã đọc" lưu trên máy
 // (localStorage, cùng chỗ với tiến độ bài tập) theo khoá read:wNN:<id>.
 type Props = { week: number };
 const { week } = Astro.props;
@@ -21,10 +21,6 @@ const { week } = Astro.props;
     <button type="button" class="toc-toggle" data-toggle aria-expanded="false">Mục lục</button>
   </div>
   <div class="toc-panel" data-panel>
-    <div class="toc-actions">
-      <button type="button" data-expand>Mở hết</button>
-      <button type="button" data-collapse>Thu hết</button>
-    </div>
     <nav aria-label="Mục lục tuần"><ol data-list></ol></nav>
   </div>
 </aside>
@@ -32,13 +28,15 @@ const { week } = Astro.props;
 <script>
   import { loadProgress, update, LAST_WEEK_KEY } from '../lib/progress';
   import { startTracking } from '../lib/activity';
+  import { buildLessons, type LessonPage } from '../lib/lesson-pages';
 
   const WPM = 140; // tốc độ đọc để học (đọc kỹ, có bảng và ví dụ), tính theo số tiếng cách nhau bởi khoảng trắng
 
   function init() {
     const toc = document.getElementById('toc');
     const article = document.querySelector<HTMLElement>('article.lesson');
-    if (!toc || !article) return;
+    const root = article?.querySelector<HTMLElement>('[data-pages]');
+    if (!toc || !article || !root) return;
     const wk = String(toc.dataset.week).padStart(2, '0');
     try { localStorage.setItem(LAST_WEEK_KEY, String(toc.dataset.week)); } catch {}
     const key = (id: string) => `read:w${wk}:${id}`;
@@ -74,33 +72,35 @@ const { week } = Astro.props;
       if (t) t.textContent = `${m} phút`;
     }
 
-    // Mục lục: mỗi h2 là một mục, các khối khái niệm nằm sau h2 đó là mục con.
+    // Mục lục: mỗi bài (h2) là một mục, các trang trong bài là mục con.
     const list = toc.querySelector<HTMLOListElement>('[data-list]')!;
-    const headings = [...article.querySelectorAll<HTMLHeadingElement>('h2[id]')];
-    for (const h of headings) {
-      const li = document.createElement('li');
+    const lessons = buildLessons(root);
+    const pages = lessons.flatMap((l) => l.pages);
+    const links = new Map<LessonPage, HTMLAnchorElement[]>(pages.map((p) => [p, []]));
+    const addLink = (parent: HTMLElement, p: LessonPage, text: string) => {
       const a = document.createElement('a');
-      a.href = `#${h.id}`;
-      a.textContent = h.textContent?.replace(/\s*\[\d\]\s*$/, '') || '';
-      li.appendChild(a);
-      const next = headings[headings.indexOf(h) + 1];
-      const mine = concepts.filter((c) =>
-        (h.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING) &&
-        (!next || (next.compareDocumentPosition(c) & Node.DOCUMENT_POSITION_PRECEDING)));
-      if (mine.length) {
-        const total = mine.reduce((s, c) => s + (mins.get(c.id) || 0), 0);
+      a.href = `#${p.slug}`;
+      a.textContent = text;
+      parent.appendChild(a);
+      links.get(p)!.push(a);
+      return a;
+    };
+    for (const l of lessons) {
+      const li = document.createElement('li');
+      const a = addLink(li, l.pages[0], l.title);
+      const total = l.pages.reduce((s, p) => s + (p.concept ? mins.get(p.concept.id) || 0 : 0), 0);
+      if (total) {
         const sm = document.createElement('span');
         sm.className = 'toc-min';
         sm.textContent = `${total} phút`;
         a.appendChild(sm);
+      }
+      if (l.pages.length > 1 || l.pages[0].concept) {
         const sub = document.createElement('ol');
-        for (const c of mine) {
+        for (const p of l.pages) {
           const sli = document.createElement('li');
-          const sa = document.createElement('a');
-          sa.href = `#${c.id}`;
-          sa.dataset.for = c.id;
-          sa.textContent = c.querySelector('.c-title')?.textContent || c.id;
-          sli.appendChild(sa);
+          const sa = addLink(sli, p, p.title);
+          if (p.concept) sa.dataset.for = p.concept.id;
           sub.appendChild(sli);
         }
         li.appendChild(sub);
@@ -128,28 +128,16 @@ const { week } = Astro.props;
       toc.querySelector('[data-pct]')!.textContent = `${pct}%`;
     }
 
-    const openTo = (id: string) => {
-      const c = document.getElementById(id);
-      if (c instanceof HTMLDetailsElement) c.open = true;
-    };
-
+    const markRead = (id: string, on: boolean) =>
+      update((p) => { if (on) p.done[key(id)] = true; else delete p.done[key(id)]; });
     for (const c of concepts) {
-      c.querySelector<HTMLInputElement>('[data-read]')?.addEventListener('change', (e) => {
-        const on = (e.target as HTMLInputElement).checked;
-        update((p) => { if (on) p.done[key(c.id)] = true; else delete p.done[key(c.id)]; });
-        if (on) {
-          c.open = false;
-          const nxt = concepts.slice(concepts.indexOf(c) + 1).find((x) => !x.classList.contains('is-read'));
-          // Chỉ tự mở phần kế tiếp khi nó ngay sau trong cùng bài (không nhảy qua quiz/bài khác).
-          const sib = c.nextElementSibling;
-          if (nxt && sib === nxt) { nxt.open = true; nxt.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-          else c.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+      c.open = true; // mỗi khối đã đứng riêng một trang nên luôn mở
+      c.querySelector('summary')?.addEventListener('click', (e) => e.preventDefault());
+      c.querySelector('summary')?.setAttribute('tabindex', '-1');
+      c.querySelector<HTMLInputElement>('[data-read]')?.addEventListener('change', (e) =>
+        markRead(c.id, (e.target as HTMLInputElement).checked));
     }
 
-    toc.querySelector('[data-expand]')?.addEventListener('click', () => concepts.forEach((c) => (c.open = true)));
-    toc.querySelector('[data-collapse]')?.addEventListener('click', () => concepts.forEach((c) => (c.open = false)));
     // Thu gọn mục lục thành một dải hẹp bên trái (máy tính); nhớ lựa chọn trên máy.
     const HIDE = 'data-lms:toc-collapsed';
     const layout = toc.closest('.lesson-layout');
@@ -168,38 +156,104 @@ const { week } = Astro.props;
     list.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest('a');
       if (!a) return;
-      const id = a.getAttribute('href')!.slice(1);
-      openTo(id);
+      e.preventDefault();
       toc.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
+      go(pages.findIndex((p) => links.get(p)!.includes(a)));
     });
 
-    // Đánh dấu mục đang đọc trong mục lục.
-    const links = new Map([...list.querySelectorAll<HTMLAnchorElement>('a')].map((a) => [a.getAttribute('href')!.slice(1), a]));
-    const io = new IntersectionObserver((entries) => {
-      for (const en of entries) if (en.isIntersecting) {
-        list.querySelectorAll('a.here').forEach((x) => x.classList.remove('here'));
-        links.get(en.target.id)?.classList.add('here');
-      }
-    }, { rootMargin: '0px 0px -75% 0px' });
-    [...headings, ...concepts].forEach((el) => io.observe(el));
+    // ===== Chia trang =====
+    const head = article.querySelector<HTMLElement>('[data-page-head]')!;
+    const pager = article.querySelector<HTMLElement>('[data-pager]')!;
+    const btnPrev = pager.querySelector<HTMLButtonElement>('[data-page-prev]')!;
+    const btnNext = pager.querySelector<HTMLButtonElement>('[data-page-next]')!;
+    const weekNav = article.querySelector<HTMLElement>('.lesson-nav')!;
+    const panel = toc.querySelector<HTMLElement>('[data-panel]')!;
+    const PAGE_KEY = `data-lms:page:w${wk}`;
+    const baseTitle = document.title;
+    const all = pages.flatMap((p) => p.els);
+    const review = root.querySelector<HTMLElement>('.review');
+    let cur = 0;
 
-    window.addEventListener('beforeprint', () => concepts.forEach((c) => (c.open = true)));
+    function show(i: number) {
+      cur = i;
+      const p = pages[i];
+      const lesson = lessons.find((l) => l.pages.includes(p))!;
+      const n = lesson.pages.indexOf(p);
+      for (const el of all) el.classList.toggle('pg-off', !p.els.includes(el));
+      review?.classList.toggle('pg-off', !p.els.some((el) => review.contains(el)));
+
+      // Đầu trang: đang ở bài nào, mục mấy trên mấy. Chỉ đếm trong bài, không đếm cả tuần cho đỡ ngợp.
+      head.hidden = lesson.pages.length < 2;
+      head.querySelector('[data-ph-title]')!.textContent = n ? lesson.title : '';
+      head.querySelector('[data-ph-count]')!.textContent = `Mục ${n + 1}/${lesson.pages.length}`;
+      head.querySelector('[data-ph-steps]')!.innerHTML = lesson.pages
+        .map((_, k) => `<i class="${k < n ? 'past' : k === n ? 'now' : ''}"></i>`).join('');
+
+      pager.hidden = pages.length < 2;
+      btnPrev.hidden = i === 0;
+      btnNext.hidden = i === pages.length - 1;
+      if (pages[i - 1]) btnPrev.querySelector('span')!.textContent = `← ${pages[i - 1].title}`;
+      if (pages[i + 1]) btnNext.querySelector('span')!.textContent = `${pages[i + 1].title} →`;
+      weekNav.hidden = i !== pages.length - 1; // sang tuần khác: chỉ hiện ở trang cuối
+
+      list.querySelectorAll('a.here').forEach((x) => { x.classList.remove('here'); x.removeAttribute('aria-current'); });
+      links.get(p)!.forEach((x) => x.classList.add('here'));
+      const main = links.get(p)![links.get(p)!.length - 1];
+      main.setAttribute('aria-current', 'page');
+      // Giữ mục đang đọc trong tầm nhìn của mục lục (chỉ cuộn khung mục lục, không cuộn trang).
+      const dy = main.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      if (dy < 0 || dy > panel.clientHeight - 40) panel.scrollTop += dy - panel.clientHeight / 3;
+
+      document.title = i ? `${p.title} · ${baseTitle}` : baseTitle;
+      try { localStorage.setItem(PAGE_KEY, p.slug); } catch {}
+    }
+
+    function go(i: number) {
+      if (i < 0 || i >= pages.length) return;
+      if (location.hash.slice(1) !== encodeURIComponent(pages[i].slug)) history.pushState(null, '', `#${encodeURIComponent(pages[i].slug)}`);
+      show(i);
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      article!.focus({ preventScroll: true });
+    }
+    btnPrev.addEventListener('click', () => go(cur - 1));
+    btnNext.addEventListener('click', () => {
+      const c = pages[cur].concept;
+      if (c) markRead(c.id, true); // đọc xong bấm Tiếp là tính đã đọc, khỏi phải tích tay
+      go(cur + 1);
+    });
+
+    // Tìm trang theo #hash: tên trang, hoặc id của bất kỳ phần tử nào nằm trong trang.
+    // Lối tắt từ thẻ "Rèn luyện kỹ năng" ở trang chủ: #k-python, #k-quiz, #k-the, #k-tinh-huong.
+    const SKILL: Record<string, string> = { 'k-python': '.cell', 'k-quiz': '.quiz', 'k-the': '.deck', 'k-tinh-huong': '.situation' };
+    function openHash(): boolean {
+      let hash = location.hash.slice(1);
+      try { hash = decodeURIComponent(hash); } catch {}
+      if (!hash) return false;
+      const bySlug = pages.findIndex((p) => p.slug === hash);
+      if (bySlug >= 0) { show(bySlug); window.scrollTo({ top: 0, behavior: 'instant' }); return true; }
+      const el = SKILL[hash] ? root!.querySelector<HTMLElement>(SKILL[hash]) : document.getElementById(hash);
+      const i = el ? pages.findIndex((p) => p.els.some((x) => x.contains(el))) : -1;
+      if (i < 0) return false;
+      show(i);
+      requestAnimationFrame(() => el!.scrollIntoView({ block: 'start' }));
+      return true;
+    }
+    window.addEventListener('hashchange', () => {
+      if (!location.hash) { show(0); window.scrollTo({ top: 0, behavior: 'instant' }); }
+      else openHash();
+    });
+
     window.addEventListener('data-lms:progress', render);
     render();
 
-    // Mở sẵn: khối đang được trỏ tới bằng #hash, nếu không thì khối chưa đọc đầu tiên.
-    const hash = decodeURIComponent(location.hash.slice(1));
-    // Lối tắt từ thẻ "Rèn luyện kỹ năng" ở trang chủ: #k-python, #k-quiz, #k-the, #k-tinh-huong.
-    const SKILL: Record<string, string> = { 'k-python': '.cell', 'k-quiz': '.quiz', 'k-the': '.deck', 'k-tinh-huong': '.situation' };
-    const skillEl = SKILL[hash] ? article.querySelector<HTMLElement>(SKILL[hash]) : null;
-    if (hash && concepts.some((c) => c.id === hash)) { openTo(hash); document.getElementById(hash)?.scrollIntoView(); }
-    else if (skillEl) {
-      const box = skillEl.closest<HTMLDetailsElement>('details[data-concept]');
-      if (box) box.open = true;
-      requestAnimationFrame(() => skillEl.scrollIntoView({ block: 'start' }));
+    // Không có #hash thì mở lại trang đang đọc dở lần trước.
+    if (!openHash()) {
+      let last = '';
+      try { last = localStorage.getItem(PAGE_KEY) || ''; } catch {}
+      show(Math.max(0, pages.findIndex((p) => p.slug === last)));
     }
-    else concepts.find((c) => !c.classList.contains('is-read'))?.setAttribute('open', '');
+    root.dataset.ready = '';
   }
 
   init();

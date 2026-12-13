@@ -21,8 +21,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <Base title={`Tuần ${meta.week}: ${entry.data.title}`} wide>
   <div class="lesson-layout">
-  <article class="lesson">
+  <article class="lesson" tabindex="-1">
   <nav class="crumbs" aria-label="Vị trí"><a href={base}>Lộ trình</a><span aria-hidden="true">›</span><a href={`${base}#phase-${meta.phase}`}>{meta.phase ? `Phase ${meta.phase}` : 'Bắt đầu'}: {PHASES[meta.phase].name}</a><span aria-hidden="true">›</span><span>Tuần {meta.week}</span></nav>
+  <header class="page-head" data-page-head hidden>
+    <p><span data-ph-title></span><span class="page-count" data-ph-count></span></p>
+    <div class="page-steps" data-ph-steps aria-hidden="true"></div>
+  </header>
+  {/* Ẩn nội dung tới khi chia trang xong để không nháy cả bài dài; quá 4 giây thì hiện hết. */}
+  <script is:inline>document.documentElement.classList.add('paging');setTimeout(function(){document.documentElement.classList.remove('paging')},4000)</script>
+  <div class="lesson-pages" data-pages>
+  <div class="week-intro">
   <h1>Tuần {meta.week}: {entry.data.title}</h1>
   <p class="lesson-meta">
     {entry.data.minutes && <span class="muted">◷ khoảng {entry.data.minutes} phút</span>}
@@ -37,12 +45,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   {entry.data.media?.filter((m) => m.kind === 'video').map((m) => <Media {...m} />)}
   {entry.data.slides?.length ? <SlideSummary week={meta.week} slides={entry.data.slides} /> : null}
   {entry.data.media?.filter((m) => m.kind !== 'video').map((m) => <Media {...m} />)}
+  </div>
   <Content />
-  <GopY page={`tuan-${pad(meta.week)}`} />
+  </div>
+  <nav class="lesson-pager no-print" data-pager aria-label="Chuyển trang" hidden>
+    <button type="button" class="nav-btn" data-page-prev><small>Trước</small><span></span></button>
+    <button type="button" class="nav-btn primary" data-page-next><small>Tiếp</small><span></span></button>
+  </nav>
   <nav class="lesson-nav">
     {prev ? <a class="nav-btn" href={`${base}tuan/${pad(prev.week)}/`}><small>Tuần trước</small>← Tuần {prev.week}: {prev.title}</a> : <span></span>}
     {next && <a class="nav-btn primary" href={`${base}tuan/${pad(next.week)}/`}><small>Tuần tiếp theo</small>Tuần {next.week}: {next.title} →</a>}
   </nav>
+  <GopY page={`tuan-${pad(meta.week)}`} />
   </article>
   <ReadingTools week={meta.week} />
   </div>
