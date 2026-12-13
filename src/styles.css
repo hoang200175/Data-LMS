@@ -797,3 +797,11 @@ html.paging .lesson-pages:not([data-ready]) { visibility: hidden; }
 @media (max-width: 600px) { .lesson-pager .nav-btn { flex: 1; max-width: none; padding: 10px 12px; font-size: 0.92rem; } }
 /* Mở link #khối: trình duyệt tự cuộn tới khối, lề này giữ trang ở trên cùng để vẫn thấy tên bài */
 .lesson-pages h2, .lesson-pages h3, .lesson-pages .concept { scroll-margin-top: 100vh; }
+/* Điện thoại: nút Trước/Tiếp luôn nằm ở đáy màn hình, khỏi phải cuộn hết mục mới thấy */
+@media screen and (max-width: 767px) {
+  .lesson-pager { position: sticky; bottom: 0; z-index: 15; gap: 10px; margin: 20px -14px 0; padding: 8px 14px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 14px rgba(0, 0, 0, .08); }
+  .lesson-pager .nav-btn { flex: 1 1 0; min-width: 0; max-width: none; padding: 6px 12px; box-shadow: none; }
+  .lesson-pager .nav-btn.primary { flex-grow: 1.5; }
+  .lesson-pager .nav-btn span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.wide .gopy-fab { bottom: calc(84px + env(safe-area-inset-bottom)); right: 14px; }
+}
