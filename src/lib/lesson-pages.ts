@@ -1,0 +1,73 @@
+// Chia nội dung một tuần thành các trang nhỏ: mỗi khối khái niệm, câu hỏi nhanh, ô code, tình huống là một trang.
+// Không di chuyển phần tử nào trong bài (tránh ảnh hưởng các ô tương tác), chỉ ghi lại phần tử nào thuộc trang nào.
+
+export type LessonPage = {
+  slug: string; // dùng làm #hash, giữ nguyên các link cũ như #c-grain
+  title: string;
+  concept?: HTMLDetailsElement;
+  els: HTMLElement[];
+};
+/** Một nhóm trong mục lục: phần Tổng quan hoặc một <h2> cùng các trang thuộc về nó. */
+export type Lesson = { title: string; pages: LessonPage[] };
+
+const clean = (s?: string | null) => (s || '').replace(/\s*\[\d\]\s*$/, '').trim();
+
+/** id của ô tương tác (Quiz, PythonCell, Situation…) nằm trong thuộc tính props của astro-island. */
+function islandId(el: HTMLElement) {
+  try { return String(JSON.parse(el.getAttribute('props') || '{}').id?.[1] || ''); } catch { return ''; }
+}
+
+export function buildLessons(root: HTMLElement): Lesson[] {
+  const lessons: Lesson[] = [];
+  let page: LessonPage | undefined;
+  // Trang mới chỉ có tiêu đề (h2 hoặc h3) và lời dẫn: khối đầu tiên ngay sau đó được ở chung trang.
+  let fresh: '' | 'h2' | 'h3' = '';
+
+  const startPage = (slug: string, title: string, from: '' | 'h2' | 'h3' = '') => {
+    page = { slug, title, els: [] };
+    fresh = from;
+    lessons[lessons.length - 1].pages.push(page);
+  };
+  const startUnit = (slug: string, title: string) => {
+    if (fresh && page) { page.slug = slug || page.slug; page.title = title; fresh = ''; }
+    else startPage(slug, title);
+  };
+
+  const visit = (el: HTMLElement) => {
+    if (el.matches('h2')) {
+      lessons.push({ title: clean(el.textContent), pages: [] });
+      startPage(el.id, clean(el.textContent), 'h2');
+    } else if (el.matches('.review')) {
+      // Khung Review chứa hai phần (Tóm tắt, Bài test): chia theo từng phần con bên trong.
+      for (const child of el.children) visit(child as HTMLElement);
+      return;
+    } else if (el.matches('h3')) {
+      if (fresh === 'h3') fresh = ''; // mục h3 trước đã có nội dung riêng, không gộp
+      startUnit(el.id, clean(el.textContent));
+      fresh = 'h3';
+    } else if (el.matches('details[data-concept]')) {
+      startUnit(el.id, clean(el.querySelector('.c-title')?.textContent));
+      page!.concept = el as HTMLDetailsElement;
+    } else if (el.matches('astro-island')) {
+      const id = islandId(el);
+      const cur = page!.els;
+      if (el.querySelector('.situation')) startUnit(id, clean(el.querySelector('.sit-title')?.textContent));
+      else if (el.querySelector('.quiz')) {
+        if (fresh) fresh = '';
+        else startPage(id, 'Câu hỏi nhanh');
+      } else if (el.querySelector('.cell')) {
+        // Ô code theo sau bài đọc hoặc quiz thì sang trang mới; các ô code liền nhau ở chung trang.
+        if (fresh) fresh = '';
+        else if (page!.concept || cur.some((x) => x.querySelector('.quiz'))) {
+          startPage(id, `Thực hành: ${clean(el.querySelector('.cell-title')?.textContent)}`);
+        }
+      }
+    }
+    page!.els.push(el);
+  };
+
+  lessons.push({ title: 'Tổng quan', pages: [] });
+  startPage('tong-quan', 'Tổng quan');
+  for (const el of [...root.children]) visit(el as HTMLElement);
+  return lessons;
+}
