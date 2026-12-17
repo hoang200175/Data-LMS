@@ -1,0 +1,2001 @@
+Code,Gender,Customer Type,Age,Type of Travel,Class,Flight Distance,Departure Delay in Minutes,Arrival Delay in Minutes,Inflight wifi service,Seat comfort,Cleanliness,satisfaction
+TI33732808,Female,Loyal Customer,32,Business travel,Business,2938,11.0,1.0,1,5,5,satisfied
+RF94255494,Male,Loyal Customer,39,Business travel,Business,1452,13.0,0.0,3,4,4,neutral or dissatisfied
+UU87705374,Female,Loyal Customer,56,Business travel,Business,462,0.0,0.0,2,4,4,satisfied
+KL87454647,Male,Loyal Customer,20,Business travel,Business,3454,0.0,0.0,4,5,5,satisfied
+QN74696820,Female,Loyal Customer,43,Business travel,Business,1197,0.0,0.0,2,4,5,satisfied
+KC42115918,Female,Loyal Customer,57,Business travel,Business,2603,0.0,0.0,1,5,5,satisfied
+CO73895668,Male,Loyal Customer,25,Business travel,Business,2486,3.0,0.0,2,5,5,satisfied
+PM89379538,Male,Loyal Customer,53,Business travel,Business,479,0.0,0.0,1,5,3,satisfied
+DX97614195,M,Loyal Customer,50,Personal Travel,Eco,929,0.0,0.0,3,1,1,NEUTRAL OR DISSATISFIED
+XH56238622,Female,Loyal Customer,55,Business travel,Business,1621,1.0,24.0,2,4,4,satisfied
+SM58895799,Female,Loyal Customer,51,Business travel,Business,1464,0.0,0.0,3,4,3,satisfied
+WE94694570,Female,Loyal Customer,43,Personal Travel,Eco,2288,30.0,0.0,5,4,2,satisfied
+JC34295779,Female,Loyal Customer,55,Business travel,Eco,1041,48.0,79.0,2,4,2,neutral or dissatisfied
+HC45970000,Male,Loyal Customer,47,Business travel,Business,3922,0.0,0.0,5,5,4,satisfied
+CU87185334,Female,Loyal Customer,28,Business travel,Business,2773,0.0,0.0,1,5,5,satisfied
+YK74978781,Female,Loyal Customer,26,Business travel,Business,1533,0.0,22.0,1,1,1,neutral or dissatisfied
+PG86341395,Female,Loyal Customer,26,Personal Travel,Eco Plus,1481,0.0,0.0,3,1,2,neutral or dissatisfied
+KR39681825,Male,Loyal Customer,60,Personal Travel,Eco,192,26.0,24.0,3,3,3,neutral or dissatisfied
+LM15737435,Male,Loyal Customer,7,Personal Travel,Eco,468,89.0,100.0,4,1,1,neutral or dissatisfied
+RQ05313067,Male,Loyal Customer,38,Personal Travel,Eco,224,0.0,0.0,2,4,4,neutral or dissatisfied
+GZ13269806,Female,Loyal Customer,58,Business travel,Eco Plus,496,0.0,18.0,2,3,3,neutral or dissatisfied
+TR49123854,Male,Loyal Customer,70,Personal Travel,Eco,500,0.0,0.0,3,2,2,neutral or dissatisfied
+DG52756011,Male,Loyal Customer,22,Personal Travel,Eco,451,0.0,1.0,1,1,1,neutral or dissatisfied
+IG78352450,Female,Loyal Customer,10,Business travel,Business,1723,154.0,126.0,3,3,3,neutral or dissatisfied
+GO62679364,Male,Loyal Customer,40,Business travel,Business,2052,0.0,0.0,5,5,3,satisfied
+IP85445197,Female,Loyal Customer,7,Personal Travel,Eco,234,724.0,705.0,1,4,4,neutral or dissatisfied
+ZT98322557,Male,Loyal Customer,54,Business travel,Business,285,5.0,2.0,5,4,5,satisfied
+IC74863204,Male,Loyal Customer,38,Business travel,Business,2403,0.0,0.0,2,4,3,satisfied
+MA75529305,Male,Loyal Customer,17,Personal Travel,Eco,432,0.0,0.0,3,5,5,neutral or dissatisfied
+YN73647368,Male,Loyal Customer,42,Business travel,Eco,1145,0.0,0.0,2,3,3,neutral or dissatisfied
+QC84027622,Male,Loyal Customer,43,Business travel,Business,2232,0.0,0.0,2,3,4,neutral or dissatisfied
+NV62380404,Female,Loyal Customer,50,Personal Travel,Business,329,0.0,0.0,1,4,3,neutral or dissatisfied
+HT71102932,Female,Loyal Customer,48,Business travel,Business,1931,0.0,0.0,1,5,5,satisfied
+BN32409770,Male,Loyal Customer,62,Personal Travel,Eco,195,125.0,141.0,3,2,2,neutral or dissatisfied
+AS55259822,Female,Loyal Customer,51,Business travel,Eco,189,0.0,9.0,3,4,2,neutral or dissatisfied
+TT22188079,Male,Loyal Customer,52,Business travel,Business,1897,8.0,10.0,4,4,3,satisfied
+JD49492010,Female,Loyal Customer,47,Personal Travel,Eco,358,2.0,0.0,1,2,3,neutral or dissatisfied
+RQ74652443,Male,Loyal Customer,50,Business travel,Business,2246,23.0,16.0,5,5,4,satisfied
+TD85599103,Male,Loyal Customer,22,Personal Travel,Eco,854,0.0,0.0,3,5,5,neutral or dissatisfied
+BQ88189363,Female,Loyal Customer,14,Personal Travel,Eco,421,49.0,50.0,1,1,1,neutral or dissatisfied
+KM88388061,Female,Loyal Customer,44,Business travel,Business,2340,0.0,0.0,1,4,5,satisfied
+BG37112646,Female,Loyal Customer,39,Business travel,Business,2486,0.0,0.0,1,5,5,satisfied
+VX69161330,Female,Loyal Customer,47,Business travel,Business,1416,0.0,0.0,5,5,3,satisfied
+PZ08980639,Female,Disloyal Customer,28,Business travel,Business,409,36.0,41.0,4,4,4,satisfied
+YX87702654,Female,Loyal Customer,42,Business travel,Eco,603,22.0,23.0,1,0,1,neutral or dissatisfied
+AG14031312,Female,Disloyal Customer,16,Business travel,Business,738,37.0,39.0,4,4,3,satisfied
+CT47952357,Female,Loyal Customer,23,Business travel,Business,1589,10.0,32.0,2,5,5,satisfied
+LB57785496,Male,Loyal Customer,50,Personal Travel,Eco,529,0.0,0.0,2,2,2,neutral or dissatisfied
+QJ82992378,Male,Loyal Customer,19,Business travel,Business,405,24.0,18.0,0,0,5,neutral or dissatisfied
+FO32535362,Male,Loyal Customer,52,Personal Travel,Eco,2454,0.0,0.0,2,1,1,neutral or dissatisfied
+LC08194531,Female,Loyal Customer,30,Personal Travel,Eco,342,14.0,16.0,0,4,0,neutral or dissatisfied
+HW16664633,Male,Loyal Customer,38,Business travel,Eco,1598,19.0,5.0,3,3,3,neutral or dissatisfied
+TT37456202,Male,Loyal Customer,66,Personal Travel,Eco,170,34.0,26.0,2,4,3,neutral or dissatisfied
+MS95436886,Female,Loyal Customer,58,Business travel,Business,925,24.0,29.0,5,4,4,satisfied
+XQ39562399,F,Loyal Customer,60,Personal Travel,Eco Plus,997,0.0,0.0,3,5,3,NEUTRAL OR DISSATISFIED
+KU92700005,Male,Loyal Customer,34,Business travel,Business,3642,13.0,18.0,4,3,2,neutral or dissatisfied
+FW49657142,Female,Loyal Customer,13,Personal Travel,Eco,319,0.0,0.0,2,5,5,neutral or dissatisfied
+OE26902707,Male,Disloyal Customer,38,Business travel,Eco,484,0.0,0.0,1,5,5,neutral or dissatisfied
+SO46867515,Male,Loyal Customer,41,Business travel,Eco,936,0.0,0.0,1,1,1,neutral or dissatisfied
+BF23860819,Female,Loyal Customer,22,Business travel,Business,937,0.0,3.0,1,1,1,neutral or dissatisfied
+KY91572188,Female,Loyal Customer,77,Business travel,Business,251,0.0,0.0,1,3,1,satisfied
+HV32632725,Female,Loyal Customer,54,Business travel,Business,2373,0.0,0.0,4,5,5,satisfied
+RP52923593,Male,Disloyal Customer,26,Business travel,Business,985,1.0,0.0,2,1,1,neutral or dissatisfied
+SD96371228,Male,Loyal Customer,43,Business travel,Business,1849,0.0,7.0,2,4,4,satisfied
+MU52709824,Male,Loyal Customer,45,Business travel,Business,937,2.0,5.0,4,4,4,satisfied
+IA64348254,Male,Loyal Customer,36,Business travel,Business,306,27.0,24.0,1,4,5,neutral or dissatisfied
+JD12815980,Female,Loyal Customer,67,Business travel,Eco,2300,16.0,0.0,2,4,1,neutral or dissatisfied
+LS84669000,Female,Loyal Customer,18,Business travel,Business,954,0.0,0.0,1,4,4,satisfied
+OD09594402,Male,Loyal Customer,33,Personal Travel,Business,551,0.0,0.0,2,1,1,neutral or dissatisfied
+JA98702944,Male,Loyal Customer,13,Personal Travel,Eco,1139,8.0,0.0,3,3,3,neutral or dissatisfied
+RI08939599,Female,Disloyal Customer,25,Business travel,Eco Plus,811,0.0,0.0,1,4,0,neutral or dissatisfied
+TN11801768,Female,Loyal Customer,43,Personal Travel,Eco,425,14.0,0.0,0,5,4,neutral or dissatisfied
+PC98975328,Male,Loyal Customer,48,Business travel,Business,502,0.0,0.0,3,5,4,satisfied
+MW47888010,Female,Loyal Customer,60,Business travel,Business,2773,0.0,0.0,1,4,3,satisfied
+CF77912389,Male,Loyal Customer,35,Business travel,Business,2569,0.0,5.0,0,4,2,satisfied
+FP37177154,Male,Loyal Customer,49,Business travel,Business,1788,0.0,1.0,1,4,5,satisfied
+PN96283527,Male,Loyal Customer,47,Business travel,Business,2862,0.0,0.0,1,5,3,satisfied
+OG19143075,Male,Loyal Customer,56,Business travel,Eco,174,0.0,1.0,5,5,5,satisfied
+NP54101546,Male,Loyal Customer,40,Business travel,Eco,984,0.0,18.0,5,5,5,satisfied
+JZ93979424,Female,Disloyal Customer,26,Business travel,Eco,1303,0.0,0.0,0,0,5,neutral or dissatisfied
+LO15588469,Male,Disloyal Customer,21,Business travel,Eco,737,10.0,29.0,2,1,1,neutral or dissatisfied
+WI31991359,Female,Loyal Customer,63,Personal Travel,Eco,288,0.0,0.0,2,5,5,neutral or dissatisfied
+KS54848873,Male,Loyal Customer,59,Business travel,Business,1659,16.0,9.0,5,4,5,satisfied
+JC31754033,Male,Loyal Customer,30,Personal Travel,Eco,583,0.0,0.0,1,2,3,neutral or dissatisfied
+BF64302492,Male,Loyal Customer,24,Personal Travel,Eco,201,17.0,5.0,2,4,4,neutral or dissatisfied
+GQ83089193,Male,Disloyal Customer,24,Business travel,Eco,874,4.0,0.0,1,2,2,neutral or dissatisfied
+MC79676982,Male,Loyal Customer,36,Business travel,Business,3745,0.0,0.0,2,4,5,satisfied
+EB10633571,Male,Disloyal Customer,25,Business travel,Eco,1190,0.0,20.0,5,5,5,satisfied
+TB91603446,Female,Disloyal Customer,15,Business travel,Eco,1371,0.0,0.0,1,2,2,neutral or dissatisfied
+UH61776200,Male,Loyal Customer,56,Personal Travel,Eco,919,17.0,11.0,4,4,4,satisfied
+FX20697750,Male,Loyal Customer,42,Business travel,Eco,1995,0.0,3.0,2,2,2,neutral or dissatisfied
+IZ29972521,Female,Loyal Customer,61,Business travel,Eco,528,0.0,0.0,3,2,2,neutral or dissatisfied
+IY90947998,Female,Loyal Customer,40,Business travel,Eco,745,0.0,0.0,4,4,4,satisfied
+RO33591849,Male,Loyal Customer,37,Personal Travel,Eco,617,0.0,0.0,2,2,2,neutral or dissatisfied
+LA86009903,Female,Loyal Customer,56,Business travel,Business,668,47.0,51.0,4,4,3,satisfied
+EY55208113,Male,Loyal Customer,58,Business travel,Business,1995,0.0,0.0,0,5,1,satisfied
+TL76958736,Male,Loyal Customer,42,Business travel,Eco Plus,1216,0.0,1.0,4,4,4,satisfied
+VJ61231369,Female,Loyal Customer,58,Personal Travel,Eco,446,0.0,0.0,3,4,5,neutral or dissatisfied
+SQ53296416,Male,Loyal Customer,23,Business travel,Business,852,0.0,0.0,5,5,5,satisfied
+YU93616883,Female,Loyal Customer,58,Business travel,Business,2663,0.0,0.0,3,4,5,satisfied
+UJ28557898,Male,Loyal Customer,34,Personal Travel,Eco,978,0.0,0.0,2,2,2,neutral or dissatisfied
+HO45416881,Female,Loyal Customer,26,Personal Travel,Eco,1121,45.0,30.0,3,2,2,neutral or dissatisfied
+IF21980383,Male,Loyal Customer,41,Personal Travel,Eco,1452,18.0,8.0,1,5,5,neutral or dissatisfied
+YB71946368,Female,Loyal Customer,49,Business travel,Business,2729,0.0,0.0,0,2,2,neutral or dissatisfied
+KA35977183,Male,Loyal Customer,47,Business travel,Business,1747,0.0,0.0,1,5,5,satisfied
+JC97380817,Male,Loyal Customer,41,Business travel,Business,2626,51.0,42.0,3,5,3,satisfied
+QF09563591,Female,Disloyal Customer,28,Business travel,Business,1096,0.0,0.0,2,5,5,neutral or dissatisfied
+NA20970241,Female,Loyal Customer,51,Business travel,Eco,1154,66.0,67.0,5,3,2,satisfied
+HV93548246,Female,Loyal Customer,51,Business travel,Eco,425,0.0,0.0,1,2,5,neutral or dissatisfied
+MK59734639,Male,Disloyal Customer,29,Business travel,Business,685,0.0,17.0,4,5,5,satisfied
+DD30144847,Female,Disloyal Customer,30,Business travel,Business,874,0.0,0.0,4,3,3,satisfied
+AG25449373,Female,Loyal Customer,33,Business travel,Business,1804,0.0,1.0,2,2,2,satisfied
+AG36178806,Female,Loyal Customer,25,Business travel,Business,581,1.0,0.0,1,1,1,neutral or dissatisfied
+RE43097785,Male,Loyal Customer,53,Business travel,Business,300,214.0,228.0,0,1,1,satisfied
+YP14071046,Female,Loyal Customer,46,Business travel,Business,3000,2.0,1.0,1,4,3,satisfied
+XY94901258,Female,Loyal Customer,48,Business travel,Eco,1504,3.0,0.0,5,5,4,satisfied
+BQ76533373,Female,Loyal Customer,56,Personal Travel,Eco,979,12.0,3.0,4,4,5,satisfied
+ET85811064,Female,Loyal Customer,56,Personal Travel,Eco,859,0.0,0.0,3,3,4,neutral or dissatisfied
+PP41762934,Female,Loyal Customer,23,Personal Travel,Eco,214,10.0,0.0,0,0,5,neutral or dissatisfied
+RA03295332,Male,Loyal Customer,56,Personal Travel,Eco,109,0.0,0.0,5,5,5,satisfied
+TO59706792,Male,Loyal Customer,37,Personal Travel,Eco,1123,211.0,187.0,3,4,4,neutral or dissatisfied
+EV89986411,Male,Loyal Customer,52,Business travel,Eco,479,0.0,0.0,2,2,2,neutral or dissatisfied
+AX32421240,Male,Loyal Customer,60,Business travel,Eco,1020,3.0,0.0,2,2,2,neutral or dissatisfied
+TB17716304,Male,Loyal Customer,48,Personal Travel,Eco,829,5.0,11.0,3,3,3,neutral or dissatisfied
+YQ21322759,Male,Loyal Customer,46,Business travel,Business,2263,0.0,0.0,1,5,5,satisfied
+XU19784681,Female,Disloyal Customer,43,Business travel,Business,666,0.0,4.0,5,5,5,satisfied
+IM01461326,Female,Loyal Customer,67,Personal Travel,Eco,404,0.0,0.0,2,5,4,neutral or dissatisfied
+SX00078183,Male,Loyal Customer,23,Business travel,Business,2257,0.0,0.0,2,4,4,satisfied
+AH65468500,Female,Loyal Customer,7,Personal Travel,Eco,200,5.0,13.0,1,4,4,neutral or dissatisfied
+RW39989389,Female,Loyal Customer,54,Business travel,Eco,501,0.0,0.0,3,4,4,neutral or dissatisfied
+XI31034531,Male,Disloyal Customer,38,Business travel,Business,696,0.0,0.0,3,1,1,neutral or dissatisfied
+CH53316056,Female,Disloyal Customer,25,Business travel,Business,802,10.0,0.0,1,4,0,neutral or dissatisfied
+KX11322356,Female,Disloyal Customer,45,Business travel,Business,491,0.0,0.0,0,2,2,neutral or dissatisfied
+PI41930565,Female,Loyal Customer,44,Personal Travel,Eco,271,16.0,15.0,4,3,4,neutral or dissatisfied
+XI20428275,Female,Loyal Customer,32,Business travel,Business,1068,8.0,0.0,1,4,4,satisfied
+XG83494452,Female,Disloyal Customer,25,Business travel,Business,2845,0.0,0.0,4,1,1,satisfied
+TF29596876,Male,Loyal Customer,41,Business travel,Eco,359,30.0,28.0,1,4,4,neutral or dissatisfied
+HA25332488,Male,Loyal Customer,21,Business travel,Business,3991,0.0,4.0,5,4,4,satisfied
+UR82426772,Male,Loyal Customer,39,Personal Travel,Eco,369,14.0,0.0,1,4,1,neutral or dissatisfied
+DT41017425,Female,Loyal Customer,51,Business travel,Eco,666,0.0,0.0,2,3,3,neutral or dissatisfied
+PB83578747,Female,Loyal Customer,34,Personal Travel,Eco,802,0.0,0.0,1,1,1,neutral or dissatisfied
+GW21496703,Female,Loyal Customer,45,Business travel,Eco,937,0.0,0.0,3,3,1,neutral or dissatisfied
+UG35917917,Female,Loyal Customer,64,Personal Travel,Eco,612,11.0,32.0,4,2,3,satisfied
+PI41449412,Male,Loyal Customer,46,Business travel,Business,2378,0.0,1.0,3,4,4,satisfied
+TN34377924,Male,Loyal Customer,54,Personal Travel,Eco,1524,0.0,0.0,2,0,5,neutral or dissatisfied
+JQ30412452,Female,Loyal Customer,11,Personal Travel,Eco,1194,2.0,0.0,4,4,4,satisfied
+SR29129246,Male,Disloyal Customer,34,Business travel,Business,794,64.0,134.0,1,4,4,neutral or dissatisfied
+OC96151235,Female,Loyal Customer,33,Business travel,Business,896,1.0,0.0,2,4,3,satisfied
+YE98015146,Male,Loyal Customer,46,Personal Travel,Eco,594,0.0,0.0,4,4,4,satisfied
+JJ87771960,Male,Disloyal Customer,25,Business travel,Business,495,2.0,1.0,2,0,0,neutral or dissatisfied
+BU89769611,Female,Loyal Customer,42,Business travel,Business,1582,2.0,0.0,1,1,5,satisfied
+JL01698490,Male,Loyal Customer,46,Business travel,Business,3492,0.0,0.0,0,0,5,neutral or dissatisfied
+SN57509882,Male,Loyal Customer,51,Business travel,Business,3131,0.0,0.0,2,5,4,satisfied
+HF29142329,Female,Loyal Customer,75,Business travel,Business,2802,0.0,0.0,1,4,5,neutral or dissatisfied
+YT79029103,Male,Loyal Customer,25,Personal Travel,Eco,622,18.0,17.0,3,5,5,neutral or dissatisfied
+CH88551110,Male,Loyal Customer,32,Business travel,Business,3183,0.0,0.0,4,3,3,satisfied
+PI60968681,Male,Loyal Customer,63,Personal Travel,Eco,1171,0.0,0.0,1,4,4,neutral or dissatisfied
+JK49688942,Female,Loyal Customer,30,Business travel,Business,641,7.0,12.0,0,2,2,neutral or dissatisfied
+SM54634698,Female,Loyal Customer,42,Business travel,Business,872,0.0,0.0,1,4,5,satisfied
+HS73388851,Female,Loyal Customer,40,Business travel,Business,296,0.0,0.0,3,4,5,satisfied
+GB30432145,Female,Disloyal Customer,16,Business travel,Eco,694,0.0,0.0,3,3,3,neutral or dissatisfied
+ME77113120,Female,Loyal Customer,44,Business travel,Business,1744,0.0,0.0,3,4,5,satisfied
+TI06880781,Male,Loyal Customer,30,Business travel,Business,2310,0.0,0.0,3,3,3,neutral or dissatisfied
+NR84903236,Female,Disloyal Customer,28,Business travel,Business,448,9.0,6.0,1,0,5,neutral or dissatisfied
+TW10429099,Female,Loyal Customer,47,Business travel,Eco,101,12.0,8.0,0,0,2,neutral or dissatisfied
+LK10522223,Male,Loyal Customer,23,Personal Travel,Eco,1558,0.0,0.0,1,1,2,neutral or dissatisfied
+JA37439940,Male,Loyal Customer,41,Business travel,Business,190,6.0,18.0,1,4,5,satisfied
+ZI82275820,Female,Loyal Customer,34,Business travel,Business,396,0.0,0.0,2,4,4,satisfied
+HH57435281,Male,Loyal Customer,36,Business travel,Business,1399,0.0,0.0,4,4,5,satisfied
+YE68017229,Female,Loyal Customer,45,Business travel,Business,985,2.0,0.0,1,5,5,satisfied
+VW97729083,Female,Disloyal Customer,21,Business travel,Eco,370,0.0,0.0,0,1,1,satisfied
+TP34714768,Male,Loyal Customer,43,Personal Travel,Eco,666,0.0,0.0,2,2,2,neutral or dissatisfied
+EF93306671,Female,Loyal Customer,66,Personal Travel,Eco,282,0.0,0.0,1,4,4,neutral or dissatisfied
+SE56040844,Male,Disloyal Customer,33,Business travel,Eco,134,0.0,0.0,1,0,5,neutral or dissatisfied
+QB50192498,Male,Disloyal Customer,26,Business travel,Business,1021,0.0,0.0,0,5,3,satisfied
+NF10152382,Male,Loyal Customer,7,Personal Travel,Business,2521,0.0,0.0,1,1,1,neutral or dissatisfied
+IT12997994,Male,Loyal Customer,27,Business travel,Business,2342,0.0,0.0,5,5,5,satisfied
+MB63934209,Male,Loyal Customer,22,Business travel,Business,3648,0.0,0.0,2,3,3,satisfied
+MI19022791,Female,Loyal Customer,57,Business travel,Business,1379,2.0,0.0,4,5,3,satisfied
+SN21364790,Female,Loyal Customer,77,Business travel,Business,308,0.0,0.0,2,4,5,neutral or dissatisfied
+BO20502279,Male,Disloyal Customer,11,Business travel,Eco,577,1.0,0.0,5,3,3,satisfied
+IP77213647,Male,Loyal Customer,51,Business travel,Eco,1416,0.0,0.0,5,5,5,satisfied
+VD22877072,Male,Loyal Customer,42,Personal Travel,Eco,303,0.0,0.0,4,3,3,satisfied
+VJ98283907,Female,Loyal Customer,62,Personal Travel,Business,588,23.0,46.0,1,4,5,neutral or dissatisfied
+VI62468724,Male,Loyal Customer,51,Business travel,Business,358,0.0,0.0,5,5,5,satisfied
+ZH13245143,Female,Disloyal Customer,23,Business travel,Eco,296,0.0,0.0,3,4,4,neutral or dissatisfied
+XX99101830,Female,Loyal Customer,51,Personal Travel,Eco,2165,10.0,6.0,0,5,3,satisfied
+DR99532003,Male,Loyal Customer,49,Personal Travel,Eco,1142,0.0,0.0,3,4,4,neutral or dissatisfied
+YG16059130,Female,Loyal Customer,46,Personal Travel,Eco,956,0.0,0.0,1,5,4,neutral or dissatisfied
+LT37925138,Male,Disloyal Customer,57,Business travel,Business,101,13.0,21.0,2,4,3,neutral or dissatisfied
+NV04355690,Female,Loyal Customer,43,Business travel,Business,3141,0.0,0.0,3,5,4,satisfied
+DQ84663642,Female,Disloyal Customer,24,Business travel,Business,804,3.0,0.0,0,5,5,satisfied
+JY05888093,F,Loyal Customer,45,Personal Travel,Eco,261,4.0,0.0,3,4,1,neutral or dissatisfied
+QJ48135878,Female,Loyal Customer,28,Personal Travel,Eco,954,0.0,1.0,2,0,5,neutral or dissatisfied
+LO99101878,Male,Loyal Customer,18,Personal Travel,Eco,612,15.0,3.0,1,1,1,neutral or dissatisfied
+TS97384167,Male,Disloyal Customer,18,Business travel,Eco,1464,0.0,0.0,4,2,2,neutral or dissatisfied
+OM56411401,Male,Disloyal Customer,35,Business travel,Eco,846,27.0,27.0,1,5,5,neutral or dissatisfied
+NW83406517,Male,Loyal Customer,33,Business travel,Eco,253,9.0,3.0,1,4,4,neutral or dissatisfied
+HV89188025,Female,Disloyal Customer,20,Business travel,Eco,558,0.0,0.0,1,3,3,neutral or dissatisfied
+ND46016129,Female,Loyal Customer,65,Personal Travel,Eco,728,0.0,0.0,3,2,1,neutral or dissatisfied
+HH51688867,Male,Loyal Customer,64,Business travel,Business,1491,133.0,158.0,1,4,4,neutral or dissatisfied
+TM62477983,Male,Loyal Customer,31,Personal Travel,Eco,475,0.0,0.0,3,4,4,neutral or dissatisfied
+UP37037189,Male,Disloyal Customer,18,Business travel,Business,270,0.0,0.0,0,5,5,satisfied
+RM83806238,Female,Loyal Customer,41,Business travel,Business,228,0.0,0.0,2,2,4,neutral or dissatisfied
+RL21745401,Female,Disloyal Customer,33,Business travel,Eco,1106,0.0,0.0,1,3,3,neutral or dissatisfied
+PM85811233,M,Disloyal Customer,24,Business travel,Eco,666,209.0,194.0,4,1,1,SATISFIED
+PN76170258,Male,Loyal Customer,60,Personal Travel,Eco,834,0.0,0.0,1,0,5,neutral or dissatisfied
+HS79299883,Female,Loyal Customer,43,Business travel,Eco,283,0.0,0.0,4,4,1,neutral or dissatisfied
+TN62279929,Female,Loyal Customer,27,Business travel,Business,837,130.0,124.0,4,4,4,satisfied
+KX38642928,Female,Loyal Customer,61,Personal Travel,Eco Plus,1444,15.0,23.0,3,3,1,neutral or dissatisfied
+XU84303357,Female,Loyal Customer,39,Business travel,Eco,433,0.0,0.0,4,4,4,satisfied
+EQ83415096,Male,Loyal Customer,40,Business travel,Business,3788,0.0,0.0,2,1,3,satisfied
+LQ67030995,Male,Loyal Customer,37,Personal Travel,Eco Plus,2381,0.0,0.0,0,5,0,neutral or dissatisfied
+RI16189018,Male,Loyal Customer,44,Business travel,Business,1727,0.0,0.0,2,3,1,neutral or dissatisfied
+HV50664982,Male,Loyal Customer,39,Personal Travel,Eco,985,0.0,18.0,4,3,3,satisfied
+FH52696144,Male,Disloyal Customer,40,Business travel,Eco,762,1.0,0.0,2,4,4,neutral or dissatisfied
+HH98030085,Female,Loyal Customer,41,Business travel,Eco,331,0.0,0.0,5,4,4,satisfied
+TF76367883,Male,Loyal Customer,46,Business travel,Business,2102,64.0,47.0,5,4,4,satisfied
+LX41982387,Male,Loyal Customer,31,Business travel,Business,1678,0.0,0.0,4,5,5,satisfied
+EA03594504,Male,Loyal Customer,46,Business travel,Business,3701,0.0,0.0,4,4,3,satisfied
+LW58201647,Female,Disloyal Customer,44,Business travel,Eco Plus,1171,21.0,11.0,1,3,3,neutral or dissatisfied
+SC01524864,Male,Loyal Customer,68,Personal Travel,Eco,2611,0.0,0.0,1,2,2,neutral or dissatisfied
+PL83493162,Female,Disloyal Customer,24,Business travel,Business,481,0.0,0.0,5,3,3,satisfied
+VM53528316,Male,Disloyal Customer,25,Business travel,Business,669,0.0,0.0,4,3,3,satisfied
+TE79864642,Female,Loyal Customer,48,Business travel,Business,3058,3.0,3.0,3,5,3,satisfied
+SH13590169,Female,Loyal Customer,63,Business travel,Eco,628,0.0,0.0,2,3,4,neutral or dissatisfied
+EI22485376,Female,Disloyal Customer,22,Business travel,Eco,325,0.0,0.0,2,2,2,neutral or dissatisfied
+OJ20996183,Female,Disloyal Customer,59,Business travel,Eco,160,0.0,0.0,1,1,1,neutral or dissatisfied
+OG68049711,Male,Loyal Customer,50,Business travel,Business,3550,0.0,0.0,5,4,5,satisfied
+GR54207563,Male,Loyal Customer,38,Business travel,Business,3463,0.0,0.0,5,5,2,satisfied
+IN92464704,Female,Loyal Customer,41,Business travel,Business,3842,0.0,0.0,4,3,4,neutral or dissatisfied
+NR79490746,Male,Loyal Customer,46,Business travel,Business,1598,11.0,12.0,3,4,5,satisfied
+AC79312261,Male,Loyal Customer,57,Personal Travel,Eco,1050,3.0,0.0,1,0,2,neutral or dissatisfied
+WY09117052,Male,Disloyal Customer,18,Business travel,Business,1188,5.0,9.0,4,1,1,satisfied
+UG44159877,Male,Loyal Customer,54,Business travel,Business,184,7.0,0.0,1,4,5,satisfied
+AT64646262,Female,Loyal Customer,23,Personal Travel,Eco,561,0.0,0.0,2,4,4,neutral or dissatisfied
+DD72958698,Male,Loyal Customer,29,Business travel,Business,3324,22.0,0.0,5,4,4,satisfied
+TE40813386,Female,Loyal Customer,35,Business travel,Business,2483,2.0,0.0,0,5,4,satisfied
+KK75772439,Female,Loyal Customer,45,Business travel,Business,2553,4.0,0.0,1,5,3,satisfied
+CA27601814,Female,Disloyal Customer,31,Business travel,Business,1749,10.0,0.0,1,1,1,neutral or dissatisfied
+YV32286897,Female,Loyal Customer,46,Business travel,Eco,303,26.0,21.0,4,1,1,neutral or dissatisfied
+YE03547500,Female,Loyal Customer,38,Business travel,Business,3672,0.0,0.0,1,0,5,neutral or dissatisfied
+ON42624437,Female,Loyal Customer,60,Business travel,Business,3809,0.0,10.0,2,4,3,satisfied
+UY41833073,Male,Loyal Customer,8,Business travel,Business,2125,0.0,0.0,5,4,4,satisfied
+PQ65868398,Male,Loyal Customer,60,Business travel,Business,2085,7.0,0.0,5,4,4,satisfied
+NT80953815,Male,Loyal Customer,58,Business travel,Business,235,106.0,92.0,4,4,5,satisfied
+JA60779391,Female,Disloyal Customer,27,Business travel,Eco,406,0.0,0.0,2,2,2,neutral or dissatisfied
+VW61180708,Female,Loyal Customer,70,Personal Travel,Eco,453,0.0,0.0,5,4,3,satisfied
+OR51641543,Male,Loyal Customer,44,Business travel,Business,3661,2.0,0.0,4,5,5,satisfied
+IA49556906,Female,Disloyal Customer,43,Business travel,Eco,715,5.0,5.0,1,5,5,neutral or dissatisfied
+SF51687496,Male,Loyal Customer,23,Personal Travel,Eco,859,7.0,0.0,2,0,2,neutral or dissatisfied
+VH88811419,Male,Loyal Customer,23,Business travel,Business,3711,37.0,26.0,4,5,5,satisfied
+RL32604550,Male,Loyal Customer,66,Personal Travel,Business,1258,0.0,0.0,1,4,3,neutral or dissatisfied
+AF85964290,Female,Loyal Customer,33,Business travel,Eco Plus,719,15.0,8.0,2,2,2,neutral or dissatisfied
+AG91938748,Male,Loyal Customer,52,Personal Travel,Eco,639,8.0,36.0,1,2,2,neutral or dissatisfied
+UP16727064,Male,Loyal Customer,40,Personal Travel,Eco,794,0.0,0.0,0,5,0,neutral or dissatisfied
+HJ63864566,Male,Loyal Customer,18,Personal Travel,Eco,868,99.0,116.0,5,2,5,satisfied
+KV15898118,Female,Loyal Customer,29,Personal Travel,Eco,483,40.0,40.0,1,2,2,neutral or dissatisfied
+YZ56357661,Male,Loyal Customer,60,Personal Travel,Eco,236,21.0,17.0,1,1,1,neutral or dissatisfied
+NX09714384,Male,Loyal Customer,42,Business travel,Business,1660,9.0,0.0,5,4,3,satisfied
+AZ12449551,Male,Loyal Customer,51,Business travel,Business,930,130.0,141.0,0,0,5,neutral or dissatisfied
+QW27195940,Female,Disloyal Customer,46,Business travel,Business,395,0.0,0.0,2,0,5,neutral or dissatisfied
+SP05001360,Female,Disloyal Customer,20,Business travel,Eco,1087,26.0,21.0,1,1,1,neutral or dissatisfied
+JL91217349,Female,Loyal Customer,33,Business travel,Business,2039,15.0,0.0,1,4,5,satisfied
+MO98622034,Female,Loyal Customer,29,Business travel,Business,1635,0.0,0.0,5,5,5,satisfied
+FA75305768,Female,Loyal Customer,50,Personal Travel,Eco Plus,1189,4.0,0.0,2,5,3,neutral or dissatisfied
+YR92207174,Male,Loyal Customer,36,Personal Travel,Eco,296,0.0,4.0,2,5,5,neutral or dissatisfied
+TC27270726,Male,Loyal Customer,39,Business travel,Business,3665,0.0,0.0,3,5,5,satisfied
+OX57376225,Male,Disloyal Customer,25,Business travel,Eco,997,5.0,0.0,3,2,2,neutral or dissatisfied
+TR98723810,Male,Disloyal Customer,16,Business travel,Eco,1020,10.0,34.0,4,5,5,satisfied
+IC14042248,Female,Loyal Customer,55,Business travel,Business,830,0.0,0.0,4,3,4,satisfied
+IJ63040299,Female,Loyal Customer,52,Business travel,Business,2454,13.0,0.0,1,4,3,satisfied
+QC08896013,Male,Loyal Customer,31,Business travel,Business,3543,43.0,40.0,1,5,5,satisfied
+MP09087632,Male,Loyal Customer,36,Business travel,Business,1900,7.0,26.0,2,5,3,satisfied
+XF85025853,Male,Loyal Customer,57,Personal Travel,Eco,522,0.0,0.0,2,2,5,neutral or dissatisfied
+OX50188451,Male,Loyal Customer,18,Personal Travel,Eco,73,0.0,0.0,3,4,4,neutral or dissatisfied
+SC39507714,Male,Disloyal Customer,10,Business travel,Eco,689,2.0,0.0,4,5,5,satisfied
+XB70801096,Female,Loyal Customer,43,Personal Travel,Eco,1013,14.0,5.0,2,4,3,neutral or dissatisfied
+UT44463426,Female,Loyal Customer,40,Personal Travel,Eco Plus,2165,5.0,0.0,3,1,1,neutral or dissatisfied
+NX18547544,Female,Disloyal Customer,38,Business travel,Business,134,0.0,17.0,1,1,1,neutral or dissatisfied
+RJ99329501,Female,Loyal Customer,54,Business travel,Business,491,0.0,0.0,1,4,3,satisfied
+SM61773560,Male,Loyal Customer,60,Business travel,Business,3183,0.0,0.0,2,4,3,satisfied
+LP64160594,Male,Loyal Customer,49,Personal Travel,Eco,1235,0.0,0.0,1,2,2,neutral or dissatisfied
+DH71700263,Female,Loyal Customer,13,Personal Travel,Eco Plus,436,0.0,0.0,1,2,2,neutral or dissatisfied
+OR10173817,Female,Loyal Customer,67,Business travel,Eco,603,0.0,0.0,1,2,1,neutral or dissatisfied
+KP67569302,Male,Loyal Customer,53,Business travel,Business,3545,0.0,0.0,2,5,3,satisfied
+OA86519464,Male,Loyal Customer,29,Business travel,Business,2194,0.0,0.0,4,5,5,satisfied
+XR09340871,Male,Loyal Customer,29,Personal Travel,Eco,813,0.0,0.0,1,4,4,neutral or dissatisfied
+JE86533609,Female,Loyal Customer,29,Business travel,Business,3124,0.0,0.0,3,5,5,satisfied
+AF89935389,Female,Loyal Customer,20,Business travel,Business,2965,0.0,8.0,3,4,4,satisfied
+DZ09319005,Male,Loyal Customer,50,Personal Travel,Eco,545,0.0,0.0,2,1,1,neutral or dissatisfied
+CD24961940,Female,Loyal Customer,49,Personal Travel,Eco,577,23.0,2.0,0,5,5,neutral or dissatisfied
+CG28751654,Female,Loyal Customer,34,Business travel,Business,3916,1.0,21.0,3,3,3,neutral or dissatisfied
+YJ26570424,Female,Loyal Customer,34,Business travel,Business,200,0.0,59.0,2,3,4,neutral or dissatisfied
+JQ26735578,Female,Disloyal Customer,29,Business travel,Eco Plus,868,0.0,0.0,0,0,5,neutral or dissatisfied
+XR62635157,Male,Loyal Customer,48,Business travel,Eco Plus,399,0.0,0.0,5,5,5,satisfied
+UX52961938,Male,Loyal Customer,60,Business travel,Business,2075,3.0,0.0,1,4,3,satisfied
+LP35984822,Male,Loyal Customer,60,Personal Travel,Business,170,14.0,8.0,2,4,3,neutral or dissatisfied
+OI80469995,Male,Loyal Customer,66,Business travel,Eco Plus,1491,0.0,0.0,0,2,2,neutral or dissatisfied
+FK03640570,Male,Loyal Customer,23,Business travel,Business,3937,79.0,70.0,3,4,4,satisfied
+SM85322961,Female,Loyal Customer,24,Business travel,Eco,669,0.0,8.0,2,4,2,neutral or dissatisfied
+OG18431225,Female,Loyal Customer,37,Business travel,Eco,361,0.0,27.0,2,2,2,neutral or dissatisfied
+IA69675995,Male,Loyal Customer,29,Business travel,Business,3044,78.0,73.0,5,4,4,satisfied
+QI18633576,Female,Loyal Customer,55,Business travel,Business,1535,20.0,30.0,0,4,1,satisfied
+LR66970107,Female,Loyal Customer,60,Personal Travel,Eco,106,77.0,73.0,0,5,4,neutral or dissatisfied
+RI17124466,Female,Loyal Customer,53,Business travel,Business,2560,0.0,3.0,5,5,3,satisfied
+CC33150201,Female,Disloyal Customer,23,Business travel,Eco,731,0.0,0.0,2,4,0,neutral or dissatisfied
+EX18151162,Male,Loyal Customer,33,Personal Travel,Eco,588,0.0,3.0,2,1,1,neutral or dissatisfied
+KC05817680,Female,Disloyal Customer,37,Business travel,Eco,109,0.0,0.0,4,4,4,neutral or dissatisfied
+EI29247062,Female,Loyal Customer,56,Personal Travel,Eco,2039,7.0,3.0,1,4,3,neutral or dissatisfied
+VZ55205951,Male,Loyal Customer,36,Business travel,Eco,397,0.0,4.0,4,4,4,satisfied
+FP71854419,Female,Disloyal Customer,25,Business travel,Business,228,0.0,0.0,3,2,2,neutral or dissatisfied
+XH94043666,Female,Loyal Customer,35,Business travel,Eco,936,0.0,0.0,4,4,4,satisfied
+AN44463913,Female,Loyal Customer,55,Business travel,Business,463,0.0,0.0,1,3,1,neutral or dissatisfied
+CF22959724,Male,Loyal Customer,52,Business travel,Business,369,0.0,0.0,1,4,4,satisfied
+CW90262847,Male,Disloyal Customer,26,Business travel,Eco,628,21.0,23.0,5,5,5,satisfied
+BR03160595,Male,Loyal Customer,20,Personal Travel,Eco,862,0.0,0.0,1,5,2,neutral or dissatisfied
+MB38619556,Male,Loyal Customer,30,Personal Travel,Eco,2075,0.0,0.0,3,1,1,neutral or dissatisfied
+BJ57380850,Male,Loyal Customer,68,Business travel,Business,1521,14.0,11.0,1,3,3,neutral or dissatisfied
+QL10013232,Male,Loyal Customer,49,Business travel,Business,837,25.0,17.0,3,4,3,satisfied
+QF52888744,Male,Loyal Customer,68,Personal Travel,Eco,599,7.0,14.0,1,2,5,neutral or dissatisfied
+IM61212476,Male,Loyal Customer,56,Personal Travel,Eco,671,0.0,0.0,0,4,4,satisfied
+ZU52289069,Male,Loyal Customer,25,Personal Travel,Eco,644,0.0,0.0,3,4,4,neutral or dissatisfied
+NU06638769,Female,Loyal Customer,61,Business travel,Eco Plus,331,0.0,0.0,2,4,1,neutral or dissatisfied
+EV69141021,Male,Loyal Customer,23,Personal Travel,Business,299,4.0,11.0,3,4,4,neutral or dissatisfied
+FO65761149,Male,Loyal Customer,56,Business travel,Business,73,0.0,0.0,4,3,5,satisfied
+XL86194469,Female,Loyal Customer,40,Personal Travel,Eco,483,220.0,232.0,3,2,2,neutral or dissatisfied
+EP96816170,Female,Disloyal Customer,39,Business travel,Business,255,0.0,0.0,2,2,2,neutral or dissatisfied
+DN03786591,Female,Loyal Customer,39,Personal Travel,Eco,689,24.0,22.0,1,3,3,neutral or dissatisfied
+JB65916649,Female,Loyal Customer,43,Personal Travel,Eco,89,0.0,0.0,2,5,4,neutral or dissatisfied
+WL94191027,Male,Loyal Customer,56,Business travel,Business,3732,0.0,0.0,2,4,5,satisfied
+EP96816170,Female,Disloyal Customer,39,Business travel,Business,255,0.0,0.0,2,2,2,neutral or dissatisfied
+VW02903859,Female,Loyal Customer,44,Business travel,Business,1372,141.0,129.0,4,5,5,satisfied
+SD47872068,Female,Loyal Customer,52,Business travel,Eco,199,0.0,0.0,5,3,4,satisfied
+QW59269093,Male,Loyal Customer,43,Business travel,Eco,569,0.0,1.0,0,0,5,neutral or dissatisfied
+JB50455540,Female,Loyal Customer,37,Personal Travel,Eco,957,63.0,50.0,1,1,5,neutral or dissatisfied
+BZ78000746,Male,Loyal Customer,44,Business travel,Business,2842,0.0,0.0,2,4,4,satisfied
+FL51911572,M,Loyal Customer,28,Business travel,Eco Plus,261,0.0,0.0,4,4,4,SATISFIED
+IB59383170,Male,Loyal Customer,15,Personal Travel,Eco,140,0.0,0.0,3,3,5,neutral or dissatisfied
+DL44520024,Male,Loyal Customer,49,Personal Travel,Eco Plus,113,0.0,5.0,0,4,4,neutral or dissatisfied
+RM93577180,Male,Loyal Customer,51,Business travel,Business,299,14.0,2.0,5,4,4,satisfied
+UT81191660,Male,Loyal Customer,46,Personal Travel,Eco,395,0.0,0.0,1,5,0,neutral or dissatisfied
+XV45904363,Male,Loyal Customer,38,Business travel,Business,3290,0.0,0.0,1,4,4,satisfied
+EL34705179,Male,Loyal Customer,44,Personal Travel,Eco,1558,3.0,8.0,3,4,4,neutral or dissatisfied
+OJ39603981,Female,Disloyal Customer,17,Business travel,Eco,227,2.0,40.0,2,2,2,neutral or dissatisfied
+AZ01661986,Male,Loyal Customer,56,Business travel,Eco,337,63.0,55.0,1,1,1,neutral or dissatisfied
+GN32812034,Male,Disloyal Customer,25,Business travel,Business,224,0.0,2.0,2,3,3,neutral or dissatisfied
+WX88411557,Female,Loyal Customer,60,Personal Travel,Eco,912,0.0,3.0,3,5,3,neutral or dissatisfied
+NF05103915,Male,Loyal Customer,34,Personal Travel,Eco,2454,0.0,5.0,4,1,1,neutral or dissatisfied
+OQ73345656,Male,Disloyal Customer,33,Business travel,Business,599,12.0,0.0,0,0,5,neutral or dissatisfied
+UY43237808,Female,Loyal Customer,31,Personal Travel,Eco,888,0.0,0.0,4,0,5,neutral or dissatisfied
+ED05837863,Male,Loyal Customer,31,Business travel,Business,1892,0.0,0.0,4,5,5,satisfied
+UL91577179,Male,Loyal Customer,7,Personal Travel,Eco,991,0.0,11.0,4,3,3,neutral or dissatisfied
+RO22805848,Male,Loyal Customer,30,Business travel,Business,331,0.0,0.0,5,5,5,satisfied
+SA37883483,Male,Disloyal Customer,20,Business travel,Eco,1024,131.0,164.0,2,4,4,neutral or dissatisfied
+KI02021454,Female,Loyal Customer,47,Personal Travel,Eco,302,23.0,31.0,4,5,4,satisfied
+WJ35740316,Female,Disloyal Customer,42,Business travel,Eco,774,18.0,34.0,2,5,0,neutral or dissatisfied
+OX41423282,Female,Loyal Customer,54,Business travel,Eco Plus,1124,0.0,0.0,0,0,1,neutral or dissatisfied
+KX76153913,Female,Loyal Customer,50,Business travel,Business,3215,26.0,22.0,1,5,4,satisfied
+AG27944965,Male,Disloyal Customer,28,Business travel,Business,964,0.0,0.0,2,4,4,neutral or dissatisfied
+SE55826676,Female,Loyal Customer,11,Personal Travel,Eco Plus,774,0.0,0.0,2,4,4,neutral or dissatisfied
+HC36934731,Male,Disloyal Customer,35,Business travel,Eco,697,76.0,82.0,2,0,5,neutral or dissatisfied
+ID40905616,Female,Disloyal Customer,35,Business travel,Business,1605,0.0,0.0,2,3,1,neutral or dissatisfied
+KS39582815,Female,Loyal Customer,58,Business travel,Business,1812,97.0,121.0,3,5,4,satisfied
+AU56722893,Male,Loyal Customer,32,Personal Travel,Eco,547,0.0,0.0,3,3,4,neutral or dissatisfied
+XK11859024,Female,Loyal Customer,52,Personal Travel,Eco,1489,23.0,11.0,3,3,3,neutral or dissatisfied
+WV45453903,Male,Loyal Customer,44,Business travel,Business,1902,38.0,30.0,5,4,4,satisfied
+YT85810397,Male,Loyal Customer,33,Personal Travel,Eco,252,0.0,0.0,2,4,4,neutral or dissatisfied
+RH02492138,Male,Loyal Customer,58,Business travel,Eco Plus,251,59.0,56.0,4,5,5,neutral or dissatisfied
+GP67838448,Female,Loyal Customer,33,Business travel,Business,247,0.0,0.0,1,2,3,satisfied
+BR86783318,Female,Loyal Customer,26,Personal Travel,Eco,1102,0.0,0.0,2,3,3,neutral or dissatisfied
+ZM18228012,Female,Disloyal Customer,33,Business travel,Business,173,22.0,28.0,2,2,2,neutral or dissatisfied
+TW51840901,Male,Loyal Customer,32,Personal Travel,Eco,1524,24.0,0.0,1,5,5,neutral or dissatisfied
+RS24159152,Male,Disloyal Customer,30,Business travel,Business,781,0.0,0.0,0,5,5,satisfied
+HR56791986,Female,Disloyal Customer,27,Business travel,Eco,711,0.0,0.0,1,2,1,neutral or dissatisfied
+AX34929556,Male,Loyal Customer,37,Business travel,Eco,618,0.0,0.0,4,4,4,satisfied
+TX22617998,Male,Loyal Customer,30,Business travel,Business,731,0.0,0.0,3,5,5,satisfied
+CI58180015,Female,Loyal Customer,57,Business travel,Business,3634,3.0,0.0,1,2,2,neutral or dissatisfied
+DS35485133,Female,Loyal Customer,23,Personal Travel,Eco,241,0.0,0.0,4,1,1,satisfied
+XP70706777,Female,Disloyal Customer,37,Business travel,Business,236,0.0,0.0,2,3,3,neutral or dissatisfied
+SG07091933,Male,Loyal Customer,47,Business travel,Business,3175,0.0,100.0,0,5,5,satisfied
+UB16625442,Male,Loyal Customer,57,Business travel,Business,366,0.0,0.0,4,4,3,neutral or dissatisfied
+EH72090865,Female,Loyal Customer,59,Business travel,Eco,721,208.0,224.0,5,5,5,satisfied
+CA02209608,Female,Loyal Customer,53,Business travel,Business,1597,1.0,7.0,5,4,3,satisfied
+OT56359234,Male,Loyal Customer,60,Personal Travel,Eco,214,0.0,0.0,2,3,2,neutral or dissatisfied
+DO74291598,Male,Loyal Customer,52,Business travel,Business,2026,42.0,42.0,3,5,4,satisfied
+RV87591990,Male,Loyal Customer,41,Business travel,Eco,866,0.0,9.0,2,1,1,neutral or dissatisfied
+KJ93207976,Male,Loyal Customer,56,Personal Travel,Eco,397,15.0,7.0,0,1,1,neutral or dissatisfied
+NQ70841528,Male,Disloyal Customer,20,Business travel,Eco,1147,26.0,10.0,1,1,1,neutral or dissatisfied
+DW71904731,Female,Loyal Customer,51,Business travel,Business,2080,2.0,0.0,3,5,4,satisfied
+OP18037154,Female,Disloyal Customer,16,Business travel,Business,972,0.0,0.0,0,4,4,satisfied
+RH35015216,Male,Loyal Customer,23,Business travel,Business,2270,0.0,0.0,3,3,3,neutral or dissatisfied
+FU50577829,Male,Disloyal Customer,47,Business travel,Eco,707,16.0,9.0,1,0,5,neutral or dissatisfied
+ON41860024,Female,Loyal Customer,37,Personal Travel,Eco,929,0.0,6.0,3,4,4,neutral or dissatisfied
+CN67080634,Male,Loyal Customer,22,Personal Travel,Business,666,44.0,42.0,1,5,5,neutral or dissatisfied
+NE24726607,Female,Loyal Customer,35,Business travel,Business,2319,0.0,0.0,4,4,3,satisfied
+WQ17234174,Male,Loyal Customer,35,Business travel,Business,1703,0.0,0.0,1,5,5,satisfied
+AL00464280,Male,Loyal Customer,19,Personal Travel,Eco,393,0.0,0.0,1,0,5,neutral or dissatisfied
+PK94069560,Male,Disloyal Customer,30,Business travel,Business,812,0.0,0.0,1,5,5,neutral or dissatisfied
+VX00994097,Female,Loyal Customer,70,Business travel,Eco Plus,787,22.0,16.0,4,3,1,neutral or dissatisfied
+UJ10265985,Male,Loyal Customer,39,Business travel,Business,2556,60.0,60.0,5,4,4,satisfied
+PT79791318,Female,Loyal Customer,52,Business travel,Eco,305,0.0,0.0,1,4,5,neutral or dissatisfied
+LE19395780,Female,Loyal Customer,43,Business travel,Business,946,0.0,7.0,1,5,5,satisfied
+AZ33815900,Male,Disloyal Customer,37,Business travel,Business,220,45.0,43.0,1,5,4,neutral or dissatisfied
+TS29757369,Female,Loyal Customer,56,Business travel,Business,2282,0.0,0.0,5,5,5,satisfied
+VG94871231,Female,Disloyal Customer,37,Business travel,Eco Plus,554,0.0,6.0,1,0,5,neutral or dissatisfied
+VX13894065,Male,Loyal Customer,40,Business travel,Business,1542,10.0,0.0,4,5,3,satisfied
+HA47322672,Male,Loyal Customer,22,Business travel,Business,985,0.0,16.0,3,3,3,neutral or dissatisfied
+BL93615168,Female,Loyal Customer,59,Personal Travel,Eco,191,9.0,7.0,1,5,5,neutral or dissatisfied
+WE17622207,Male,Loyal Customer,35,Business travel,Business,3526,178.0,190.0,0,2,2,neutral or dissatisfied
+OK96971676,Male,Loyal Customer,28,Personal Travel,Business,862,51.0,39.0,2,4,4,neutral or dissatisfied
+VD35287946,Female,Loyal Customer,42,Business travel,Business,308,0.0,0.0,2,1,3,satisfied
+HS79853159,Female,Loyal Customer,36,Business travel,Eco,545,0.0,0.0,5,5,5,satisfied
+XW04315505,Male,Loyal Customer,34,Personal Travel,Eco,946,0.0,0.0,1,3,3,neutral or dissatisfied
+NM83741307,Male,Loyal Customer,47,Business travel,Business,2253,0.0,0.0,4,4,3,satisfied
+UA06966428,Female,Loyal Customer,50,Business travel,Business,3854,0.0,0.0,2,2,2,satisfied
+AF19568550,Female,Disloyal Customer,40,Business travel,Business,695,0.0,4.0,1,1,2,neutral or dissatisfied
+TZ53798145,Female,Loyal Customer,20,Business travel,Business,692,15.0,15.0,4,4,4,neutral or dissatisfied
+BA10787996,Female,Loyal Customer,51,Business travel,Eco,411,0.0,0.0,2,3,2,satisfied
+SQ38664940,Female,Disloyal Customer,30,Business travel,Business,1771,0.0,0.0,2,1,1,neutral or dissatisfied
+HE79796077,Female,Loyal Customer,23,Business travel,Business,2743,8.0,14.0,1,5,5,satisfied
+XW67666325,Female,Disloyal Customer,24,Business travel,Eco,1158,92.0,76.0,1,1,1,neutral or dissatisfied
+YW67180682,Male,Loyal Customer,56,Personal Travel,Eco,744,3.0,0.0,0,4,4,neutral or dissatisfied
+KY34769863,Male,Disloyal Customer,30,Business travel,Eco,86,0.0,0.0,2,5,5,neutral or dissatisfied
+UG63893010,Male,Loyal Customer,60,Business travel,Eco,1448,0.0,0.0,5,4,4,satisfied
+QM47503592,Male,Loyal Customer,40,Business travel,Business,1389,0.0,0.0,5,5,3,satisfied
+DM95227491,Male,Loyal Customer,43,Business travel,Eco,549,0.0,0.0,5,5,5,satisfied
+RD00161723,Female,Disloyal Customer,37,Business travel,Eco,448,0.0,0.0,1,1,5,neutral or dissatisfied
+VK33194920,Female,Loyal Customer,61,Personal Travel,Business,1670,0.0,0.0,3,1,1,neutral or dissatisfied
+BH53900751,Male,Loyal Customer,59,Personal Travel,Eco,522,5.0,0.0,3,3,3,neutral or dissatisfied
+HW95288293,Male,Loyal Customer,47,Business travel,Business,2015,0.0,0.0,4,4,3,satisfied
+MW63298847,Female,Loyal Customer,50,Personal Travel,Eco,458,32.0,33.0,3,1,4,neutral or dissatisfied
+MB11575837,Male,Loyal Customer,47,Business travel,Business,2677,9.0,19.0,1,4,2,neutral or dissatisfied
+WS64151575,Female,Loyal Customer,36,Business travel,Eco,447,6.0,0.0,4,4,4,satisfied
+LD38807132,Male,Loyal Customer,51,Business travel,Business,1605,0.0,0.0,4,4,5,satisfied
+IA89517190,Female,Loyal Customer,41,Business travel,Business,288,0.0,0.0,3,3,4,neutral or dissatisfied
+OW20408013,Male,Loyal Customer,53,Business travel,Eco,919,0.0,0.0,0,2,2,neutral or dissatisfied
+QJ69884107,Male,Loyal Customer,66,Personal Travel,Eco Plus,954,0.0,0.0,3,3,3,neutral or dissatisfied
+FK62382584,Male,Loyal Customer,65,Personal Travel,Eco,373,0.0,0.0,0,2,2,neutral or dissatisfied
+QL73149662,Female,Loyal Customer,64,Personal Travel,Eco,859,0.0,5.0,3,5,5,neutral or dissatisfied
+HR24967009,Male,Disloyal Customer,45,Business travel,Eco Plus,793,17.0,1.0,0,5,0,neutral or dissatisfied
+QZ12351312,Male,Loyal Customer,46,Business travel,Eco,328,1.0,4.0,5,5,5,satisfied
+VH54449494,Male,Loyal Customer,62,Personal Travel,Eco,458,0.0,3.0,2,3,2,neutral or dissatisfied
+KX12267484,Female,Loyal Customer,62,Personal Travel,Eco Plus,925,17.0,19.0,0,4,5,neutral or dissatisfied
+IV85152603,Female,Loyal Customer,40,Personal Travel,Eco,1076,20.0,13.0,0,1,2,neutral or dissatisfied
+AB07460023,Female,Disloyal Customer,19,Business travel,Eco Plus,1008,0.0,0.0,5,1,1,satisfied
+AL68222175,Female,Loyal Customer,54,Business travel,Business,2611,235.0,236.0,0,0,5,neutral or dissatisfied
+ZE82977474,Female,Loyal Customer,35,Business travel,Business,399,0.0,4.0,4,3,3,satisfied
+XA38755510,Male,Loyal Customer,24,Business travel,Eco Plus,370,0.0,4.0,4,5,4,satisfied
+OX51213742,Male,Loyal Customer,36,Personal Travel,Eco,302,1.0,0.0,3,5,5,neutral or dissatisfied
+VD34965877,Female,Loyal Customer,33,Personal Travel,Eco,888,51.0,16.0,3,3,3,neutral or dissatisfied
+AV43260952,Male,Disloyal Customer,35,Business travel,Eco Plus,429,21.0,17.0,4,2,2,neutral or dissatisfied
+EM12465268,Female,Loyal Customer,54,Business travel,Eco,842,0.0,7.0,4,3,2,satisfied
+TF59912605,Male,Loyal Customer,41,Personal Travel,Eco,853,115.0,111.0,0,1,1,neutral or dissatisfied
+BY79448322,Male,Loyal Customer,42,Personal Travel,Eco Plus,239,0.0,0.0,1,2,2,neutral or dissatisfied
+PI56787929,Male,Disloyal Customer,40,Business travel,Eco,196,0.0,0.0,2,2,2,neutral or dissatisfied
+LC98436721,Male,Loyal Customer,36,Personal Travel,Eco,300,55.0,59.0,2,0,5,neutral or dissatisfied
+TH43821158,Male,Loyal Customer,44,Personal Travel,Eco,216,7.0,15.0,1,5,0,neutral or dissatisfied
+LV41622387,Male,Loyal Customer,31,Personal Travel,Eco,1061,0.0,2.0,2,3,5,neutral or dissatisfied
+EF60792863,Female,Loyal Customer,61,Business travel,Business,2591,0.0,11.0,3,3,5,satisfied
+CQ87600300,Male,Loyal Customer,52,Personal Travel,Eco,481,19.0,8.0,4,3,3,neutral or dissatisfied
+XD33364203,Male,Loyal Customer,39,Business travel,Business,2762,0.0,0.0,2,4,5,satisfied
+XK40281829,Female,Loyal Customer,48,Business travel,Business,1797,24.0,27.0,1,4,5,satisfied
+XS92638822,Female,Loyal Customer,59,Personal Travel,Eco,541,0.0,0.0,0,4,5,neutral or dissatisfied
+CH29396163,Male,Loyal Customer,65,Personal Travel,Eco,370,0.0,0.0,4,5,5,satisfied
+LY20099732,Female,Loyal Customer,32,Personal Travel,Eco,255,7.0,0.0,1,5,5,neutral or dissatisfied
+DI71093889,Female,Loyal Customer,48,Business travel,Business,3256,0.0,0.0,5,3,3,satisfied
+SO93368838,Male,Loyal Customer,27,Business travel,Business,3396,43.0,33.0,4,4,4,neutral or dissatisfied
+AF47766891,Female,Loyal Customer,60,Business travel,Business,2288,44.0,14.0,5,4,3,satisfied
+VF91043289,Female,Disloyal Customer,62,Business travel,Business,404,7.0,3.0,4,4,4,satisfied
+AD86280899,Female,Loyal Customer,13,Personal Travel,Eco,1535,0.0,0.0,2,2,2,neutral or dissatisfied
+CY65793782,Female,Loyal Customer,55,Personal Travel,Eco,223,0.0,0.0,1,0,1,neutral or dissatisfied
+XY80373963,Female,Loyal Customer,49,Business travel,Eco Plus,447,0.0,0.0,1,0,2,neutral or dissatisfied
+UF04178537,Female,Loyal Customer,54,Business travel,Business,1972,0.0,0.0,5,4,3,satisfied
+KU17760971,Male,Loyal Customer,41,Personal Travel,Eco,337,4.0,0.0,2,5,2,neutral or dissatisfied
+IR14153640,Female,Loyal Customer,36,Business travel,Business,399,0.0,46.0,5,5,5,satisfied
+UY53330589,Female,Loyal Customer,24,Personal Travel,Eco,594,12.0,3.0,5,4,4,satisfied
+AI64140499,Male,Loyal Customer,44,Business travel,Business,3317,0.0,0.0,3,4,5,satisfied
+IR70488580,Female,Loyal Customer,47,Business travel,Eco,342,55.0,47.0,0,0,2,neutral or dissatisfied
+OY91305314,Male,Loyal Customer,39,Personal Travel,Eco,271,24.0,22.0,0,0,5,neutral or dissatisfied
+RN51405092,Male,Loyal Customer,48,Business travel,Business,2853,19.0,0.0,2,4,2,satisfied
+AG66850330,Female,Disloyal Customer,20,Business travel,Eco,1235,9.0,2.0,2,4,4,neutral or dissatisfied
+RN36467943,Female,Loyal Customer,56,Business travel,Eco,621,0.0,0.0,2,0,1,neutral or dissatisfied
+VI05168942,Male,Loyal Customer,58,Business travel,Eco,226,0.0,0.0,2,0,5,neutral or dissatisfied
+QD60855569,Female,Loyal Customer,59,Business travel,Business,1037,0.0,0.0,3,5,5,satisfied
+KW04288333,Male,Loyal Customer,33,Business travel,Business,287,27.0,20.0,2,2,2,neutral or dissatisfied
+PK80574657,Male,Loyal Customer,36,Business travel,Business,1693,0.0,16.0,2,5,5,satisfied
+SR62390718,Male,Loyal Customer,56,Business travel,Business,3734,0.0,0.0,2,4,5,satisfied
+YD79369703,Female,Loyal Customer,48,Business travel,Business,957,13.0,2.0,3,5,5,satisfied
+MS66109218,Female,Disloyal Customer,29,Business travel,Eco,602,0.0,0.0,2,1,3,neutral or dissatisfied
+IH59869727,Female,Loyal Customer,41,Business travel,Business,216,0.0,0.0,2,4,3,neutral or dissatisfied
+IL69057665,Female,Loyal Customer,33,Business travel,Eco,216,8.0,6.0,2,2,2,neutral or dissatisfied
+NO32545235,Male,Loyal Customer,31,Business travel,Business,1705,0.0,29.0,0,2,2,satisfied
+VL69397370,F,Disloyal Customer,20,Business travel,Eco,488,0.0,0.0,4,4,4,satisfied
+GW94956380,Male,Loyal Customer,30,Business travel,Business,1500,10.0,0.0,5,4,4,satisfied
+MX46373319,Female,Loyal Customer,42,Personal Travel,Eco,113,28.0,22.0,0,4,1,neutral or dissatisfied
+PB02260720,Male,Disloyal Customer,24,Business travel,Eco,413,0.0,0.0,0,3,3,satisfied
+VQ47209667,Male,Loyal Customer,66,Business travel,Eco,317,0.0,0.0,4,4,4,satisfied
+RL30124722,Female,Loyal Customer,64,Personal Travel,Eco,515,0.0,3.0,1,4,3,neutral or dissatisfied
+DD62364630,Female,Loyal Customer,61,Personal Travel,Eco Plus,315,0.0,60.0,0,4,1,neutral or dissatisfied
+XI69892480,Female,Disloyal Customer,22,Business travel,Business,985,0.0,0.0,5,5,5,satisfied
+FO52771281,Female,Disloyal Customer,27,Business travel,Business,175,11.0,7.0,0,0,5,neutral or dissatisfied
+MY83368996,Female,Loyal Customer,50,Business travel,Business,1647,0.0,0.0,4,4,5,satisfied
+GQ41200665,Female,Loyal Customer,29,Personal Travel,Eco,937,0.0,0.0,2,3,3,neutral or dissatisfied
+UA64824301,Male,Loyal Customer,48,Business travel,Eco,212,107.0,104.0,0,0,5,neutral or dissatisfied
+CC04851205,Male,Loyal Customer,55,Business travel,Eco Plus,109,0.0,0.0,3,3,3,satisfied
+XE91686654,Male,Loyal Customer,48,Business travel,Eco,964,0.0,0.0,5,5,5,satisfied
+PY89876470,Male,Loyal Customer,58,Business travel,Business,369,0.0,0.0,3,4,5,satisfied
+TB53760742,Female,Loyal Customer,10,Personal Travel,Eco,479,0.0,0.0,4,1,1,neutral or dissatisfied
+KE89953456,Female,Loyal Customer,22,Personal Travel,Eco,1846,0.0,0.0,2,5,5,neutral or dissatisfied
+DO80591878,Female,Loyal Customer,64,Personal Travel,Eco,226,0.0,0.0,1,0,2,neutral or dissatisfied
+KW82913363,Female,Disloyal Customer,25,Business travel,Business,577,0.0,0.0,0,5,4,neutral or dissatisfied
+FX94355888,Male,Loyal Customer,55,Personal Travel,Eco,432,0.0,0.0,0,1,1,neutral or dissatisfied
+SC97162589,Male,Loyal Customer,52,Personal Travel,Eco,308,93.0,83.0,0,1,1,neutral or dissatisfied
+JF88067075,Male,Loyal Customer,42,Personal Travel,Eco,224,0.0,0.0,0,2,2,neutral or dissatisfied
+JA18390228,Female,Loyal Customer,39,Business travel,Business,967,0.0,0.0,5,4,5,satisfied
+AP52225113,Male,Loyal Customer,43,Business travel,Business,868,44.0,25.0,2,4,3,satisfied
+GN57012361,Female,Loyal Customer,47,Business travel,Business,2861,2.0,0.0,3,4,3,satisfied
+NC04745124,Female,Loyal Customer,60,Business travel,Eco,991,0.0,0.0,4,3,1,satisfied
+NH76213053,Male,Loyal Customer,38,Business travel,Business,334,25.0,45.0,3,4,4,satisfied
+EL90998862,Female,Loyal Customer,56,Business travel,Eco,125,0.0,0.0,2,4,4,neutral or dissatisfied
+QS63346507,Male,Disloyal Customer,47,Business travel,Business,429,6.0,12.0,4,3,3,satisfied
+PL63902295,Male,Loyal Customer,54,Business travel,Business,1164,0.0,0.0,5,5,5,satisfied
+DG20934443,Female,Loyal Customer,72,Business travel,Eco,1065,3.0,0.0,2,2,3,neutral or dissatisfied
+UI18275007,Female,Loyal Customer,53,Business travel,Business,563,42.0,45.0,5,4,5,satisfied
+KY84164909,Female,Disloyal Customer,25,Business travel,Eco,491,4.0,17.0,2,4,4,neutral or dissatisfied
+LF07573828,Female,Loyal Customer,56,Business travel,Business,283,0.0,0.0,4,5,5,satisfied
+GH56016461,Male,Loyal Customer,47,Business travel,Eco,223,2.0,0.0,1,1,1,neutral or dissatisfied
+XN28999884,Male,Loyal Customer,25,Business travel,Business,912,33.0,44.0,3,3,3,neutral or dissatisfied
+BQ39729949,Male,Loyal Customer,28,Business travel,Business,1706,0.0,2.0,3,4,4,satisfied
+NU70827594,Female,Loyal Customer,38,Personal Travel,Eco,337,64.0,73.0,1,4,4,neutral or dissatisfied
+GI25664312,Female,Disloyal Customer,23,Business travel,Business,746,4.0,0.0,0,4,4,satisfied
+RZ09194184,Male,Loyal Customer,41,Personal Travel,Eco Plus,1506,0.0,0.0,1,1,5,neutral or dissatisfied
+ZG37443723,Female,Loyal Customer,51,Business travel,Business,3895,0.0,0.0,4,5,5,satisfied
+RU59361156,Female,Loyal Customer,20,Personal Travel,Eco,361,0.0,0.0,5,1,1,satisfied
+UQ06322136,Female,Loyal Customer,28,Personal Travel,Eco,692,0.0,0.0,5,3,4,satisfied
+TJ03519745,Female,Loyal Customer,38,Personal Travel,Eco,502,28.0,19.0,2,2,1,neutral or dissatisfied
+US17364285,Male,Loyal Customer,59,Personal Travel,Business,544,0.0,4.0,5,5,3,satisfied
+UT46703589,Female,Loyal Customer,43,Business travel,Business,3043,0.0,0.0,2,4,5,satisfied
+RL83142498,Male,Loyal Customer,29,Business travel,Business,1171,0.0,0.0,1,4,4,satisfied
+RW72141103,Male,Disloyal Customer,24,Business travel,Business,1046,0.0,0.0,4,4,4,satisfied
+MJ99539068,Male,Disloyal Customer,35,Business travel,Business,1303,0.0,0.0,4,2,2,neutral or dissatisfied
+AH62145353,Male,Loyal Customer,31,Business travel,Business,3229,15.0,0.0,5,5,5,satisfied
+JC02800956,Male,Loyal Customer,30,Business travel,Business,1660,1.0,13.0,4,3,3,satisfied
+EK93694318,Female,Loyal Customer,55,Personal Travel,Business,909,35.0,37.0,4,2,4,neutral or dissatisfied
+ZL68890608,Female,Loyal Customer,22,Business travel,Eco,438,0.0,0.0,5,5,5,satisfied
+RC18972543,Male,Loyal Customer,68,Personal Travel,Eco,280,1.0,0.0,0,1,1,neutral or dissatisfied
+SN84004276,F,Loyal Customer,20,Business travel,Eco,1034,0.0,0.0,0,5,5,satisfied
+MH63731630,Male,Loyal Customer,57,Personal Travel,Eco,1440,16.0,36.0,1,2,2,neutral or dissatisfied
+DA17560484,Male,Loyal Customer,54,Business travel,Business,1979,0.0,0.0,5,4,3,satisfied
+UA74715111,Female,Loyal Customer,69,Business travel,Eco,74,52.0,48.0,3,4,2,neutral or dissatisfied
+QW33965841,Male,Loyal Customer,41,Business travel,Eco,201,9.0,2.0,4,4,4,satisfied
+BK44685025,Male,Loyal Customer,46,Business travel,Eco,266,0.0,0.0,4,3,3,neutral or dissatisfied
+ME04330073,Female,Loyal Customer,38,Business travel,Business,2953,0.0,26.0,1,1,2,satisfied
+XA36344853,Female,Loyal Customer,32,Personal Travel,Eco,762,0.0,0.0,5,3,3,satisfied
+NC99907914,Female,Loyal Customer,44,Personal Travel,Business,946,15.0,12.0,3,4,4,neutral or dissatisfied
+PY83423799,Female,Disloyal Customer,64,Business travel,Eco,321,13.0,4.0,3,1,4,neutral or dissatisfied
+XP01034439,Male,Loyal Customer,68,Personal Travel,Eco Plus,733,0.0,0.0,1,4,4,neutral or dissatisfied
+TP85862867,Male,Loyal Customer,23,Business travel,Business,3675,0.0,0.0,3,5,5,satisfied
+PV38591096,Male,Loyal Customer,42,Personal Travel,Eco,190,0.0,0.0,1,3,3,neutral or dissatisfied
+EC72315048,Male,Loyal Customer,41,Business travel,Business,1426,0.0,0.0,3,5,4,satisfied
+WW02890470,Male,Loyal Customer,48,Business travel,Business,1506,0.0,0.0,1,5,3,satisfied
+BJ95159838,Male,Disloyal Customer,22,Business travel,Business,997,0.0,0.0,4,3,3,satisfied
+XE06185289,Male,Loyal Customer,58,Business travel,Business,1724,13.0,8.0,1,4,1,neutral or dissatisfied
+WH76556773,Male,Loyal Customer,31,Business travel,Eco,364,6.0,1.0,3,3,3,neutral or dissatisfied
+PJ86627343,Male,Loyal Customer,57,Personal Travel,Eco,192,0.0,0.0,3,3,3,neutral or dissatisfied
+XE49505345,Male,Loyal Customer,7,Personal Travel,Eco,1235,0.0,0.0,0,1,1,neutral or dissatisfied
+XG74128170,Female,Loyal Customer,45,Business travel,Business,2174,0.0,0.0,3,5,3,satisfied
+VR46644960,Female,Disloyal Customer,54,Business travel,Business,1440,5.0,0.0,4,2,2,satisfied
+KD45940194,Male,Loyal Customer,65,Personal Travel,Eco,522,20.0,27.0,0,5,0,neutral or dissatisfied
+VB05113480,Male,Loyal Customer,35,Personal Travel,Eco,386,0.0,0.0,1,4,4,neutral or dissatisfied
+XU23468043,Female,Disloyal Customer,18,Personal Travel,Eco,266,0.0,0.0,5,2,2,satisfied
+OJ80535088,Female,Loyal Customer,18,Personal Travel,Eco,432,7.0,0.0,3,5,5,neutral or dissatisfied
+IK68496328,Female,Loyal Customer,46,Business travel,Business,413,33.0,43.0,3,3,4,neutral or dissatisfied
+VU63888090,Male,Loyal Customer,46,Personal Travel,Eco,106,0.0,0.0,2,2,2,neutral or dissatisfied
+IK62558210,Male,Loyal Customer,8,Personal Travel,Eco,1258,0.0,0.0,4,3,3,satisfied
+LM61082618,Male,Disloyal Customer,34,Business travel,Business,712,0.0,9.0,3,2,2,neutral or dissatisfied
+JA78662330,Female,Disloyal Customer,30,Business travel,Eco,1069,28.0,23.0,0,5,0,neutral or dissatisfied
+ON21312155,Male,Loyal Customer,21,Business travel,Eco,1075,0.0,4.0,4,5,4,satisfied
+EX61591398,Female,Loyal Customer,51,Personal Travel,Eco,270,0.0,0.0,3,2,5,neutral or dissatisfied
+MQ18848124,Male,Loyal Customer,46,Business travel,Business,223,0.0,0.0,1,3,2,neutral or dissatisfied
+LW64631447,Female,Loyal Customer,17,Personal Travel,Eco,101,0.0,0.0,5,4,4,satisfied
+MV12356878,Male,Loyal Customer,47,Business travel,Business,1748,3.0,0.0,2,4,4,satisfied
+IL51370368,Male,Loyal Customer,25,Personal Travel,Eco,377,51.0,46.0,2,4,4,neutral or dissatisfied
+DO26327742,Female,Loyal Customer,59,Business travel,Business,2930,35.0,36.0,0,4,3,satisfied
+FV36369281,Male,Loyal Customer,34,Personal Travel,Eco,440,63.0,55.0,2,0,0,neutral or dissatisfied
+PU37056216,Male,Loyal Customer,40,Personal Travel,Eco,650,0.0,0.0,5,3,3,satisfied
+SD65495746,Male,Loyal Customer,29,Personal Travel,Eco,971,20.0,0.0,3,1,1,neutral or dissatisfied
+DU69769481,Male,Disloyal Customer,22,Business travel,Eco,909,0.0,1.0,4,2,2,satisfied
+AP52853610,Female,Loyal Customer,41,Business travel,Business,2496,0.0,39.0,2,2,2,neutral or dissatisfied
+MP49002286,Male,Loyal Customer,56,Business travel,Business,2595,0.0,0.0,0,5,3,satisfied
+NV47672107,Female,Loyal Customer,57,Business travel,Eco,391,0.0,0.0,0,0,2,neutral or dissatisfied
+PG15618302,M,Loyal Customer,24,Personal Travel,Eco,679,0.0,0.0,0,1,1,satisfied
+MU46511037,Male,Disloyal Customer,22,Business travel,Eco,507,7.0,5.0,2,4,4,neutral or dissatisfied
+DT69771098,Male,Loyal Customer,35,Business travel,Eco,1190,9.0,0.0,5,5,5,satisfied
+HH56249580,Male,Loyal Customer,60,Business travel,Business,302,33.0,19.0,2,5,4,satisfied
+UL76907745,Male,Loyal Customer,64,Personal Travel,Eco,868,1.0,0.0,4,4,4,satisfied
+BB14019721,Female,Loyal Customer,50,Business travel,Eco,606,4.0,0.0,3,3,1,neutral or dissatisfied
+OR96118012,Male,Loyal Customer,42,Personal Travel,Eco,1069,1.0,0.0,1,4,4,neutral or dissatisfied
+PY98472341,Male,Loyal Customer,61,Personal Travel,Eco,337,0.0,0.0,0,0,5,neutral or dissatisfied
+AE38013728,Female,Disloyal Customer,18,Business travel,Eco,562,0.0,0.0,0,5,5,satisfied
+MZ43752911,Female,Loyal Customer,52,Personal Travel,Eco,680,0.0,0.0,4,5,3,neutral or dissatisfied
+RB18870264,Female,Loyal Customer,56,Personal Travel,Eco,84,0.0,19.0,3,4,4,neutral or dissatisfied
+VE35552463,Female,Loyal Customer,45,Business travel,Business,280,0.0,0.0,5,5,3,satisfied
+SR78303729,Female,Disloyal Customer,24,Business travel,Eco,2296,0.0,0.0,0,2,2,neutral or dissatisfied
+RU69046501,Female,Disloyal Customer,37,Business travel,Eco,414,143.0,131.0,2,0,5,neutral or dissatisfied
+TZ76357813,Female,Disloyal Customer,18,Business travel,Eco,889,98.0,98.0,3,4,5,neutral or dissatisfied
+BM77271986,Female,Loyal Customer,62,Business travel,Eco,399,16.0,50.0,2,2,4,neutral or dissatisfied
+CL62847170,Female,Loyal Customer,37,Business travel,Eco,325,0.0,0.0,0,2,2,neutral or dissatisfied
+LJ75848752,Female,Loyal Customer,40,Business travel,Business,3309,18.0,0.0,4,4,3,satisfied
+ZF67299696,Male,Loyal Customer,17,Business travel,Business,2706,2.0,0.0,1,1,1,neutral or dissatisfied
+QK54513840,Male,Loyal Customer,13,Business travel,Eco Plus,612,0.0,12.0,0,4,5,neutral or dissatisfied
+YD14679664,Male,Loyal Customer,50,Business travel,Business,628,0.0,0.0,3,4,3,satisfied
+YJ85897200,Male,Loyal Customer,32,Business travel,Business,1846,3.0,42.0,4,5,5,satisfied
+IF73305936,Female,Loyal Customer,24,Personal Travel,Eco,859,0.0,0.0,2,4,4,neutral or dissatisfied
+IA06753521,Female,Loyal Customer,20,Personal Travel,Eco,1192,0.0,0.0,0,1,1,neutral or dissatisfied
+KS37805803,Female,Disloyal Customer,25,Business travel,Eco,258,0.0,24.0,1,3,3,neutral or dissatisfied
+YE49460411,Male,Loyal Customer,24,Personal Travel,Eco,1865,0.0,0.0,2,4,4,neutral or dissatisfied
+AN50782971,Female,Disloyal Customer,38,Business travel,Business,1744,0.0,2.0,1,0,5,neutral or dissatisfied
+LI34222830,Male,Loyal Customer,53,Business travel,Eco,1262,0.0,0.0,2,2,2,neutral or dissatisfied
+AV62420652,Male,Disloyal Customer,19,Business travel,Eco,907,27.0,54.0,1,0,5,neutral or dissatisfied
+ZO08478423,Female,Loyal Customer,34,Business travel,Business,2418,0.0,0.0,4,3,4,satisfied
+QB31810630,Male,Loyal Customer,40,Business travel,Business,3870,48.0,41.0,2,5,4,satisfied
+EA59079609,Male,Disloyal Customer,36,Business travel,Eco,544,0.0,0.0,4,1,1,neutral or dissatisfied
+DZ45135164,Male,Loyal Customer,20,Personal Travel,Eco,323,0.0,13.0,2,2,2,neutral or dissatisfied
+TZ46371205,Female,Loyal Customer,59,Personal Travel,Eco,231,0.0,2.0,3,5,3,neutral or dissatisfied
+BT97841802,Female,Loyal Customer,30,Business travel,Business,3468,4.0,9.0,3,3,3,neutral or dissatisfied
+NP53752381,Female,Loyal Customer,47,Business travel,Business,3959,19.0,16.0,2,4,1,neutral or dissatisfied
+ZO30702099,Female,Loyal Customer,55,Business travel,Business,77,0.0,0.0,2,5,5,satisfied
+OJ34446775,Male,Disloyal Customer,27,Business travel,Business,1075,0.0,3.0,3,4,4,neutral or dissatisfied
+TL58427314,Male,Loyal Customer,29,Personal Travel,Eco,429,0.0,0.0,4,5,5,neutral or dissatisfied
+DK33119345,Male,Loyal Customer,30,Personal Travel,Eco,328,0.0,0.0,0,2,2,satisfied
+PW92713700,Male,Loyal Customer,31,Business travel,Eco Plus,404,17.0,3.0,4,4,4,satisfied
+ZW48707364,Male,Loyal Customer,43,Business travel,Business,719,0.0,0.0,4,5,4,satisfied
+CZ23662240,Male,Disloyal Customer,41,Business travel,Business,301,0.0,0.0,5,2,2,satisfied
+NO33514597,Female,Loyal Customer,59,Personal Travel,Eco,561,0.0,0.0,5,2,3,satisfied
+WH26807940,Male,Loyal Customer,44,Business travel,Business,922,0.0,0.0,1,2,4,neutral or dissatisfied
+DG34374048,Male,Loyal Customer,20,Personal Travel,Eco,272,6.0,3.0,0,4,4,satisfied
+CA72688726,Female,Loyal Customer,29,Business travel,Eco Plus,2072,0.0,0.0,0,2,2,satisfied
+UK25119094,Male,Loyal Customer,26,Personal Travel,Eco,1464,238.0,255.0,1,5,5,neutral or dissatisfied
+CP17501398,Female,Loyal Customer,49,Personal Travel,Eco,67,0.0,0.0,2,5,5,neutral or dissatisfied
+WF63749912,Male,Disloyal Customer,29,Business travel,Eco,493,0.0,0.0,1,4,4,neutral or dissatisfied
+OR60539639,Male,Loyal Customer,38,Personal Travel,Eco,634,0.0,0.0,2,3,4,neutral or dissatisfied
+GI51332951,Female,Loyal Customer,10,Personal Travel,Eco,2677,0.0,0.0,2,3,3,neutral or dissatisfied
+KB42104882,Female,Loyal Customer,39,Business travel,Business,1558,16.0,17.0,2,2,3,satisfied
+LB91342178,Male,Loyal Customer,51,Personal Travel,Eco Plus,483,0.0,0.0,4,3,3,neutral or dissatisfied
+JP51006162,Male,Loyal Customer,53,Business travel,Business,575,69.0,64.0,5,5,3,satisfied
+AS70705875,Male,Loyal Customer,40,Personal Travel,Eco,239,3.0,0.0,4,1,1,satisfied
+EE78661359,Female,Loyal Customer,70,Personal Travel,Eco Plus,743,0.0,0.0,3,4,4,neutral or dissatisfied
+HI60974802,Male,Loyal Customer,36,Personal Travel,Eco,406,43.0,48.0,1,4,1,neutral or dissatisfied
+FL16755207,Male,Loyal Customer,30,Business travel,Business,1660,0.0,2.0,4,4,4,satisfied
+EP27073918,Male,Loyal Customer,57,Business travel,Business,1186,41.0,12.0,3,5,3,satisfied
+HF65926326,Male,Loyal Customer,64,Personal Travel,Eco,2409,0.0,0.0,4,5,5,neutral or dissatisfied
+DW39055706,Male,Loyal Customer,40,Business travel,Business,346,21.0,33.0,0,4,3,satisfied
+DU48519409,Male,Loyal Customer,27,Personal Travel,Eco,762,51.0,57.0,0,1,1,neutral or dissatisfied
+PM53347994,Male,Loyal Customer,38,Business travel,Eco,1747,15.0,17.0,0,0,5,neutral or dissatisfied
+WU06883397,Female,Loyal Customer,60,Personal Travel,Eco,1050,0.0,0.0,4,5,3,satisfied
+GZ62686991,Female,Loyal Customer,32,Business travel,Business,888,23.0,1.0,3,4,4,satisfied
+FD50294917,Female,Disloyal Customer,25,Business travel,Eco,594,0.0,0.0,1,2,2,neutral or dissatisfied
+HY23826687,Male,Loyal Customer,52,Business travel,Business,2760,35.0,55.0,3,5,4,satisfied
+VD34329155,Female,Loyal Customer,49,Personal Travel,Eco,423,49.0,33.0,2,3,3,neutral or dissatisfied
+CO12243563,Female,Disloyal Customer,26,Business travel,Business,628,6.0,0.0,5,4,4,satisfied
+GZ80866456,Female,Loyal Customer,40,Business travel,Business,3424,36.0,37.0,1,4,4,satisfied
+FX70642041,Female,Loyal Customer,50,Business travel,Eco,592,70.0,82.0,3,4,3,neutral or dissatisfied
+WV23244140,Male,Loyal Customer,7,Business travel,Business,1020,0.0,0.0,1,4,4,satisfied
+VG78403187,Female,Loyal Customer,48,Business travel,Eco Plus,964,34.0,19.0,3,3,3,satisfied
+SY63528407,Male,Loyal Customer,46,Business travel,Eco,413,0.0,0.0,5,5,5,satisfied
+FR63347516,Male,Disloyal Customer,36,Business travel,Eco,1037,0.0,0.0,3,4,4,neutral or dissatisfied
+AM86288193,Male,Loyal Customer,17,Personal Travel,Eco,337,0.0,0.0,4,1,1,satisfied
+PW86129715,Male,Loyal Customer,31,Business travel,Business,1107,14.0,1.0,4,5,5,satisfied
+KU20743686,Male,Disloyal Customer,30,Business travel,Business,986,0.0,0.0,1,4,4,neutral or dissatisfied
+AS04589275,Male,Loyal Customer,48,Business travel,Business,1069,17.0,22.0,2,3,1,satisfied
+TP93082418,Male,Disloyal Customer,33,Business travel,Eco,125,40.0,55.0,1,0,5,neutral or dissatisfied
+OE01463910,Female,Loyal Customer,58,Personal Travel,Eco,669,27.0,14.0,1,4,4,neutral or dissatisfied
+TM32533543,Female,Loyal Customer,48,Personal Travel,Eco,280,0.0,5.0,2,4,5,neutral or dissatisfied
+NM26961586,Female,Loyal Customer,23,Business travel,Business,3686,11.0,6.0,2,5,5,satisfied
+DD19318567,Male,Loyal Customer,46,Business travel,Business,3792,0.0,0.0,1,5,3,satisfied
+UQ67143646,Male,Loyal Customer,43,Business travel,Business,409,0.0,0.0,3,5,3,satisfied
+AX24740108,Male,Loyal Customer,53,Business travel,Business,814,0.0,0.0,1,4,4,satisfied
+ZG50409840,Female,Loyal Customer,43,Business travel,Business,1510,0.0,0.0,2,5,5,satisfied
+NW34158257,Female,Loyal Customer,57,Business travel,Business,2013,0.0,0.0,0,5,4,satisfied
+QY52647484,Male,Loyal Customer,56,Personal Travel,Eco Plus,612,35.0,29.0,2,1,1,neutral or dissatisfied
+JW44307316,Male,Loyal Customer,25,Business travel,Business,3491,0.0,0.0,4,4,4,neutral or dissatisfied
+RO54801513,Male,Loyal Customer,39,Business travel,Business,1723,0.0,0.0,5,4,3,satisfied
+XW55976062,Male,Loyal Customer,48,Business travel,Business,2060,0.0,0.0,5,4,4,satisfied
+ZB62905314,Male,Loyal Customer,37,Business travel,Eco,1091,0.0,7.0,3,3,3,neutral or dissatisfied
+WY05672271,Female,Loyal Customer,48,Business travel,Business,3194,5.0,9.0,1,4,4,satisfied
+GD29876456,Female,Loyal Customer,34,Business travel,Eco,371,0.0,0.0,1,1,1,neutral or dissatisfied
+RJ23930885,Female,Disloyal Customer,24,Business travel,Eco,433,81.0,71.0,5,2,5,satisfied
+ZO43777810,Male,Loyal Customer,10,Business travel,Eco Plus,482,1.0,6.0,3,1,3,neutral or dissatisfied
+DL44092362,Female,Loyal Customer,47,Business travel,Eco,680,0.0,0.0,0,4,5,neutral or dissatisfied
+FS76861463,Male,Loyal Customer,17,Business travel,Business,231,17.0,15.0,0,0,5,neutral or dissatisfied
+NW21735294,Female,Loyal Customer,35,Business travel,Business,332,0.0,3.0,4,4,2,satisfied
+KQ68230896,Male,Disloyal Customer,15,Business travel,Eco,1141,0.0,5.0,4,4,4,neutral or dissatisfied
+YM70900890,Female,Loyal Customer,35,Personal Travel,Eco,657,0.0,0.0,4,5,5,neutral or dissatisfied
+WV74041943,Male,Loyal Customer,40,Personal Travel,Eco,1199,0.0,8.0,1,1,1,neutral or dissatisfied
+ZD47683649,Female,Loyal Customer,45,Business travel,Business,3471,22.0,15.0,2,5,5,satisfied
+KA29690234,Female,Disloyal Customer,29,Business travel,Business,2079,0.0,1.0,1,5,5,neutral or dissatisfied
+EE93500934,Female,Disloyal Customer,34,Business travel,Eco,921,0.0,0.0,3,1,1,neutral or dissatisfied
+VB60354069,Male,Loyal Customer,32,Business travel,Eco,558,0.0,0.0,5,5,5,satisfied
+NB19649066,Female,Loyal Customer,10,Business travel,Business,2165,0.0,0.0,3,3,3,neutral or dissatisfied
+FC57501625,Female,Loyal Customer,29,Business travel,Business,3079,0.0,0.0,2,4,4,satisfied
+OH36217169,Female,Loyal Customer,36,Business travel,Eco Plus,223,0.0,3.0,4,4,4,neutral or dissatisfied
+QM56816570,Female,Disloyal Customer,26,Business travel,Business,295,0.0,10.0,5,5,5,satisfied
+HM01408680,Female,Loyal Customer,70,Personal Travel,Eco,602,0.0,2.0,2,4,5,neutral or dissatisfied
+TP65182875,Female,Disloyal Customer,25,Business travel,Eco,811,0.0,5.0,0,2,2,satisfied
+VF77291223,Male,Loyal Customer,7,Personal Travel,Eco,280,0.0,86.0,3,5,3,neutral or dissatisfied
+RI18093186,Female,Loyal Customer,35,Business travel,Eco,862,0.0,0.0,4,4,4,satisfied
+OM93565397,Male,Loyal Customer,49,Business travel,Eco,641,0.0,0.0,1,1,1,neutral or dissatisfied
+NM88841026,Female,Loyal Customer,42,Business travel,Business,1069,124.0,117.0,2,5,4,satisfied
+US15245312,Female,Loyal Customer,65,Personal Travel,Eco,331,5.0,3.0,0,4,0,neutral or dissatisfied
+WJ09368685,Female,Disloyal Customer,38,Business travel,Business,297,0.0,2.0,0,5,0,neutral or dissatisfied
+DT38365012,Female,Loyal Customer,49,Business travel,Eco,794,0.0,0.0,4,2,1,satisfied
+HQ64227376,Female,Loyal Customer,60,Business travel,Business,628,4.0,0.0,2,5,3,satisfied
+MG24171080,Male,Loyal Customer,30,Personal Travel,Eco,1175,0.0,0.0,2,5,2,neutral or dissatisfied
+YM43659144,Female,Loyal Customer,39,Business travel,Business,3979,17.0,11.0,2,3,2,neutral or dissatisfied
+KN06784405,Female,Loyal Customer,46,Personal Travel,Eco,2173,12.0,0.0,1,4,0,neutral or dissatisfied
+IS27606068,Female,Loyal Customer,53,Business travel,Business,3250,0.0,0.0,5,5,5,satisfied
+EQ69703888,Male,Loyal Customer,29,Personal Travel,Business,331,0.0,0.0,0,2,2,neutral or dissatisfied
+ZF02059975,Male,Loyal Customer,8,Personal Travel,Eco,285,0.0,0.0,3,5,5,neutral or dissatisfied
+YM38181205,Female,Loyal Customer,30,Personal Travel,Eco,738,17.0,14.0,3,4,4,neutral or dissatisfied
+IG83232345,Male,Loyal Customer,47,Business travel,Eco Plus,190,0.0,0.0,4,4,4,satisfied
+CT91328008,Male,Loyal Customer,52,Personal Travel,Eco,188,0.0,0.0,5,5,5,satisfied
+OJ48015240,Female,Loyal Customer,66,Personal Travel,Eco,331,9.0,0.0,2,4,3,neutral or dissatisfied
+VS40166435,Female,Loyal Customer,68,Personal Travel,Eco,1028,0.0,0.0,1,4,2,neutral or dissatisfied
+RH10242336,Male,Disloyal Customer,22,Business travel,Eco,571,35.0,91.0,3,1,1,neutral or dissatisfied
+AU24195724,Female,Loyal Customer,34,Business travel,Eco,228,0.0,0.0,4,4,4,satisfied
+GD45205166,Female,Disloyal Customer,39,Business travel,Business,2521,0.0,0.0,3,1,3,neutral or dissatisfied
+PN34402376,Male,Loyal Customer,36,Business travel,Eco,387,0.0,0.0,5,5,5,satisfied
+ZU33310962,Female,Loyal Customer,13,Personal Travel,Eco,332,1.0,0.0,3,1,5,neutral or dissatisfied
+QD08726812,Male,Loyal Customer,47,Business travel,Business,1587,12.0,35.0,3,4,4,satisfied
+EX05903835,Female,Disloyal Customer,26,Business travel,Business,700,0.0,0.0,2,2,2,neutral or dissatisfied
+TQ58267089,Female,Loyal Customer,48,Business travel,Business,2402,0.0,0.0,1,4,4,satisfied
+GU63067187,Female,Loyal Customer,39,Business travel,Business,125,0.0,0.0,1,2,2,satisfied
+DF07099148,Male,Loyal Customer,31,Personal Travel,Eco,476,0.0,0.0,3,4,4,neutral or dissatisfied
+JC00447731,Female,Disloyal Customer,16,Business travel,Eco,326,0.0,0.0,0,5,5,satisfied
+LD93976164,Female,Disloyal Customer,33,Business travel,Eco,201,43.0,37.0,2,5,0,neutral or dissatisfied
+PY16863313,Male,Loyal Customer,55,Business travel,Business,1557,0.0,0.0,1,5,4,satisfied
+BX07185168,Female,Loyal Customer,61,Personal Travel,Eco,1999,0.0,0.0,3,4,4,neutral or dissatisfied
+WH80145011,Female,Loyal Customer,39,Business travel,Business,1582,0.0,0.0,3,4,4,satisfied
+HG62711429,Female,Loyal Customer,32,Business travel,Business,3113,0.0,0.0,3,4,4,satisfied
+HM51450556,Male,Loyal Customer,51,Business travel,Business,2662,2.0,9.0,1,3,2,neutral or dissatisfied
+WU52542310,Female,Disloyal Customer,24,Business travel,Eco,1068,0.0,7.0,3,2,2,neutral or dissatisfied
+SW70956286,Female,Loyal Customer,50,Business travel,Business,547,0.0,0.0,2,4,4,satisfied
+BG66111426,Female,Loyal Customer,24,Business travel,Eco Plus,406,14.0,12.0,2,2,2,neutral or dissatisfied
+IH14245255,Female,Loyal Customer,36,Business travel,Eco,356,0.0,0.0,2,2,2,neutral or dissatisfied
+HT18753540,Female,Loyal Customer,43,Business travel,Eco,1444,1.0,6.0,2,4,1,neutral or dissatisfied
+DI77310947,Male,Loyal Customer,29,Personal Travel,Eco,529,0.0,2.0,5,3,3,satisfied
+YA09039427,Female,Loyal Customer,52,Business travel,Business,1023,0.0,0.0,4,5,4,satisfied
+MY06745413,Female,Loyal Customer,46,Business travel,Business,2294,0.0,0.0,1,4,5,satisfied
+ZI17474571,Male,Loyal Customer,20,Personal Travel,Eco,2237,0.0,0.0,0,4,4,neutral or dissatisfied
+ZW04649437,Male,Loyal Customer,40,Personal Travel,Eco,882,33.0,21.0,1,5,2,neutral or dissatisfied
+KG40906407,Male,Loyal Customer,9,Personal Travel,Eco,910,0.0,0.0,0,4,4,neutral or dissatisfied
+LQ53494933,Female,Disloyal Customer,49,Business travel,Eco,667,36.0,30.0,1,5,2,neutral or dissatisfied
+VZ09033269,Female,Loyal Customer,52,Personal Travel,Business,1372,7.0,0.0,4,5,3,satisfied
+PI04710714,Female,Loyal Customer,48,Business travel,Business,1812,0.0,0.0,0,5,3,satisfied
+XJ61693043,Male,Loyal Customer,69,Personal Travel,Eco,744,0.0,0.0,1,5,0,neutral or dissatisfied
+KI39928054,Male,Disloyal Customer,27,Business travel,Business,1299,27.0,17.0,4,3,3,satisfied
+BI41483643,Male,Loyal Customer,19,Personal Travel,Eco,594,0.0,0.0,4,1,3,neutral or dissatisfied
+WD13046175,Female,Disloyal Customer,52,Business travel,Eco,912,0.0,0.0,2,5,0,neutral or dissatisfied
+NP69038425,Male,Loyal Customer,18,Business travel,Eco,500,13.0,12.0,4,4,4,satisfied
+UD70730538,Female,Loyal Customer,59,Business travel,Business,3660,0.0,0.0,0,5,3,satisfied
+CH98845661,Male,Disloyal Customer,26,Business travel,Business,266,0.0,0.0,1,3,3,neutral or dissatisfied
+TL62698168,Male,Loyal Customer,68,Personal Travel,Eco,2586,0.0,0.0,2,4,4,neutral or dissatisfied
+TD88802702,Female,Loyal Customer,45,Business travel,Business,507,38.0,25.0,0,4,4,neutral or dissatisfied
+TR39871479,Male,Loyal Customer,51,Personal Travel,Eco,775,0.0,0.0,2,1,1,neutral or dissatisfied
+UD70010751,Male,Loyal Customer,27,Personal Travel,Eco,861,7.0,30.0,2,5,5,neutral or dissatisfied
+ZW32539729,Female,Disloyal Customer,23,Business travel,Eco,457,290.0,285.0,4,4,4,neutral or dissatisfied
+VF64628640,Female,Loyal Customer,56,Business travel,Business,2701,0.0,0.0,5,5,3,satisfied
+BN01300737,Female,Loyal Customer,33,Business travel,Business,1372,0.0,0.0,1,5,5,satisfied
+CY54477301,Male,Loyal Customer,52,Business travel,Business,3947,0.0,0.0,3,5,3,satisfied
+KD14501257,Female,Disloyal Customer,25,Business travel,Eco,328,17.0,19.0,4,4,4,neutral or dissatisfied
+IK16827424,Male,Disloyal Customer,26,Business travel,Business,429,0.0,0.0,1,5,5,neutral or dissatisfied
+WH12725524,Male,Loyal Customer,32,Personal Travel,Eco,347,0.0,2.0,1,1,1,neutral or dissatisfied
+OA73178172,Male,Loyal Customer,47,Business travel,Business,3464,0.0,5.0,3,4,5,satisfied
+CR03999444,Male,Loyal Customer,38,Personal Travel,Eco,813,0.0,1.0,0,2,5,satisfied
+QZ30261235,Female,Disloyal Customer,27,Business travel,Business,151,0.0,0.0,0,4,4,satisfied
+YX27744498,Female,Loyal Customer,53,Business travel,Business,1672,0.0,2.0,3,5,5,satisfied
+OI90800287,Male,Loyal Customer,45,Business travel,Business,3870,0.0,0.0,3,4,5,satisfied
+HB82361262,Female,Loyal Customer,15,Personal Travel,Eco,1107,57.0,56.0,0,5,0,neutral or dissatisfied
+OK76560761,Female,Loyal Customer,24,Business travel,Business,1601,0.0,0.0,2,2,2,neutral or dissatisfied
+IZ15735033,Male,Loyal Customer,52,Personal Travel,Eco,204,0.0,0.0,1,0,5,neutral or dissatisfied
+QJ60565666,Male,Loyal Customer,41,Personal Travel,Eco,299,23.0,33.0,0,0,5,neutral or dissatisfied
+VN29871476,Female,Loyal Customer,12,Business travel,Business,3819,5.0,16.0,3,3,3,neutral or dissatisfied
+XY69099926,Female,Loyal Customer,44,Business travel,Business,1983,49.0,66.0,4,4,3,satisfied
+LF92792367,Female,Loyal Customer,25,Business travel,Business,1630,123.0,102.0,0,0,5,neutral or dissatisfied
+JH60894430,Female,Disloyal Customer,20,Business travel,Eco,265,1.0,0.0,0,2,5,neutral or dissatisfied
+AY26453006,Female,Loyal Customer,55,Business travel,Eco,1036,50.0,48.0,3,4,3,neutral or dissatisfied
+TF92380815,Male,Disloyal Customer,22,Business travel,Business,580,0.0,4.0,0,5,5,satisfied
+OO49863010,Female,Disloyal Customer,25,Business travel,Business,645,38.0,40.0,1,2,3,neutral or dissatisfied
+TD43341592,Male,Loyal Customer,33,Personal Travel,Eco,356,36.0,21.0,2,0,5,neutral or dissatisfied
+EE70025056,Male,Loyal Customer,44,Business travel,Eco Plus,370,0.0,0.0,2,3,3,satisfied
+JQ42339959,Male,Loyal Customer,41,Business travel,Eco,84,149.0,133.0,1,1,1,neutral or dissatisfied
+NT51550856,Female,Loyal Customer,39,Business travel,Business,2255,0.0,0.0,2,5,4,satisfied
+OT39688884,Male,Loyal Customer,40,Business travel,Business,1504,12.0,4.0,4,4,5,satisfied
+UD43541628,Male,Loyal Customer,39,Business travel,Business,1460,0.0,21.0,2,5,5,satisfied
+RG83679274,M,Loyal Customer,43,Business travel,Business,386,38.0,29.0,1,3,4,neutral or dissatisfied
+KA26333279,Male,Disloyal Customer,65,Business travel,Business,235,0.0,0.0,1,0,5,neutral or dissatisfied
+HS76926243,Male,Loyal Customer,69,Personal Travel,Eco,643,30.0,24.0,4,5,3,neutral or dissatisfied
+LC02143800,Male,Loyal Customer,20,Personal Travel,Business,1312,0.0,0.0,1,2,2,neutral or dissatisfied
+AJ63925309,Female,Loyal Customer,63,Personal Travel,Eco,247,0.0,0.0,2,4,5,neutral or dissatisfied
+WW90841693,Female,Loyal Customer,25,Business travel,Eco Plus,337,0.0,0.0,1,3,1,neutral or dissatisfied
+QX05828576,Male,Loyal Customer,35,Business travel,Business,3659,46.0,32.0,1,3,4,neutral or dissatisfied
+VT50097913,Male,Loyal Customer,49,Business travel,Business,2850,4.0,7.0,5,4,4,satisfied
+UN76896752,Male,Loyal Customer,18,Business travel,Business,1487,0.0,27.0,1,4,4,neutral or dissatisfied
+QK91405422,Female,Disloyal Customer,52,Business travel,Eco,861,0.0,1.0,1,4,4,neutral or dissatisfied
+LJ99479821,Female,Loyal Customer,35,Business travel,Eco,289,23.0,23.0,3,3,3,neutral or dissatisfied
+VA45015457,Male,Loyal Customer,18,Personal Travel,Eco Plus,259,0.0,5.0,2,5,0,neutral or dissatisfied
+LT83190726,Male,Loyal Customer,33,Business travel,Business,2214,207.0,208.0,3,4,4,satisfied
+AO18820511,Female,Loyal Customer,43,Business travel,Eco,201,24.0,26.0,2,4,1,neutral or dissatisfied
+ZF79037479,Female,Loyal Customer,7,Personal Travel,Business,2454,2.0,0.0,3,5,5,neutral or dissatisfied
+FT68343776,Male,Loyal Customer,70,Personal Travel,Eco,879,3.0,0.0,3,5,5,neutral or dissatisfied
+BO03628698,Female,Loyal Customer,59,Business travel,Eco,802,138.0,119.0,1,1,1,neutral or dissatisfied
+SD16692062,Female,Loyal Customer,18,Personal Travel,Eco,404,0.0,0.0,4,5,4,satisfied
+YN45811697,Male,Loyal Customer,15,Personal Travel,Eco,160,3.0,0.0,2,1,1,neutral or dissatisfied
+RU55410579,Female,Loyal Customer,41,Business travel,Business,3571,13.0,52.0,2,5,5,satisfied
+SQ52542984,Female,Loyal Customer,47,Personal Travel,Eco,239,0.0,13.0,2,4,3,neutral or dissatisfied
+LS36120135,Female,Loyal Customer,52,Business travel,Eco,472,0.0,0.0,5,1,4,satisfied
+RF02839952,Female,Loyal Customer,39,Business travel,Business,226,26.0,18.0,0,5,5,satisfied
+KA62286743,Female,Loyal Customer,36,Business travel,Eco,633,56.0,44.0,1,1,1,neutral or dissatisfied
+OS45150574,Male,Loyal Customer,65,Personal Travel,Eco,814,1.0,0.0,3,2,3,neutral or dissatisfied
+XY16477524,Male,Loyal Customer,69,Personal Travel,Eco,129,2.0,9.0,4,5,5,neutral or dissatisfied
+OD82680248,Female,Loyal Customer,26,Personal Travel,Eco Plus,674,8.0,11.0,2,0,5,neutral or dissatisfied
+AX13764983,Female,Loyal Customer,44,Personal Travel,Eco,323,0.0,0.0,0,3,3,satisfied
+RU99710695,Male,Loyal Customer,36,Business travel,Eco,337,0.0,0.0,5,5,5,satisfied
+TI44922515,Male,Loyal Customer,47,Business travel,Eco,102,0.0,6.0,3,2,2,neutral or dissatisfied
+YE18325510,Male,Loyal Customer,38,Personal Travel,Business,1145,0.0,0.0,2,5,5,neutral or dissatisfied
+EB19352858,Male,Disloyal Customer,22,Business travel,Eco,670,15.0,0.0,3,1,1,neutral or dissatisfied
+CX35009749,Male,Loyal Customer,50,Business travel,Business,1613,43.0,65.0,2,0,4,neutral or dissatisfied
+TQ78935771,Female,Loyal Customer,42,Business travel,Business,1449,0.0,0.0,1,4,4,satisfied
+AV33537074,Male,Loyal Customer,10,Personal Travel,Eco,1838,0.0,0.0,3,5,2,neutral or dissatisfied
+II52596470,Female,Loyal Customer,50,Business travel,Business,3433,3.0,0.0,1,3,3,satisfied
+IZ48627236,Male,Loyal Customer,18,Business travel,Business,3456,0.0,0.0,2,4,4,satisfied
+NP42291574,Female,Loyal Customer,43,Business travel,Business,3272,144.0,148.0,4,4,4,satisfied
+SD31780379,Male,Loyal Customer,56,Business travel,Business,451,0.0,21.0,2,4,3,satisfied
+NH30644798,Female,Loyal Customer,39,Business travel,Business,3817,0.0,3.0,5,5,4,satisfied
+ZL08002393,Male,Loyal Customer,58,Personal Travel,Eco,2402,0.0,0.0,1,1,1,neutral or dissatisfied
+XI38407156,Female,Loyal Customer,49,Business travel,Eco,594,7.0,11.0,1,3,4,neutral or dissatisfied
+WM62869850,Female,Loyal Customer,14,Personal Travel,Eco,1431,32.0,23.0,2,5,4,neutral or dissatisfied
+WH59062635,Male,Loyal Customer,76,Business travel,Business,890,0.0,0.0,3,3,3,satisfied
+JY60990763,Male,Loyal Customer,56,Business travel,Eco,925,18.0,11.0,5,5,5,satisfied
+AQ92257690,Male,Disloyal Customer,23,Business travel,Eco,488,0.0,0.0,4,4,4,neutral or dissatisfied
+ZS05929945,Female,Loyal Customer,15,Business travel,Business,1696,0.0,0.0,2,3,3,satisfied
+QA82113878,Female,Loyal Customer,67,Personal Travel,Eco,1072,6.0,12.0,0,0,1,neutral or dissatisfied
+OT03150682,Female,Disloyal Customer,23,Business travel,Eco,273,4.0,0.0,2,4,5,neutral or dissatisfied
+WQ75497829,Female,Loyal Customer,28,Business travel,Business,2700,136.0,163.0,4,4,4,neutral or dissatisfied
+WP34494972,Female,Disloyal Customer,48,Business travel,Business,737,72.0,54.0,3,5,5,neutral or dissatisfied
+NE50597492,Male,Loyal Customer,38,Business travel,Business,1306,0.0,0.0,3,4,3,satisfied
+CB76382780,Male,Loyal Customer,39,Personal Travel,Eco,1185,75.0,72.0,2,4,4,neutral or dissatisfied
+DL85926537,Female,Loyal Customer,68,Business travel,Eco Plus,1014,0.0,4.0,4,5,4,satisfied
+QV52513709,Male,Loyal Customer,9,Personal Travel,Eco,594,0.0,0.0,1,5,0,neutral or dissatisfied
+HL61534473,Female,Loyal Customer,59,Business travel,Business,250,186.0,181.0,0,1,1,satisfied
+CQ00887716,Female,Loyal Customer,32,Business travel,Eco,163,0.0,6.0,0,2,2,neutral or dissatisfied
+VX14227579,Male,Loyal Customer,44,Personal Travel,Eco,669,0.0,0.0,2,2,2,neutral or dissatisfied
+AO30066980,Male,Loyal Customer,57,Personal Travel,Eco,1119,17.0,5.0,2,2,2,neutral or dissatisfied
+BE14604087,Male,Loyal Customer,42,Business travel,Business,3797,0.0,0.0,0,5,4,satisfied
+MA82879059,Female,Disloyal Customer,32,Business travel,Business,666,0.0,0.0,0,4,4,neutral or dissatisfied
+OX13513282,Female,Loyal Customer,63,Personal Travel,Eco,1237,0.0,51.0,3,5,3,neutral or dissatisfied
+NT77164931,Female,Loyal Customer,55,Business travel,Business,1590,1.0,0.0,2,4,3,satisfied
+WR87045906,Female,Loyal Customer,79,Business travel,Business,799,9.0,0.0,0,4,4,neutral or dissatisfied
+TK52340053,Female,Loyal Customer,63,Business travel,Business,2015,0.0,2.0,1,1,2,satisfied
+OQ53981142,Female,Loyal Customer,65,Business travel,Eco Plus,2248,0.0,0.0,0,4,2,neutral or dissatisfied
+ER36230213,Male,Loyal Customer,11,Personal Travel,Eco,160,20.0,4.0,1,1,2,neutral or dissatisfied
+PB46749963,Male,Loyal Customer,20,Personal Travel,Eco,328,0.0,0.0,1,1,1,neutral or dissatisfied
+FO99150878,Male,Loyal Customer,35,Business travel,Eco,1035,20.0,9.0,5,5,5,satisfied
+AL52482255,Female,Loyal Customer,42,Business travel,Business,2380,0.0,0.0,4,4,5,satisfied
+ZO85706826,Female,Loyal Customer,7,Personal Travel,Eco,844,0.0,0.0,3,2,4,neutral or dissatisfied
+SE00369234,Male,Loyal Customer,42,Personal Travel,Eco Plus,468,38.0,34.0,2,5,0,neutral or dissatisfied
+YQ35882442,Female,Loyal Customer,16,Personal Travel,Eco,312,10.0,7.0,2,5,5,neutral or dissatisfied
+SM08259311,Female,Loyal Customer,54,Business travel,Business,3007,0.0,0.0,2,5,5,satisfied
+MJ80868793,Male,Loyal Customer,27,Business travel,Business,2072,6.0,13.0,2,4,4,satisfied
+EN28809642,Female,Loyal Customer,48,Business travel,Eco,628,80.0,70.0,1,2,3,neutral or dissatisfied
+CA25536106,Female,Disloyal Customer,22,Business travel,Eco,1183,0.0,0.0,2,3,3,neutral or dissatisfied
+HF25391364,Male,Loyal Customer,30,Personal Travel,Eco,990,2.0,4.0,0,4,4,neutral or dissatisfied
+SW19175048,Male,Loyal Customer,46,Business travel,Eco,570,0.0,0.0,1,2,2,neutral or dissatisfied
+AE14299158,Female,Disloyal Customer,30,Business travel,Business,712,1.0,0.0,4,5,5,satisfied
+OP79478562,Male,Loyal Customer,15,Personal Travel,Eco,190,7.0,0.0,2,1,1,neutral or dissatisfied
+FV64481965,Male,Loyal Customer,23,Personal Travel,Business,743,25.0,25.0,0,1,1,neutral or dissatisfied
+YU22203117,Male,Loyal Customer,18,Personal Travel,Eco,817,0.0,0.0,1,2,2,neutral or dissatisfied
+LL35123276,Male,Loyal Customer,70,Personal Travel,Eco,600,0.0,0.0,2,4,4,neutral or dissatisfied
+EF54346423,Male,Loyal Customer,42,Business travel,Business,197,9.0,7.0,3,3,3,neutral or dissatisfied
+II71207943,Male,Loyal Customer,26,Business travel,Business,1941,0.0,2.0,2,2,2,neutral or dissatisfied
+UW13747862,Male,Loyal Customer,26,Personal Travel,Eco,337,0.0,0.0,4,1,1,neutral or dissatisfied
+VF50261784,Male,Loyal Customer,59,Business travel,Business,2415,0.0,0.0,3,5,4,satisfied
+HE06081780,Male,Loyal Customer,9,Business travel,Business,2288,0.0,0.0,4,4,4,satisfied
+KA66603007,Female,Loyal Customer,29,Business travel,Business,2410,12.0,0.0,4,4,4,neutral or dissatisfied
+ZE73574010,Male,Loyal Customer,53,Personal Travel,Business,1504,0.0,0.0,0,4,4,neutral or dissatisfied
+OF19242769,Male,Loyal Customer,58,Business travel,Business,1190,7.0,11.0,4,2,1,satisfied
+RT99485269,Male,Disloyal Customer,19,Business travel,Eco,1075,2.0,0.0,4,4,4,satisfied
+TF77545803,Female,Loyal Customer,60,Personal Travel,Eco,319,0.0,0.0,0,0,4,neutral or dissatisfied
+AP79665100,Male,Loyal Customer,19,Personal Travel,Eco,867,0.0,0.0,2,3,3,neutral or dissatisfied
+MU40181109,Male,Loyal Customer,50,Personal Travel,Eco,1481,2.0,0.0,0,0,5,neutral or dissatisfied
+QM51995265,Male,Loyal Customer,75,Business travel,Business,2713,0.0,0.0,4,3,3,satisfied
+OM60767044,Male,Loyal Customer,56,Business travel,Business,2057,0.0,0.0,3,4,4,satisfied
+MK40292332,Male,Loyal Customer,56,Business travel,Eco,669,21.0,7.0,2,2,2,neutral or dissatisfied
+AR00145421,Male,Disloyal Customer,43,Business travel,Eco,95,0.0,0.0,1,2,2,neutral or dissatisfied
+EI88771406,Male,Loyal Customer,47,Business travel,Business,2674,0.0,0.0,3,4,3,satisfied
+CS25019746,Male,Disloyal Customer,24,Business travel,Business,1046,13.0,0.0,4,3,4,satisfied
+ZH14242822,Male,Loyal Customer,55,Personal Travel,Eco,166,0.0,0.0,1,5,0,neutral or dissatisfied
+JC44753620,Male,Disloyal Customer,39,Business travel,Business,1009,0.0,4.0,0,5,0,neutral or dissatisfied
+JE46942271,Male,Loyal Customer,42,Business travel,Eco,468,112.0,102.0,4,5,5,neutral or dissatisfied
+YK01190965,Male,Disloyal Customer,24,Business travel,Business,489,0.0,0.0,0,3,3,satisfied
+ZZ99030108,Male,Loyal Customer,30,Business travel,Business,1726,52.0,83.0,3,3,3,neutral or dissatisfied
+XV83981710,Male,Loyal Customer,78,Business travel,Eco,77,0.0,0.0,4,5,5,neutral or dissatisfied
+TB34079875,Male,Disloyal Customer,34,Business travel,Business,3784,239.0,226.0,0,1,1,neutral or dissatisfied
+MD17178024,Male,Loyal Customer,26,Business travel,Eco,1448,0.0,0.0,4,3,4,satisfied
+SO94521515,Female,Loyal Customer,56,Business travel,Eco,187,41.0,53.0,2,3,1,neutral or dissatisfied
+AF47475086,Female,Loyal Customer,49,Personal Travel,Business,2556,0.0,2.0,4,1,1,neutral or dissatisfied
+SS41239553,Male,Loyal Customer,8,Business travel,Eco Plus,674,105.0,94.0,0,2,5,neutral or dissatisfied
+YC66170179,Male,Disloyal Customer,20,Business travel,Eco,304,0.0,0.0,4,4,4,satisfied
+AT04169018,Male,Loyal Customer,28,Personal Travel,Eco Plus,1158,0.0,15.0,0,5,2,neutral or dissatisfied
+AC33701544,Female,Disloyal Customer,36,Business travel,Eco,266,2.0,0.0,1,0,5,neutral or dissatisfied
+BE30637888,Female,Loyal Customer,23,Business travel,Eco,1739,0.0,41.0,3,3,3,neutral or dissatisfied
+TY46343954,Male,Loyal Customer,29,Personal Travel,Eco,1379,6.0,0.0,2,2,2,neutral or dissatisfied
+EK92590527,Female,Loyal Customer,28,Business travel,Business,2342,6.0,9.0,3,3,3,neutral or dissatisfied
+MB86829730,Male,Loyal Customer,55,Business travel,Business,2037,11.0,2.0,5,4,5,satisfied
+XX83730523,Female,Loyal Customer,21,Personal Travel,Eco,980,0.0,2.0,0,5,0,neutral or dissatisfied
+RO60770442,Female,Loyal Customer,37,Business travel,Eco,421,0.0,0.0,4,4,4,satisfied
+EL91421356,Male,Loyal Customer,66,Personal Travel,Eco,1749,2.0,0.0,5,1,1,satisfied
+BX30889070,Female,Loyal Customer,29,Business travel,Business,3802,0.0,0.0,2,4,4,satisfied
+DR33145400,Female,Loyal Customer,25,Personal Travel,Eco Plus,1379,6.0,0.0,3,4,3,neutral or dissatisfied
+VG84267515,Female,Disloyal Customer,59,Business travel,Eco,369,84.0,63.0,1,3,3,neutral or dissatisfied
+ZO04143105,Male,Loyal Customer,53,Business travel,Business,3481,0.0,0.0,0,5,4,satisfied
+DA43679069,Female,Loyal Customer,44,Business travel,Business,2350,0.0,0.0,2,4,3,satisfied
+EP67148064,Female,Loyal Customer,60,Business travel,Eco,679,0.0,0.0,2,1,1,neutral or dissatisfied
+SZ62763902,Male,Loyal Customer,26,Personal Travel,Eco,1460,0.0,0.0,2,2,2,neutral or dissatisfied
+TE81651369,Female,Loyal Customer,70,Personal Travel,Eco,414,0.0,0.0,1,2,3,neutral or dissatisfied
+FA61620019,Female,Loyal Customer,60,Business travel,Business,3831,0.0,0.0,2,4,5,satisfied
+UN10074826,Male,Loyal Customer,58,Business travel,Business,2475,0.0,0.0,5,4,3,satisfied
+IE78133160,Female,Loyal Customer,56,Personal Travel,Eco,391,72.0,62.0,1,3,1,neutral or dissatisfied
+ZQ34026514,Male,Loyal Customer,41,Business travel,Eco Plus,455,0.0,2.0,4,4,4,satisfied
+IS85932636,Female,Loyal Customer,29,Business travel,Eco,2586,71.0,47.0,0,2,2,neutral or dissatisfied
+UK06792796,Male,Loyal Customer,34,Personal Travel,Eco,965,1.0,0.0,0,1,1,neutral or dissatisfied
+LM47886077,Male,Loyal Customer,36,Business travel,Business,1597,0.0,0.0,5,4,5,satisfied
+AH93352407,Female,Loyal Customer,44,Business travel,Business,1560,0.0,0.0,1,4,4,satisfied
+XE38702034,Male,Loyal Customer,44,Business travel,Business,2331,0.0,14.0,1,3,1,neutral or dissatisfied
+KA55498147,Female,Loyal Customer,45,Business travel,Business,1585,26.0,9.0,5,5,5,satisfied
+IT03625686,Female,Loyal Customer,27,Business travel,Business,1126,0.0,0.0,3,4,4,satisfied
+RB34266839,Male,Loyal Customer,55,Business travel,Business,1970,0.0,0.0,4,5,5,satisfied
+LS60743153,Female,Loyal Customer,69,Business travel,Business,196,16.0,21.0,1,2,4,neutral or dissatisfied
+JQ84112460,Male,Disloyal Customer,26,Business travel,Business,280,36.0,29.0,0,1,4,neutral or dissatisfied
+TK94728902,Female,Loyal Customer,47,Business travel,Business,3715,0.0,12.0,3,2,1,neutral or dissatisfied
+ZN80760332,Male,Loyal Customer,42,Business travel,Business,2586,0.0,0.0,4,2,2,satisfied
+ZJ57699701,Male,Loyal Customer,38,Personal Travel,Eco,391,0.0,0.0,4,5,5,neutral or dissatisfied
+EX63881417,Male,Loyal Customer,47,Business travel,Eco,2139,0.0,0.0,2,2,2,neutral or dissatisfied
+SI41244229,Male,Loyal Customer,60,Personal Travel,Business,1195,6.0,0.0,2,5,4,neutral or dissatisfied
+EV27823872,Male,Loyal Customer,45,Business travel,Business,696,0.0,0.0,3,4,4,satisfied
+GD11140175,Female,Loyal Customer,54,Personal Travel,Eco,315,0.0,0.0,1,5,5,neutral or dissatisfied
+OQ10431386,Female,Loyal Customer,55,Business travel,Business,241,0.0,0.0,5,3,4,satisfied
+MO04595486,Female,Loyal Customer,57,Business travel,Business,416,42.0,44.0,5,5,3,satisfied
+SW48267831,Female,Loyal Customer,49,Business travel,Eco,140,0.0,0.0,0,4,4,neutral or dissatisfied
+HE77246305,Male,Loyal Customer,54,Business travel,Business,1440,43.0,55.0,3,3,2,neutral or dissatisfied
+XC11074372,Male,Loyal Customer,52,Business travel,Business,1897,21.0,11.0,3,3,4,neutral or dissatisfied
+XX57961072,Female,Disloyal Customer,17,Business travel,Eco,1015,48.0,35.0,2,1,1,neutral or dissatisfied
+MB19676273,Female,Loyal Customer,32,Personal Travel,Eco,533,10.0,11.0,1,1,1,neutral or dissatisfied
+ZZ25086711,Female,Loyal Customer,18,Business travel,Business,265,0.0,0.0,3,4,4,satisfied
+AX16220280,Male,Disloyal Customer,22,Business travel,Business,603,0.0,0.0,0,3,3,satisfied
+QA41624030,Female,Loyal Customer,43,Business travel,Business,2880,0.0,0.0,1,5,4,satisfied
+HZ98936817,Male,Loyal Customer,47,Business travel,Business,3145,51.0,34.0,5,5,3,satisfied
+YH62034560,Male,Disloyal Customer,54,Business travel,Business,239,16.0,9.0,4,1,4,satisfied
+WF57974561,Female,Loyal Customer,17,Business travel,Business,1737,26.0,21.0,0,0,5,neutral or dissatisfied
+KG07113641,Male,Loyal Customer,21,Personal Travel,Business,1489,10.0,1.0,3,4,2,neutral or dissatisfied
+KO95285977,Female,Loyal Customer,44,Business travel,Business,3222,0.0,0.0,2,4,4,satisfied
+CG66316041,Male,Loyal Customer,53,Personal Travel,Business,473,0.0,0.0,0,2,5,neutral or dissatisfied
+GT75558145,Male,Loyal Customer,55,Personal Travel,Business,214,0.0,14.0,4,4,3,neutral or dissatisfied
+AY63967415,Male,Loyal Customer,46,Business travel,Business,1828,0.0,0.0,3,5,4,satisfied
+RX44832335,Female,Disloyal Customer,18,Business travel,Eco,1009,0.0,0.0,2,4,4,neutral or dissatisfied
+TB55074273,Female,Loyal Customer,44,Business travel,Business,429,0.0,0.0,5,3,5,satisfied
+JA90858814,Male,Loyal Customer,40,Business travel,Business,2802,31.0,23.0,2,4,4,satisfied
+JX03292180,Female,Loyal Customer,37,Personal Travel,Eco,1235,10.0,0.0,1,5,2,neutral or dissatisfied
+FG71101738,Female,Loyal Customer,44,Business travel,Business,1379,4.0,0.0,5,4,5,satisfied
+MD67424241,Female,Loyal Customer,38,Business travel,Eco,109,,,,,,
+XU10749311,Male,Loyal Customer,49,Business travel,Business,1546,266.0,281.0,2,4,4,satisfied
+IZ72166232,Female,Disloyal Customer,27,Business travel,Eco Plus,719,61.0,46.0,1,2,2,neutral or dissatisfied
+IH73460100,Female,Loyal Customer,36,Personal Travel,Eco,650,0.0,0.0,0,4,4,neutral or dissatisfied
+EG51540945,Male,Loyal Customer,27,Business travel,Business,2454,0.0,0.0,3,4,4,satisfied
+EG56105439,Male,Loyal Customer,39,Personal Travel,Business,192,0.0,0.0,2,5,3,neutral or dissatisfied
+DP57788959,Female,Loyal Customer,24,Personal Travel,Eco,160,0.0,0.0,1,5,3,neutral or dissatisfied
+PK63140180,Male,Loyal Customer,69,Personal Travel,Business,397,48.0,32.0,1,0,5,neutral or dissatisfied
+GX11672661,Male,Loyal Customer,55,Business travel,Business,581,0.0,0.0,4,5,5,satisfied
+HR29720362,Male,Disloyal Customer,26,Business travel,Business,1609,0.0,0.0,1,0,4,neutral or dissatisfied
+WU29862551,Male,Disloyal Customer,35,Business travel,Business,946,0.0,0.0,3,1,2,neutral or dissatisfied
+UK50306313,Female,Loyal Customer,46,Business travel,Business,2887,9.0,0.0,4,4,5,satisfied
+AX74716988,Female,Loyal Customer,45,Business travel,Business,2241,141.0,136.0,0,0,5,neutral or dissatisfied
+NQ14997286,Female,Loyal Customer,46,Business travel,Business,1620,96.0,84.0,5,5,5,satisfied
+PB07607806,Female,Loyal Customer,70,Business travel,Business,282,80.0,72.0,4,3,4,neutral or dissatisfied
+DD77506607,Male,Loyal Customer,51,Business travel,Business,86,21.0,16.0,0,2,4,neutral or dissatisfied
+YY32136498,Female,Disloyal Customer,40,Business travel,Business,228,0.0,0.0,4,3,3,neutral or dissatisfied
+JY17024676,Female,Loyal Customer,27,Business travel,Business,1811,39.0,25.0,3,5,4,satisfied
+TD16136626,Female,Loyal Customer,43,Business travel,Business,3517,0.0,0.0,5,4,4,satisfied
+RM24954992,Female,Loyal Customer,59,Personal Travel,Eco,383,0.0,0.0,0,0,1,neutral or dissatisfied
+TH58415437,Male,Disloyal Customer,28,Business travel,Eco,861,300.0,307.0,3,2,2,neutral or dissatisfied
+GW09644197,Female,Loyal Customer,59,Business travel,Business,144,0.0,9.0,3,5,5,satisfied
+US49613810,Male,Loyal Customer,62,Business travel,Business,2239,3.0,3.0,1,2,4,satisfied
+BB61208011,Male,Loyal Customer,42,Business travel,Eco,1400,0.0,0.0,2,2,2,satisfied
+UM66371508,Female,Loyal Customer,58,Business travel,Business,2852,0.0,0.0,2,3,3,neutral or dissatisfied
+QP06997696,Male,Loyal Customer,46,Business travel,Business,1164,0.0,0.0,3,4,4,satisfied
+NX13421653,Male,Loyal Customer,61,Business travel,Business,1720,74.0,97.0,2,3,3,satisfied
+OJ72729255,Female,Loyal Customer,35,Personal Travel,Eco,895,18.0,1.0,2,3,3,neutral or dissatisfied
+PD92731791,Female,Disloyal Customer,27,Business travel,Eco,425,2.0,0.0,0,4,4,neutral or dissatisfied
+MF01394007,Female,Loyal Customer,35,Business travel,Business,3506,13.0,13.0,4,4,4,neutral or dissatisfied
+JW21593682,Male,Disloyal Customer,45,Business travel,Eco,1371,6.0,16.0,2,5,5,neutral or dissatisfied
+MJ42622907,Male,Loyal Customer,40,Business travel,Business,1242,29.0,37.0,2,4,5,satisfied
+OA66952624,Female,Loyal Customer,45,Business travel,Business,134,16.0,13.0,0,4,3,satisfied
+TL05937975,Female,Loyal Customer,54,Business travel,Business,2538,0.0,1.0,0,4,3,satisfied
+TV04289847,Female,Loyal Customer,40,Business travel,Business,1500,0.0,4.0,0,0,4,neutral or dissatisfied
+CK06861200,Female,Loyal Customer,59,Personal Travel,Eco,669,7.0,13.0,2,4,4,neutral or dissatisfied
+SK85502243,Male,Disloyal Customer,61,Business travel,Eco,405,0.0,32.0,2,5,5,neutral or dissatisfied
+RW48574903,Male,Disloyal Customer,29,Business travel,Business,775,46.0,77.0,3,1,1,neutral or dissatisfied
+UV97020113,Female,Loyal Customer,34,Personal Travel,Eco,2585,0.0,0.0,1,4,4,neutral or dissatisfied
+JI61763343,Female,Loyal Customer,49,Personal Travel,Eco,926,0.0,0.0,3,5,5,neutral or dissatisfied
+EX97924261,Male,Loyal Customer,44,Personal Travel,Eco,2300,4.0,0.0,3,1,1,neutral or dissatisfied
+TV84096378,Female,Loyal Customer,28,Personal Travel,Eco,337,0.0,0.0,4,4,4,satisfied
+MT55211338,Female,Loyal Customer,24,Personal Travel,Eco,441,14.0,0.0,1,5,5,neutral or dissatisfied
+MH80266693,Male,Disloyal Customer,35,Business travel,Business,733,0.0,17.0,1,2,2,neutral or dissatisfied
+NA39946030,M,Loyal Customer,27,Business travel,Business,2075,0.0,16.0,1,1,1,neutral or dissatisfied
+IQ69303283,Male,Loyal Customer,45,Business travel,Business,1242,126.0,134.0,3,5,5,satisfied
+LA43423476,Female,Loyal Customer,52,Business travel,Business,2833,0.0,1.0,2,1,2,satisfied
+KG18236731,Female,Loyal Customer,35,Business travel,Business,805,0.0,0.0,2,3,4,neutral or dissatisfied
+EL65652189,Male,Loyal Customer,54,Personal Travel,Eco,95,0.0,28.0,2,2,2,neutral or dissatisfied
+BW33180650,Male,Loyal Customer,18,Business travel,Business,1671,175.0,171.0,2,2,2,neutral or dissatisfied
+DN53310231,Female,Loyal Customer,39,Business travel,Business,2018,27.0,17.0,1,2,1,neutral or dissatisfied
+DJ02634189,Female,Disloyal Customer,40,Business travel,Business,955,26.0,12.0,1,4,4,neutral or dissatisfied
+KB75200867,Male,Disloyal Customer,25,Business travel,Eco,651,0.0,3.0,0,5,0,neutral or dissatisfied
+WB27087501,Female,Loyal Customer,41,Personal Travel,Eco,1504,0.0,0.0,2,5,5,neutral or dissatisfied
+BP55336472,Female,Disloyal Customer,23,Business travel,Eco,67,15.0,6.0,5,5,5,satisfied
+WC96714450,Male,Loyal Customer,45,Personal Travel,Eco,473,0.0,0.0,1,1,1,neutral or dissatisfied
+RM82486260,Female,Loyal Customer,20,Business travel,Business,571,0.0,1.0,2,4,4,satisfied
+WD10353258,Male,Loyal Customer,53,Business travel,Business,1733,0.0,0.0,1,4,3,satisfied
+DM48691744,Female,Loyal Customer,70,Personal Travel,Eco,1258,27.0,21.0,0,1,2,neutral or dissatisfied
+ZO09297108,Male,Loyal Customer,39,Business travel,Business,2951,0.0,0.0,3,3,2,neutral or dissatisfied
+PG35331582,Male,Loyal Customer,56,Personal Travel,Eco Plus,236,25.0,23.0,0,5,0,neutral or dissatisfied
+MO76005485,Male,Loyal Customer,45,Business travel,Business,2487,2.0,0.0,5,5,4,satisfied
+BX81794846,Female,Disloyal Customer,40,Business travel,Business,315,2.0,0.0,3,3,3,neutral or dissatisfied
+NP41636611,Male,Loyal Customer,42,Personal Travel,Eco,383,0.0,0.0,1,3,3,neutral or dissatisfied
+TX31263856,Female,Loyal Customer,58,Business travel,Business,3708,0.0,0.0,0,5,4,satisfied
+DA46871853,Female,Disloyal Customer,33,Business travel,Business,544,0.0,27.0,1,4,0,neutral or dissatisfied
+EW57104742,Female,Loyal Customer,12,Business travel,Eco Plus,719,40.0,43.0,0,2,5,neutral or dissatisfied
+QX06409142,Female,Loyal Customer,54,Business travel,Business,2917,0.0,0.0,4,5,5,satisfied
+CI71080677,Male,Loyal Customer,65,Personal Travel,Eco,594,32.0,29.0,0,5,0,neutral or dissatisfied
+MW59390062,Male,Loyal Customer,43,Business travel,Business,3385,0.0,0.0,1,4,4,satisfied
+HF30089505,Male,Loyal Customer,16,Business travel,Business,419,0.0,0.0,5,5,5,satisfied
+QH63129274,Male,Loyal Customer,54,Personal Travel,Eco,436,20.0,19.0,0,4,4,satisfied
+CX46844629,Male,Loyal Customer,36,Business travel,Eco,1065,0.0,0.0,3,3,3,neutral or dissatisfied
+UK05373222,Male,Loyal Customer,52,Business travel,Eco,377,0.0,0.0,4,4,4,satisfied
+KL64196420,Male,Loyal Customer,50,Personal Travel,Eco,153,0.0,0.0,1,5,0,neutral or dissatisfied
+NS50446557,Female,Loyal Customer,52,Personal Travel,Eco,833,17.0,3.0,1,2,4,neutral or dissatisfied
+DX30402211,Female,Loyal Customer,29,Business travel,Business,521,0.0,0.0,4,2,2,satisfied
+SD48372160,Female,Loyal Customer,45,Business travel,Business,776,0.0,0.0,1,2,3,satisfied
+MY62773399,Male,Loyal Customer,12,Personal Travel,Eco,550,0.0,1.0,2,2,2,neutral or dissatisfied
+UZ95825093,Male,Loyal Customer,41,Business travel,Business,441,0.0,0.0,4,4,4,satisfied
+OF10662459,Female,Loyal Customer,9,Personal Travel,Eco Plus,950,0.0,0.0,0,2,2,neutral or dissatisfied
+ZV36791000,Male,Loyal Customer,24,Personal Travel,Eco,577,0.0,4.0,2,5,5,neutral or dissatisfied
+WG32684144,Female,Loyal Customer,18,Personal Travel,Eco,954,12.0,1.0,2,4,3,neutral or dissatisfied
+GN81951614,Female,Loyal Customer,36,Personal Travel,Eco,978,37.0,37.0,2,2,5,neutral or dissatisfied
+FE56271842,Female,Loyal Customer,30,Business travel,Business,1390,0.0,0.0,4,4,4,neutral or dissatisfied
+JX13365187,Female,Loyal Customer,52,Business travel,Eco Plus,552,38.0,34.0,5,1,3,satisfied
+RA91687637,Male,Loyal Customer,41,Personal Travel,Eco,584,0.0,0.0,3,2,2,neutral or dissatisfied
+IE26300194,Female,Loyal Customer,16,Business travel,Business,670,0.0,0.0,2,4,4,satisfied
+DP07901141,Male,Loyal Customer,43,Personal Travel,Business,157,40.0,29.0,0,5,0,neutral or dissatisfied
+GJ55234275,Female,Loyal Customer,42,Business travel,Business,2657,0.0,0.0,1,5,3,satisfied
+ED27091434,Male,Loyal Customer,43,Personal Travel,Eco,1597,0.0,13.0,2,5,2,neutral or dissatisfied
+PM85906743,Male,Disloyal Customer,24,Business travel,Business,1020,0.0,0.0,4,1,1,satisfied
+LW43997825,Female,Loyal Customer,36,Business travel,Business,235,0.0,0.0,0,4,3,satisfied
+JC72705207,Female,Loyal Customer,42,Business travel,Eco,680,0.0,0.0,4,2,1,satisfied
+YC40626492,Male,Loyal Customer,46,Business travel,Eco,391,0.0,4.0,2,2,2,satisfied
+HX58639827,Female,Disloyal Customer,23,Business travel,Business,2419,8.0,0.0,1,2,3,neutral or dissatisfied
+EE77506522,Female,Loyal Customer,59,Business travel,Business,2133,113.0,98.0,4,4,5,satisfied
+WM63659009,Male,Loyal Customer,43,Business travel,Business,1121,0.0,0.0,4,2,5,satisfied
+FB90302259,Male,Loyal Customer,47,Business travel,Business,1660,9.0,0.0,1,4,3,satisfied
+CU18530203,Male,Loyal Customer,30,Business travel,Business,2090,0.0,2.0,3,2,2,satisfied
+EP96816170,Female,Disloyal Customer,39,Business travel,Business,255,0.0,0.0,2,2,2,neutral or dissatisfied
+PD07276391,Male,Loyal Customer,50,Personal Travel,Eco,425,0.0,0.0,2,5,5,neutral or dissatisfied
+KP12826481,Female,Disloyal Customer,22,Business travel,Eco,391,0.0,0.0,0,3,3,satisfied
+QV27231731,Male,Loyal Customer,55,Business travel,Business,3534,0.0,0.0,0,0,4,neutral or dissatisfied
+SY05628264,Female,Loyal Customer,17,Personal Travel,Eco,1874,0.0,6.0,2,5,5,neutral or dissatisfied
+HH91825295,Male,Disloyal Customer,25,Business travel,Business,522,76.0,82.0,2,1,1,neutral or dissatisfied
+BG68048466,Male,Loyal Customer,57,Personal Travel,Eco,374,4.0,0.0,1,5,0,neutral or dissatisfied
+WY20575446,Male,Loyal Customer,52,Business travel,Eco,1440,0.0,5.0,1,1,1,neutral or dissatisfied
+BI63403060,Female,Disloyal Customer,22,Business travel,Business,515,0.0,4.0,3,1,1,neutral or dissatisfied
+MO98049048,Male,Loyal Customer,27,Business travel,Eco,2072,0.0,0.0,0,2,2,satisfied
+OT85529051,Male,Loyal Customer,53,Business travel,Business,1999,0.0,0.0,4,5,5,satisfied
+ZX27786113,Male,Loyal Customer,66,Personal Travel,Eco,427,0.0,0.0,1,5,0,neutral or dissatisfied
+AX20851954,Male,Loyal Customer,16,Personal Travel,Eco,1597,1.0,0.0,2,1,1,neutral or dissatisfied
+HW64887578,Female,Loyal Customer,54,Business travel,Business,460,1.0,0.0,3,4,3,satisfied
+XD10235191,Female,Loyal Customer,25,Business travel,Business,2895,16.0,6.0,0,2,2,neutral or dissatisfied
+VK19368351,Male,Loyal Customer,52,Personal Travel,Business,405,6.0,0.0,2,4,4,neutral or dissatisfied
+CD24961940,Female,Loyal Customer,49,Personal Travel,Eco,577,23.0,2.0,0,5,5,neutral or dissatisfied
+TA22960269,Female,Loyal Customer,18,Business travel,Business,2121,0.0,15.0,3,3,3,neutral or dissatisfied
+ES29571500,Male,Loyal Customer,26,Personal Travel,Eco,775,54.0,44.0,1,5,5,neutral or dissatisfied
+WK63038588,Male,Loyal Customer,64,Business travel,Business,1995,37.0,36.0,2,5,4,satisfied
+NS16638600,Male,Loyal Customer,54,Business travel,Eco,503,23.0,17.0,1,1,1,neutral or dissatisfied
+VC83582293,Male,Loyal Customer,30,Business travel,Business,2175,0.0,0.0,1,5,5,satisfied
+CI53684446,Male,Loyal Customer,43,Business travel,Business,2369,0.0,5.0,1,5,3,satisfied
+CD12024043,Male,Loyal Customer,52,Personal Travel,Eco,1042,3.0,14.0,3,3,2,neutral or dissatisfied
+SY19786139,Male,Loyal Customer,41,Business travel,Business,280,0.0,0.0,0,0,1,neutral or dissatisfied
+IR61924316,Female,Loyal Customer,57,Business travel,Business,1978,0.0,0.0,1,5,5,satisfied
+RS06620098,Male,Disloyal Customer,28,Business travel,Eco,820,0.0,0.0,1,4,4,neutral or dissatisfied
+QG42399830,Female,Loyal Customer,15,Personal Travel,Eco,612,0.0,0.0,5,4,4,satisfied
+OS09409364,Female,Loyal Customer,49,Business travel,Business,2763,30.0,33.0,1,5,3,satisfied
+XA81897307,Male,Loyal Customer,49,Business travel,Business,3249,9.0,1.0,4,4,5,satisfied
+NE51109653,Female,Disloyal Customer,20,Business travel,Eco,338,1.0,0.0,1,0,5,neutral or dissatisfied
+UX54366203,Male,Loyal Customer,56,Business travel,Eco,395,0.0,0.0,4,4,4,satisfied
+DG42207988,Female,Loyal Customer,29,Personal Travel,Eco,1990,0.0,0.0,2,1,1,neutral or dissatisfied
+AJ28818303,Male,Loyal Customer,13,Personal Travel,Eco,496,0.0,0.0,1,5,5,neutral or dissatisfied
+OJ19989277,Female,Loyal Customer,14,Personal Travel,Eco,162,0.0,0.0,0,2,2,neutral or dissatisfied
+JX39287207,Female,Loyal Customer,43,Business travel,Business,2370,8.0,4.0,0,0,4,neutral or dissatisfied
+FE65136299,Female,Loyal Customer,34,Personal Travel,Eco,603,0.0,0.0,0,0,0,neutral or dissatisfied
+DC32955657,Male,Loyal Customer,38,Business travel,Business,3394,0.0,4.0,5,5,4,satisfied
+LG02861604,Female,Disloyal Customer,25,Business travel,Eco,978,45.0,52.0,5,4,4,satisfied
+CN76306334,Male,Loyal Customer,24,Business travel,Business,1846,0.0,8.0,3,3,3,neutral or dissatisfied
+HR56414558,Male,Disloyal Customer,22,Business travel,Business,719,12.0,3.0,5,2,2,satisfied
+VC50430769,Female,Loyal Customer,34,Personal Travel,Business,991,9.0,11.0,1,5,5,neutral or dissatisfied
+BS74295745,Male,Disloyal Customer,26,Business travel,Eco,1237,36.0,15.0,4,3,3,satisfied
+SP55819997,Female,Loyal Customer,58,Personal Travel,Eco,588,26.0,13.0,1,5,4,neutral or dissatisfied
+SD43060289,Female,Loyal Customer,53,Personal Travel,Eco,1065,0.0,0.0,1,4,1,neutral or dissatisfied
+BL24867850,Female,Loyal Customer,56,Business travel,Eco,106,0.0,0.0,5,5,4,satisfied
+MC08953483,Male,Loyal Customer,53,Business travel,Business,3552,0.0,5.0,3,3,2,satisfied
+HC54393608,Female,Loyal Customer,56,Business travel,Business,2513,0.0,0.0,2,3,4,neutral or dissatisfied
+HG19621648,Female,Loyal Customer,52,Personal Travel,Eco,1145,27.0,97.0,2,4,3,neutral or dissatisfied
+PP61914953,Male,Loyal Customer,20,Personal Travel,Eco,1121,68.0,53.0,0,5,1,neutral or dissatisfied
+AW76537999,Female,Loyal Customer,67,Personal Travel,Eco Plus,599,16.0,6.0,1,3,3,neutral or dissatisfied
+XT27340418,Female,Loyal Customer,65,Personal Travel,Eco,157,0.0,7.0,2,2,2,neutral or dissatisfied
+KA28671403,Male,Loyal Customer,42,Business travel,Business,562,45.0,32.0,4,3,5,satisfied
+UL01896155,Female,Loyal Customer,13,Personal Travel,Business,534,30.0,21.0,4,4,4,neutral or dissatisfied
+PZ05095483,Male,Loyal Customer,33,Business travel,Business,190,0.0,0.0,0,0,4,neutral or dissatisfied
+MI37887131,Male,Loyal Customer,39,Business travel,Eco,89,6.0,7.0,2,2,2,satisfied
+DN81324116,Female,Loyal Customer,58,Business travel,Business,3830,8.0,0.0,2,1,4,satisfied
+CY97192797,Female,Loyal Customer,39,Personal Travel,Eco,684,7.0,0.0,3,2,2,neutral or dissatisfied
+WQ31324173,Male,Loyal Customer,21,Personal Travel,Eco,331,12.0,11.0,0,5,0,neutral or dissatisfied
+NN54435988,Female,Loyal Customer,16,Personal Travel,Eco Plus,213,0.0,0.0,5,2,2,satisfied
+NK98840553,Male,Loyal Customer,55,Business travel,Eco,459,50.0,69.0,0,0,5,neutral or dissatisfied
+VV60384825,Male,Loyal Customer,59,Business travel,Eco,990,0.0,0.0,0,0,5,neutral or dissatisfied
+ZI47209171,Male,Loyal Customer,43,Business travel,Business,258,0.0,0.0,2,0,1,neutral or dissatisfied
+GS35156259,Female,Loyal Customer,33,Personal Travel,Business,978,0.0,0.0,1,5,0,neutral or dissatisfied
+JP12389132,Male,Loyal Customer,42,Business travel,Business,3309,62.0,60.0,4,3,3,neutral or dissatisfied
+IA22353090,Male,Loyal Customer,39,Business travel,Business,3692,0.0,0.0,2,1,5,satisfied
+ZK13826137,Female,Loyal Customer,67,Personal Travel,Eco,1158,12.0,5.0,1,5,3,neutral or dissatisfied
+JB49550744,Female,Loyal Customer,48,Personal Travel,Eco,369,2.0,0.0,2,4,1,neutral or dissatisfied
+GP86391576,Female,Loyal Customer,7,Personal Travel,Eco,308,-18.0,13.0,0,2,2,neutral or dissatisfied
+HE88951643,Male,Loyal Customer,38,Business travel,Business,2610,0.0,0.0,4,4,2,satisfied
+SU04929585,Female,Loyal Customer,42,Business travel,Business,1912,34.0,20.0,2,5,4,satisfied
+CV59231521,Male,Disloyal Customer,33,Business travel,Business,370,41.0,76.0,0,0,5,neutral or dissatisfied
+ZU93507289,Male,Loyal Customer,54,Business travel,Eco,907,49.0,95.0,1,1,1,neutral or dissatisfied
+JH42138317,Female,Loyal Customer,79,Business travel,Eco,736,0.0,0.0,4,3,1,satisfied
+GP78761056,Male,Loyal Customer,24,Business travel,Business,944,0.0,0.0,4,4,4,neutral or dissatisfied
+YX13220447,Male,Loyal Customer,54,Business travel,Business,1299,0.0,0.0,4,4,3,satisfied
+WY26695328,Male,Loyal Customer,48,Business travel,Business,2001,2.0,0.0,3,4,4,satisfied
+FT49985966,Female,Disloyal Customer,8,Business travel,Eco,846,16.0,26.0,2,4,4,neutral or dissatisfied
+XX42266240,Female,Loyal Customer,55,Business travel,Business,1888,0.0,0.0,2,5,3,satisfied
+AH66402606,Female,Disloyal Customer,55,Business travel,Eco,1115,0.0,0.0,4,2,2,neutral or dissatisfied
+YR95395113,F,Loyal Customer,24,Business travel,Eco,448,6.0,0.0,5,5,5,SATISFIED
+TM87412199,Female,Loyal Customer,39,Personal Travel,Eco Plus,227,0.0,0.0,2,5,5,neutral or dissatisfied
+TG19919802,Female,Loyal Customer,44,Business travel,Eco,290,0.0,0.0,3,4,2,neutral or dissatisfied
+NO45836137,Female,Loyal Customer,48,Business travel,Business,1334,0.0,0.0,4,3,2,neutral or dissatisfied
+RS62934339,Female,Loyal Customer,10,Personal Travel,Eco,187,13.0,7.0,0,2,2,satisfied
+TE47815924,Female,Disloyal Customer,40,Business travel,Business,212,29.0,41.0,3,4,5,neutral or dissatisfied
+MZ03453052,Male,Loyal Customer,30,Personal Travel,Eco,337,15.0,4.0,2,5,5,neutral or dissatisfied
+BY41272820,Male,Loyal Customer,29,Personal Travel,Eco,390,0.0,0.0,0,5,0,neutral or dissatisfied
+SB71610408,Male,Loyal Customer,44,Business travel,Eco,602,1.0,0.0,3,3,3,neutral or dissatisfied
+GZ63626331,Male,Loyal Customer,38,Personal Travel,Eco,577,40.0,66.0,0,0,4,neutral or dissatisfied
+OT51093221,Female,Loyal Customer,38,Business travel,Eco,822,21.0,17.0,0,0,5,neutral or dissatisfied
+RW56820902,Female,Loyal Customer,44,Business travel,Business,3059,5.0,0.0,5,5,4,satisfied
+FX37491996,Female,Loyal Customer,31,Business travel,Business,216,81.0,71.0,1,1,4,neutral or dissatisfied
+WL17722925,Male,Loyal Customer,58,Personal Travel,Eco,1185,13.0,0.0,3,2,2,neutral or dissatisfied
+FJ21778909,Male,Loyal Customer,53,Business travel,Business,2918,0.0,9.0,2,4,5,satisfied
+TP18859603,Female,Loyal Customer,41,Business travel,Eco,748,0.0,20.0,4,4,4,satisfied
+GO09282515,Male,Loyal Customer,36,Personal Travel,Eco,986,40.0,27.0,1,4,4,neutral or dissatisfied
+DG42169725,Female,Loyal Customer,41,Business travel,Business,247,0.0,0.0,0,4,4,satisfied
+WZ61209490,M,Loyal Customer,31,Business travel,Business,1783,7.0,0.0,4,2,2,SATISFIED
+YB32309852,Female,Loyal Customer,30,Business travel,Business,2586,0.0,0.0,1,4,4,satisfied
+YT17629073,Female,Loyal Customer,50,Business travel,Eco,1126,0.0,0.0,2,2,4,neutral or dissatisfied
+KX02249795,Male,Disloyal Customer,39,Business travel,Business,491,0.0,0.0,4,2,2,satisfied
+KY29817538,Male,Loyal Customer,40,Personal Travel,Eco,1368,0.0,0.0,3,3,3,neutral or dissatisfied
+QM41452805,Female,Loyal Customer,47,Business travel,Business,680,37.0,32.0,3,3,1,neutral or dissatisfied
+IV15330157,Female,Loyal Customer,48,Business travel,Business,425,4.0,0.0,1,1,4,satisfied
+BK51836332,Female,Loyal Customer,45,Business travel,Eco Plus,534,0.0,9.0,1,4,2,neutral or dissatisfied
+MF74713448,Male,Loyal Customer,39,Business travel,Business,1927,15.0,9.0,4,4,5,satisfied
+HW37954472,Male,Loyal Customer,7,Personal Travel,Eco,725,0.0,4.0,3,1,1,neutral or dissatisfied
+FH90141986,Male,Loyal Customer,14,Personal Travel,Eco,1269,6.0,0.0,5,5,5,satisfied
+MH37927816,Female,Loyal Customer,40,Business travel,Eco,73,1.0,24.0,1,1,1,neutral or dissatisfied
+BD69900953,Male,Loyal Customer,68,Personal Travel,Eco,583,0.0,0.0,2,4,5,neutral or dissatisfied
+EK84627214,Male,Loyal Customer,43,Business travel,Business,328,0.0,0.0,5,5,3,satisfied
+AG97631136,Female,Loyal Customer,19,Personal Travel,Eco,2541,1.0,5.0,2,5,5,neutral or dissatisfied
+VY83978412,Female,Loyal Customer,48,Personal Travel,Eco Plus,1085,0.0,0.0,5,4,2,satisfied
+YY07717110,Male,Loyal Customer,32,Personal Travel,Eco,946,0.0,3.0,5,2,2,satisfied
+EQ11128443,Male,Loyal Customer,26,Business travel,Business,1703,4.0,2.0,1,4,4,satisfied
+WG17371044,Male,Loyal Customer,59,Business travel,Business,2165,10.0,0.0,5,5,5,satisfied
+VW39150801,Female,Loyal Customer,73,Business travel,Eco,373,0.0,0.0,2,2,3,neutral or dissatisfied
+WU94063002,Male,Loyal Customer,60,Business travel,Eco,496,0.0,0.0,5,5,5,satisfied
+AG30940668,Female,Loyal Customer,46,Business travel,Business,2513,0.0,0.0,1,3,3,satisfied
+UN39445740,Male,Loyal Customer,46,Personal Travel,Eco,239,3.0,6.0,3,4,4,neutral or dissatisfied
+LG06222564,Male,Disloyal Customer,23,Business travel,Eco,590,0.0,3.0,0,4,4,satisfied
+VM65300626,Female,Loyal Customer,43,Business travel,Business,641,15.0,5.0,3,5,4,satisfied
+RQ90234495,Male,Loyal Customer,53,Business travel,Business,2342,0.0,0.0,1,5,4,satisfied
+PK09227772,Male,Loyal Customer,17,Personal Travel,Eco,296,219.0,209.0,3,2,2,neutral or dissatisfied
+RS16168243,Female,Disloyal Customer,38,Business travel,Eco,544,0.0,0.0,2,2,2,neutral or dissatisfied
+DF52585049,Male,Loyal Customer,54,Business travel,Business,3098,0.0,0.0,3,1,2,satisfied
+OY03898318,Male,Disloyal Customer,20,Business travel,Business,369,0.0,0.0,5,1,1,satisfied
+DT00513391,Female,Loyal Customer,58,Business travel,Eco,925,0.0,0.0,0,2,4,neutral or dissatisfied
+FP53226998,Female,Loyal Customer,42,Business travel,Business,3923,0.0,1.0,1,3,1,satisfied
+UT76753251,Female,Loyal Customer,38,Business travel,Business,3389,0.0,0.0,4,4,3,satisfied
+PI67152729,Female,Loyal Customer,47,Business travel,Business,2272,0.0,1.0,2,4,4,satisfied
+FT96496613,Female,Disloyal Customer,30,Business travel,Business,762,0.0,1.0,0,1,1,satisfied
+QN87616946,Male,Loyal Customer,27,Personal Travel,Eco,829,0.0,0.0,2,4,4,neutral or dissatisfied
+IP85053487,Male,Loyal Customer,49,Personal Travel,Business,460,0.0,1.0,4,4,5,satisfied
+TB75142758,Female,Disloyal Customer,27,Business travel,Eco,575,0.0,0.0,2,4,4,neutral or dissatisfied
+HZ09317482,Male,Loyal Customer,61,Personal Travel,Eco Plus,834,0.0,0.0,0,1,1,satisfied
+MB85414991,Female,Loyal Customer,39,Business travel,Business,1124,0.0,0.0,1,4,5,satisfied
+NR28627596,Female,Disloyal Customer,52,Business travel,Business,589,58.0,43.0,1,2,2,neutral or dissatisfied
+PT94378354,Female,Loyal Customer,25,Personal Travel,Eco,1522,0.0,11.0,3,4,4,neutral or dissatisfied
+FY83844718,Male,Loyal Customer,47,Personal Travel,Eco Plus,957,0.0,0.0,1,2,5,neutral or dissatisfied
+QH01401455,Male,Disloyal Customer,35,Business travel,Eco,255,0.0,0.0,2,1,1,neutral or dissatisfied
+EF17544596,Female,Loyal Customer,33,Business travel,Business,3010,0.0,0.0,5,5,3,satisfied
+ZC97671831,Female,Loyal Customer,54,Business travel,Eco,552,70.0,68.0,3,4,2,neutral or dissatisfied
+QW91013971,Female,Disloyal Customer,49,Business travel,Business,220,61.0,91.0,3,4,5,satisfied
+WM11439500,Female,Disloyal Customer,25,Business travel,Eco,173,37.0,30.0,0,2,2,neutral or dissatisfied
+SJ77982069,Male,Loyal Customer,42,Business travel,Business,3624,0.0,0.0,2,1,4,satisfied
+DG14454485,Male,Loyal Customer,42,Business travel,Eco,1620,0.0,0.0,3,2,2,neutral or dissatisfied
+LJ57026298,Female,Disloyal Customer,20,Business travel,Eco,349,9.0,0.0,0,4,1,satisfied
+WY61771357,Male,Disloyal Customer,36,Business travel,Eco,513,0.0,0.0,2,2,2,neutral or dissatisfied
+VV94657271,Female,Disloyal Customer,26,Business travel,Business,2586,36.0,10.0,3,3,3,neutral or dissatisfied
+XU10486302,Female,Loyal Customer,57,Business travel,Business,2306,59.0,60.0,5,4,3,satisfied
+JA40994061,Male,Loyal Customer,15,Personal Travel,Eco,1609,0.0,0.0,2,4,4,neutral or dissatisfied
+OX97949112,Female,Loyal Customer,60,Personal Travel,Eco,125,0.0,0.0,1,4,4,neutral or dissatisfied
+ZT52492610,Male,Loyal Customer,24,Personal Travel,Eco,888,0.0,0.0,4,2,2,satisfied
+MY01220025,Male,Loyal Customer,69,Business travel,Business,391,0.0,0.0,4,3,1,neutral or dissatisfied
+XZ73549466,Male,Loyal Customer,57,Business travel,Business,2514,0.0,0.0,1,5,3,satisfied
+IY67031355,Female,Disloyal Customer,26,Business travel,Business,590,0.0,10.0,5,2,2,satisfied
+KP69800367,Male,Loyal Customer,60,Business travel,Business,2902,0.0,0.0,2,5,5,satisfied
+HY55518433,Male,Loyal Customer,43,Business travel,Eco,399,0.0,0.0,4,4,4,satisfied
+LI22246160,Male,Loyal Customer,19,Personal Travel,Eco,774,0.0,0.0,5,1,1,satisfied
+SP47895288,Male,Loyal Customer,34,Personal Travel,Eco,925,1.0,0.0,0,0,5,neutral or dissatisfied
+XK05654795,Male,Loyal Customer,52,Personal Travel,Eco,250,0.0,3.0,5,3,3,satisfied
+VM79683967,Female,Loyal Customer,61,Business travel,Business,1923,0.0,0.0,4,3,4,satisfied
+SJ80118917,Female,Disloyal Customer,25,Business travel,Eco,551,95.0,85.0,2,2,2,neutral or dissatisfied
+AR22492057,Male,Loyal Customer,28,Business travel,Business,1703,0.0,0.0,5,5,5,satisfied
+DL43534915,Female,Loyal Customer,45,Business travel,Business,628,55.0,49.0,4,5,3,satisfied
+XN94692822,Female,Loyal Customer,51,Business travel,Business,1574,0.0,21.0,2,5,5,satisfied
+OC33597225,Male,Loyal Customer,45,Business travel,Eco,270,0.0,0.0,0,0,5,neutral or dissatisfied
+OJ28343273,Male,Loyal Customer,70,Personal Travel,Eco Plus,808,20.0,43.0,0,0,5,neutral or dissatisfied
+YF79574727,Female,Loyal Customer,29,Business travel,Business,2471,0.0,0.0,5,4,4,satisfied
+RG71173707,Female,Loyal Customer,34,Business travel,Business,459,0.0,0.0,4,4,4,satisfied
+SJ25491204,Male,Loyal Customer,28,Business travel,Business,2182,12.0,17.0,3,4,4,satisfied
+NN89470646,Male,Loyal Customer,48,Business travel,Business,868,24.0,8.0,1,5,3,satisfied
+EY02177527,Male,Loyal Customer,11,Personal Travel,Eco,1121,3.0,0.0,3,5,2,neutral or dissatisfied
+BO90505596,Male,Loyal Customer,15,Business travel,Business,3508,0.0,0.0,3,4,4,satisfied
+DO17536407,Male,Loyal Customer,46,Business travel,Business,3474,12.0,12.0,1,4,4,satisfied
+DH24724265,Male,Loyal Customer,27,Business travel,Eco,687,69.0,65.0,1,1,1,neutral or dissatisfied
+LG87685341,Female,Loyal Customer,11,Personal Travel,Eco,259,0.0,4.0,0,4,4,neutral or dissatisfied
+FF70027930,Male,Loyal Customer,30,Personal Travel,Eco,409,0.0,4.0,1,3,3,neutral or dissatisfied
+GF64106336,Male,Loyal Customer,43,Business travel,Business,1563,80.0,74.0,0,5,4,satisfied
+GJ83231666,Female,Loyal Customer,41,Business travel,Business,3975,0.0,0.0,0,2,2,satisfied
+KL03342270,Male,Loyal Customer,36,Personal Travel,Eco,258,0.0,0.0,4,2,4,neutral or dissatisfied
+OH39243123,Male,Disloyal Customer,34,Business travel,Business,522,141.0,125.0,2,0,5,neutral or dissatisfied
+YD61147850,Male,Loyal Customer,29,Personal Travel,Eco,1065,7.0,17.0,5,5,5,satisfied
+KQ55138048,Male,Loyal Customer,35,Personal Travel,Eco,462,0.0,0.0,1,5,5,neutral or dissatisfied
+OR11321996,Male,Loyal Customer,42,Business travel,Business,304,0.0,0.0,2,5,4,satisfied
+PT64642817,Male,Disloyal Customer,55,Business travel,Eco,323,12.0,11.0,3,3,4,neutral or dissatisfied
+XO60297949,Male,Loyal Customer,26,Business travel,Eco,2417,0.0,0.0,0,3,3,satisfied
+LB48168474,Female,Loyal Customer,52,Business travel,Business,3397,0.0,0.0,1,5,5,satisfied
+IN57408500,Male,Loyal Customer,50,Personal Travel,Eco Plus,721,26.0,16.0,2,5,5,neutral or dissatisfied
+VW66064338,Female,Loyal Customer,18,Personal Travel,Eco,1259,28.0,23.0,0,0,5,neutral or dissatisfied
+QW30699566,Male,Loyal Customer,34,Business travel,Business,1091,0.0,0.0,2,3,1,satisfied
+IB84037810,Female,Loyal Customer,36,Personal Travel,Eco,1726,14.0,0.0,1,5,5,neutral or dissatisfied
+NV45478051,Female,Disloyal Customer,39,Business travel,Business,984,0.0,0.0,2,0,2,neutral or dissatisfied
+HG78874876,Female,Loyal Customer,66,Personal Travel,Eco,1927,0.0,0.0,1,5,5,neutral or dissatisfied
+IV79419346,Female,Disloyal Customer,27,Business travel,Business,220,11.0,7.0,4,3,3,satisfied
+IC64908089,Male,Disloyal Customer,25,Business travel,Eco,261,0.0,0.0,0,5,2,neutral or dissatisfied
+ZV86141204,Male,Loyal Customer,25,Business travel,Business,1546,0.0,0.0,3,3,3,neutral or dissatisfied
+QG24859427,Female,Loyal Customer,26,Personal Travel,Eco,921,0.0,0.0,2,5,4,neutral or dissatisfied
+NY64480982,Male,Loyal Customer,41,Business travel,Business,280,0.0,0.0,5,4,4,satisfied
+GX12312803,Female,Loyal Customer,19,Business travel,Business,2475,0.0,0.0,4,4,4,satisfied
+QX80518694,Male,Loyal Customer,31,Business travel,Business,388,178.0,202.0,0,0,5,neutral or dissatisfied
+EN66184555,Female,Disloyal Customer,21,Business travel,Eco,307,212.0,237.0,2,4,4,neutral or dissatisfied
+LZ58369012,Male,Disloyal Customer,42,Business travel,Eco,438,34.0,36.0,2,2,2,neutral or dissatisfied
+SG21723566,Female,Loyal Customer,54,Personal Travel,Eco Plus,864,29.0,34.0,1,0,5,neutral or dissatisfied
+IM47286965,Male,Disloyal Customer,22,Business travel,Business,1157,13.0,4.0,2,4,4,neutral or dissatisfied
+SM04725643,Female,Disloyal Customer,30,Business travel,Eco Plus,678,0.0,0.0,2,4,4,neutral or dissatisfied
+OP47990820,Female,Loyal Customer,15,Personal Travel,Eco,2075,4.0,33.0,4,4,4,satisfied
+WX79995163,Male,Loyal Customer,7,Personal Travel,Eco,1514,58.0,57.0,2,1,1,neutral or dissatisfied
+MM04505121,Female,Loyal Customer,10,Personal Travel,Eco,192,0.0,0.0,3,2,2,neutral or dissatisfied
+IA46228516,Female,Loyal Customer,19,Personal Travel,Eco,507,0.0,0.0,5,3,3,satisfied
+FL57532013,Male,Disloyal Customer,40,Business travel,Eco,152,0.0,0.0,5,2,2,satisfied
+WM55794888,Female,Disloyal Customer,27,Business travel,Eco,987,1.0,0.0,2,5,5,neutral or dissatisfied
+YO83639648,Male,Loyal Customer,17,Business travel,Business,3268,0.0,0.0,0,2,2,neutral or dissatisfied
+CQ96511668,Female,Loyal Customer,32,Personal Travel,Eco,1448,72.0,55.0,0,5,0,neutral or dissatisfied
+QA41628393,Female,Loyal Customer,51,Business travel,Eco Plus,834,104.0,149.0,5,5,5,satisfied
+FZ70601832,Female,Loyal Customer,56,Business travel,Business,733,0.0,62.0,2,0,1,neutral or dissatisfied
+ZI10799139,Male,Loyal Customer,40,Business travel,Business,2338,32.0,36.0,4,5,5,satisfied
+JY54004650,Female,Disloyal Customer,26,Business travel,Eco,765,160.0,154.0,4,2,2,neutral or dissatisfied
+EM51782791,Female,Loyal Customer,29,Business travel,Business,697,15.0,12.0,4,4,4,neutral or dissatisfied
+WR89876396,Female,Loyal Customer,21,Personal Travel,Eco,223,0.0,0.0,1,1,1,neutral or dissatisfied
+CD24961940,Female,Loyal Customer,49,Personal Travel,Eco,577,23.0,2.0,0,5,5,neutral or dissatisfied
+HG76702392,Male,Loyal Customer,42,Business travel,Eco,645,0.0,0.0,5,3,3,satisfied
+BU90477221,Male,Loyal Customer,39,Personal Travel,Eco,125,0.0,0.0,4,5,5,neutral or dissatisfied
+SI10304570,Female,Loyal Customer,65,Business travel,Business,927,0.0,0.0,4,3,3,neutral or dissatisfied
+YL28085054,Male,Loyal Customer,69,Personal Travel,Eco,451,50.0,34.0,2,4,4,neutral or dissatisfied
+KF90946017,Male,Loyal Customer,64,Personal Travel,Eco,1605,15.0,8.0,1,5,2,neutral or dissatisfied
+WA51428591,Male,Loyal Customer,57,Business travel,Business,1549,158.0,159.0,2,2,2,neutral or dissatisfied
+HP30467871,Male,Loyal Customer,40,Business travel,Business,2429,121.0,105.0,4,5,3,satisfied
+KB58076417,Male,Loyal Customer,26,Personal Travel,Eco Plus,781,0.0,0.0,2,0,5,neutral or dissatisfied
+WA85298846,Male,Loyal Customer,27,Business travel,Business,2586,0.0,0.0,2,2,2,satisfied
+KY22057235,Male,Disloyal Customer,21,Business travel,Eco,1220,0.0,7.0,0,0,0,neutral or dissatisfied
+JX56348566,Male,Loyal Customer,29,Business travel,Eco Plus,844,0.0,0.0,0,1,1,satisfied
+TL56138799,Male,Loyal Customer,28,Personal Travel,Eco,896,91.0,77.0,3,3,3,neutral or dissatisfied
+BD83872766,Female,Loyal Customer,53,Business travel,Business,3993,0.0,0.0,1,1,5,satisfied
+OO70541254,Male,Loyal Customer,27,Business travel,Business,1464,14.0,3.0,4,5,5,satisfied
+QS28984200,Female,Loyal Customer,39,Business travel,Business,3649,0.0,5.0,0,4,4,neutral or dissatisfied
+KU58293618,Female,Loyal Customer,10,Personal Travel,Eco,448,0.0,0.0,2,1,3,neutral or dissatisfied
+NG56895796,Female,Loyal Customer,21,Business travel,Business,1804,52.0,50.0,3,3,3,neutral or dissatisfied
+AL20438663,Female,Loyal Customer,39,Business travel,Business,2263,0.0,0.0,2,5,5,satisfied
+XT09741140,Male,Loyal Customer,57,Business travel,Business,2940,16.0,13.0,0,0,4,neutral or dissatisfied
+CW89249602,Male,Loyal Customer,20,Personal Travel,Eco,867,31.0,23.0,5,3,3,satisfied
+EK75256250,Female,Loyal Customer,43,Business travel,Business,421,0.0,0.0,4,3,4,neutral or dissatisfied
+BR40648388,Female,Loyal Customer,46,Business travel,Business,1066,15.0,5.0,3,3,3,neutral or dissatisfied
+VK43968231,Female,Loyal Customer,29,Business travel,Business,1076,5.0,0.0,2,3,3,satisfied
+PQ54871250,Female,Loyal Customer,45,Business travel,Business,1895,69.0,89.0,5,5,5,satisfied
+II12754506,Female,Disloyal Customer,36,Business travel,Eco,145,0.0,2.0,0,2,2,neutral or dissatisfied
+OX68585893,Male,Loyal Customer,55,Business travel,Business,2525,114.0,120.0,5,5,3,satisfied
+CX95205432,Female,Loyal Customer,52,Business travel,Eco,853,0.0,0.0,4,3,5,satisfied
+NV17730512,Female,Loyal Customer,29,Business travel,Business,1428,0.0,0.0,2,3,3,satisfied
+WZ95930361,Male,Loyal Customer,36,Business travel,Business,802,0.0,0.0,5,4,3,satisfied
+JA91593565,Male,Loyal Customer,56,Personal Travel,Eco,1532,0.0,0.0,3,2,2,neutral or dissatisfied
+XL62297086,Female,Loyal Customer,31,Business travel,Eco,1448,0.0,0.0,4,4,4,satisfied
+IO94977990,Male,Loyal Customer,57,Business travel,Business,1407,6.0,0.0,2,4,5,satisfied
+RC90824070,Male,Loyal Customer,19,Business travel,Business,3675,0.0,0.0,4,4,4,neutral or dissatisfied
+LP98915484,Male,Loyal Customer,65,Business travel,Business,3969,2.0,5.0,0,4,3,satisfied
+GQ86198668,Female,Loyal Customer,10,Personal Travel,Eco,1440,0.0,0.0,0,0,2,neutral or dissatisfied
+PQ83589360,Female,Loyal Customer,27,Business travel,Business,3344,0.0,0.0,2,4,4,satisfied
+AR02198624,Female,Loyal Customer,48,Business travel,Business,2745,7.0,10.0,2,4,3,neutral or dissatisfied
+QT72279815,Female,Loyal Customer,53,Business travel,Eco Plus,676,0.0,0.0,0,4,5,neutral or dissatisfied
+PL75944274,Female,Loyal Customer,57,Business travel,Business,192,37.0,36.0,3,4,5,satisfied
+ZH89190393,Male,Loyal Customer,31,Personal Travel,Eco,2541,0.0,,0,0,5,neutral or dissatisfied
+BJ25962644,Male,Loyal Customer,54,Personal Travel,Eco,508,0.0,0.0,2,4,4,neutral or dissatisfied
+ZS65977245,Male,Loyal Customer,44,Business travel,Business,2694,0.0,0.0,1,4,5,satisfied
+IN27078752,Female,Disloyal Customer,37,Business travel,Eco Plus,251,0.0,0.0,3,2,2,neutral or dissatisfied
+IF76056169,Male,Loyal Customer,20,Personal Travel,Eco,1746,1.0,0.0,0,4,4,neutral or dissatisfied
+MV26063201,Male,Loyal Customer,21,Business travel,Business,3479,4.0,0.0,2,2,2,neutral or dissatisfied
+WV95103402,Male,Loyal Customer,44,Business travel,Business,2035,3.0,0.0,3,3,3,satisfied
+OB99293407,Male,Loyal Customer,24,Business travel,Business,679,0.0,1.0,3,3,3,neutral or dissatisfied
+VE29841342,Male,Loyal Customer,69,Personal Travel,Business,718,7.0,0.0,5,5,3,satisfied
+YD54476726,Male,Disloyal Customer,44,Business travel,Business,1258,30.0,48.0,0,0,5,neutral or dissatisfied
+CQ85930352,Female,Loyal Customer,55,Business travel,Business,3947,35.0,13.0,4,5,4,satisfied
+CL72687779,M,Loyal Customer,42,Business travel,Business,148,0.0,1.0,5,4,5,SATISFIED
+PH79157296,Female,Loyal Customer,48,Business travel,Business,1908,0.0,0.0,4,4,3,satisfied
+RE50586820,Male,Loyal Customer,42,Business travel,Eco,913,0.0,0.0,4,4,4,satisfied
+SX97220633,Male,Loyal Customer,37,Personal Travel,Eco Plus,1590,12.0,20.0,2,1,1,neutral or dissatisfied
+QX34384457,Male,Loyal Customer,59,Business travel,Business,2079,0.0,0.0,5,5,5,satisfied
+UA73591089,Female,Loyal Customer,35,Business travel,Business,109,24.0,18.0,1,0,5,neutral or dissatisfied
+DK10849817,Female,Loyal Customer,12,Personal Travel,Eco,372,7.0,0.0,3,2,2,neutral or dissatisfied
+HJ63958021,Male,Loyal Customer,37,Business travel,Business,2061,0.0,0.0,4,1,3,satisfied
+KQ13332675,Male,Loyal Customer,80,Business travel,Eco Plus,556,0.0,0.0,4,4,4,satisfied
+JG07379641,Male,Loyal Customer,47,Personal Travel,Eco,639,0.0,0.0,3,5,3,neutral or dissatisfied
+BZ30946037,Female,Loyal Customer,44,Business travel,Eco,251,23.0,21.0,1,3,1,neutral or dissatisfied
+CN26719970,Female,Loyal Customer,36,Personal Travel,Business,689,0.0,0.0,2,4,5,neutral or dissatisfied
+DK38586018,Male,Loyal Customer,36,Business travel,Business,95,0.0,0.0,1,1,4,satisfied
+XI71269476,Male,Loyal Customer,32,Business travel,Eco Plus,817,16.0,4.0,5,5,5,neutral or dissatisfied
+LS17855573,Female,Loyal Customer,58,Business travel,Business,2282,20.0,12.0,4,3,4,neutral or dissatisfied
+AI92285101,Female,Loyal Customer,60,Business travel,Eco,270,38.0,34.0,2,4,5,neutral or dissatisfied
+MM54407679,Female,Loyal Customer,53,Business travel,Business,628,12.0,6.0,3,5,5,satisfied
+DK06842398,Male,Loyal Customer,50,Business travel,Business,2682,2.0,0.0,0,3,3,satisfied
+RV75829410,Male,Loyal Customer,31,Personal Travel,Eco,406,0.0,0.0,4,5,5,satisfied
+PA18138959,Male,Loyal Customer,22,Business travel,Business,861,0.0,0.0,5,3,3,satisfied
+XA40289231,Female,Disloyal Customer,33,Business travel,Business,594,0.0,0.0,2,2,2,neutral or dissatisfied
+RP23645163,Male,Loyal Customer,24,Personal Travel,Eco,204,64.0,54.0,3,4,5,neutral or dissatisfied
+FY20056765,Female,Loyal Customer,39,Personal Travel,Eco,479,0.0,0.0,2,2,2,neutral or dissatisfied
+PS16230739,Female,Disloyal Customer,23,Business travel,Eco Plus,156,0.0,1.0,0,4,4,satisfied
+LM57630316,Male,Loyal Customer,54,Business travel,Business,283,21.0,0.0,5,5,4,satisfied
+XL54120622,Male,Loyal Customer,53,Business travel,Business,3826,18.0,0.0,1,4,3,satisfied
+EN98809477,Male,Loyal Customer,27,Business travel,Eco,853,33.0,34.0,4,4,4,satisfied
+LN69892060,Male,Disloyal Customer,23,Business travel,Eco,544,27.0,44.0,5,1,1,satisfied
+TS99132661,Male,Loyal Customer,51,Business travel,Business,2486,0.0,0.0,4,1,4,satisfied
+AI20156647,Female,Loyal Customer,18,Business travel,Business,3648,0.0,0.0,5,3,3,satisfied
+PR59145937,Male,Loyal Customer,44,Personal Travel,Eco,645,65.0,63.0,2,5,5,neutral or dissatisfied
+GQ61376902,Male,Loyal Customer,23,Personal Travel,Eco,515,17.0,4.0,1,1,1,neutral or dissatisfied
+GO29143868,Male,Loyal Customer,51,Business travel,Business,1849,0.0,0.0,2,5,3,satisfied
+YE41196791,Male,Loyal Customer,39,Business travel,Eco,763,5.0,0.0,0,0,5,neutral or dissatisfied
+XW22842348,Male,Disloyal Customer,25,Business travel,Eco,1046,56.0,51.0,5,2,2,satisfied
+DQ07309583,Male,Loyal Customer,34,Personal Travel,Eco Plus,337,15.0,3.0,0,0,5,neutral or dissatisfied
+DQ73618987,Female,Disloyal Customer,34,Business travel,Eco,1009,0.0,0.0,3,2,2,neutral or dissatisfied
+CE64804269,Female,Loyal Customer,14,Business travel,Eco Plus,1546,68.0,89.0,1,1,1,neutral or dissatisfied
+FZ49847159,Male,Loyal Customer,75,Business travel,Business,119,0.0,0.0,3,3,2,neutral or dissatisfied
+OK59516618,Female,Loyal Customer,41,Personal Travel,Eco,896,4.0,8.0,1,4,5,neutral or dissatisfied
+YJ66416621,Female,Loyal Customer,56,Business travel,Business,3171,1.0,7.0,4,4,4,satisfied
+JD97644240,Female,Loyal Customer,39,Business travel,Business,304,62.0,58.0,1,4,5,satisfied
+UK88747559,Female,Loyal Customer,60,Business travel,Business,3315,1.0,5.0,5,4,4,satisfied
+PT05663678,Female,Disloyal Customer,29,Business travel,Business,733,45.0,148.0,0,1,1,satisfied
+MR08162113,Female,Loyal Customer,67,Personal Travel,Eco,725,0.0,0.0,4,3,2,neutral or dissatisfied
+LN53108833,Male,Loyal Customer,67,Personal Travel,Eco Plus,1605,0.0,0.0,0,2,2,neutral or dissatisfied
+ZU14241158,Male,Loyal Customer,44,Business travel,Eco,359,0.0,0.0,1,1,1,neutral or dissatisfied
+CQ78687190,Male,Loyal Customer,49,Business travel,Business,1923,0.0,0.0,4,5,4,satisfied
+IV97948507,Female,Loyal Customer,45,Business travel,Business,3485,35.0,17.0,2,4,4,satisfied
+NU92641100,Female,Disloyal Customer,25,Business travel,Eco,508,0.0,0.0,0,2,2,satisfied
+WT30670419,Male,Loyal Customer,50,Business travel,Business,2728,0.0,0.0,3,4,4,satisfied
+AA74099604,Male,Loyal Customer,66,Personal Travel,Eco,363,11.0,7.0,2,3,3,neutral or dissatisfied
+MO56994147,Male,Disloyal Customer,26,Business travel,Business,528,0.0,70.0,1,5,5,neutral or dissatisfied
+AW44931307,Male,Disloyal Customer,23,Business travel,Eco,646,15.0,9.0,4,1,4,neutral or dissatisfied
+GG47631726,Female,Loyal Customer,51,Business travel,Eco,1010,0.0,10.0,5,2,3,satisfied
+WT62221262,Female,Loyal Customer,45,Business travel,Business,528,79.0,68.0,5,4,3,satisfied
+VQ00892391,Male,Loyal Customer,19,Personal Travel,Eco,942,14.0,20.0,2,4,5,neutral or dissatisfied
+JY49475404,Male,Loyal Customer,47,Business travel,Business,3359,0.0,0.0,1,4,4,satisfied
+FY37196820,Male,Loyal Customer,49,Business travel,Business,3492,0.0,0.0,1,4,4,satisfied
+TW91097414,Male,Loyal Customer,38,Business travel,Business,802,0.0,24.0,5,1,1,satisfied
+NL64076394,Female,Disloyal Customer,23,Business travel,Eco,216,0.0,2.0,1,1,1,neutral or dissatisfied
+GU74760774,Male,Loyal Customer,49,Business travel,Business,2547,29.0,19.0,5,5,4,satisfied
+JX40885982,Female,Loyal Customer,10,Personal Travel,Eco Plus,416,26.0,18.0,1,3,2,neutral or dissatisfied
+UK12975815,Male,Loyal Customer,58,Business travel,Business,406,0.0,0.0,1,4,5,satisfied
+OI80334595,Female,Loyal Customer,42,Business travel,Business,2623,22.0,30.0,2,3,1,neutral or dissatisfied
+PZ39309371,Female,Loyal Customer,47,Business travel,Business,2759,0.0,0.0,4,4,3,satisfied
+FJ33915832,Female,Loyal Customer,35,Business travel,Business,3809,13.0,5.0,4,3,1,satisfied
+EI96154102,Male,Disloyal Customer,33,Business travel,Business,731,0.0,1.0,1,4,4,neutral or dissatisfied
+QN02103171,Male,Loyal Customer,48,Business travel,Business,746,0.0,1.0,3,4,3,satisfied
+OA85063087,Female,Loyal Customer,18,Business travel,Business,1416,21.0,4.0,3,4,4,satisfied
+HS06864859,Female,Loyal Customer,25,Personal Travel,Eco,522,0.0,0.0,4,1,1,neutral or dissatisfied
+RJ47868834,Male,Loyal Customer,73,Business travel,Business,223,0.0,0.0,4,1,5,satisfied
+HS22215791,Female,Loyal Customer,35,Personal Travel,Eco,1187,102.0,92.0,3,5,5,neutral or dissatisfied
+QC21088504,Female,Disloyal Customer,29,Business travel,Business,883,0.0,0.0,0,2,2,neutral or dissatisfied
+YH73656361,Female,Disloyal Customer,15,Business travel,Eco,646,0.0,0.0,4,3,3,neutral or dissatisfied
+KJ92705036,Male,Loyal Customer,44,Business travel,Business,946,28.0,2.0,1,4,3,satisfied
+LU89455709,Male,Loyal Customer,31,Personal Travel,Eco,271,0.0,0.0,3,5,5,neutral or dissatisfied
+BL73697128,Female,Disloyal Customer,23,Business travel,Eco,100,0.0,0.0,0,5,5,satisfied
+DP47514225,Female,Loyal Customer,37,Personal Travel,Eco,448,0.0,7.0,4,2,5,neutral or dissatisfied
+TU85721131,Female,Disloyal Customer,36,Business travel,Business,460,0.0,0.0,3,3,3,neutral or dissatisfied
+LT44121963,Female,Disloyal Customer,46,Business travel,Eco,373,0.0,0.0,0,2,2,neutral or dissatisfied
+YC13436292,Male,Loyal Customer,50,Business travel,Eco,264,0.0,0.0,5,5,5,satisfied
+AC14621967,Female,Loyal Customer,53,Business travel,Business,2051,14.0,4.0,1,4,4,satisfied
+NN09705801,Female,Loyal Customer,56,Business travel,Business,2534,0.0,0.0,3,5,4,satisfied
+AE28759249,Female,Loyal Customer,59,Business travel,Business,1440,7.0,0.0,4,4,3,satisfied
+MX84331481,Male,Loyal Customer,40,Personal Travel,Eco,266,0.0,0.0,1,2,2,neutral or dissatisfied
+HG66093448,Male,Loyal Customer,54,Business travel,Business,2349,0.0,0.0,5,5,3,satisfied
+US06883228,Female,Loyal Customer,24,Business travel,Business,639,44.0,30.0,3,3,3,neutral or dissatisfied
+QR46586061,Male,Loyal Customer,44,Business travel,Business,770,34.0,27.0,4,5,4,satisfied
+QN66056819,Female,Disloyal Customer,21,Business travel,Eco,838,0.0,0.0,0,5,0,neutral or dissatisfied
+NZ44382545,Female,Disloyal Customer,55,Business travel,Eco,109,0.0,0.0,1,5,0,neutral or dissatisfied
+BC43438243,Female,Loyal Customer,56,Business travel,Business,2689,0.0,0.0,1,2,1,neutral or dissatisfied
+HU51714322,Male,Disloyal Customer,44,Business travel,Business,1635,21.0,11.0,3,1,4,neutral or dissatisfied
+EE05023711,Male,Loyal Customer,45,Business travel,Business,2162,4.0,7.0,2,5,4,satisfied
+TA63184633,Female,Loyal Customer,21,Business travel,Business,666,38.0,31.0,4,4,4,satisfied
+JJ06835715,Female,Loyal Customer,24,Business travel,Business,577,7.0,4.0,1,4,4,satisfied
+MR83387606,Male,Disloyal Customer,30,Business travel,Business,861,0.0,0.0,3,1,1,neutral or dissatisfied
+DJ63364082,Male,Loyal Customer,64,Business travel,Eco,109,0.0,0.0,1,1,1,neutral or dissatisfied
+RA87682806,Male,Disloyal Customer,24,Business travel,Eco,175,0.0,0.0,2,4,4,neutral or dissatisfied
+RQ92220008,Female,Loyal Customer,29,Business travel,Business,2500,5.0,39.0,5,3,3,satisfied
+MU79421102,Female,Loyal Customer,27,Business travel,Business,2172,0.0,0.0,2,2,2,neutral or dissatisfied
+UL52075411,Female,Loyal Customer,72,Business travel,Business,200,0.0,0.0,0,3,5,satisfied
+DO90799265,Female,Loyal Customer,42,Business travel,Business,789,137.0,125.0,4,2,2,satisfied
+UL13544106,Male,Loyal Customer,36,Business travel,Business,528,46.0,40.0,5,4,5,satisfied
+MR42475594,Male,Loyal Customer,26,Business travel,Business,1437,36.0,32.0,4,4,4,satisfied
+MN66785423,Male,Loyal Customer,63,Personal Travel,Eco,302,0.0,0.0,2,5,0,neutral or dissatisfied
+UT32351420,Male,Loyal Customer,22,Personal Travel,Eco,1144,0.0,0.0,3,4,2,neutral or dissatisfied
+UD44969471,Male,Loyal Customer,28,Personal Travel,Business,308,31.0,42.0,3,1,1,neutral or dissatisfied
+OE40637049,Male,Loyal Customer,40,Personal Travel,Eco,416,0.0,0.0,3,3,3,neutral or dissatisfied
+MA44625187,Female,Loyal Customer,40,Business travel,Business,1745,0.0,0.0,4,5,3,satisfied
+XF07608303,Female,Loyal Customer,57,Business travel,Business,1512,0.0,0.0,5,4,3,satisfied
+BH13936989,Female,Loyal Customer,7,Personal Travel,Eco,261,0.0,0.0,3,2,2,neutral or dissatisfied
+FO97441728,Male,Loyal Customer,58,Business travel,Business,3534,0.0,0.0,2,4,5,satisfied
+BF12339372,Female,Loyal Customer,37,Business travel,Eco,402,73.0,87.0,1,4,4,neutral or dissatisfied
+OA94649619,Male,Loyal Customer,23,Business travel,Eco,399,0.0,0.0,0,3,3,satisfied
+VR74830852,Male,Loyal Customer,39,Business travel,Business,3402,0.0,0.0,0,0,5,neutral or dissatisfied
+BA23911590,Female,Loyal Customer,46,Business travel,Business,1790,26.0,4.0,4,5,4,satisfied
+EW65270588,Female,Loyal Customer,45,Business travel,Business,2364,0.0,0.0,2,4,5,satisfied
+CC57622313,Female,Loyal Customer,26,Business travel,Eco,571,0.0,0.0,5,5,5,satisfied
+AT89965373,Female,Loyal Customer,46,Personal Travel,Eco,196,75.0,76.0,1,2,1,neutral or dissatisfied
+HL99220051,Male,Disloyal Customer,22,Business travel,Eco,1166,0.0,11.0,2,1,1,neutral or dissatisfied
+IP98840141,Male,Loyal Customer,36,Business travel,Eco,230,0.0,1.0,3,3,3,satisfied
+UO30903964,Female,Disloyal Customer,40,Business travel,Business,1448,0.0,0.0,0,1,1,neutral or dissatisfied
+VA39464712,Female,Loyal Customer,55,Personal Travel,Eco,404,91.0,85.0,4,5,5,neutral or dissatisfied
+PI37487571,Male,Loyal Customer,32,Business travel,Business,2265,0.0,6.0,4,4,4,satisfied
+TP43813214,Male,Loyal Customer,20,Personal Travel,Eco,1797,0.0,0.0,2,1,5,neutral or dissatisfied
+MU75520133,Female,Loyal Customer,49,Business travel,Business,1727,23.0,13.0,1,4,3,satisfied
+TF09162495,Female,Loyal Customer,35,Business travel,Eco,566,0.0,8.0,4,4,4,satisfied
+AI79030215,Female,Loyal Customer,29,Business travel,Business,3316,9.0,3.0,4,5,5,satisfied
+ZF63246307,Male,Disloyal Customer,13,Business travel,Eco,1790,17.0,24.0,2,4,4,neutral or dissatisfied
+DK78914301,Male,Loyal Customer,52,Business travel,Business,2233,0.0,0.0,1,3,4,neutral or dissatisfied
+BG37058481,Female,Loyal Customer,36,Business travel,Eco,1044,18.0,8.0,3,3,3,neutral or dissatisfied
+CM06095297,Male,Loyal Customer,42,Business travel,Business,2488,0.0,0.0,2,5,4,satisfied
+DN73471808,Female,Loyal Customer,61,Personal Travel,Eco,177,3.0,24.0,4,3,2,neutral or dissatisfied
+RA76877945,Female,Loyal Customer,41,Business travel,Business,1547,0.0,3.0,4,4,3,satisfied
+VG98231312,Male,Loyal Customer,51,Business travel,Business,1535,3.0,0.0,1,4,4,neutral or dissatisfied
+TA57194191,Female,Loyal Customer,45,Business travel,Business,261,0.0,3.0,4,3,3,satisfied
+LE57042481,Male,Loyal Customer,26,Business travel,Business,1666,0.0,0.0,4,4,4,satisfied
+SL01854077,Male,Loyal Customer,41,Personal Travel,Eco,258,22.0,8.0,3,3,3,neutral or dissatisfied
+PY55689340,Male,Loyal Customer,31,Business travel,Business,2755,7.0,4.0,2,2,2,neutral or dissatisfied
+AM62014258,Female,Loyal Customer,37,Business travel,Business,2380,17.0,16.0,1,3,2,satisfied
+IE61481086,Male,Loyal Customer,50,Personal Travel,Eco,229,19.0,37.0,0,5,0,neutral or dissatisfied
+XA21905803,Female,Loyal Customer,42,Business travel,Business,853,5.0,7.0,3,5,5,satisfied
+OL75356920,Male,Disloyal Customer,30,Business travel,Eco,828,0.0,0.0,3,4,4,neutral or dissatisfied
+KZ33474168,Female,Loyal Customer,44,Personal Travel,Business,1728,15.0,16.0,3,4,4,neutral or dissatisfied
+RR91410780,Female,Loyal Customer,36,Business travel,Eco,134,3.0,0.0,2,2,2,satisfied
+HN24225692,Male,Loyal Customer,38,Business travel,Business,1671,3.0,0.0,5,5,3,satisfied
+RB81219786,Male,Loyal Customer,39,Business travel,Business,733,11.0,,,,,
+PD16024756,Female,Loyal Customer,39,Business travel,Eco,421,0.0,0.0,4,4,4,satisfied
+MW22157326,Male,Disloyal Customer,20,Business travel,Eco,1235,0.0,0.0,0,1,4,neutral or dissatisfied
+VH12501559,Male,Disloyal Customer,39,Business travel,Eco,191,0.0,31.0,1,3,3,neutral or dissatisfied
+NH56539465,Female,Disloyal Customer,23,Business travel,Eco,1131,57.0,45.0,2,5,5,neutral or dissatisfied
+WM20068721,Male,Loyal Customer,76,Business travel,Business,3680,23.0,28.0,4,5,5,satisfied
+CR64557096,Female,Loyal Customer,46,Business travel,Business,3892,0.0,0.0,2,3,2,satisfied
+GV46431215,Female,Loyal Customer,10,Personal Travel,Eco,541,0.0,0.0,2,2,2,neutral or dissatisfied
+QL51274932,Female,Loyal Customer,41,Business travel,Business,765,0.0,0.0,5,4,4,satisfied
+TF04173612,Female,Loyal Customer,56,Personal Travel,Eco,551,0.0,0.0,3,3,5,neutral or dissatisfied
+IN26799902,Male,Loyal Customer,45,Business travel,Business,759,14.0,4.0,1,3,4,satisfied
+VL96834582,Female,Loyal Customer,32,Personal Travel,Eco,678,0.0,0.0,0,0,1,neutral or dissatisfied
+NB73780806,Male,Loyal Customer,13,Personal Travel,Eco,589,14.0,0.0,5,5,5,satisfied
+IH73260569,Male,Loyal Customer,44,Business travel,Business,3573,4.0,13.0,2,1,1,satisfied
+OB91215549,Male,Disloyal Customer,33,Business travel,Eco,139,15.0,8.0,3,1,1,neutral or dissatisfied
+FA66403265,Female,Loyal Customer,24,Business travel,Business,2305,1.0,3.0,5,5,5,satisfied
+AD92255539,Female,Loyal Customer,17,Business travel,Eco,606,15.0,15.0,5,4,5,satisfied
+HI86578587,Female,Loyal Customer,51,Business travel,Business,1707,0.0,0.0,0,4,4,neutral or dissatisfied
+MM48225269,Female,Loyal Customer,42,Business travel,Business,836,0.0,0.0,2,3,3,neutral or dissatisfied
+SM91998496,Female,Loyal Customer,28,Business travel,Business,3850,0.0,0.0,0,5,5,satisfied
+UD43259164,Male,Disloyal Customer,28,Business travel,Business,1363,6.0,0.0,0,5,5,satisfied
+TS02417955,Male,Loyal Customer,27,Business travel,Eco,680,57.0,51.0,0,4,4,satisfied
+SL17087852,Male,Disloyal Customer,62,Business travel,Business,1065,0.0,0.0,2,0,5,neutral or dissatisfied
+GP38213378,Female,Loyal Customer,55,Business travel,Business,3824,0.0,0.0,1,4,5,satisfied
+EL46121202,Male,Disloyal Customer,21,Business travel,Eco,139,23.0,19.0,3,4,4,neutral or dissatisfied
+DJ61145658,Male,Loyal Customer,51,Personal Travel,Eco,370,0.0,0.0,0,0,2,neutral or dissatisfied
+CI83261686,Female,Loyal Customer,52,Business travel,Business,296,4.0,0.0,4,1,5,satisfied
+JD48254896,Male,Loyal Customer,38,Business travel,Eco Plus,2640,0.0,0.0,5,5,5,satisfied
+MJ65583839,Male,Loyal Customer,47,Personal Travel,Eco,986,0.0,0.0,2,2,2,neutral or dissatisfied
+XG64228716,M,Loyal Customer,37,Business travel,Eco,1011,0.0,0.0,4,4,4,SATISFIED
+CD24961940,Female,Loyal Customer,49,Personal Travel,Eco,577,23.0,2.0,0,5,5,neutral or dissatisfied
+SC19449867,Male,Loyal Customer,41,Business travel,Business,1862,0.0,0.0,2,4,5,satisfied
+QA69697071,Male,Loyal Customer,38,Business travel,Eco,1288,0.0,0.0,5,5,5,satisfied
+AL84513430,Male,Loyal Customer,46,Business travel,Business,1606,21.0,12.0,5,5,5,satisfied
+XF40660271,Male,Loyal Customer,41,Business travel,Business,1715,0.0,0.0,1,5,5,satisfied
+TR89238006,Female,Loyal Customer,25,Business travel,Eco Plus,1056,0.0,0.0,4,4,4,satisfied
+CQ97628116,Male,Disloyal Customer,20,Business travel,Eco Plus,192,123.0,117.0,0,1,3,satisfied
+AC56889848,Male,Loyal Customer,62,Personal Travel,Eco,737,74.0,87.0,1,5,0,neutral or dissatisfied
+RJ30565872,Female,Loyal Customer,48,Business travel,Business,452,0.0,3.0,3,3,1,satisfied
+QV92309610,Male,Loyal Customer,25,Business travel,Business,1390,15.0,3.0,1,3,3,satisfied
+CL36995360,Male,Loyal Customer,52,Business travel,Eco,432,1.0,0.0,5,5,5,satisfied
+EW00044395,Female,Loyal Customer,37,Business travel,Business,2456,0.0,0.0,1,5,3,satisfied
+HA71339105,Female,Loyal Customer,48,Business travel,Business,102,0.0,0.0,4,4,4,satisfied
+HP36079895,Female,Loyal Customer,13,Personal Travel,Eco,2253,238.0,211.0,5,4,4,satisfied
+SM51759967,Male,Loyal Customer,51,Business travel,Business,3679,0.0,0.0,1,5,2,satisfied
+UH51336748,Female,Disloyal Customer,41,Business travel,Business,1310,0.0,0.0,3,2,2,satisfied
+DA70092969,Female,Loyal Customer,57,Personal Travel,Eco,1259,45.0,41.0,4,4,5,neutral or dissatisfied
+GK16817571,Female,Loyal Customer,45,Business travel,Business,3163,0.0,0.0,1,4,5,satisfied
+FO47400537,Male,Loyal Customer,54,Personal Travel,Eco Plus,522,38.0,52.0,2,2,2,neutral or dissatisfied
+ZL42244385,Female,Loyal Customer,42,Business travel,Business,3682,18.0,11.0,3,4,5,satisfied
+AW63817918,Male,Loyal Customer,53,Personal Travel,Eco,646,42.0,22.0,0,1,4,neutral or dissatisfied
+RC99148652,Male,Loyal Customer,65,Personal Travel,Eco,1598,0.0,0.0,3,3,5,neutral or dissatisfied
+LH56805169,Male,Loyal Customer,65,Personal Travel,Business,507,7.0,1.0,5,4,3,satisfied
+UR60121734,Female,Loyal Customer,47,Personal Travel,Eco Plus,101,0.0,4.0,1,4,5,neutral or dissatisfied
+KB35513534,Male,Loyal Customer,63,Business travel,Business,2227,0.0,0.0,3,3,3,neutral or dissatisfied
+CU97842793,Male,Loyal Customer,41,Business travel,Business,552,0.0,0.0,2,5,4,satisfied
+ZC93693036,Female,Loyal Customer,40,Personal Travel,Business,1299,0.0,0.0,1,5,5,neutral or dissatisfied
+WK85035249,Female,Loyal Customer,61,Business travel,Business,3789,218.0,189.0,5,4,4,satisfied
+XR10147373,Male,Loyal Customer,52,Business travel,Business,134,0.0,0.0,0,5,3,satisfied
+GM54228095,Female,Loyal Customer,34,Business travel,Eco,135,20.0,16.0,0,0,5,neutral or dissatisfied
+PE07721602,Female,Loyal Customer,51,Business travel,Business,342,0.0,0.0,4,5,5,satisfied
+PX93048948,Female,Loyal Customer,39,Business travel,Business,1952,0.0,0.0,4,4,4,satisfied
+PM28053822,Male,Loyal Customer,29,Personal Travel,Eco,1773,0.0,0.0,2,1,1,neutral or dissatisfied
+JG34624410,Female,Loyal Customer,40,Business travel,Business,3986,0.0,0.0,5,4,5,satisfied
+SN34055622,M,Disloyal Customer,49,Business travel,Business,1927,48.0,30.0,5,2,2,satisfied
+WT96314710,F,Loyal Customer,34,Personal Travel,Eco,1096,0.0,0.0,3,2,2,neutral or dissatisfied
+MK45362113,Male,Loyal Customer,32,Personal Travel,Eco Plus,328,0.0,0.0,1,5,5,neutral or dissatisfied
+UN82537117,Male,Disloyal Customer,31,Business travel,Business,937,0.0,0.0,1,5,0,neutral or dissatisfied
+GP20313154,Male,Loyal Customer,37,Personal Travel,Eco,314,15.0,13.0,1,4,4,neutral or dissatisfied
+NM97702799,Female,Loyal Customer,34,Business travel,Business,590,0.0,10.0,3,5,4,satisfied
+UZ96376246,Female,Loyal Customer,66,Personal Travel,Eco,563,9.0,0.0,2,3,4,neutral or dissatisfied
+DE35187518,Male,Loyal Customer,54,Personal Travel,Business,749,0.0,0.0,1,1,5,neutral or dissatisfied
+OB25765453,Female,Loyal Customer,33,Business travel,Business,2257,0.0,0.0,3,4,3,satisfied
+MA53587705,Female,Disloyal Customer,21,Business travel,Eco,2153,20.0,25.0,3,1,1,neutral or dissatisfied
+MF58733547,Female,Loyal Customer,74,Business travel,Business,390,14.0,15.0,4,5,3,satisfied
+WT68797069,Male,Loyal Customer,40,Personal Travel,Eco,546,0.0,2.0,0,0,5,neutral or dissatisfied
+CM43026948,Male,Loyal Customer,48,Personal Travel,Eco,436,0.0,0.0,0,4,4,neutral or dissatisfied
+IZ16736648,Male,Loyal Customer,47,Business travel,Business,2341,0.0,8.0,4,4,4,neutral or dissatisfied
+ND95688553,Female,Loyal Customer,43,Business travel,Business,2773,3.0,0.0,4,4,3,satisfied
+VX53645661,Female,Loyal Customer,48,Business travel,Business,270,0.0,5.0,5,5,4,satisfied
+UM54307590,Male,Loyal Customer,8,Personal Travel,Eco,813,0.0,0.0,0,5,0,neutral or dissatisfied
+LM85165024,Male,Loyal Customer,36,Business travel,Business,1797,109.0,87.0,2,4,5,satisfied
+TZ39711178,Male,Loyal Customer,35,Business travel,Eco Plus,787,22.0,10.0,0,0,5,neutral or dissatisfied
+OL76107439,Female,Loyal Customer,56,Personal Travel,Business,1310,0.0,0.0,4,5,5,satisfied
+SH81272839,Female,Disloyal Customer,24,Business travel,Business,1197,0.0,0.0,2,4,4,neutral or dissatisfied
+JM50342681,Female,Loyal Customer,46,Business travel,Business,1728,65.0,74.0,4,5,3,satisfied
+ZO02325304,Female,Loyal Customer,67,Personal Travel,Eco,295,10.0,3.0,1,5,5,neutral or dissatisfied
+PM33759351,Male,Loyal Customer,52,Business travel,Eco,1075,29.0,12.0,0,0,5,neutral or dissatisfied
+DW57656371,Female,Loyal Customer,53,Business travel,Business,283,0.0,0.0,4,4,5,satisfied
+SA80354572,Male,Loyal Customer,62,Personal Travel,Eco,964,30.0,16.0,3,2,2,neutral or dissatisfied
+HH41560373,Female,Loyal Customer,21,Business travel,Business,456,0.0,0.0,5,5,5,satisfied
+EH54319742,Male,Disloyal Customer,27,Business travel,Business,134,0.0,0.0,0,3,3,satisfied
+YD75543998,Male,Loyal Customer,52,Business travel,Business,1597,0.0,1.0,1,4,1,neutral or dissatisfied
+OC67841093,Male,Loyal Customer,42,Business travel,Eco,529,0.0,4.0,4,4,4,neutral or dissatisfied
+PO58658946,Female,Loyal Customer,44,Personal Travel,Eco,491,45.0,33.0,3,5,5,neutral or dissatisfied
+NK12302213,Male,Loyal Customer,44,Business travel,Eco Plus,867,311.0,319.0,4,4,4,satisfied
+UN62056903,Female,Disloyal Customer,22,Business travel,Eco,447,0.0,1.0,4,2,2,satisfied
+VT58656565,Female,Loyal Customer,10,Personal Travel,Eco,280,59.0,54.0,2,0,5,neutral or dissatisfied
+JF44159363,Male,Loyal Customer,51,Personal Travel,Eco,295,0.0,0.0,2,1,1,neutral or dissatisfied
+GJ47769292,Male,Disloyal Customer,38,Business travel,Eco,1416,66.0,57.0,1,4,4,neutral or dissatisfied
+SS75522066,Male,Loyal Customer,48,Personal Travel,Eco,258,0.0,0.0,3,3,3,neutral or dissatisfied
+VM40985081,Female,Disloyal Customer,27,Business travel,Eco,1081,4.0,0.0,1,2,2,neutral or dissatisfied
+RI52303483,Male,Loyal Customer,39,Business travel,Business,612,0.0,3.0,5,3,4,satisfied
+EK14974388,Female,Loyal Customer,24,Business travel,Business,1700,0.0,0.0,2,2,3,neutral or dissatisfied
+OD80930471,Male,Loyal Customer,10,Business travel,Business,1944,113.0,103.0,1,4,4,neutral or dissatisfied
+GS22000044,Male,Loyal Customer,30,Business travel,Business,179,0.0,18.0,3,4,5,satisfied
+AZ77026406,Male,Disloyal Customer,20,Business travel,Eco,737,135.0,129.0,1,4,4,neutral or dissatisfied
+EO97770361,Male,Loyal Customer,64,Personal Travel,Eco,147,0.0,0.0,4,5,5,satisfied
+FV76850014,Male,Loyal Customer,32,Business travel,Business,491,30.0,17.0,2,2,2,neutral or dissatisfied
+NS17713965,Female,Loyal Customer,26,Personal Travel,Eco,1598,0.0,0.0,4,5,5,satisfied
+MR94738493,Female,Loyal Customer,56,Business travel,Business,2221,0.0,7.0,3,4,4,satisfied
+HE11938474,Female,Loyal Customer,39,Business travel,Business,325,19.0,9.0,1,4,5,satisfied
+IX30283849,Male,Loyal Customer,58,Business travel,Business,237,52.0,60.0,0,5,4,satisfied
+VV97683120,M,Loyal Customer,42,Business travel,Business,3548,23.0,20.0,1,4,5,satisfied
+GS56588993,Male,Loyal Customer,56,Business travel,Business,2418,14.0,5.0,1,4,5,satisfied
+WU61892887,Male,Disloyal Customer,28,Business travel,Business,1035,0.0,4.0,0,3,2,satisfied
+JL05662964,Female,Loyal Customer,36,Business travel,Eco Plus,293,8.0,3.0,4,4,4,neutral or dissatisfied
+VQ25989091,Male,Loyal Customer,56,Personal Travel,Eco,2586,0.0,0.0,2,2,2,neutral or dissatisfied
+OJ81115004,Female,Loyal Customer,54,Business travel,Business,345,0.0,0.0,3,3,1,neutral or dissatisfied
+LL71209244,Male,Loyal Customer,45,Business travel,Business,624,0.0,0.0,5,5,5,satisfied
+II73175767,Female,Loyal Customer,54,Business travel,Business,227,58.0,62.0,2,0,5,neutral or dissatisfied
+OJ46080802,Male,Loyal Customer,25,Personal Travel,Eco,919,0.0,0.0,4,5,5,neutral or dissatisfied
+PR92419603,Male,Loyal Customer,27,Personal Travel,Business,646,0.0,0.0,2,5,4,neutral or dissatisfied
+XQ51722181,Female,Loyal Customer,54,Personal Travel,Eco,427,0.0,0.0,0,5,0,neutral or dissatisfied
+DG26537064,Female,Loyal Customer,37,Business travel,Eco,106,30.0,28.0,5,5,5,satisfied
+VB89200137,Female,Loyal Customer,8,Personal Travel,Eco,984,42.0,53.0,2,1,1,neutral or dissatisfied
+YP66108884,Male,Loyal Customer,42,Business travel,Business,417,0.0,0.0,3,3,4,neutral or dissatisfied
+FF68455369,Female,Loyal Customer,53,Business travel,Eco,395,0.0,0.0,4,1,3,satisfied
+VQ97083089,Male,Disloyal Customer,26,Business travel,Eco,440,36.0,18.0,2,3,3,neutral or dissatisfied
+ME02985087,Female,Disloyal Customer,21,Business travel,Business,363,0.0,0.0,5,1,1,satisfied
+BT58747106,Male,Loyal Customer,62,Personal Travel,Eco,1005,17.0,58.0,2,3,3,neutral or dissatisfied
+RZ46998296,Male,Loyal Customer,29,Personal Travel,Eco,406,0.0,0.0,3,2,2,neutral or dissatisfied
+YW40546852,Female,Loyal Customer,67,Business travel,Eco,425,5.0,1.0,0,4,5,neutral or dissatisfied
+UL36982341,Male,Loyal Customer,17,Business travel,Eco,762,5.0,36.0,2,0,2,neutral or dissatisfied
+JK14231634,Male,Loyal Customer,41,Business travel,Eco,954,0.0,0.0,5,5,5,satisfied
+NQ49203165,Male,Loyal Customer,55,Business travel,Business,222,0.0,0.0,3,5,3,satisfied
+YC78732017,Female,Loyal Customer,28,Personal Travel,Eco Plus,2845,0.0,0.0,4,1,1,neutral or dissatisfied
+YS97084894,Male,Loyal Customer,45,Personal Travel,Eco,1671,0.0,0.0,4,1,1,neutral or dissatisfied
+QH42085884,Female,Loyal Customer,39,Business travel,Business,253,0.0,0.0,1,0,1,neutral or dissatisfied
+AT85849628,Female,Loyal Customer,38,Business travel,Business,1440,1.0,0.0,1,5,5,satisfied
+YL26779653,Male,Loyal Customer,38,Personal Travel,Eco,909,0.0,0.0,0,0,5,neutral or dissatisfied
+AP51994377,Male,Loyal Customer,68,Personal Travel,Eco Plus,1437,0.0,0.0,5,4,4,satisfied
+VH57137771,Female,Disloyal Customer,39,Business travel,Business,413,1.0,0.0,4,1,1,neutral or dissatisfied
+MU09337561,Female,Loyal Customer,46,Business travel,Business,201,5.0,6.0,5,5,5,satisfied
+FU57763789,Female,Loyal Customer,32,Business travel,Business,371,0.0,0.0,5,3,3,satisfied
+MH34298362,Male,Disloyal Customer,54,Business travel,Business,888,0.0,15.0,3,3,1,neutral or dissatisfied
+NP44275507,Female,Loyal Customer,27,Business travel,Eco Plus,602,5.0,0.0,1,1,1,neutral or dissatisfied
+HE23323521,Male,Loyal Customer,18,Personal Travel,Eco,1262,0.0,0.0,1,3,3,neutral or dissatisfied
+SA22613031,Female,Loyal Customer,46,Business travel,Business,3612,94.0,99.0,3,5,4,satisfied
+EG75566193,Female,Loyal Customer,20,Personal Travel,Eco,606,0.0,0.0,3,1,1,neutral or dissatisfied
+WF88935942,Female,Loyal Customer,39,Business travel,Business,1204,0.0,10.0,1,4,3,neutral or dissatisfied
+AR27308956,Male,Loyal Customer,41,Business travel,Business,1127,47.0,30.0,2,5,5,satisfied
+QC98364054,Female,Loyal Customer,29,Business travel,Business,2157,0.0,0.0,4,5,5,satisfied
+NU39284599,Male,Loyal Customer,42,Business travel,Business,2455,0.0,0.0,2,4,4,satisfied
+SL63402308,Female,Disloyal Customer,23,Business travel,Eco,332,301.0,283.0,2,4,4,neutral or dissatisfied
+BD97551982,Female,Loyal Customer,25,Business travel,Business,3644,0.0,0.0,4,5,5,satisfied
+JX08307178,Male,Loyal Customer,40,Business travel,Eco,617,0.0,0.0,4,4,4,satisfied
+EL94527305,Male,Loyal Customer,53,Business travel,Business,239,0.0,0.0,2,5,3,satisfied
+AT03490733,Female,Loyal Customer,47,Business travel,Business,874,0.0,0.0,1,4,3,satisfied
+JH52505685,Female,Disloyal Customer,36,Business travel,Eco,192,95.0,82.0,1,4,4,neutral or dissatisfied
+QI02795806,Female,Loyal Customer,58,Business travel,Business,2055,149.0,142.0,3,5,5,satisfied
+DI84491778,Female,Disloyal Customer,28,Business travel,Eco Plus,1585,5.0,3.0,1,5,2,neutral or dissatisfied
+VR83142829,Male,Loyal Customer,15,Personal Travel,Eco,594,0.0,0.0,2,0,0,neutral or dissatisfied
+FL17802341,Male,Loyal Customer,58,Business travel,Business,3306,0.0,0.0,0,5,3,satisfied
+MF72908023,Female,Loyal Customer,17,Personal Travel,Eco,918,0.0,0.0,1,0,5,neutral or dissatisfied
+RE72560983,Female,Loyal Customer,32,Personal Travel,Eco,405,0.0,0.0,3,3,3,neutral or dissatisfied
+NF00272057,Female,Loyal Customer,27,Business travel,Business,2420,5.0,0.0,1,5,5,satisfied
+YM14893554,Male,Disloyal Customer,28,Business travel,Eco,1027,0.0,0.0,4,3,3,neutral or dissatisfied
+DE28869155,Male,Loyal Customer,39,Business travel,Business,2503,10.0,0.0,2,4,3,satisfied
+WV11501599,Male,Loyal Customer,10,Personal Travel,Eco,4817,4.0,26.0,2,4,4,neutral or dissatisfied
+QK60777675,Male,Loyal Customer,45,Business travel,Business,3317,0.0,0.0,2,4,4,neutral or dissatisfied
+FT30912471,Male,Loyal Customer,68,Personal Travel,Eco,1235,0.0,0.0,2,5,5,neutral or dissatisfied
+NQ14496934,Male,Loyal Customer,50,Business travel,Business,2272,1.0,0.0,3,4,1,satisfied
+YQ67442428,Female,Loyal Customer,64,Personal Travel,Eco,898,13.0,8.0,0,5,0,neutral or dissatisfied
+BQ24824436,Female,Loyal Customer,57,Business travel,Business,2849,5.0,10.0,5,5,3,satisfied
+BD73008257,Female,Loyal Customer,59,Business travel,Eco,551,52.0,41.0,0,0,4,neutral or dissatisfied
+OJ84919123,Female,Loyal Customer,30,Personal Travel,Eco,1990,0.0,0.0,2,1,1,neutral or dissatisfied
+XW34664955,Male,Loyal Customer,68,Business travel,Eco,187,33.0,25.0,2,2,2,neutral or dissatisfied
+JW90805889,Female,Loyal Customer,25,Personal Travel,Eco,589,88.0,88.0,0,1,2,neutral or dissatisfied
+QE60184357,Male,Loyal Customer,62,Personal Travel,Eco,2552,6.0,7.0,1,5,0,neutral or dissatisfied
+UJ42796075,Female,Loyal Customer,43,Business travel,Business,1650,45.0,42.0,2,4,3,satisfied
+JA98582364,Male,Loyal Customer,48,Business travel,Business,391,,,,,,
+PE98521892,Female,Loyal Customer,45,Business travel,Business,1979,0.0,0.0,2,5,4,satisfied
+XE59602400,Male,Loyal Customer,34,Personal Travel,Eco,557,0.0,0.0,3,3,3,neutral or dissatisfied
+IF13550645,Female,Loyal Customer,44,Business travel,Business,2565,0.0,2.0,1,5,5,satisfied
+UQ55571790,Female,Loyal Customer,60,Business travel,Business,1020,0.0,0.0,4,4,4,satisfied
+QI38321778,Female,Loyal Customer,43,Business travel,Eco,1620,35.0,,0,2,4,neutral or dissatisfied
+FK73259919,Male,Loyal Customer,31,Business travel,Eco,2409,0.0,0.0,5,5,5,satisfied
+ER42744936,Male,Loyal Customer,44,Business travel,Business,1514,0.0,0.0,5,5,3,satisfied
+BL52672151,Female,Loyal Customer,43,Business travel,Business,3548,0.0,0.0,1,4,4,satisfied
+JD01861947,Male,Loyal Customer,34,Personal Travel,Eco,1290,22.0,11.0,1,2,2,neutral or dissatisfied
+XO86194936,Female,Loyal Customer,33,Business travel,Business,1766,0.0,0.0,4,5,5,satisfied
+OP85184868,Male,Disloyal Customer,25,Business travel,Eco,817,0.0,0.0,4,5,5,satisfied
+MV20104251,Female,Loyal Customer,62,Personal Travel,Eco,936,0.0,0.0,0,1,3,satisfied
+OC38007914,Female,Loyal Customer,61,Business travel,Eco,212,0.0,0.0,5,1,1,satisfied
+SF55294925,Male,Disloyal Customer,33,Business travel,Eco,395,23.0,18.0,2,5,0,neutral or dissatisfied
+EU39923111,Female,Loyal Customer,38,Business travel,Business,337,2.0,0.0,5,5,5,satisfied
+GX80261631,Female,Loyal Customer,60,Personal Travel,Eco,1440,0.0,4.0,1,4,4,neutral or dissatisfied
+XQ71630257,Female,Loyal Customer,49,Business travel,Business,634,14.0,0.0,2,4,4,satisfied
+YR07075292,Male,Loyal Customer,42,Business travel,Business,572,0.0,0.0,2,3,2,satisfied
+PB81090227,Female,Loyal Customer,46,Business travel,Business,236,0.0,11.0,3,4,5,satisfied
+UP37806494,Male,Loyal Customer,58,Business travel,Business,1742,0.0,0.0,4,4,5,satisfied
+XS46698274,Female,Loyal Customer,52,Personal Travel,Eco,944,7.0,3.0,0,0,4,neutral or dissatisfied
+HM42488079,Male,Loyal Customer,58,Personal Travel,Eco,1010,11.0,0.0,3,3,5,neutral or dissatisfied
+ZP61882955,Female,Loyal Customer,63,Personal Travel,Eco,86,0.0,0.0,0,4,0,neutral or dissatisfied
+QD65798713,Male,Loyal Customer,47,Business travel,Eco,252,0.0,0.0,4,4,4,satisfied
+FD43698860,Male,Loyal Customer,51,Personal Travel,Eco,280,0.0,0.0,3,1,1,neutral or dissatisfied
+SW00781002,Female,Loyal Customer,50,Business travel,Business,1833,0.0,0.0,3,3,2,satisfied
+XL48206505,Male,Loyal Customer,25,Business travel,Business,1744,39.0,26.0,3,3,3,neutral or dissatisfied
+UT83379226,Female,Loyal Customer,50,Personal Travel,Eco,468,243.0,262.0,3,4,4,neutral or dissatisfied
+QL34274362,Male,Loyal Customer,30,Personal Travel,Eco,405,0.0,0.0,2,4,4,neutral or dissatisfied
+CE52803820,Male,Loyal Customer,61,Personal Travel,Eco,646,11.0,3.0,1,0,5,neutral or dissatisfied
+IA00864556,Male,Loyal Customer,59,Business travel,Business,3036,8.0,9.0,0,0,2,neutral or dissatisfied
+RC92393618,Male,Disloyal Customer,33,Business travel,Business,2704,10.0,0.0,1,1,1,neutral or dissatisfied
+GV21708864,Male,Loyal Customer,53,Business travel,Business,3636,44.0,43.0,2,5,3,satisfied
+DK95093897,Female,Loyal Customer,48,Business travel,Eco,533,66.0,60.0,1,4,2,neutral or dissatisfied
+PH51225436,Male,Loyal Customer,40,Business travel,Business,2613,0.0,3.0,0,4,3,satisfied
+BZ65640350,Male,Loyal Customer,28,Personal Travel,Eco,533,0.0,0.0,4,2,2,satisfied
+CY97186582,Female,Loyal Customer,57,Business travel,Eco,1750,77.0,39.0,1,0,4,neutral or dissatisfied
+LH64285565,Female,Loyal Customer,53,Business travel,Business,337,0.0,9.0,1,4,3,satisfied
+HD43586792,Male,Loyal Customer,50,Personal Travel,Eco,2402,0.0,0.0,3,5,5,neutral or dissatisfied
+VH09406076,Male,Loyal Customer,7,Personal Travel,Eco Plus,1671,0.0,0.0,2,4,4,neutral or dissatisfied
+YZ42335107,Male,Loyal Customer,56,Business travel,Eco Plus,190,0.0,10.0,5,5,5,satisfied
+PJ40487799,Male,Loyal Customer,47,Business travel,Eco Plus,368,0.0,0.0,5,4,4,satisfied
+EO05409576,Male,Loyal Customer,14,Personal Travel,Eco,1258,0.0,10.0,1,4,4,neutral or dissatisfied
+JM88492107,Male,Loyal Customer,53,Personal Travel,Eco,453,26.0,9.0,1,2,2,neutral or dissatisfied
+TS60266538,Male,Loyal Customer,9,Personal Travel,Eco Plus,342,29.0,26.0,3,2,5,neutral or dissatisfied
+RA13345920,Male,Loyal Customer,46,Personal Travel,Eco,853,22.0,15.0,1,3,3,neutral or dissatisfied
+DX45161599,Male,Loyal Customer,39,Business travel,Business,628,80.0,88.0,3,5,5,satisfied
+LZ69117264,Female,Loyal Customer,59,Business travel,Business,3130,0.0,0.0,1,5,4,satisfied
+AH89639413,Male,Loyal Customer,45,Business travel,Business,2963,0.0,0.0,1,5,4,satisfied
+DX98879069,Male,Loyal Customer,23,Personal Travel,Eco,594,0.0,0.0,2,5,4,neutral or dissatisfied
+FM11784268,Male,Loyal Customer,61,Personal Travel,Eco,145,0.0,0.0,4,5,5,neutral or dissatisfied
+AB53486853,Male,Loyal Customer,14,Personal Travel,Eco,682,23.0,22.0,0,0,5,neutral or dissatisfied
+DT24035011,Male,Loyal Customer,44,Personal Travel,Eco,972,11.0,41.0,3,2,2,neutral or dissatisfied
+OP30006942,Female,Loyal Customer,54,Business travel,Eco,108,0.0,0.0,4,3,1,neutral or dissatisfied
+KJ48728776,Female,Loyal Customer,17,Personal Travel,Eco,315,0.0,15.0,5,2,2,satisfied
+CC58473507,Female,Loyal Customer,31,Personal Travel,Eco,89,0.0,2.0,1,3,3,neutral or dissatisfied
+SO22408884,Male,Loyal Customer,22,Business travel,Business,1750,0.0,0.0,5,5,5,satisfied
+VY47604582,Female,Loyal Customer,59,Business travel,Business,1568,0.0,2.0,0,4,2,neutral or dissatisfied
+YL49990277,Male,Loyal Customer,7,Personal Travel,Eco,308,0.0,0.0,2,4,5,neutral or dissatisfied
+WM65421724,Male,Loyal Customer,65,Personal Travel,Eco,334,25.0,27.0,0,4,4,neutral or dissatisfied
+CZ28257993,Male,Loyal Customer,67,Personal Travel,Eco,399,0.0,0.0,2,2,2,neutral or dissatisfied
+VM24150648,Male,Loyal Customer,33,Personal Travel,Eco,989,726.0,691.0,1,1,1,neutral or dissatisfied
+OV96760604,Female,Loyal Customer,44,Business travel,Business,2481,0.0,0.0,1,5,5,satisfied
+DZ63195764,Female,Loyal Customer,37,Business travel,Business,3987,10.0,23.0,3,1,5,satisfied
+MC35373628,Male,Loyal Customer,45,Business travel,Business,425,43.0,23.0,2,5,5,satisfied
+BK12935740,Male,Loyal Customer,41,Personal Travel,Eco Plus,404,0.0,0.0,0,2,5,neutral or dissatisfied
+VR39998280,Male,Loyal Customer,54,Personal Travel,Eco,1090,20.0,1.0,3,2,4,neutral or dissatisfied
+VK26257806,Male,Disloyal Customer,25,Business travel,Eco,862,0.0,0.0,2,2,2,neutral or dissatisfied
+CZ63966724,Female,Loyal Customer,24,Personal Travel,Eco,601,0.0,0.0,3,4,4,neutral or dissatisfied
+ET67067832,Female,Loyal Customer,44,Business travel,Business,228,0.0,0.0,1,5,4,satisfied
+WX68266727,Male,Loyal Customer,37,Personal Travel,Business,376,0.0,12.0,2,5,5,neutral or dissatisfied
+ZQ80860883,Male,Loyal Customer,56,Business travel,Business,2981,2.0,0.0,4,4,4,satisfied
+NG43907411,Male,Loyal Customer,24,Business travel,Eco,1062,87.0,101.0,0,2,2,satisfied
+JM49733069,Female,Loyal Customer,55,Business travel,Eco,490,0.0,3.0,3,4,1,neutral or dissatisfied
+AP41056407,Male,Loyal Customer,10,Personal Travel,Eco,991,0.0,0.0,0,5,0,neutral or dissatisfied
+BG74373911,Male,Loyal Customer,36,Business travel,Business,429,0.0,0.0,5,3,1,satisfied
+ZB88848803,Female,Disloyal Customer,70,Personal Travel,Eco,1464,15.0,11.0,4,2,0,neutral or dissatisfied
+WJ93147127,Female,Loyal Customer,58,Personal Travel,Eco Plus,1608,0.0,0.0,1,5,5,neutral or dissatisfied
+AH87052063,Female,Loyal Customer,32,Business travel,Eco,2554,0.0,0.0,4,4,4,satisfied
+KT79622703,Female,Loyal Customer,49,Business travel,Business,3714,0.0,0.0,4,4,3,satisfied
+SP55246143,Female,Loyal Customer,14,Personal Travel,Eco,641,0.0,15.0,4,4,4,neutral or dissatisfied
+IT56749522,Male,Loyal Customer,12,Personal Travel,Eco Plus,728,64.0,77.0,0,4,4,neutral or dissatisfied
+TM80167964,Female,Disloyal Customer,20,Business travel,Eco,692,18.0,16.0,5,5,5,satisfied
+HM40091188,Female,Disloyal Customer,26,Business travel,Eco,804,7.0,0.0,0,0,4,neutral or dissatisfied
+CT12522377,Female,Loyal Customer,20,Personal Travel,Eco,1399,0.0,0.0,2,3,3,neutral or dissatisfied
+ZP81933288,Male,Disloyal Customer,27,Business travel,Eco,147,41.0,27.0,1,4,4,neutral or dissatisfied
+NZ17617922,Male,Loyal Customer,58,Business travel,Business,3282,28.0,24.0,4,4,5,satisfied
+GP84535303,Male,Loyal Customer,53,Personal Travel,Eco,528,31.0,65.0,2,3,2,neutral or dissatisfied
+XD91523513,Female,Loyal Customer,55,Business travel,Business,3249,0.0,1.0,5,4,4,satisfied
+RJ48546580,Female,Loyal Customer,39,Business travel,Business,918,0.0,0.0,4,5,5,satisfied
+OE61467986,Female,Loyal Customer,49,Business travel,Eco Plus,148,7.0,12.0,2,4,4,neutral or dissatisfied
+FC50180004,Female,Loyal Customer,39,Personal Travel,Eco,366,2.0,0.0,3,2,2,neutral or dissatisfied
+ES96416775,Male,Loyal Customer,17,Business travel,Business,109,0.0,0.0,3,5,5,satisfied
+YJ14378852,Male,Disloyal Customer,44,Business travel,Eco,424,4.0,11.0,1,4,4,neutral or dissatisfied
+UQ09010278,Female,Loyal Customer,48,Business travel,Business,3544,14.0,0.0,1,5,3,satisfied
+FJ04033492,Female,Loyal Customer,38,Personal Travel,Eco,883,80.0,80.0,1,5,5,neutral or dissatisfied
+EI00275073,Male,Loyal Customer,25,Personal Travel,Eco,489,8.0,14.0,3,5,3,neutral or dissatisfied
+GC59305935,Male,Loyal Customer,50,Business travel,Business,3638,39.0,40.0,5,4,4,satisfied
+GX84930326,Female,Disloyal Customer,26,Business travel,Eco,1457,0.0,20.0,2,3,3,neutral or dissatisfied
+QX41786345,Male,Loyal Customer,36,Personal Travel,Eco,679,23.0,11.0,3,2,2,neutral or dissatisfied
+QK11576261,Male,Loyal Customer,50,Business travel,Business,3309,35.0,33.0,2,4,5,satisfied
+KU71063840,Female,Loyal Customer,49,Business travel,Business,2103,17.0,8.0,5,2,1,satisfied
+VN28646494,Male,Disloyal Customer,14,Business travel,Business,1172,0.0,0.0,5,3,3,satisfied
+QY98240397,Male,Loyal Customer,41,Business travel,Business,1514,0.0,0.0,5,4,3,satisfied
+SB61420911,Male,Loyal Customer,36,Business travel,Business,2041,0.0,5.0,5,5,3,satisfied
+BY68456910,Male,Loyal Customer,33,Business travel,Business,1896,2.0,7.0,3,3,4,satisfied
+YJ18681393,Male,Loyal Customer,56,Business travel,Eco,1121,70.0,107.0,3,4,4,satisfied
+FC01720937,Female,Loyal Customer,36,Business travel,Business,257,0.0,0.0,3,3,1,satisfied
+WT38819451,Male,Disloyal Customer,33,Business travel,Business,594,37.0,26.0,2,4,3,neutral or dissatisfied
+WS61412323,Female,Loyal Customer,25,Business travel,Eco Plus,867,4.0,0.0,5,5,5,satisfied
+TP12421851,Male,Loyal Customer,16,Personal Travel,Eco,361,0.0,0.0,0,4,0,neutral or dissatisfied
+EC51115029,Male,Loyal Customer,17,Personal Travel,Eco,368,0.0,0.0,1,4,4,neutral or dissatisfied
+XM73197894,Female,Loyal Customer,59,Business travel,Business,849,6.0,0.0,2,4,3,satisfied
+IJ67439699,Female,Loyal Customer,59,Business travel,Eco Plus,290,12.0,11.0,1,4,3,neutral or dissatisfied
+AW81345519,Female,Disloyal Customer,23,Business travel,Eco,836,35.0,24.0,1,1,4,neutral or dissatisfied
+DB93321832,Male,Loyal Customer,48,Business travel,Business,422,0.0,0.0,5,4,1,satisfied
+BA15261922,Female,Loyal Customer,44,Business travel,Business,888,18.0,14.0,3,4,5,satisfied
+IO75491546,Male,Loyal Customer,43,Business travel,Business,3608,14.0,0.0,4,4,5,satisfied
+NM73804311,Female,Loyal Customer,48,Personal Travel,Eco,691,0.0,0.0,1,5,5,neutral or dissatisfied
+VJ04234395,Female,Loyal Customer,17,Personal Travel,Eco,402,16.0,21.0,2,5,0,neutral or dissatisfied
+CE29775046,Female,Loyal Customer,1979,Business travel,Business,1629,5.0,12.0,2,3,3,satisfied
+XX87308456,Female,Disloyal Customer,25,Business travel,Eco,1242,0.0,7.0,3,4,4,neutral or dissatisfied
+LL17155063,Female,Loyal Customer,50,Personal Travel,Eco,439,0.0,0.0,4,5,4,satisfied
+RW28304912,Female,Loyal Customer,23,Business travel,Eco Plus,784,138.0,186.0,0,5,5,satisfied
+GR41227416,Female,Loyal Customer,13,Personal Travel,Eco Plus,264,0.0,0.0,2,5,5,neutral or dissatisfied
+AF86718250,Male,Loyal Customer,15,Business travel,Eco Plus,589,0.0,2.0,5,4,5,satisfied
+LB00843163,Male,Loyal Customer,30,Business travel,Business,337,0.0,0.0,5,4,4,satisfied
+XZ85215863,Female,Loyal Customer,24,Business travel,Eco Plus,913,0.0,0.0,5,3,5,satisfied
+LK77736139,Female,Loyal Customer,61,Personal Travel,Eco Plus,1554,0.0,2.0,2,3,1,neutral or dissatisfied
+GJ40169875,Male,Loyal Customer,51,Business travel,Business,3334,6.0,0.0,3,4,3,satisfied
+XS18534153,Male,Loyal Customer,39,Personal Travel,Eco,356,0.0,0.0,2,1,5,neutral or dissatisfied
+JQ29891728,Female,Disloyal Customer,66,Business travel,Eco,448,4.0,0.0,1,2,2,neutral or dissatisfied
+PP61330057,Male,Disloyal Customer,39,Business travel,Eco,404,4.0,5.0,2,5,0,neutral or dissatisfied
+PP06890972,Female,Disloyal Customer,43,Business travel,Business,1005,0.0,0.0,2,3,3,neutral or dissatisfied
+PW29328427,Female,Loyal Customer,35,Business travel,Business,821,26.0,39.0,2,4,5,satisfied
+UX11689893,Male,Disloyal Customer,77,Business travel,Eco,190,0.0,0.0,4,5,5,neutral or dissatisfied
+BS87144561,Male,Loyal Customer,39,Personal Travel,Eco,546,0.0,0.0,1,2,2,neutral or dissatisfied
+VF44463426,Male,Disloyal Customer,23,Business travel,Eco,337,0.0,21.0,3,1,1,neutral or dissatisfied
+UB15981142,Male,Loyal Customer,68,Personal Travel,Eco,2603,20.0,52.0,5,5,5,satisfied
+NI00201177,Male,Loyal Customer,44,Business travel,Eco,2227,0.0,0.0,2,2,2,neutral or dissatisfied
+HF30277437,Female,Loyal Customer,16,Personal Travel,Eco Plus,404,16.0,14.0,2,5,5,neutral or dissatisfied
+YG88395014,Female,Disloyal Customer,37,Business travel,Eco,237,20.0,17.0,1,2,2,neutral or dissatisfied
+ZO55987989,Male,Loyal Customer,51,Business travel,Business,2751,66.0,50.0,2,5,4,satisfied
+VC72102822,Female,Disloyal Customer,23,Business travel,Business,989,106.0,94.0,5,2,2,satisfied
+TY46439486,Female,Disloyal Customer,55,Business travel,Business,173,6.0,10.0,4,1,1,satisfied
+VK34233206,Female,Loyal Customer,47,Business travel,Eco,488,0.0,9.0,1,0,1,neutral or dissatisfied
+QU89702365,Male,Disloyal Customer,30,Business travel,Eco,802,12.0,8.0,0,5,0,neutral or dissatisfied
+EM19497391,Female,Loyal Customer,52,Personal Travel,Eco,545,0.0,0.0,4,5,2,satisfied
+JA73826950,Male,Loyal Customer,28,Business travel,Business,2404,0.0,0.0,2,2,2,neutral or dissatisfied
+SH17400840,Male,Loyal Customer,23,Personal Travel,Eco,438,128.0,121.0,1,2,2,neutral or dissatisfied
+OG01411562,Female,Loyal Customer,58,Business travel,Eco,296,17.0,16.0,0,4,4,neutral or dissatisfied
+BC08725027,Male,Disloyal Customer,37,Business travel,Eco,290,0.0,0.0,1,1,1,neutral or dissatisfied
+DG51450458,Female,Loyal Customer,11,Personal Travel,Eco,833,0.0,0.0,3,1,1,neutral or dissatisfied
+FU00962566,Female,Disloyal Customer,22,Business travel,Business,1378,0.0,0.0,5,2,2,satisfied
+TN76215474,Male,Loyal Customer,24,Business travel,Eco,2402,0.0,19.0,2,2,2,neutral or dissatisfied
+LL84616581,Male,Loyal Customer,40,Business travel,Eco,700,15.0,26.0,2,2,2,neutral or dissatisfied
+VY00905739,Male,Loyal Customer,26,Personal Travel,Eco,160,7.0,0.0,3,5,5,neutral or dissatisfied
+MV55962226,Male,Disloyal Customer,26,Business travel,Eco,1101,2.0,0.0,4,4,4,neutral or dissatisfied
+RN06611932,Female,Disloyal Customer,45,Business travel,Eco,986,0.0,0.0,1,3,5,neutral or dissatisfied
+JX75491048,Female,Loyal Customer,42,Business travel,Business,2709,0.0,0.0,0,0,5,neutral or dissatisfied
+SY50904771,Male,Loyal Customer,36,Business travel,Eco,230,0.0,0.0,5,5,5,neutral or dissatisfied
+ZL22111971,Female,Loyal Customer,48,Business travel,Eco,1521,0.0,0.0,1,0,4,neutral or dissatisfied
+KP40072404,Female,Loyal Customer,37,Business travel,Business,342,0.0,0.0,1,5,5,satisfied
+WE23531929,Male,Loyal Customer,40,Business travel,Business,201,0.0,0.0,2,5,3,satisfied
+OG00697376,Male,Loyal Customer,46,Business travel,Business,366,0.0,4.0,2,5,3,satisfied
+UO47924702,Female,Disloyal Customer,32,Business travel,Eco,414,34.0,23.0,2,3,3,neutral or dissatisfied
+CZ03186008,Male,Loyal Customer,26,Business travel,Business,2492,11.0,19.0,2,2,2,neutral or dissatisfied
+QG93612146,Male,Loyal Customer,26,Business travel,Business,3528,0.0,0.0,2,2,2,neutral or dissatisfied
+RQ42626671,Female,Loyal Customer,37,Business travel,Business,3793,111.0,112.0,2,3,4,neutral or dissatisfied
+US87909215,Male,Disloyal Customer,22,Business travel,Business,448,9.0,2.0,4,2,2,satisfied
+NL86632741,Male,Loyal Customer,46,Business travel,Business,2357,0.0,0.0,3,4,4,satisfied
+OE70429322,Male,Loyal Customer,27,Personal Travel,Business,255,0.0,0.0,4,5,0,neutral or dissatisfied
+RC56123207,Male,Loyal Customer,51,Business travel,Business,481,0.0,0.0,5,5,3,satisfied
+VH89567398,Female,Loyal Customer,60,Business travel,Business,2005,0.0,0.0,3,5,3,satisfied
+FM66877734,Male,Loyal Customer,56,Business travel,Eco,680,1.0,0.0,4,4,4,satisfied
+NN30152266,Male,Loyal Customer,67,Personal Travel,Eco,270,0.0,0.0,3,4,3,neutral or dissatisfied
+PH33164926,Male,Loyal Customer,22,Personal Travel,Eco,296,0.0,0.0,3,2,3,neutral or dissatisfied
+JS48482028,Male,Loyal Customer,7,Personal Travel,Eco,985,0.0,0.0,5,4,4,satisfied
+GW10959744,M,Disloyal Customer,24,Business travel,Eco,1009,4.0,0.0,5,2,5,SATISFIED
+RI01012727,Male,Loyal Customer,29,Business travel,Business,2510,2.0,0.0,4,4,4,satisfied
+ZV26334535,Male,Disloyal Customer,37,Business travel,Business,325,0.0,0.0,5,3,3,satisfied
+RD18852859,Male,Loyal Customer,47,Business travel,Business,2402,4.0,0.0,2,5,4,satisfied
+LR37790405,Female,Loyal Customer,34,Business travel,Eco,447,1.0,9.0,3,3,3,neutral or dissatisfied
+RN70113692,Female,Disloyal Customer,26,Business travel,Eco,236,6.0,8.0,2,1,1,neutral or dissatisfied
+RL16432761,Male,Loyal Customer,35,Business travel,Business,1746,0.0,0.0,2,4,5,satisfied
+RD62071784,Male,Loyal Customer,43,Business travel,Business,2248,0.0,12.0,4,5,3,satisfied
+WD73611874,Female,Loyal Customer,48,Business travel,Business,541,0.0,0.0,4,5,4,satisfied
+LG62382617,Female,Loyal Customer,27,Business travel,Eco Plus,606,0.0,10.0,5,5,5,satisfied
+WL08524206,Male,Loyal Customer,67,Business travel,Business,642,146.0,154.0,0,0,5,neutral or dissatisfied
+CL55422520,Male,Loyal Customer,40,Business travel,Business,2521,0.0,12.0,3,5,3,satisfied
+QP42295275,Male,Loyal Customer,28,Business travel,Business,625,21.0,9.0,5,5,5,satisfied
+IJ78424306,Male,Loyal Customer,29,Personal Travel,Eco Plus,680,21.0,24.0,0,1,1,neutral or dissatisfied
+GJ50403220,Male,Loyal Customer,31,Business travel,Eco Plus,651,0.0,0.0,5,5,5,satisfied
+ZA34786351,Female,Disloyal Customer,24,Business travel,Eco,1222,7.0,0.0,5,3,5,satisfied
+RJ39033454,Male,Loyal Customer,19,Personal Travel,Eco,1119,0.0,0.0,4,4,4,neutral or dissatisfied
+LT61011884,Male,Loyal Customer,56,Business travel,Business,1256,0.0,0.0,1,4,5,satisfied
+ME01590797,Female,Disloyal Customer,28,Business travel,Business,1379,153.0,147.0,1,2,2,neutral or dissatisfied
+EO88374315,Male,Loyal Customer,41,Personal Travel,Business,602,0.0,0.0,3,4,2,neutral or dissatisfied
+EP96816170,Female,Disloyal Customer,39,Business travel,Business,255,0.0,0.0,2,2,2,neutral or dissatisfied
+PA84086082,Male,Loyal Customer,47,Personal Travel,Eco,624,0.0,0.0,1,4,4,neutral or dissatisfied
+UE66233177,Female,Loyal Customer,47,Business travel,Business,3541,12.0,13.0,3,4,3,satisfied
+SS12231817,Male,Loyal Customer,51,Personal Travel,Eco,618,0.0,0.0,1,0,5,neutral or dissatisfied
+PJ59110051,Female,Disloyal Customer,23,Business travel,Eco,425,0.0,0.0,1,3,3,neutral or dissatisfied
+HG86156954,Female,Disloyal Customer,23,Business travel,Eco,335,0.0,0.0,2,5,0,neutral or dissatisfied
+OV17660377,Female,Loyal Customer,33,Business travel,Business,650,0.0,0.0,1,5,3,satisfied
+AY03155073,Male,Loyal Customer,60,Business travel,Eco Plus,157,0.0,0.0,2,2,2,satisfied
+HT15353832,Female,Loyal Customer,42,Business travel,Business,2342,0.0,0.0,1,5,4,satisfied
+VD17962181,Female,Loyal Customer,14,Personal Travel,Eco,456,10.0,13.0,4,5,5,neutral or dissatisfied
+CC91309114,Male,Loyal Customer,50,Personal Travel,Eco,2399,4.0,37.0,2,3,3,neutral or dissatisfied
+HO11970786,Male,Loyal Customer,57,Personal Travel,Eco,842,92.0,102.0,4,1,1,neutral or dissatisfied
+ZM41780518,Male,Loyal Customer,39,Business travel,Business,2972,0.0,0.0,3,5,4,satisfied
+AO41650503,Female,Loyal Customer,58,Business travel,Business,2556,38.0,0.0,2,4,3,satisfied
+BJ84135116,Male,Disloyal Customer,59,Business travel,Eco,992,13.0,25.0,2,2,5,neutral or dissatisfied
+GU74629317,Male,Loyal Customer,46,Business travel,Business,2664,6.0,0.0,2,4,3,satisfied
+VX94727367,Female,Loyal Customer,39,Business travel,Business,2976,0.0,0.0,5,4,3,satisfied
+JH86513931,Male,Loyal Customer,14,Personal Travel,Eco,748,0.0,0.0,0,0,5,neutral or dissatisfied
+XL80824786,Female,Loyal Customer,55,Business travel,Eco Plus,1721,204.0,196.0,1,1,1,neutral or dissatisfied
+XL27387947,Male,Loyal Customer,29,Business travel,Business,2771,9.0,0.0,4,4,4,neutral or dissatisfied
+LP88330771,Female,Disloyal Customer,24,Business travel,Eco,269,102.0,85.0,1,0,4,neutral or dissatisfied
+QG81342510,Male,Loyal Customer,48,Business travel,Business,2209,6.0,3.0,3,1,5,satisfied
+JC96399507,Female,Loyal Customer,13,Personal Travel,Eco,874,4.0,0.0,2,2,2,neutral or dissatisfied
+EY82164058,Male,Loyal Customer,49,Business travel,Business,1908,14.0,5.0,3,5,3,satisfied
+UA81873647,Female,Loyal Customer,59,Personal Travel,Eco,1190,6.0,0.0,0,5,0,neutral or dissatisfied
+NL44139454,Male,Loyal Customer,32,Personal Travel,Eco,507,1.0,3.0,5,2,2,satisfied
+GS90968934,Female,Loyal Customer,46,Business travel,Business,3071,13.0,3.0,4,4,5,satisfied
+EN35495686,Male,Disloyal Customer,32,Business travel,Business,328,0.0,0.0,1,4,4,neutral or dissatisfied
+ST51299498,Female,Loyal Customer,46,Business travel,Business,1715,0.0,0.0,1,4,4,satisfied
+KN23781305,Male,Loyal Customer,65,Business travel,Eco,357,0.0,0.0,4,4,4,neutral or dissatisfied
+LI90170997,Female,Loyal Customer,60,Business travel,Business,236,0.0,0.0,3,4,5,satisfied
+LW91050722,Male,Loyal Customer,54,Business travel,Eco,503,0.0,0.0,2,2,2,neutral or dissatisfied
+VM22514842,Female,Disloyal Customer,29,Business travel,Business,1084,101.0,110.0,4,5,5,satisfied
+FP54068497,Female,Loyal Customer,24,Personal Travel,Eco,787,18.0,2.0,3,5,5,neutral or dissatisfied
+HV00770827,Male,Loyal Customer,42,Personal Travel,Eco,429,7.0,0.0,0,4,4,neutral or dissatisfied
+II35236931,Female,Loyal Customer,58,Business travel,Business,587,0.0,0.0,4,5,5,satisfied
+VS24352675,Female,Loyal Customer,44,Personal Travel,Eco,463,0.0,0.0,3,3,2,neutral or dissatisfied
+YW03372168,Male,Loyal Customer,46,Business travel,Business,3835,30.0,42.0,4,4,4,satisfied
+WG38645674,Male,Disloyal Customer,14,Business travel,Business,696,0.0,0.0,4,1,5,satisfied
+IW29617466,Male,Disloyal Customer,14,Business travel,Eco,1409,0.0,0.0,0,2,2,neutral or dissatisfied
+TP67936873,Female,Loyal Customer,53,Business travel,Business,738,0.0,0.0,1,4,4,satisfied
+CJ45204759,Male,Loyal Customer,9,Personal Travel,Eco,523,0.0,0.0,4,4,4,neutral or dissatisfied
+CJ48780902,Male,Loyal Customer,39,Personal Travel,Eco,404,0.0,0.0,4,5,5,neutral or dissatisfied
+NR73446300,Female,Loyal Customer,49,Personal Travel,Eco Plus,1172,0.0,0.0,2,5,4,neutral or dissatisfied
+QY95483172,Male,Loyal Customer,58,Business travel,Business,2521,0.0,0.0,5,5,5,satisfied
+CL24814969,Male,Loyal Customer,54,Business travel,Business,448,0.0,0.0,4,5,5,satisfied
+CA12174900,Female,Loyal Customer,48,Business travel,Business,2494,0.0,0.0,1,4,3,satisfied
+DD53870897,Female,Loyal Customer,40,Business travel,Business,1596,2.0,0.0,1,5,5,satisfied
+TK43401245,Female,Loyal Customer,55,Personal Travel,Eco,2586,176.0,160.0,1,4,4,neutral or dissatisfied
+DD15909165,Male,Loyal Customer,39,Business travel,Eco,110,22.0,18.0,4,4,4,satisfied
+KQ01341065,Male,Loyal Customer,33,Business travel,Business,2367,7.0,1.0,2,5,5,satisfied
+FL20124233,Male,Loyal Customer,56,Personal Travel,Eco,507,0.0,0.0,5,5,1,satisfied
+JX88530353,Female,Disloyal Customer,22,Business travel,Eco,2296,0.0,8.0,4,3,3,neutral or dissatisfied
+TO97733207,Male,Loyal Customer,50,Business travel,Business,3210,0.0,0.0,5,4,3,satisfied
+FJ42962939,Male,Loyal Customer,59,Business travel,Eco,221,0.0,0.0,4,3,3,satisfied
+AQ89443122,Male,Loyal Customer,54,Personal Travel,Business,533,0.0,0.0,5,5,3,satisfied
+MU33384483,Male,Loyal Customer,46,Business travel,Business,1589,86.0,105.0,5,4,4,satisfied
+TP99603116,Male,Loyal Customer,74,Business travel,Eco,464,0.0,0.0,3,3,3,neutral or dissatisfied
+UN03877890,Male,Loyal Customer,44,Personal Travel,Eco,351,0.0,0.0,1,1,1,neutral or dissatisfied
+ZG79519321,Male,Loyal Customer,65,Personal Travel,Business,421,0.0,2.0,2,3,1,neutral or dissatisfied
+ZB94685229,Female,Loyal Customer,60,Business travel,Business,2619,4.0,0.0,4,4,3,satisfied
+VT32514337,Female,Loyal Customer,48,Business travel,Business,453,0.0,0.0,4,5,5,satisfied
+SM01483580,Male,Loyal Customer,43,Business travel,Business,3574,0.0,0.0,5,5,4,satisfied
+AR86374753,Male,Loyal Customer,14,Personal Travel,Eco,1046,0.0,0.0,2,1,1,neutral or dissatisfied
+YF20265551,Female,Loyal Customer,35,Personal Travel,Eco,834,0.0,0.0,1,4,4,neutral or dissatisfied
+JQ12272027,Female,Loyal Customer,29,Personal Travel,Eco,748,0.0,0.0,0,1,0,neutral or dissatisfied
+HN90446228,Male,Loyal Customer,43,Business travel,Business,2646,0.0,0.0,3,4,3,satisfied
+MY11383803,Male,Loyal Customer,45,Business travel,Business,373,25.0,30.0,3,1,5,satisfied
+KB10534241,Male,Loyal Customer,39,Business travel,Business,1597,0.0,0.0,3,1,5,satisfied
+NB06024378,Female,Loyal Customer,23,Business travel,Business,1589,53.0,43.0,3,3,3,neutral or dissatisfied
+RD86274429,Male,Loyal Customer,18,Personal Travel,Business,306,15.0,18.0,0,0,5,neutral or dissatisfied
+WZ73204259,Male,Loyal Customer,59,Personal Travel,Eco,214,5.0,0.0,5,4,4,satisfied
+AV90295318,Female,Disloyal Customer,42,Business travel,Eco,1476,0.0,6.0,3,2,5,neutral or dissatisfied
+ST28865914,Female,Loyal Customer,68,Personal Travel,Eco,844,13.0,14.0,3,4,5,neutral or dissatisfied
+EK58770623,Male,Loyal Customer,34,Business travel,Business,772,0.0,3.0,4,5,4,satisfied
+ID97230028,Male,Loyal Customer,41,Business travel,Business,692,0.0,17.0,2,4,3,satisfied
+VW13396138,Female,Loyal Customer,48,Personal Travel,Eco,1195,9.0,1.0,2,5,4,neutral or dissatisfied
+AC68499378,Male,Loyal Customer,38,Business travel,Business,196,0.0,0.0,4,5,3,satisfied
+VD41484069,Male,Loyal Customer,38,Business travel,Eco,216,0.0,0.0,3,3,3,neutral or dissatisfied
+OL84750417,Female,Loyal Customer,59,Business travel,Eco Plus,147,0.0,0.0,5,2,4,satisfied
+KZ12665714,Female,Loyal Customer,65,Personal Travel,Eco,208,1.0,0.0,2,2,4,neutral or dissatisfied
+BT35648546,Male,Loyal Customer,34,Business travel,Business,488,0.0,0.0,4,4,5,satisfied
+GA43449153,Female,Loyal Customer,60,Business travel,Business,1562,0.0,0.0,0,4,4,neutral or dissatisfied
+IN89115753,Male,Loyal Customer,32,Business travel,Eco,1222,0.0,0.0,5,5,5,satisfied
+FO31414050,Female,Loyal Customer,48,Business travel,Business,541,0.0,0.0,1,4,3,satisfied
+UF49018686,Female,Loyal Customer,53,Business travel,Business,554,28.0,35.0,2,4,3,satisfied
+MT74950150,Male,Loyal Customer,54,Business travel,Business,224,16.0,15.0,3,4,5,satisfied
+KP17583302,Male,Loyal Customer,27,Business travel,Eco,802,0.0,8.0,3,3,3,satisfied
+UB19751116,Male,Loyal Customer,41,Personal Travel,Eco Plus,406,5.0,11.0,0,2,2,neutral or dissatisfied
+QA53772293,Male,Loyal Customer,37,Business travel,Business,3225,0.0,0.0,2,5,5,satisfied
+JY01309245,Male,Loyal Customer,51,Business travel,Business,895,4.0,0.0,4,5,5,satisfied
+PP37546239,Female,Loyal Customer,44,Personal Travel,Business,368,3.0,0.0,2,3,1,neutral or dissatisfied
+LZ95882442,Male,Loyal Customer,33,Business travel,Business,589,0.0,13.0,4,3,3,satisfied
+DL44032501,Female,Disloyal Customer,23,Business travel,Eco,1124,0.0,0.0,1,4,4,neutral or dissatisfied
+HQ39888267,Male,Loyal Customer,34,Business travel,Eco Plus,944,14.0,0.0,1,4,4,neutral or dissatisfied
+WB13355266,Female,Loyal Customer,32,Personal Travel,Eco,557,81.0,63.0,3,3,3,neutral or dissatisfied
+HY33889594,Female,Loyal Customer,29,Business travel,Business,1587,11.0,3.0,3,3,3,neutral or dissatisfied
+UU94101174,F,Loyal Customer,34,Business travel,Business,188,0.0,0.0,3,1,3,satisfied
+OL31486594,Female,Loyal Customer,12,Business travel,Eco,612,0.0,0.0,3,3,3,neutral or dissatisfied
+BK45414227,Male,Disloyal Customer,21,Business travel,Eco,391,4.0,2.0,2,5,5,neutral or dissatisfied
+EQ38878815,Female,Loyal Customer,38,Personal Travel,Business,281,16.0,13.0,3,4,5,neutral or dissatisfied
+XC60689279,Male,Loyal Customer,62,Business travel,Business,1525,0.0,0.0,2,4,2,neutral or dissatisfied
+FU62948173,Female,Loyal Customer,29,Personal Travel,Eco,1014,0.0,4.0,0,1,1,neutral or dissatisfied
+FO07196481,Male,Disloyal Customer,62,Business travel,Business,404,0.0,0.0,3,3,3,neutral or dissatisfied
+ON81365623,Female,Loyal Customer,72,Business travel,Business,2170,46.0,41.0,4,3,1,neutral or dissatisfied
+JF56442147,Female,Loyal Customer,38,Business travel,Business,446,4.0,5.0,3,5,4,satisfied
+VU59293438,Male,Loyal Customer,22,Personal Travel,Eco,271,0.0,26.0,1,5,5,neutral or dissatisfied
+VK77338035,Female,Loyal Customer,48,Business travel,Business,1598,0.0,0.0,4,4,4,satisfied
+RL11262762,Female,Loyal Customer,39,Business travel,Business,2419,0.0,1.0,5,4,4,satisfied
+DO55498121,Male,Loyal Customer,40,Business travel,Business,436,0.0,0.0,0,4,5,neutral or dissatisfied
+OP19399146,Male,Loyal Customer,49,Business travel,Business,2407,0.0,4.0,2,5,4,satisfied
+II29842917,Female,Loyal Customer,35,Business travel,Business,1175,0.0,0.0,2,5,4,satisfied
+JL63401087,Female,Loyal Customer,47,Business travel,Eco,1013,12.0,28.0,1,2,1,neutral or dissatisfied
+JD75792538,Female,Loyal Customer,37,Personal Travel,Eco,489,0.0,0.0,4,4,4,satisfied
+LR46391196,Male,Loyal Customer,49,Business travel,Business,2342,0.0,0.0,5,4,3,satisfied
+IF08718067,Female,Loyal Customer,8,Personal Travel,Eco Plus,794,11.0,7.0,0,5,0,neutral or dissatisfied
+TT48578950,Female,Loyal Customer,42,Business travel,Business,2693,23.0,15.0,4,4,5,satisfied
+VU62784631,F,Loyal Customer,39,Business travel,Business,1990,0.0,11.0,1,5,3,SATISFIED
+SD73453987,Male,Loyal Customer,56,Business travel,Business,2687,0.0,0.0,2,5,3,satisfied
+QR79906656,Female,Loyal Customer,51,Business travel,Business,1197,0.0,0.0,5,5,3,satisfied
+FD68574116,Male,Loyal Customer,45,Business travel,Eco,859,29.0,25.0,1,1,1,neutral or dissatisfied
+GN94865765,Male,Loyal Customer,35,Business travel,Eco,119,0.0,0.0,5,5,5,satisfied
+EN50961575,Male,Loyal Customer,31,Business travel,Business,2730,5.0,0.0,3,5,5,satisfied
+NO03611741,Female,Loyal Customer,40,Business travel,Business,2430,330.0,321.0,4,5,5,satisfied
+XI15723978,Male,Loyal Customer,44,Business travel,Eco,867,2.0,21.0,4,4,4,satisfied
+SC79841665,Female,Loyal Customer,55,Business travel,Eco,581,0.0,0.0,4,2,4,satisfied
+YQ24576263,Female,Loyal Customer,49,Business travel,Business,259,0.0,0.0,0,4,5,satisfied
+TK30425424,Female,Loyal Customer,60,Business travel,Business,1851,75.0,46.0,5,4,3,satisfied
+BK22974359,Female,Loyal Customer,67,Business travel,Business,2709,0.0,0.0,3,3,1,satisfied
