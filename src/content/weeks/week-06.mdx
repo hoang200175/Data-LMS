@@ -1,7 +1,7 @@
 ---
 week: 6
 title: Tư duy metric, funnel, cohort và Pareto
-minutes: 190
+minutes: 200
 goals:
   - "Định nghĩa một metric rõ ràng: tử số, mẫu số, kỳ, bộ lọc."
   - "Phân biệt rate và count; nhận ra Goodhart's law và đặt metric đối trọng."
@@ -76,7 +76,7 @@ Cách học như các tuần trước: xem video và lật **slide tóm tắt 80
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 4 bài lý thuyết (9 khối) | 30 đến 40 phút |
+| Đọc 4 bài lý thuyết (9 khối) | 40 đến 50 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (3 khối) và làm 5 ô code | 60 đến 70 phút |
 | 2 tình huống | 25 phút |
@@ -85,7 +85,7 @@ Cách học như các tuần trước: xem video và lật **slide tóm tắt 80
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 2 (Sổ tay Phase 2) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 25 phút** |
+| **Tổng** | **khoảng 3 giờ 35 phút** |
 
 </div>
 
@@ -326,15 +326,19 @@ Hãy viết một câu cho báo cáo. Ví dụ, "Trong mẫu Superstore, các d�
 
 ## Bài 6.3. Funnel và cohort <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Hai công cụ này đều theo dõi **khách hàng qua thời gian**, nhưng theo hai hướng khác nhau: funnel theo các bước trong một hành trình, cohort theo các nhóm khách bắt đầu cùng lúc.
+Khách thường dừng ở bước nào khi đặt cơm qua mạng? Bạn dùng **funnel** (phễu chuyển đổi) để tìm câu trả lời. Trong số khách mua lần đầu tháng trước, bao nhiêu người quay lại tháng này? Bạn dùng **cohort** (nhóm khách cùng mốc bắt đầu) để theo dõi.
 
-<Concept id="c-funnel" title="Funnel (phễu chuyển đổi)" summary="Theo dõi số người qua từng bước nối tiếp. Tỷ lệ tổng = tích các tỷ lệ từng bước; bước rơi rụng lớn nhất thường là chỗ cần sửa trước.">
+<Concept id="c-funnel" title="Funnel (phễu chuyển đổi)" summary="Đếm người qua từng bước để tìm nơi khách thường dừng lại. Nhân các tỷ lệ từng bước để tính tỷ lệ tổng.">
 
 #### Khái niệm
 
-**Funnel** (phễu) theo dõi **số người (hoặc số đơn, số hồ sơ) đi qua các bước nối tiếp** của một quy trình, ví dụ: truy cập → thêm vào giỏ → checkout → mua. Ở mỗi bước một phần rơi rụng, nên số lượng nhỏ dần như hình cái phễu.
+**Phễu chuyển đổi** theo dõi một nhóm người đi qua các bước theo thứ tự. **Tỷ lệ chuyển đổi từng bước** cho biết trong số những người đã đến bước trước, bao nhiêu phần trăm đi tiếp.
 
 #### Mô tả
+
+**Tìm hiểu phễu chuyển đổi qua việc đặt cơm trưa trên trang web của quán.**
+
+**Bước 1. Chọn cách đếm.** Như ở Bài 6.1, bạn cần xác định đếm ai và trong bao lâu. Giả sử bạn theo dõi mỗi khách 7 ngày từ lần truy cập đầu tiên trong tháng 6. Ở mỗi bước, chỉ đếm khách đã qua các bước trước theo đúng thứ tự. Mỗi khách được tính một lần ở bước đó. **Checkout** là bước điền địa chỉ và chọn cách thanh toán. **Mua** là đặt hàng thành công.
 
 | Bước | Số người | Tỷ lệ so với bước trước | Tỷ lệ so với bước đầu |
 | --- | --- | --- | --- |
@@ -343,46 +347,48 @@ Hai công cụ này đều theo dõi **khách hàng qua thời gian**, nhưng th
 | Checkout | 1.200 | 40% | 12% |
 | Mua | 900 | 75% | 9% |
 
-- **Tỷ lệ từng bước** = số ở bước sau / số ở bước trước.
-- **Tỷ lệ tổng** = số ở bước cuối / số ở bước đầu = **tích** các tỷ lệ từng bước: 30% × 40% × 75% = 9%.
-- **Bước có tỷ lệ thấp nhất** (ở đây là từ truy cập sang thêm vào giỏ, 30%) là chỗ rơi rụng lớn nhất.
+**Bước 2. Tính tỷ lệ từng bước.** Tỷ lệ thêm món vào giỏ là 3.000 / 10.000 = **30%**. Tỷ lệ sang bước checkout là 1.200 / 3.000 = **40%**. Trong số người đến bước checkout, 900 / 1.200 = **75%** đặt hàng thành công.
+
+**Bước 3. Tính tỷ lệ tổng.** Chia số người mua cho số người truy cập, bạn được 900 / 10.000 = **9%**.
+
+**Bước 4. Kiểm tra lại.** Nhân các tỷ lệ từng bước, bạn được 30% × 40% × 75% = **9%**.
+
+Trong Excel, đặt bảng từ ô A1. Nhập `=B3/B2` vào C3 và `=B3/$B$2` vào D3. Kéo xuống hàng 5 rồi chọn định dạng **%**. Dấu `$` giữ cố định ô B2.
 
 #### Đặc điểm
 
-- **Cải thiện bước yếu nhất thường hiệu quả nhất,** nhưng còn phải xét chi phí cải thiện và giới hạn tự nhiên (không phải ai truy cập cũng có ý định mua).
-- **Vì tỷ lệ tổng là tích,** cải thiện 10% ở bất kỳ bước nào cũng làm tỷ lệ tổng tăng 10% tương đối.
-- **Định nghĩa từng bước phải rõ** (Bài 6.1): đếm người hay đếm lượt? trong khoảng thời gian nào?
-- **Tách funnel theo nhóm** (kênh, thiết bị, khách mới/cũ) để tìm nơi rơi rụng bất thường; cẩn thận hiệu ứng mix (Tuần 5).
-- Funnel không chỉ cho bán hàng online: tuyển dụng (ứng tuyển → phỏng vấn → offer → nhận việc), xử lý hồ sơ vay, phễu bán hàng B2B.
+- Từ truy cập đến thêm vào giỏ, **30% đi tiếp** và **70% dừng lại**. Đây là bước có tỷ lệ khách dừng lại cao nhất. Hãy xem cả nguyên nhân và chi phí trước khi chọn bước cần cải thiện.
+- Giả sử tỷ lệ thêm vào giỏ tăng từ 30% lên 33%, tức tăng **10% so với mức cũ**. Nếu các tỷ lệ còn lại giữ nguyên, tỷ lệ tổng cũng tăng 10%, từ 9% lên 9,9%.
+- Nếu không ai đến một bước, bạn không tính được tỷ lệ đi tiếp từ bước đó vì mẫu số bằng 0.
+- Hãy xem riêng khách mới, khách cũ hoặc người dùng từng loại thiết bị. Tỷ lệ chung có thể thay đổi chỉ vì tỷ trọng các nhóm thay đổi (Tuần 5).
 
 #### Ví dụ nghiệp vụ
 
-Phễu tuyển dụng: 400 hồ sơ → 80 phỏng vấn (20%) → 20 offer (25%) → 8 nhận việc (40%). Bước offer sang nhận việc chỉ 40% là bất thường so với thị trường. Tìm hiểu thì mức lương offer thấp hơn mặt bằng. Sửa chính sách lương hiệu quả hơn tăng số hồ sơ đầu vào.
+Trong 400 người nộp hồ sơ, 80 người dự phỏng vấn (20%). Công ty mời 20 người làm việc (25%). Có 8 người nhận việc (40%). Hãy so mức 40% với các đợt tuyển vị trí tương tự. Bạn có thể hỏi ứng viên lý do từ chối để xem mức lương có phù hợp không.
 
 </Concept>
 
-<Concept id="c-cohort" title="Cohort (nhóm khách cùng mốc bắt đầu)" summary="Nhóm khách theo thời điểm bắt đầu (tháng, năm mua lần đầu), rồi theo dõi mỗi nhóm còn quay lại bao nhiêu ở các kỳ sau.">
+<Concept id="c-cohort" title="Cohort (nhóm khách cùng mốc bắt đầu)" summary="Gom khách theo thời điểm mua lần đầu. So sánh tỷ lệ quay lại của các nhóm ở cùng mốc, chẳng hạn năm kế tiếp.">
 
 #### Khái niệm
 
-**Cohort** là **nhóm đối tượng có chung một mốc bắt đầu**, ví dụ cùng tháng đăng ký, cùng năm mua lần đầu, cùng đợt tuyển dụng. **Phân tích cohort** theo dõi hành vi của từng nhóm qua các kỳ sau mốc đó.
+**Cohort** là nhóm người có chung mốc bắt đầu, chẳng hạn cùng tháng đăng ký. **Phân tích cohort** là theo dõi từng nhóm qua các kỳ sau.
 
 #### Mô tả
 
-Bảng cohort đọc theo hai chiều. **Theo hàng:** một nhóm khách gắn bó với bạn đến đâu theo thời gian. **Theo cột:** ở cùng một "tuổi", các nhóm mới gắn bó tốt hơn hay kém hơn các nhóm cũ.
+**Tìm hiểu cohort qua thẻ tích điểm của một quán trà sữa.**
 
-Vì sao cần cohort: tổng số khách hoạt động có thể tăng nhờ khách mới, che mất việc khách cũ đang rời bỏ. Cohort tách hai hiện tượng đó ra.
+Quán đông hơn có thể do nhiều khách mới đến, dù ít khách cũ quay lại. Bạn dùng mã thẻ để nhận ra từng khách. Hãy chia khách theo năm mua lần đầu rồi đếm số người mua lại trong từng năm sau.
 
 #### Đặc điểm
 
-- **Hàng** = một cohort; **cột** = số kỳ kể từ mốc bắt đầu (không phải năm dương lịch). Bảng có hình tam giác vì cohort mới chưa có đủ kỳ.
-- **Đo theo tỷ lệ** (so với quy mô ban đầu của cohort) để so sánh được các cohort có quy mô khác nhau (rate, không phải count).
-- **So sánh theo cột** cho biết chất lượng khách mới có thay đổi không; **đọc theo hàng** cho biết tốc độ rời bỏ.
-- Mốc thời gian chọn theo nhịp kinh doanh: app dùng ngày/tuần, bán lẻ dùng tháng, B2B dùng quý hoặc năm.
+- **Mỗi hàng** là một nhóm. **Năm 0** là năm mua đầu. **Năm 1** là năm dương lịch tiếp theo. Với nhóm 2023, Năm 1 là 2024. Với nhóm 2024, Năm 1 là 2025.
+- **Tỷ lệ quay lại** (retention) ở đây bằng số khách trong nhóm có mua vào năm đang xét chia cho số khách ban đầu của nhóm. Mỗi khách chỉ được đếm một lần trong năm, dù mua nhiều lần.
+- Chọn kỳ phù hợp với thói quen sử dụng. Bạn có thể theo dõi ứng dụng theo ngày hoặc tuần, cửa hàng bán lẻ theo tháng, khách doanh nghiệp theo quý hoặc năm.
 
 #### Ví dụ minh hoạ
 
-Bảng cohort giữ chân khách (retention):
+**Bước 1. Xác định nhóm.** Giả sử mỗi nhóm của quán có 100 khách. Năm 0 luôn là 100% vì ai trong nhóm cũng mua vào năm đó. Bảng chỉ theo dõi đến hết năm 2025. Ô trống là kỳ chưa đến.
 
 | Cohort (năm mua đầu) | Năm 0 | Năm 1 | Năm 2 |
 | --- | --- | --- | --- |
@@ -390,11 +396,15 @@ Bảng cohort giữ chân khách (retention):
 | 2024 | 100% | 52% | |
 | 2025 | 100% | | |
 
-Đọc theo hàng: cohort 2023 sau một năm còn 60% quay lại mua, sau hai năm còn 45%. Đọc theo cột: tỷ lệ quay lại năm thứ nhất giảm từ 60% (cohort 2023) xuống 52% (cohort 2024). Khách mới gần đây **ít gắn bó hơn**.
+**Bước 2. Đọc theo hàng.** Trong 100 khách của nhóm 2023, có 60 người mua năm 2024 và 45 người mua năm 2025. Khách không mua năm 2024 vẫn có thể quay lại năm 2025.
+
+**Bước 3. Đọc theo cột.** Ở Năm 1, nhóm 2023 có 60% quay lại. Nhóm 2024 có 52% quay lại. Chênh lệch là 60 − 52 = **8 điểm phần trăm**.
+
+**Bước 4. Kiểm tra lại.** 60 / 100 = 60% và 45 / 100 = 45%. Mẫu số vẫn là 100 khách ban đầu. Bạn không chia 45 cho 60.
 
 #### Ví dụ nghiệp vụ
 
-Một ngân hàng thấy số thẻ tín dụng hoạt động tăng 15% năm nay. Bảng cohort cho thấy thẻ mở trong chiến dịch khuyến mãi quý 3 có tỷ lệ còn dùng sau 6 tháng chỉ 30%, so với 65% của các cohort trước. Chiến dịch thu hút được nhiều khách, nhưng là khách "săn khuyến mãi".
+Năm nay, số thẻ tín dụng đang hoạt động của một ngân hàng tăng 15%. Sau 6 tháng, 30% số thẻ mở trong đợt khuyến mãi quý 3 còn được dùng. Các nhóm trước đạt 65% ở cùng mốc. Chỉ từ những tỷ lệ này, ngân hàng chưa biết vì sao khách ngừng dùng thẻ.
 
 </Concept>
 
@@ -435,52 +445,64 @@ tests={[
   { code: "assert (ty_le_quay_lai.max(axis=1).round(9) == 1).all(), 'Năm đầu của mỗi cohort phải là 100%'", message: "Năm đầu tiên của mỗi cohort là 100%" },
 ]} />
 
+**Cách đọc kết quả Superstore.** Ô Python thứ hai dùng mã khách (`Customer ID`) và ngày đặt hàng (`Order Date`) để tìm năm mua đầu tiên **trong tệp**. Khách có thể đã mua từ trước đó.
+
+Các cột là **năm dương lịch**. Để so Năm 1, bạn đọc cột 2024 của nhóm 2023 (khoảng 72%) và cột 2025 của nhóm 2024 (75%). Kết quả này khác bảng giả định của quán trà sữa. Trong kết quả Superstore, `NaN` đánh dấu các năm trước khi nhóm bắt đầu.
+
 ## Bài 6.4. Pareto: mức độ tập trung <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Không phải khách hàng nào, sản phẩm nào cũng quan trọng như nhau. Bài này dạy cách đo xem kết quả kinh doanh **tập trung** vào một nhóm nhỏ đến mức nào, và rút ra hệ quả cho chiến lược và rủi ro.
+Cửa hàng phụ thuộc vào vài khách lớn đến mức nào? Bạn có thể đo bằng phần doanh thu họ đóng góp.
 
-<Concept id="c-pareto" title="Nguyên lý Pareto (80/20)" summary="Một phần nhỏ nguyên nhân tạo ra phần lớn kết quả. 80/20 chỉ là hình ảnh; con số thật cần đo trên dữ liệu.">
+<Concept id="c-pareto" title="Nguyên lý Pareto (80/20)" summary="Một nhóm nhỏ có thể đóng góp phần lớn kết quả. Hãy đo tỷ lệ thực tế.">
 
 #### Khái niệm
 
-**Nguyên lý Pareto** (quy tắc 80/20): trong nhiều hiện tượng, **một phần nhỏ nguyên nhân tạo ra phần lớn kết quả**. Ví dụ quen thuộc: 20% khách hàng tạo ra 80% doanh thu, 20% lỗi gây ra 80% sự cố.
+**Nguyên lý Pareto** (quy tắc 80/20) mô tả trường hợp một nhóm nhỏ đóng góp phần lớn kết quả. Chẳng hạn, 20% khách hàng mang lại 80% doanh thu hoặc 20% loại lỗi gây ra 80% sự cố.
 
 #### Mô tả
 
-80/20 chỉ là **hình ảnh minh hoạ**, không phải định luật. Con số thật có thể là 90/10, 70/30, hay 39/20 như trong dữ liệu mẫu Superstore. Câu hỏi business đúng là: **top 20% khách hàng (sản phẩm, cửa hàng) đóng góp bao nhiêu % doanh thu?**, và câu trả lời phải **đo** từ dữ liệu.
+**Tìm hiểu nguyên lý Pareto qua sổ thu tiền của một tiệm photocopy gần trường đại học.**
 
-Cách đo:
+**Bước 1. Cộng tiền theo khách.** Sáng nay, tiệm có 5 khách. Bạn cộng tất cả các lần thanh toán của từng khách.
 
-1. Tính tổng measure (doanh thu) cho từng đối tượng (khách).
-2. Sắp xếp giảm dần.
-3. Tính tỷ trọng từng đối tượng và **tỷ trọng tích luỹ**.
-4. Đọc tỷ trọng tích luỹ tại 20% số đối tượng đầu tiên.
+**Bước 2. Xếp từ cao xuống thấp.** Giả sử 5 khách lần lượt trả 800, 80, 60, 40 và 20 nghìn đồng. Tổng cộng là 1 triệu đồng.
+
+**Bước 3. Tính phần đóng góp.** Nhóm 20% khách chi nhiều nhất gồm 5 × 20% = 1 khách. **Tỷ trọng doanh thu** là phần khách đó đóng góp trong tổng doanh thu. Tính bằng nghìn đồng, bạn được 800 / 1.000 = **80%**.
+
+**Bước 4. Kiểm tra lại.** Bốn khách còn lại đóng góp 80 + 60 + 40 + 20 = 200 nghìn đồng, chiếm 20%. Cộng lại, 80% + 20% = **100%**.
 
 #### Đặc điểm
 
-- **Phân phối lệch phải** (Tuần 4) là lý do Pareto xuất hiện: vài đối tượng có giá trị rất lớn.
-- **Đừng mặc định 80/20;** hãy đo. Mức tập trung khác nhau rất nhiều giữa ngành, giữa sản phẩm.
-- **Pareto áp dụng cho cả "vấn đề":** 20% loại lỗi chiếm phần lớn khiếu nại → ưu tiên sửa nhóm lỗi đó.
-- **Kết quả phụ thuộc grain:** đo theo khách hàng, theo đơn hay theo sản phẩm cho các con số khác nhau.
+- **80/20 là một ví dụ.** Bạn có thể gặp 90/10, 70/30 hoặc khoảng 39/20 như trong mẫu Superstore. Số trước là phần trăm doanh thu. Số sau là phần trăm khách hàng. Hai số này không cần cộng thành 100.
+- Khi đa số khách mua ít và vài khách mua rất nhiều, biểu đồ phân bố doanh thu theo khách thường có đuôi dài bên phải. Đây là **phân phối lệch phải** (Tuần 4).
+- Xếp hạng theo từng đơn có thể khiến bạn bỏ qua khách mua nhiều lần, mỗi lần một ít. Hãy cộng doanh thu theo khách trước khi xếp hạng.
 
 #### Ví dụ nghiệp vụ
 
-Phân tích khiếu nại quý: 3 trong 25 loại lỗi (12%) chiếm 64% số khiếu nại. Đội cải tiến tập trung vào 3 loại này trước, thay vì dàn trải nỗ lực cho cả 25 loại.
+Trong quý, 3 trong 25 loại lỗi chiếm 64% số khiếu nại. Nhóm này chỉ chiếm 3 / 25 = **12%** số loại lỗi. Bạn có thể xem xét nhóm này trước. Hãy cân nhắc cả mức độ nghiêm trọng và chi phí khắc phục.
 
 </Concept>
 
-<Concept id="c-concentration" title="Đường tích luỹ và rủi ro tập trung" summary="Đường Pareto (tỷ trọng tích luỹ) cho thấy mức tập trung. Tập trung cao: dễ ưu tiên nhưng rủi ro lớn; tập trung thấp: an toàn nhưng khó ưu tiên.">
+<Concept id="c-concentration" title="Đường tích luỹ và rủi ro tập trung" summary="Đường tích luỹ cho biết nhóm khách đứng đầu đóng góp bao nhiêu phần trăm doanh thu.">
 
 #### Khái niệm
 
-**Đường tích luỹ** (Pareto curve) vẽ **tỷ trọng tích luỹ của kết quả** (trục dọc) theo **tỷ lệ tích luỹ số đối tượng** đã sắp xếp giảm dần (trục ngang). **Mức độ tập trung** là đường này cong lên nhanh đến đâu.
+Bạn xếp khách theo doanh thu từ cao xuống thấp. **Tỷ trọng tích luỹ** là tổng tỷ trọng từ khách đầu tiên đến khách đang xét. **Đường tích luỹ** biểu diễn các tổng này trên biểu đồ.
+
+- **Trục ngang** cho biết bạn đã tính đến bao nhiêu khách, theo số lượng hoặc tỷ lệ.
+- **Trục dọc** cho biết các khách đó đóng góp bao nhiêu phần trăm tổng doanh thu.
 
 #### Mô tả
 
-- Nếu mọi khách đóng góp như nhau, đường tích luỹ là **đường chéo thẳng**: 20% khách đóng góp 20% doanh thu.
-- Đường **cong vồng lên** càng mạnh thì càng tập trung: 20% khách đầu đã chiếm 80%.
+**Tìm hiểu đường tích luỹ qua 5 khách của tiệm photocopy.**
 
-Hệ quả kinh doanh:
+**Bước 1. Cộng dồn.** Khách đầu đóng góp 80% doanh thu. Hai khách đầu chiếm 2 / 5 = **40%** số khách và đóng góp (800 + 80) / 1.000 = **88%** doanh thu.
+
+**Bước 2. Làm trong Excel.** Nhập 5 khoản tiền đã sắp xếp vào B2:B6. Tại C2, nhập `=SUM($B$2:B2)/SUM($B$2:$B$6)`. Hàm `SUM` đầu cộng từ khách đầu đến khách đang xét. Hàm `SUM` sau tính tổng doanh thu. Kéo xuống C6 rồi chọn định dạng **%**.
+
+**Bước 3. Kiểm tra lại.** Cột C phải hiện 80%, 88%, 94%, 98% và 100%. Chọn C2:C6 rồi vào **Insert → Line** (Chèn → Biểu đồ đường).
+
+Nếu 5 khách chi bằng nhau, 20% số khách đóng góp 20% doanh thu. Đường tích luỹ khi đó là đường chéo. Đường càng vồng cao hơn đường chéo, doanh thu càng tập trung vào nhóm đầu.
 
 | Mức tập trung | Cơ hội | Rủi ro |
 | --- | --- | --- |
@@ -489,14 +511,15 @@ Hệ quả kinh doanh:
 
 #### Đặc điểm
 
-- **Theo dõi mức tập trung qua thời gian:** tập trung tăng dần có thể là dấu hiệu đang mất khách nhỏ, hoặc khách lớn đang lớn thêm.
-- **Báo cáo kèm tên:** "top 5 khách chiếm 35% doanh thu" kèm danh sách giúp lãnh đạo hình dung rủi ro.
-- **Kết hợp với cohort và margin:** khách lớn chưa chắc lãi nhiều (chiết khấu sâu), nên đo Pareto theo cả doanh thu và lợi nhuận.
-- Pandas: `cumsum()` cho tỷ trọng tích luỹ (ô code dưới đây).
+- Nếu 5 khách lớn nhất chiếm 35% doanh thu, hãy ghi rõ họ là ai. Khi tỷ trọng tăng, hãy kiểm tra khách lớn mua thêm hay khách nhỏ mua ít đi.
+- Xem thêm **tỷ suất lợi nhuận**, tức lợi nhuận chia cho doanh thu. Khách lớn được giảm giá sâu có thể mang lại ít lãi.
+- Hãy tách nhóm lãi và nhóm lỗ khi phân tích lợi nhuận. Nếu gộp, tỷ trọng tích luỹ có thể vượt 100% rồi giảm.
+- Khi doanh thu phân tán, mất một khách ít ảnh hưởng hơn. Nhiều khách vẫn có thể cùng giảm mua.
+- Trong Python, `cumsum()` cộng dồn theo thứ tự hiện có. Hãy xếp khách theo doanh thu trước.
 
 #### Ví dụ nghiệp vụ
 
-Một nhà phân phối có top 3 khách hàng chiếm 55% doanh thu. Khi một trong ba khách chuyển sang nhà cung cấp khác, doanh thu năm giảm 20%. Bài học được đưa vào kế hoạch: đặt mục tiêu không khách nào vượt 15% doanh thu, và đầu tư phát triển nhóm khách tầm trung.
+Ba khách lớn nhất của một nhà phân phối chiếm 55% doanh thu. Một trong ba khách đổi nhà cung cấp. Doanh thu năm đó giảm 20%. Doanh nghiệp phát triển nhóm khách tầm trung và đặt mục tiêu mỗi khách đóng góp tối đa 15% doanh thu.
 
 </Concept>
 
@@ -521,7 +544,7 @@ tests={[
   { code: "assert abs(ty_trong_top20 - theo_khach.iloc[:n_top].sum() / theo_khach.sum()) < 1e-9, 'ty_trong_top20 chưa đúng'", message: "Tính đúng tỷ trọng top 20%" },
 ]} />
 
-Với dữ liệu mẫu, top 20% khách chỉ đóng góp khoảng 39% Sales: **thấp hơn nhiều** so với hình ảnh 80/20. Đừng mặc định 80/20; hãy đo.
+**Kiểm tra kết quả Superstore.** Ô Python cộng doanh thu (`Sales`) theo mã khách. Có 292 khách, nên 292 × 20% = 58,4. Hàm `int()` bỏ phần thập phân. Đường dọc nét đứt đánh dấu khách thứ 58. Nhóm 58 khách này đóng góp **39,3% doanh thu**, tức khoảng **39%**.
 
 ## Thực hành Python: pivot, melt, datetime, rolling <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
