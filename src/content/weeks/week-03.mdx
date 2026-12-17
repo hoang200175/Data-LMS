@@ -1,7 +1,7 @@
 ---
 week: 3
 title: Number sense
-minutes: 185
+minutes: 195
 goals:
   - "Ước lượng nhanh một con số bằng phương pháp Fermi, ghi rõ chuỗi giả định."
   - "Phân biệt % thay đổi và điểm phần trăm (pp); không nhầm khi đọc báo cáo."
@@ -80,12 +80,12 @@ Cách học giống các tuần trước: xem video và lật **slide tóm tắt
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
 | Đọc 4 bài lý thuyết (10 khối), tự tính lại ví dụ | 35 đến 45 phút |
 | Câu hỏi nhanh | 10 phút |
-| Đọc phần nền JSON (2 khối) và làm 2 ô code | 30 phút |
+| Đọc phần nền JSON (2 khối) và làm 3 ô code (1 bài thêm dữ liệu ATM) | 40 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần và ôn cho Checkpoint 1 | 30 phút |
 | Podcast (không bắt buộc) | 6 phút |
-| **Tổng** | **khoảng 2 giờ 45 phút, cộng thời gian ôn checkpoint** |
+| **Tổng** | **khoảng 2 giờ 55 phút, cộng thời gian ôn checkpoint** |
 
 </div>
 
@@ -388,6 +388,28 @@ tests={[
   { code: "assert dong_gop_A == 20 and dong_gop_B == 100, 'Đóng góp tính bằng số tuyệt đối: mới − cũ'", message: "Đóng góp A = 20, B = 100" },
   { code: "pp, td = thay_doi(0.10, 0.15); assert abs(pp - 5) < 1e-9 and abs(td - 0.5) < 1e-9", message: "10% → 15% là +5 pp, +50%", hidden: true },
 ]} />
+
+### Bài thêm: base effect trên dữ liệu thật
+
+Một cây ATM ở Việt Nam (dữ liệu từ khoá Big Data của BKACAD, đơn vị triệu đồng mỗi ngày). Năm 2020 có dịch COVID nên lượng tiền rút giảm mạnh. Ô code tính mức tăng của năm 2021 theo hai kỳ gốc khác nhau. Bấm Chạy và so hai con số.
+
+<PythonCell client:visible id="w03-py-atm-base" title="ATM: năm 2021 tăng hay giảm?" code={`import pandas as pd
+atm = pd.read_csv("atm_viet_nam.csv", parse_dates=["ngay"])
+
+# Tổng tiền rút mỗi năm, đổi sang tỷ đồng
+theo_nam = atm.groupby(atm["ngay"].dt.year)["tong_tien"].sum() / 1000
+print(theo_nam.round(1))
+
+so_voi_2020 = theo_nam[2021] / theo_nam[2020] - 1   # kỳ gốc là năm bất thường
+so_voi_2019 = theo_nam[2021] / theo_nam[2019] - 1   # kỳ gốc là năm bình thường gần nhất
+print(f"2021 so với 2020: {so_voi_2020:+.0%}")
+print(f"2021 so với 2019: {so_voi_2019:+.0%}")`}
+tests={[
+  { code: "assert so_voi_2020 > 0.3", message: "So với 2020 (kỳ gốc thấp bất thường): tăng hơn 30%" },
+  { code: "assert so_voi_2019 < 0", message: "So với 2019: vẫn còn thấp hơn" },
+]} />
+
+Cùng một năm 2021, chọn kỳ gốc 2020 thì "tăng mạnh hơn 30%", chọn kỳ gốc 2019 thì "vẫn giảm khoảng 6%". Khi kỳ gốc là một năm bất thường, hãy báo cả hai con số, hoặc so với năm bình thường gần nhất.
 
 <Quiz client:visible id="w03-q-number" questions={[
   { q: "Tỷ lệ khách quay lại giảm từ 40% xuống 30%. Cách nói nào đúng?", options: ["Giảm 10%", "Giảm 10 pp, tương đương giảm 25%", "Giảm 25 pp"], answer: 1, explain: "40% − 30% = 10 pp; 10 / 40 = 25% giảm tương đối." },
