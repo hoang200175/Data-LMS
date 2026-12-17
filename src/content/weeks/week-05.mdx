@@ -1,7 +1,7 @@
 ---
 week: 5
 title: Data quality, join và bẫy trung bình
-minutes: 225
+minutes: 235
 goals:
   - "Kiểm tra dữ liệu theo 5 chiều chất lượng: đủ, đúng, nhất quán, kịp thời, duy nhất."
   - "Nhận ra và chặn lỗi nhân dòng (fan-out) khi merge."
@@ -83,14 +83,14 @@ Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không b�
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 6 phần lý thuyết (16 khối) | 40 đến 50 phút |
+| Đọc 6 phần lý thuyết (16 khối) | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 8 ô code (2 bài thêm dùng dữ liệu hãng bay) | 80 đến 95 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 7 phút |
-| **Tổng** | **khoảng 3 giờ 45 phút** |
+| **Tổng** | **khoảng 3 giờ 55 phút** |
 
 </div>
 
@@ -653,61 +653,72 @@ Trong Superstore, **Profit** là lợi nhuận và **Region** là vùng bán hà
 
 ## Bài 5.4. Simpson's paradox <span class="badge lvl7">[7]</span>
 
-Bài trước cho thấy trung bình có thể bị méo bởi quy mô các nhóm. Bài này đi thêm một bước: quy mô và cơ cấu các nhóm có thể làm **đảo ngược hoàn toàn** kết luận.
+Quán cơm A có tỷ lệ giao đúng giờ cao hơn quán B ở cả nhóm giao gần lẫn nhóm giao xa. Vì sao khi tính chung, quán B lại dẫn đầu?
 
-<Concept id="c-simpson" title="Simpson's paradox (nghịch lý Simpson)" summary="Một xu hướng đúng trong từng nhóm lại đảo ngược khi gộp các nhóm lại, do tỷ trọng (mix) giữa các nhóm khác nhau.">
+<Concept id="c-simpson" title="Simpson's paradox (nghịch lý Simpson)" summary="Khi gộp các nhóm, kết quả so sánh có thể đảo chiều vì tỷ trọng từng nhóm ở hai bên khác nhau.">
 
 #### Khái niệm
 
-**Simpson's paradox** (nghịch lý Simpson) là hiện tượng **một xu hướng đúng trong từng nhóm** lại **biến mất hoặc đảo ngược khi gộp** các nhóm lại.
+**Nghịch lý Simpson** xảy ra khi xu hướng trong từng nhóm biến mất hoặc đảo chiều sau khi gộp. Điều này có thể xảy ra dù bạn tính đúng từng tỷ lệ.
 
 #### Mô tả
 
-Nghịch lý này không phải lỗi tính toán. Con số gộp là trung bình có trọng số của các nhóm, nên nó chịu tác động của hai thứ cùng lúc: kết quả **trong** từng nhóm, và **tỷ trọng (mix)** của mỗi bên **giữa** các nhóm. Khi hai bên so sánh phân bố rất khác nhau vào những nhóm có mức nền chênh lệch, tác động của mix có thể lấn át và lật ngược kết quả trong từng nhóm.
+**Tìm hiểu nghịch lý Simpson qua 100 đơn giao cơm của mỗi quán.**
+
+- **Giao gần.** A đúng giờ 9 trong 10 đơn (90%). B đúng giờ 72 trong 90 đơn (80%).
+- **Giao xa.** A đúng giờ 54 trong 90 đơn (60%). B đúng giờ 5 trong 10 đơn (50%).
+- **Gộp lại.** A đúng giờ 9 + 54 = 63 đơn, đạt **63%**. B đúng giờ 72 + 5 = 77 đơn, đạt **77%**.
+
+**Tỷ trọng** là phần mỗi nhóm chiếm trong tổng số đơn. Các tỷ trọng tạo nên **cơ cấu** (mix). Trong ví dụ này, đơn giao xa khó đúng giờ hơn. Nhóm này chiếm 90% số đơn của A nhưng chỉ 10% số đơn của B.
 
 <div class="callout">**Ý chính bắt buộc:** xu hướng trong từng nhóm đảo ngược khi gộp, do tỷ trọng (mix) giữa các nhóm khác nhau.</div>
 
 #### Đặc điểm
 
-- **Cần đủ hai điều kiện:** (1) các nhóm con có mức nền rất khác nhau (khoa dễ và khoa khó); (2) hai bên so sánh phân bố **khác nhau** vào các nhóm con.
-- **Không có con số nào "sai"**: tỷ lệ chung đúng, tỷ lệ từng nhóm cũng đúng. Câu hỏi là **con số nào trả lời đúng câu hỏi của bạn**. "Trường có chấm khắt với nữ không?" cần so trong từng khoa.
-- **Không phải cứ tách nhóm là đúng hơn.** Tách theo biến nào phải dựa vào hiểu biết nghiệp vụ (học kỹ ở Tuần 9 với khái niệm confounder).
-- Là trường hợp cực đoan của bẫy weighted average ở Bài 5.3.
+- Theo cách tính ở Bài 5.3, nhóm chiếm tỷ trọng lớn hơn ảnh hưởng nhiều hơn tới kết quả chung. Nếu mỗi quán có một nửa số đơn giao gần và một nửa giao xa, A sẽ đạt 75%, B đạt 65%.
+- Muốn đánh giá toàn bộ đơn đã giao, bạn xem tỷ lệ chung. Nếu nhà bạn gần cả hai quán, hãy so riêng nhóm giao gần.
+- Chia nhóm theo yếu tố có thể ảnh hưởng đến kết quả. Tuần 9 sẽ giải thích kỹ hơn.
 
 #### Ví dụ minh hoạ
 
-Ví dụ nổi tiếng là tuyển sinh sau đại học UC Berkeley năm 1973. Tính chung, tỷ lệ đỗ của nam là 44,5%, của nữ là 30,4%. Nhìn vào thì có vẻ trường phân biệt giới tính. Nhưng khi tách theo khoa, ở phần lớn các khoa tỷ lệ đỗ của nữ **bằng hoặc cao hơn** nam.
+**Bước 1.** Xem dữ liệu tuyển sinh sau đại học năm 1973 của 6 khoa lớn nhất tại UC Berkeley (Mỹ). Tỷ lệ đỗ bằng số hồ sơ được nhận chia cho số hồ sơ đã nộp.
 
-Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi **chỗ họ nộp đơn**, không phải bởi việc họ bị chấm khắt hơn.
+**Bước 2.** Gộp 6 khoa. Tỷ lệ đỗ của nam là 1.198 ÷ 2.691 ≈ **44,5%**. Tỷ lệ đỗ của nữ là 557 ÷ 1.835 ≈ **30,4%**.
+
+**Bước 3.** Xem riêng khoa A. Tỷ lệ đỗ của nữ là 89 ÷ 108 ≈ 82,4%. Tỷ lệ đỗ của nam là 512 ÷ 825 ≈ 62,1%.
+
+**Bước 4. Kiểm tra lại.** Chạy ô Python về UC Berkeley. Nữ có tỷ lệ đỗ cao hơn ở 4 trong 6 khoa (A, B, D, F). Nam có tỷ lệ cao hơn ở C và E. Các tỷ lệ này chưa đủ để kết luận có hay không có phân biệt giới tính.
 
 #### Ví dụ nghiệp vụ
 
-Bệnh viện A có tỷ lệ tử vong chung cao hơn bệnh viện B. Nhưng tách theo mức độ bệnh, A có tỷ lệ thấp hơn B ở **cả** ca nhẹ lẫn ca nặng. Lý do: A là bệnh viện tuyến cuối, nhận phần lớn ca nặng. Kết luận "B tốt hơn" từ con số chung là sai hoàn toàn.
+Giả sử bệnh viện tuyến cuối A có tỷ trọng ca nặng cao hơn bệnh viện B. Tỷ lệ tử vong của A thấp hơn B ở cả ca nhẹ lẫn ca nặng. Tỷ lệ chung của A vẫn có thể cao hơn. Hãy xét mức độ bệnh khi nhập viện trước khi đánh giá chất lượng điều trị.
 
 </Concept>
 
-<Concept id="c-mix" title="Mix: đọc con số gộp bằng cách tách theo nhóm" summary="Con số gộp thay đổi vì hai lý do: giá trị trong từng nhóm đổi, hoặc tỷ trọng các nhóm đổi. Tách ra để biết lý do nào.">
+<Concept id="c-mix" title="Mix (cơ cấu) và cách đọc số liệu gộp" summary="Khi số trung bình thay đổi, hãy kiểm tra cả giá trị của từng nhóm và tỷ trọng của nhóm đó trong tổng.">
 
 #### Khái niệm
 
-**Mix** (cơ cấu, tỷ trọng) là **phần trăm mà mỗi nhóm chiếm trong tổng thể**. Mọi con số gộp (trung bình, tỷ lệ chung) đều chịu tác động của **hai yếu tố**: giá trị bên trong từng nhóm, và mix giữa các nhóm.
+**Hiệu ứng cơ cấu** là tác động của việc thay đổi tỷ trọng các nhóm lên kết quả chung. Với giá trị trung bình mỗi đơn, bạn dùng tỷ trọng **số đơn**.
 
 #### Mô tả
 
-"Giá trung bình mỗi đơn giảm từ khoảng 500 xuống khoảng 400 nghìn". Hai khả năng hoàn toàn khác nhau:
+**Tìm hiểu hiệu ứng cơ cấu qua đơn hàng của một cửa hàng văn phòng phẩm.**
 
-1. **Giá trong từng phân khúc giảm** (tín hiệu xấu về giá bán).
-2. **Giá mọi phân khúc vẫn tăng, nhưng tỷ trọng khách mua hàng rẻ tăng lên** (ví dụ chiến dịch thu hút sinh viên). Đây là **hiệu ứng mix**, và có thể là tín hiệu tốt.
+Doanh nghiệp thường mua cả thùng giấy. Khách cá nhân thường mua vài quyển vở. Giá trị trung bình mỗi đơn giảm từ khoảng 500 nghìn xuống khoảng 400 nghìn đồng. Hai thay đổi cùng diễn ra.
 
-Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **giá trị từng nhóm** và **tỷ trọng từng nhóm** qua hai kỳ.
+1. Giá trị trung bình mỗi đơn tăng trong từng **phân khúc** (nhóm khách hàng).
+2. Tỷ trọng đơn của khách cá nhân tăng, kéo mức trung bình chung xuống.
 
 #### Đặc điểm
 
-- **Trước khi kết luận từ một con số gộp, hãy tách theo các nhóm chính.** Đây là phản xạ quan trọng nhất của Bài 5.3 và 5.4.
-- **Mix thay đổi là bình thường** trong kinh doanh: mùa vụ, chiến dịch, mở thị trường mới đều làm đổi cơ cấu.
-- **Tuần 11 sẽ học cách phân rã chính xác** một thay đổi thành phần do giá, do sản lượng và do mix (PVM).
+- So sánh cả giá trị đơn và tỷ trọng số đơn của mỗi nhóm qua hai kỳ.
+- Giá trị đơn hàng có thể tăng do khách mua nhiều món hơn, ngay cả khi giá từng món giữ nguyên.
+- Tuần 11 sẽ tách riêng ảnh hưởng của giá bán, số lượng bán và cơ cấu hàng bán. Cách phân tích này gọi tắt là **PVM** (Price, Volume, Mix).
 
 #### Ví dụ minh hoạ
+
+**Bước 1.** Nhập bảng vào Excel từ A1. Hai cột "Giá" ghi giá trị trung bình mỗi đơn, tính bằng nghìn đồng. Gõ `1000` và `1050` cho 1.000 và 1.050.
 
 | Phân khúc | Giá kỳ trước | Giá kỳ này | Tỷ trọng đơn kỳ trước | Tỷ trọng đơn kỳ này |
 | --- | --- | --- | --- | --- |
@@ -715,17 +726,25 @@ Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **g
 | Cá nhân | 170 | 180 | 60% | 75% |
 | **Chung** | **502** | **398** | | |
 
-Cả hai phân khúc tăng giá khoảng 5%, nhưng giá chung giảm 21% vì đơn cá nhân chiếm nhiều hơn.
+**Bước 2.** Tính kỳ trước. Nhập `=B2*D2+B3*D3` vào B4. Kết quả là 1.000 × 40% + 170 × 60% = **502**.
+
+**Bước 3.** Tính kỳ này. Nhập `=C2*E2+C3*E3` vào C4. Kết quả là 1.050 × 25% + 180 × 75% = **397,5**. Làm tròn đến nghìn đồng được **398**.
+
+**Bước 4. Kiểm tra lại.** Tỷ trọng mỗi kỳ cộng lại phải bằng 100%. Nhóm doanh nghiệp tăng 5%, nhóm cá nhân tăng khoảng 5,9%. Nhập `=(C4-B4)/B4` và chọn định dạng phần trăm. Kết quả là (397,5 − 502) ÷ 502 ≈ **−20,8%**, tức giảm khoảng **21%**.
+
+**Bước 5.** Thử giữ cơ cấu kỳ trước bằng `=C2*D2+C3*D3`. Bạn được 1.050 × 40% + 180 × 60% = **528**. Nếu cơ cấu giữ nguyên, mức chung sẽ tăng từ 502 lên 528. Tỷ trọng đơn cá nhân tăng từ 60% lên 75% đã đảo ngược kết quả.
 
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ nợ xấu toàn ngân hàng tăng 0,3 pp. Tách theo sản phẩm: tỷ lệ nợ xấu của từng sản phẩm đều ổn định hoặc giảm. Nguyên nhân: tỷ trọng cho vay tiêu dùng (vốn có nợ xấu cao hơn thế chấp) tăng từ 20% lên 30%. Vấn đề nằm ở chiến lược cơ cấu, không phải ở chất lượng thẩm định.
+**Dư nợ** là số tiền khách còn nợ ngân hàng. **Tỷ lệ nợ xấu** là phần dư nợ được xếp vào nhóm nợ xấu chia cho tổng dư nợ. Giả sử ngân hàng chia khoản vay thành hai nhóm riêng biệt. Tỷ lệ nợ xấu giữ ở 4% với vay tiêu dùng và 1% với vay thế chấp.
+
+Khi tỷ trọng dư nợ vay tiêu dùng tăng từ 20% lên 30%, tỷ lệ nợ xấu chung tăng từ 1,6% lên 1,9%. Mức tăng là **0,3 điểm phần trăm (pp)**, tính bằng cách lấy hai tỷ lệ trừ nhau.
 
 </Concept>
 
 <Quiz client:visible id="w05-q-traps" questions={[
-  { q: "Merge bảng đơn hàng (5.000 dòng) với bảng khách hàng, kết quả có 5.240 dòng. Khả năng cao nhất là gì?", options: ["Bảng khách hàng có Customer ID bị trùng", "Bảng đơn hàng có dòng trùng", "Merge đúng, không có vấn đề"], answer: 0, explain: "Left join từ fact sang dimension không được làm tăng số dòng. Tăng nghĩa là khóa bên dimension bị trùng: fan-out." },
-  { q: "3 chi nhánh có tỷ lệ chuyển đổi 10%, 20%, 30%. Tỷ lệ chuyển đổi toàn công ty là bao nhiêu?", options: ["20%", "Không đủ thông tin: cần số khách của từng chi nhánh", "60%"], answer: 1, explain: "20% chỉ đúng khi 3 chi nhánh có quy mô bằng nhau. Tỷ lệ tổng = tổng chuyển đổi / tổng khách." },
+  { q: "Merge bảng đơn hàng (5.000 dòng) với bảng khách hàng, kết quả có 5.240 dòng. Khả năng cao nhất là gì?", options: ["Bảng khách hàng có Customer ID bị trùng", "Bảng đơn hàng có dòng trùng", "Merge đúng, không có vấn đề"], answer: 0, explain: "Nếu ghép bằng left join theo Customer ID (mã khách hàng), 240 dòng tăng thêm cho thấy có đơn khớp với nhiều dòng cùng mã trong bảng khách hàng." },
+  { q: "3 chi nhánh có tỷ lệ chuyển đổi 10%, 20%, 30%. Tỷ lệ chuyển đổi toàn công ty là bao nhiêu?", options: ["20%", "Không đủ thông tin: cần số khách của từng chi nhánh", "60%"], answer: 1, explain: "Lấy tổng số khách mua hàng chia cho tổng số khách. Nếu số khách ở 3 nơi bằng nhau, kết quả là 20%. Chỉ biết các tỷ lệ thì chưa đủ." },
   { q: "Giá trị trung bình mỗi đơn giảm 5%, nhưng ở cả 3 phân khúc khách hàng đều tăng. Điều gì đã xảy ra?", options: ["Số liệu sai", "Tỷ trọng đơn từ phân khúc giá trị thấp tăng lên (mix)", "Lạm phát"], answer: 1, explain: "Đây là Simpson's paradox: mix thay đổi làm con số gộp đi ngược xu hướng trong từng nhóm." },
 ]} />
 
@@ -757,17 +776,19 @@ tests={[
   { code: "assert sorted(khoa_nu_cao_hon) == ['A', 'B', 'D', 'F'], f'Đang ra {khoa_nu_cao_hon}'", message: "Nữ đỗ cao hơn ở 4/6 khoa: A, B, D, F" },
 ]} />
 
-Thêm một bước: tính tỷ lệ đỗ chung của từng khoa và tỷ trọng đơn của nữ vào từng khoa. Bạn sẽ thấy hơn 90% đơn của nữ nộp vào C, D, E, F, nơi tỷ lệ đỗ chung chỉ 6–35%, trong khi một nửa đơn của nam nộp vào A, B (tỷ lệ đỗ trên 60%).
+**Kiểm tra cơ cấu hồ sơ.** Hơn 90% hồ sơ của nữ tập trung ở C, D, E, F (1.702 ÷ 1.835 ≈ 92,8%). Tỷ lệ đỗ chung của các khoa này dao động từ khoảng 6% đến 35%. Hơn một nửa hồ sơ của nam tập trung ở A và B (1.385 ÷ 2.691 ≈ 51,5%). Cả hai khoa đều có tỷ lệ đỗ trên 60%.
 
 ## Bài 5.5. Missing values: hỏi "vì sao thiếu?" trước <span class="badge">[6]</span>
 
-Ô trống có mặt trong gần như mọi bộ dữ liệu thật. Phản xạ phổ biến là xoá đi hoặc điền đại một con số. Bài này cho thấy vì sao phản xạ đó có thể làm sai lệch toàn bộ kết luận.
+Khách bỏ trống câu hỏi về thu nhập. Nếu bạn điền 0, bảng sẽ ghi nhận người đó không có thu nhập. Nếu xoá cả phiếu, bạn mất luôn câu trả lời ở các mục khác.
 
-<Concept id="c-missing-types" title="Ba kiểu dữ liệu thiếu" summary="Thiếu hoàn toàn ngẫu nhiên, thiếu theo một biến đã biết, và thiếu do chính giá trị bị thiếu. Kiểu thứ ba làm lệch nặng khi xoá.">
+<Concept id="c-missing-types" title="Ba kiểu dữ liệu thiếu" summary="Ai hay bỏ trống câu hỏi? Việc bỏ trống có phụ thuộc vào chính câu trả lời còn thiếu không?">
 
 #### Khái niệm
 
-Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra việc thiếu**:
+**Giá trị thiếu** (missing value) là thông tin bạn cần nhưng chưa có trong bảng. **Cơ chế thiếu** mô tả điều gì khiến thông tin đó bị thiếu.
+
+**Mẫu** là nhóm người được khảo sát. **Cỡ mẫu** là số người trong nhóm. Mỗi đặc điểm được ghi lại là một **biến**. Trong pandas, `dropna()` loại dòng có giá trị thiếu.
 
 | Kiểu thiếu | Ý nghĩa | Ví dụ | Xoá (dropna) có sao không? |
 | --- | --- | --- | --- |
@@ -777,34 +798,47 @@ Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra vi�
 
 #### Mô tả
 
-Câu hỏi then chốt không phải là thiếu **bao nhiêu**, mà là **ai** bị thiếu. Nếu việc thiếu không liên quan đến gì, xoá đi chỉ làm mất cỡ mẫu. Nếu việc thiếu tập trung ở một nhóm (khách online, người thu nhập cao), xoá đi là âm thầm loại nhóm đó khỏi phân tích, và phần còn lại không còn đại diện cho tổng thể. Kiểu thứ ba nguy hiểm nhất, vì chính giá trị bạn cần để phát hiện lệch lại là giá trị bị thiếu.
+**Tìm hiểu ba kiểu dữ liệu thiếu qua phiếu khảo sát thu nhập của khách hàng tại siêu thị.**
+
+- **MCAR.** Máy quét làm mất ngẫu nhiên vài câu trả lời. Khả năng bị mất không phụ thuộc vào thu nhập hay thông tin khác trên phiếu.
+- **MAR.** Bạn biết ai mua trực tuyến và ai mua tại quầy. Khách trực tuyến hay bỏ trống hơn. Giả sử trong cùng một kênh mua hàng, khả năng bỏ trống không phụ thuộc vào thu nhập.
+- **MNAR.** Ngay cả khi so những người có cùng các đặc điểm đã ghi, người thu nhập cao vẫn hay bỏ trống hơn. Việc thiếu còn phụ thuộc vào chính mức thu nhập chưa khai.
 
 #### Đặc điểm
 
-- **Không có phép thử nào chắc chắn** cho biết dữ liệu thuộc kiểu nào. Phải dựa vào **hiểu biết về quy trình** tạo dữ liệu (DGP, Tuần 1).
-- **Kiểm tra gợi ý:** so sánh các biến khác giữa nhóm "thiếu" và nhóm "không thiếu". Nếu khác nhau rõ, việc thiếu không ngẫu nhiên hoàn toàn.
-- **Tỷ lệ thiếu thấp chưa chắc an toàn:** 5% thiếu nhưng toàn là khách lớn nhất vẫn làm lệch tổng nhiều.
-- Gắn liền với câu hỏi "dữ liệu đại diện cho ai?" ở Tuần 1.
+- Hãy so tỷ lệ bỏ trống giữa các nhóm và hỏi người thu thập dữ liệu. Chỉ dựa vào dữ liệu quan sát được, bạn không thể phân biệt chắc chắn MAR với MNAR.
+- Cột cuối của bảng nêu rủi ro có thể gặp. Với MCAR, ít câu trả lời hơn thường làm số trung bình kém ổn định. Với MAR hoặc MNAR, xoá dòng có thể gây lệch. Mức lệch tuỳ câu hỏi.
+- Dù chỉ thiếu 5% số dòng, tổng doanh thu vẫn có thể lệch nhiều nếu đó là các đơn lớn nhất.
 
 #### Ví dụ minh hoạ
 
-Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập (kiểu thứ ba). Xoá các dòng trống, những người còn lại nghiêng về thu nhập thấp, và **trung bình bị kéo xuống**. Kết luận "thu nhập trung bình của khách hàng là X" sẽ thấp hơn thực tế, dù phép tính không có lỗi. Ô code mô phỏng dưới đây cho bạn thấy mức lệch cụ thể.
+**Bước 1.** Giả sử 4 người có thu nhập lần lượt là 10, 12, 14 và 24 triệu đồng mỗi tháng.
 
-Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoại, phân tích "khách có để lại số điện thoại" sẽ nghiêng về khách tại cửa hàng. Tách theo kênh sẽ giảm lệch.
+**Bước 2.** Tính trung bình của cả 4 người. Bạn được (10 + 12 + 14 + 24) ÷ 4 = **15 triệu đồng**.
+
+**Bước 3.** Người nhận 24 triệu đồng ngại khai thu nhập cao nên bỏ trống. Trung bình của 3 người trả lời là (10 + 12 + 14) ÷ 3 = **12 triệu đồng**.
+
+**Bước 4. Kiểm tra lại.** Trong Excel, nhập 4 số vào A2 đến A5. Nhập `=AVERAGE(A2:A5)` ở B2 rồi xoá số 24 trong bản nháp. Kết quả giảm từ 15 xuống 12 vì hàm bỏ qua ô trống.
 
 #### Ví dụ nghiệp vụ
 
-Khảo sát hài lòng sau dịch vụ có 35% không trả lời. Ai không trả lời? Thường là khách rất bận, hoặc khách quá thất vọng đã bỏ đi. Kết luận "92% hài lòng" từ những người trả lời có thể tô hồng thực tế đáng kể.
+Bạn gửi khảo sát cho 500 khách. Có 35% không trả lời, tức 175 người. Trong 325 người trả lời, có 299 người hài lòng. Bạn có thể báo cáo "**92% người trả lời hài lòng**". Bạn chưa biết 175 người còn lại đánh giá ra sao.
 
 </Concept>
 
-<Concept id="c-missing-handle" title="Các cách xử lý dữ liệu thiếu" summary="Xoá dòng, điền giá trị (median, theo nhóm, bằng 0 khi thiếu nghĩa là 'không có'), hoặc giữ và báo cáo riêng. Chọn sau khi biết vì sao thiếu.">
+<Concept id="c-missing-handle" title="Cách xử lý dữ liệu thiếu" summary="Xác minh ý nghĩa của ô trống. Sau đó quyết định giữ nguyên, loại khỏi phép tính hay điền giá trị có căn cứ.">
 
 #### Khái niệm
 
-**Xử lý dữ liệu thiếu** là quyết định làm gì với các ô trống trước khi phân tích. Không có cách đúng cho mọi trường hợp; cách đúng phụ thuộc vào **kiểu thiếu** và **câu hỏi phân tích**.
+**Xử lý dữ liệu thiếu** là chọn cách dùng các dòng chưa đủ thông tin. Một dòng thiếu ngày giao vẫn có thể dùng để tính doanh thu theo ngày đặt.
 
 #### Mô tả
+
+**Tìm hiểu cách xử lý ô trống qua cột giảm giá trên hoá đơn nhà sách.**
+
+Khách không được giảm giá hay nhân viên chưa nhập mức giảm? Hãy kiểm tra quy định của nhà sách trước khi điền 0.
+
+**Mean** là trung bình cộng. **Median** là trung vị, tức mức ở giữa dãy đã sắp xếp. **Segment** là nhóm khách hàng. **Độ phân tán** cho biết các giá trị trải rộng đến đâu.
 
 | Cách | Lệnh pandas | Hợp khi | Rủi ro |
 | --- | --- | --- | --- |
@@ -814,20 +848,29 @@ Khảo sát hài lòng sau dịch vụ có 35% không trả lời. Ai không tr�
 | Điền 0 | `df["cột"].fillna(0)` | Thiếu **nghĩa là** "không có" (không có chiết khấu) | Sai nặng nếu thiếu là "không biết" |
 | Giữ và báo riêng | Nhóm "Không xác định" | Thiếu nhiều, không rõ nguyên nhân | Báo cáo phức tạp hơn |
 
-Hai câu hỏi bắt buộc trước khi xử lý: **vì sao thiếu? Xoá đi thì mẫu còn đại diện không?** Ghi câu trả lời ra trước, rồi mới viết code.
+Trong pandas, `fillna` điền vào ô thiếu. Dòng "Điền theo nhóm" trong bảng đã được viết gọn. Để lưu kết quả vào cột mới, dùng `df["đã_điền"] = df["cột"].fillna(df.groupby("Segment")["cột"].transform("median"))`. Thay `"cột"` bằng tên cột cần xử lý.
 
 #### Đặc điểm
 
-- **"Thiếu" khác "bằng 0".** Doanh thu trống vì chưa cập nhật khác với doanh thu bằng 0 vì không bán được gì.
-- **Mọi cách điền đều là giả định.** Ghi rõ giả định đó trong báo cáo.
-- **Kiểm tra độ nhạy:** tính kết quả theo hai cách xử lý khác nhau. Nếu kết luận đổi, phải báo cáo cả hai và nói rõ sự không chắc chắn.
-- `dropna()` không chỉ định `subset` sẽ xoá dòng thiếu **bất kỳ cột nào**, có thể mất nhiều dòng hơn bạn nghĩ.
+- Với một bảng, `dropna()` mặc định bỏ dòng có ít nhất một ô thiếu. Dùng `subset` để chỉ rõ những cột cần kiểm tra.
+- Giữ dữ liệu gốc và ghi rõ ô nào đã được điền. Điền cùng một số cho nhiều dòng có thể khiến dữ liệu trông đồng đều hơn thực tế.
+- **Kiểm tra độ nhạy** là thử các cách xử lý hợp lý rồi so kết quả. Nếu kết luận thay đổi, hãy báo cáo cả hai và nêu giả định của mỗi cách.
 
 #### Ví dụ nghiệp vụ
 
-Cột "Chiết khấu" trống ở 40% dòng. Hỏi phòng bán hàng: hệ thống chỉ ghi khi có chiết khấu. Vậy trống nghĩa là "không chiết khấu", điền 0 là đúng. Cùng tình huống nhưng cột "Ngày giao" trống thì không được điền gì: trống nghĩa là chưa giao, và đó là thông tin quan trọng.
+**Bước 1.** Trong 10 hoá đơn, 4 dòng bỏ trống cột chiết khấu (tỷ lệ giảm giá), tức 40%. Cả 6 dòng còn lại đều ghi 10%.
+
+**Bước 2.** Phòng bán hàng xác nhận hệ thống để trống khi không giảm giá. Bạn điền 0% vào 4 ô trống.
+
+**Bước 3. Kiểm tra lại.** Mức giảm trung bình theo hoá đơn là (6 × 10% + 4 × 0%) ÷ 10 = **6%**. Bỏ qua ô trống sẽ cho kết quả 10%, chỉ đúng với các hoá đơn được giảm giá.
+
+Với cột "Ngày giao", hãy kiểm tra trạng thái đơn. Nếu đơn chưa giao, bạn giữ trống ngày và ghi "Chưa giao" ở cột trạng thái.
 
 </Concept>
+
+Ô Python dưới đây **mô phỏng** thu nhập của 2.000 người bằng cách tạo đủ số liệu rồi che một số câu trả lời. Trong nhóm 40% có thu nhập cao nhất, mỗi người có 60% khả năng bỏ trống. Với nhóm còn lại, khả năng này là 10%.
+
+Bấm **Chạy** rồi so sánh hai số trung bình (TB). Trong mô phỏng này, người thu nhập cao hay bỏ trống nên số trung bình giảm. Nếu người thu nhập thấp hay bỏ trống hơn, kết quả có thể tăng.
 
 <PythonCell client:visible id="w05-py-missing" title="Mô phỏng: khi thiếu không ngẫu nhiên" code={`import numpy as np
 import pandas as pd
