@@ -3,7 +3,7 @@ export const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
 // Nạp sẵn khi khởi động: các bộ dữ liệu chính.
 const DATASETS = ['superstore_sample.csv', 'titanic.csv', 'winequality_red.csv', 'airpassengers.csv'];
 // Nạp khi cần: chỉ tải khi code của ô nhắc tới tên file (dữ liệu khoá Big Data BKACAD).
-const EXTRA = ['khao_sat_hanh_khach.csv', 'hk_thong_tin.csv', 'hk_danh_gia_t1.csv', 'hk_danh_gia_t2.csv', 'hk_danh_gia_t3.csv', 'bank_marketing.csv'];
+const EXTRA = ['khao_sat_hanh_khach.csv', 'hk_thong_tin.csv', 'hk_danh_gia_t1.csv', 'hk_danh_gia_t2.csv', 'hk_danh_gia_t3.csv', 'bank_marketing.csv', 'telco_churn.csv', 'atm_viet_nam.csv'];
 
 function fileUrl(name: string) {
   const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');

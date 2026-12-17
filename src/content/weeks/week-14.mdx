@@ -1,7 +1,7 @@
 ---
 week: 14
 title: Dự báo chuỗi thời gian
-minutes: 200
+minutes: 215
 goals:
   - "Chia train/test theo thời gian: train bằng quá khứ, test bằng tương lai."
   - "Dựng và so sánh các baseline: naive, seasonal naive, moving average."
@@ -71,13 +71,13 @@ Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và 
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
 | Đọc 4 bài lý thuyết (10 khối) | 45 đến 55 phút |
-| Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
+| Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm dữ liệu ATM) | 60 đến 70 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
 | Ôn 14 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 5 (Sổ tay Phase 5) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 55 phút đến 3 giờ 15 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -271,6 +271,43 @@ tests={[
   { code: "assert abs(mae['seasonal naive'] - mean_absolute_error(test, seasonal_naive)) < 1e-9", message: "Tính đúng MAE seasonal naive" },
   { code: "assert mae['seasonal naive'] < mae['naive'], 'Seasonal naive phải thắng naive'", message: "Seasonal naive thắng naive (chuỗi có mùa vụ)" },
 ]} />
+
+### Bài thêm: dự báo tiền rút ATM theo ngày
+
+AirPassengers là dữ liệu theo tháng. Dữ liệu theo ngày nhiễu hơn nhiều. Ô này dùng cây ATM ở Tuần 11: lấy dữ liệu đến 03/11/2025 làm train, dự báo 8 tuần cuối năm 2025, rồi so 4 cách đoán bằng MAE (triệu đồng mỗi ngày):
+
+- **Naive:** mọi ngày tới bằng ngày cuối cùng đã biết.
+- **Seasonal naive theo tuần:** mỗi ngày tới bằng cùng thứ của tuần gần nhất.
+- **Trung bình cùng thứ 4 tuần:** mỗi ngày tới bằng trung bình của cùng thứ trong 4 tuần gần nhất.
+- **Moving average 28 ngày:** mọi ngày tới bằng trung bình 28 ngày gần nhất.
+
+<PythonCell client:visible id="w14-py-atm" title="ATM theo ngày: bốn baseline và MAE" code={`import numpy as np
+import pandas as pd
+tien = pd.read_csv("atm_viet_nam.csv", parse_dates=["ngay"], index_col="ngay")["tong_tien"]
+
+train = tien[:"2025-11-03"]          # quá khứ: đến hết thứ Hai 03/11/2025
+test = tien["2025-11-04":]           # tương lai: 58 ngày cuối năm
+h = len(test)
+
+naive = np.repeat(train.iloc[-1], h)
+seasonal_naive = np.tile(train.iloc[-7:].values, 9)[:h]                          # lặp lại tuần gần nhất
+tb_cung_thu = np.tile(train.iloc[-28:].values.reshape(4, 7).mean(axis=0), 9)[:h]  # trung bình cùng thứ của 4 tuần
+ma28 = np.repeat(train.iloc[-28:].mean(), h)
+
+def mae(du_bao):
+    return np.mean(np.abs(test.values - du_bao))
+
+ket_qua = pd.Series({"naive": mae(naive), "seasonal naive (1 tuần)": mae(seasonal_naive),
+                     "trung bình cùng thứ 4 tuần": mae(tb_cung_thu), "moving average 28 ngày": mae(ma28)}).round(1)
+print("Tiền rút trung bình mỗi ngày trong giai đoạn test:", round(test.mean(), 1), "triệu đồng")
+ket_qua.sort_values()`}
+tests={[
+  { code: "assert len(train) + len(test) == len(tien) and train.index.max() < test.index.min()", message: "Chia theo thời gian: train toàn bộ trước test" },
+  { code: "assert ket_qua.idxmin() == 'trung bình cùng thứ 4 tuần'", message: "Trung bình cùng thứ 4 tuần có MAE nhỏ nhất" },
+  { code: "assert ket_qua['seasonal naive (1 tuần)'] > ket_qua['naive']", message: "Seasonal naive chỉ dùng 1 tuần còn thua naive" },
+]} />
+
+Bài học: **seasonal naive chép lại cả nhiễu** của tuần gần nhất. Với dữ liệu theo ngày, lấy trung bình cùng thứ của vài tuần vừa giữ được mùa vụ tuần, vừa làm mượt nhiễu. Kể cả cách tốt nhất vẫn sai trung bình khoảng 50 triệu đồng mỗi ngày (khoảng 15% mức rút trung bình), nên kế hoạch nạp tiền phải có **khoảng dự phòng** (Bài 14.4), không chỉ một con số.
 
 Seasonal naive vẫn đoán thấp vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước.
 

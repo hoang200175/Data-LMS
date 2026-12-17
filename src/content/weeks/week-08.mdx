@@ -1,7 +1,7 @@
 ---
 week: 8
 title: Xác suất có điều kiện và base rate
-minutes: 190
+minutes: 200
 goals:
   - "Phân biệt P(A|B) và P(B|A), cho được ví dụ hai giá trị khác nhau."
   - "Giải bài toán base rate bằng bảng tần suất trên 1.000 người, không cần công thức Bayes."
@@ -77,14 +77,14 @@ Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự v�
 | --- | --- |
 | Đọc 3 bài lý thuyết (8 khối), tự lập bảng tần suất | 40 đến 50 phút |
 | Câu hỏi nhanh | 5 phút |
-| Đọc phần nền Python (2 khối) và làm 3 ô code | 40 đến 50 phút |
+| Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm Telco churn) | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Xem video và slide tóm tắt | 15 phút |
 | Nghe podcast | 7 phút |
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 3 (Sổ tay Phase 3) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 15 phút đến 3 giờ 30 phút** |
+| **Tổng** | **khoảng 3 giờ 25 phút đến 3 giờ 40 phút** |
 
 </div>
 
@@ -181,6 +181,38 @@ tests={[
   { code: "assert abs(p_west_khi_tech - ((df.Region=='West') & (df.Category=='Technology')).sum() / (df.Category=='Technology').sum()) < 1e-9", message: "Tính đúng P(West | Technology)" },
   { code: "assert abs(p_tech_khi_west - p_west_khi_tech) > 0.01, 'Hai chiều điều kiện phải khác nhau'", message: "P(A|B) khác P(B|A)" },
 ]} />
+
+### Bài thêm: khách rời bỏ theo loại hợp đồng
+
+Dữ liệu thật từ case cuối khoá Big Data của BKACAD: 7.043 khách của một công ty viễn thông, cột `Churn` cho biết khách đã rời bỏ (`Yes`) hay chưa (`No`). Câu hỏi nghiệp vụ: loại hợp đồng nào có rủi ro rời bỏ cao? Hãy để ý hai chiều điều kiện: "trong số khách hợp đồng tháng, bao nhiêu % rời bỏ" khác hẳn "trong số khách rời bỏ, bao nhiêu % là hợp đồng tháng".
+
+<PythonCell client:visible id="w08-py-churn" title="Telco churn: P(rời bỏ | hợp đồng) và chiều ngược lại" code={`import pandas as pd
+c = pd.read_csv("telco_churn.csv")
+
+# Base rate: tỷ lệ rời bỏ của toàn bộ khách
+base_rate = (c["Churn"] == "Yes").mean()
+print(f"Tỷ lệ rời bỏ chung: {base_rate:.1%}")
+
+# Mỗi hàng cộng 100%: P(Churn | Contract), trong mỗi loại hợp đồng bao nhiêu % rời bỏ
+theo_hop_dong = pd.crosstab(c["Contract"], c["Churn"], normalize="index")
+
+# Mỗi cột cộng 100%: P(Contract | Churn), trong số khách rời bỏ, loại hợp đồng nào chiếm bao nhiêu
+trong_nhom_roi_bo = pd.crosstab(c["Contract"], c["Churn"], normalize="columns")
+
+p_roi_khi_thang = theo_hop_dong.loc["Month-to-month", "Yes"]
+p_thang_khi_roi = trong_nhom_roi_bo.loc["Month-to-month", "Yes"]
+print(f"P(rời bỏ | hợp đồng tháng) = {p_roi_khi_thang:.1%}")
+print(f"P(hợp đồng tháng | rời bỏ) = {p_thang_khi_roi:.1%}")
+
+# Đếm số khách để thấy quy mô từng nhóm
+pd.crosstab(c["Contract"], c["Churn"], margins=True)`}
+tests={[
+  { code: "assert abs(p_roi_khi_thang - ((c.Contract=='Month-to-month') & (c.Churn=='Yes')).sum() / (c.Contract=='Month-to-month').sum()) < 1e-9", message: "Tính đúng P(rời bỏ | hợp đồng tháng)" },
+  { code: "assert p_thang_khi_roi > 0.8 and p_roi_khi_thang < 0.5", message: "Gần 9/10 khách rời bỏ dùng hợp đồng tháng, nhưng chưa tới một nửa khách hợp đồng tháng rời bỏ" },
+  { code: "assert theo_hop_dong.loc['Two year', 'Yes'] < base_rate < theo_hop_dong.loc['Month-to-month', 'Yes']", message: "So từng nhóm với base rate" },
+]} />
+
+Đọc kết quả: khách hợp đồng tháng rời bỏ khoảng 43%, gấp hơn 15 lần khách hợp đồng 2 năm (khoảng 3%). Nhưng đây là **tương quan**: khách định đi thì ít khi ký hợp đồng dài. Muốn biết "đẩy khách sang hợp đồng năm có giữ được khách không" thì cần thí nghiệm (Tuần 9, 10).
 
 ## Bài 8.2. Base rate: bảng tần suất 1.000 người <span class="badge lvl7">[7]</span>
 
