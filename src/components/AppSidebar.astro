@@ -72,6 +72,11 @@ const NAV = [
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   }
 
+  // Bảng "Máy này": bấm ra ngoài hoặc nhấn Esc thì tự đóng.
+  const device = side.querySelector<HTMLDetailsElement>('.device')!;
+  document.addEventListener('click', (e) => { if (device.open && !device.contains(e.target as Node)) device.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && device.open) device.open = false; });
+
   const goalSel = side.querySelector<HTMLSelectElement>('[data-goal]')!;
   const showGoal = () => {
     const a = loadActivity();
