@@ -89,7 +89,7 @@ Cách học như các tuần trước: xem video và lật **slide tóm tắt 80
 
 </div>
 
-## Bài 6.1. Tư duy metric <span class="badge lvl7">[7]</span>
+## Bài 6.1. Tư duy metric <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 **Metric** (chỉ số) là một con số được định nghĩa rõ để theo dõi một khía cạnh của kinh doanh qua thời gian. Bài này dạy ba thói quen để metric của bạn không bị hiểu sai và không bị "chơi".
 
@@ -201,7 +201,7 @@ Bộ phận thu hồi nợ được thưởng theo "số tiền thu hồi trong 
   { q: "Hai báo cáo cùng tên 'tỷ lệ chuyển đổi' cho ra 3% và 12%. Nguyên nhân khả năng cao nhất?", options: ["Một báo cáo bị lỗi code", "Khác mẫu số: một báo cáo chia cho lượt truy cập, một chia cho số người thêm vào giỏ", "Dữ liệu khác ngày"], answer: 1, explain: "Cùng tên metric nhưng khác định nghĩa tử số hoặc mẫu số là nguyên nhân phổ biến nhất của 'hai con số không khớp'." },
 ]} />
 
-## Bài 6.2. Tương quan và scatter plot <span class="badge">[6]</span>
+## Bài 6.2. Tương quan và scatter plot <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Tuần 4 bạn đã gặp scatter plot như một loại chart. Bài này đo mối quan hệ trên scatter bằng một con số: hệ số tương quan. Con số này rất hay bị đọc quá mức, nên phần "không nói được gì" quan trọng ngang phần định nghĩa.
 
@@ -288,7 +288,7 @@ tests={[
 
 Viết một câu cho con số này. Ví dụ: "Trong dữ liệu, các dòng chiết khấu sâu có lợi nhuận thấp hơn rõ rệt (r ≈ −0,47). Con số này **chưa chứng minh** chiết khấu gây lỗ: có thể sản phẩm khó bán mới bị giảm giá sâu."
 
-## Bài 6.3. Funnel và cohort <span class="badge">[6]</span>
+## Bài 6.3. Funnel và cohort <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Hai công cụ này đều theo dõi **khách hàng qua thời gian**, nhưng theo hai hướng khác nhau: funnel theo các bước trong một hành trình, cohort theo các nhóm khách bắt đầu cùng lúc.
 
@@ -399,7 +399,7 @@ tests={[
   { code: "assert (ty_le_quay_lai.max(axis=1).round(9) == 1).all(), 'Năm đầu của mỗi cohort phải là 100%'", message: "Năm đầu tiên của mỗi cohort là 100%" },
 ]} />
 
-## Bài 6.4. Pareto: mức độ tập trung <span class="badge">[6]</span>
+## Bài 6.4. Pareto: mức độ tập trung <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Không phải khách hàng nào, sản phẩm nào cũng quan trọng như nhau. Bài này dạy cách đo xem kết quả kinh doanh **tập trung** vào một nhóm nhỏ đến mức nào, và rút ra hệ quả cho chiến lược và rủi ro.
 
@@ -487,7 +487,7 @@ tests={[
 
 Với dữ liệu mẫu, top 20% khách chỉ đóng góp khoảng 39% Sales: **thấp hơn nhiều** so với hình ảnh 80/20. Đừng mặc định 80/20; hãy đo.
 
-## Thực hành Python: pivot, melt, datetime, rolling <span class="badge">[6]</span>
+## Thực hành Python: pivot, melt, datetime, rolling <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Ba khối nền dưới đây giới thiệu các công cụ biến đổi bảng và xử lý thời gian. Đọc xong thì làm ô code cuối cùng của tuần.
 
@@ -688,7 +688,7 @@ tests={[
 - Pareto: đo, đừng mặc định 80/20; tập trung cao là cơ hội và cũng là rủi ro.
 - pandas: `pivot_table`/`melt` đổi dạng bảng, `.dt` cho ngày tháng, `rolling` cho trung bình trượt.
 
-<div class="callout">**Checkpoint 2** (cuối tuần này): phần A giải thích 5 khái niệm [7] (mean và median, Simpson, fan-out, average of averages, tư duy metric) closed-book; phần B 10 bài thực hành trên Superstore, đã có ở các ô code tuần 4–6; phần C 5 tình huống (Berkeley, Anscombe, tỷ lệ huỷ, KPI ticket, dropna). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 2.</div>
+<div class="callout">**Checkpoint 2** (cuối tuần này): phần A giải thích 5 khái niệm trọng tâm (mean và median, Simpson, fan-out, average of averages, tư duy metric) closed-book; phần B 10 bài thực hành trên Superstore, đã có ở các ô code tuần 4–6; phần C 5 tình huống (Berkeley, Anscombe, tỷ lệ huỷ, KPI ticket, dropna). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 2.</div>
 
 
 ### Bài test review

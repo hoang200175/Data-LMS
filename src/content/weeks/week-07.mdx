@@ -95,7 +95,7 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 
 </div>
 
-## Bài 7.0. Xác suất và phân phối xác suất <span class="badge">[6]</span>
+## Bài 7.0. Xác suất và phân phối xác suất <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Trước khi vào các phân phối cụ thể, hai khối dưới đây thống nhất cách hiểu "xác suất" và "phân phối" mà cả Phase 3 sẽ dùng.
 
@@ -162,7 +162,7 @@ Tổng đài nhận trung bình 120 cuộc gọi mỗi giờ. Nhưng để xếp
 
 </Concept>
 
-## Bài 7.1. Long tail: phần lớn nhỏ, vài cái rất lớn <span class="badge lvl7">[7]</span>
+## Bài 7.1. Long tail: phần lớn nhỏ, vài cái rất lớn <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Doanh thu theo khách hàng, chi tiêu theo đơn, lượt xem theo video, số ticket theo khách: phần lớn dữ liệu business có cùng một hình dạng. Nhận ra nó là phản xạ quan trọng nhất của tuần.
 
@@ -255,7 +255,7 @@ tests={[
   { code: "assert mo_phong.mean() > np.median(mo_phong) * 1.5", message: "Dữ liệu mô phỏng: mean lớn hơn median hơn 50%" },
 ]} />
 
-## Bài 7.2. Phân phối normal <span class="badge">[6]</span>
+## Bài 7.2. Phân phối normal <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Phân phối normal là phân phối nổi tiếng nhất trong thống kê. Bạn sẽ gặp lại nó ở Tuần 8 (định lý giới hạn trung tâm) và Phase 4 (khoảng tin cậy). Điều quan trọng là biết **khi nào dùng được** và **khi nào không**.
 
@@ -368,7 +368,7 @@ tests={[
   { code: "assert abs(trong_2sd - 0.95) <= 0.01, f'Đang ra {trong_2sd:.3f}'", message: "Khoảng ±2 sd chứa khoảng 95%" },
 ]} />
 
-## Bài 7.3. Expected value <span class="badge">[6]</span>
+## Bài 7.3. Expected value <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Khi phải chọn giữa các phương án có kết quả không chắc chắn, ta cần một cách so sánh. Expected value là công cụ cơ bản nhất, và cũng hay bị dùng sai nhất nếu quên những gì nó không nói.
 
@@ -470,9 +470,9 @@ tests={[
 
 B có EV cao hơn, nhưng 60% khả năng bị lỗ. Nếu công ty không chịu được một quý lỗ 100 triệu, A có thể là lựa chọn tốt hơn.
 
-## Bài 7.4. Binomial: đọc hiểu một xác suất <span class="badge">[5]</span>
+## Bài 7.4. Binomial: đọc hiểu một xác suất <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Mức [5] nghĩa là bạn chỉ cần **đọc hiểu**, không cần tự tính bằng tay. Mục tiêu của bài là biết khi nào một kết quả "trông có vẻ đặc biệt" thật sự bất thường.
+Mức **đọc hiểu** nghĩa là bạn chỉ cần **đọc hiểu**, không cần tự tính bằng tay. Mục tiêu của bài là biết khi nào một kết quả "trông có vẻ đặc biệt" thật sự bất thường.
 
 <Concept id="c-binomial" title="Phân phối binomial" summary="Số lần 'thành công' trong n lần thử độc lập, mỗi lần cùng xác suất p. Ví dụ: số khách mua trong 10 khách, mỗi khách mua với xác suất 0,5.">
 
@@ -557,7 +557,7 @@ tests={[
   { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV chỉ là trung bình dài hạn. Rủi ro và độ tin cậy của xác suất cũng là một phần của quyết định." },
 ]} />
 
-## Thực hành Python: mô phỏng với numpy.random <span class="badge">[5]</span>
+## Thực hành Python: mô phỏng với numpy.random <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
 Các ô code trong tuần đã dùng `numpy.random` để mô phỏng. Hai khối dưới đây giải thích công cụ này, để bạn tự viết mô phỏng kiểm tra trực giác của mình.
 

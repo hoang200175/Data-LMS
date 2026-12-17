@@ -10,7 +10,7 @@ export type LessonPage = {
 /** Một nhóm trong mục lục: phần Tổng quan hoặc một <h2> cùng các trang thuộc về nó. */
 export type Lesson = { title: string; pages: LessonPage[] };
 
-const clean = (s?: string | null) => (s || '').replace(/\s*\[\d\]\s*$/, '').trim();
+const clean = (s?: string | null) => (s || '').replace(/\s*(\[\d\]|Trọng tâm|Nên biết|Đọc hiểu|,\s*mức (trọng tâm|nên biết|đọc hiểu))\s*$/, '').trim();
 
 /** id của ô tương tác (Quiz, PythonCell, Situation…) nằm trong thuộc tính props của astro-island. */
 function islandId(el: HTMLElement) {
