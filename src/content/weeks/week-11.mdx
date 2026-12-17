@@ -88,7 +88,7 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 
 </div>
 
-## Bài 11.1. Driver tree <span class="badge lvl7">[7]</span>
+## Bài 11.1. Driver tree <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Một con số tổng như doanh thu là kết quả của nhiều thứ nhỏ hơn. Driver tree vẽ ra những thứ nhỏ đó để biết nên nhìn vào đâu.
 
@@ -191,7 +191,7 @@ tests={[
 
 Đọc kết quả: số đơn không đổi (400 mỗi năm), nên doanh thu giảm gần như hoàn toàn vì **giá trị mỗi dòng** giảm. Câu hỏi tiếp theo: giá mỗi sản phẩm giảm, hay khách chuyển sang mua sản phẩm rẻ hơn? PVM trả lời câu này.
 
-## Bài 11.2. Price, volume, mix <span class="badge">[6]</span>
+## Bài 11.2. Price, volume, mix <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 "Giá trị trung bình giảm" có thể do hai thứ rất khác nhau: hàng rẻ đi, hoặc khách mua hàng rẻ nhiều hơn. PVM tách hai thứ đó ra. Bài này nối tiếp phần "mix" và Simpson's paradox ở Tuần 5.
 
@@ -303,7 +303,7 @@ tests={[
 
 Đọc kết quả: tổng số lượng bán **tăng** (Office Supplies tăng mạnh), nhưng Office Supplies chỉ khoảng 13/đơn vị còn Technology hơn 300/đơn vị. Cơ cấu dịch về nhóm rẻ nên **mix** kéo doanh thu xuống mạnh. Nếu chỉ nhìn "doanh thu giảm", ta có thể kết luận sai là "bán kém đi".
 
-## Bài 11.3. Leading và lagging indicator <span class="badge">[6]</span>
+## Bài 11.3. Leading và lagging indicator <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Phân rã giúp hiểu chuyện đã xảy ra. Bài này hỏi: có con số nào báo trước chuyện sắp xảy ra không?
 
@@ -369,7 +369,7 @@ Team CSKH tin rằng "số khách gọi tổng đài phàn nàn" báo trước k
 
 </Concept>
 
-## Bài 11.4. Trend và seasonality <span class="badge">[6]</span>
+## Bài 11.4. Trend và seasonality <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Rất nhiều câu "tăng mạnh" hay "giảm sâu" trong báo cáo thực ra chỉ là mùa vụ. Bài này giúp bạn tách mùa vụ ra trước khi kết luận.
 
@@ -502,7 +502,7 @@ tests={[
 - **Mùa vụ tuần:** thứ Sáu và thứ Bảy cao nhất, Chủ nhật thấp nhất. Ngân hàng cần nạp tiền cho cây trước cuối tuần.
 - **Mùa vụ năm:** tháng 12 và tháng 1 cao nhất (cuối năm, chuẩn bị Tết). Tháng 12/2025 **tăng** khoảng 18% so với tháng 11 (MoM), nhưng **giảm** khoảng 25% so với tháng 12/2024 (YoY). Báo cáo chỉ ghi "tháng 12 tăng 18%" sẽ che mất xu hướng giảm thật.
 
-## Bài 11.5. Feedback loop <span class="badge">[5]</span>
+## Bài 11.5. Feedback loop <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
 Bài cuối ngắn, nhưng giải thích vì sao một số dữ liệu "tự xác nhận" chính nó.
 
@@ -658,7 +658,7 @@ Bạn có doanh số theo tháng 3 năm. `doanh_so.pct_change(12)` cho cột YoY
 - Có mùa vụ thì so cùng kỳ, không so tháng liền trước.
 - Feedback loop: dữ liệu có thể phản ánh chính quyết định trước đó.
 
-<div class="callout">**Checkpoint 4** (cuối tuần này): phần A giải thích closed-book ý nghĩa thống kê và thực tế, tương quan và nhân quả, regression to the mean, randomization, các loại bias [7], đọc CI và p-value [6]; phần B: Titanic EDA, driver tree, PVM, trend và seasonality, đọc A/B test, đã có ở các ô code tuần 9–11; phần C 5 tình huống (cửa hàng tệ nhất, khảo sát 95%, chiến dịch tháng 12, cà phê, A/B test 0,01 pp). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 4.</div>
+<div class="callout">**Checkpoint 4** (cuối tuần này): phần A giải thích closed-book ý nghĩa thống kê và thực tế, tương quan và nhân quả, regression to the mean, randomization, các loại bias (trọng tâm), đọc CI và p-value (nên biết); phần B: Titanic EDA, driver tree, PVM, trend và seasonality, đọc A/B test, đã có ở các ô code tuần 9–11; phần C 5 tình huống (cửa hàng tệ nhất, khảo sát 95%, chiến dịch tháng 12, cà phê, A/B test 0,01 pp). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 4.</div>
 
 
 ### Bài test review

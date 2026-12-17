@@ -107,7 +107,7 @@ Nên mở sẵn file Superstore ở khung dưới bằng Excel để vừa đọ
 
 </div>
 
-## Bài 2.1. Grain: một dòng là gì? <span class="badge lvl7">[7]</span>
+## Bài 2.1. Grain: một dòng là gì? <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Sếp hỏi bạn: "Năm nay mình có bao nhiêu đơn hàng?" Bạn mở tệp Excel bán hàng, thấy 3.039 dòng và trả lời rằng có 3.039 đơn hàng. Thực tế, tệp này chỉ có 1.200 đơn hàng. Vì sao có sự chênh lệch này? Mỗi dòng trong tệp ghi lại **một món hàng trong một đơn hàng**, chứ không phải **một đơn hàng**. Nếu khách mua 3 món trong cùng một đơn, đơn đó sẽ chiếm 3 dòng.
 
@@ -307,7 +307,7 @@ Khi lập báo cáo, một nhân viên cộng tất cả các giá trị trong c
 
 </Concept>
 
-## Bài 2.2. Measure, dimension, roll-up và drill-down <span class="badge lvl7">[7]</span>
+## Bài 2.2. Measure, dimension, roll-up và drill-down <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Mọi báo cáo, từ bảng Excel đến bảng điều khiển trực quan (dashboard), đều được xây dựng từ hai thành phần: **số liệu dùng để tính toán** (measure) và **thông tin dùng để chia nhóm** (dimension). Nếu từng tạo bảng tổng hợp (PivotTable) trong Excel, bạn đã sử dụng cả hai. Cột bạn kéo vào ô **Values** là measure. Cột bạn kéo vào **Rows, Columns** hoặc **Filters** là dimension. Bài học này giúp bạn hiểu rõ hai khái niệm trên và làm quen với hai thao tác cơ bản: tổng hợp dữ liệu (roll-up) và xem dữ liệu chi tiết hơn (drill-down).
 
@@ -510,7 +510,7 @@ Tỷ lệ khiếu nại tăng từ 2% lên 3%. Bạn drill-down theo kênh bán 
   { q: "Bảng chi tiết đơn có cột 'Tổng giá trị đơn' lặp lại ở mỗi dòng sản phẩm. Cộng cột này để ra doanh thu sẽ thế nào?", options: ["Đúng", "Bị phóng đại", "Bị thiếu"], answer: 1, explain: "Cột ở grain đơn bị lặp ở grain dòng, nên cộng lại sẽ tính một đơn nhiều lần." },
 ]} />
 
-## Bài 2.3. Fact, dimension, khoá chính và khoá ngoại <span class="badge">[6]</span>
+## Bài 2.3. Fact, dimension, khoá chính và khoá ngoại <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Tệp Superstore bạn đang sử dụng chứa tất cả thông tin trong một bảng dữ liệu lớn. Trong các hệ thống bán hàng thực tế, dữ liệu thường được **tách thành nhiều bảng nhỏ** rồi liên kết với nhau. Bài học này giới thiệu hai loại bảng (fact và dimension) cùng hai loại khoá dùng để liên kết các bảng (khoá chính và khoá ngoại).
 
@@ -707,7 +707,7 @@ Bảng lương tháng có cột Mã phòng ban (khoá ngoại) liên kết với
 
 </Concept>
 
-## Bài 2.4. Star schema <span class="badge">[6]</span>
+## Bài 2.4. Star schema <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Bạn đã biết bảng fact, bảng dimension và cách dùng khoá để liên kết chúng. Câu hỏi tiếp theo là làm thế nào để sắp xếp các bảng cho thuận tiện khi lập báo cáo? Cách phổ biến nhất là sử dụng star schema (lược đồ hình sao). Mô hình này rất phổ biến trong các kho dữ liệu phục vụ báo cáo mà bạn sẽ gặp.
 
@@ -763,7 +763,7 @@ Khi họp với bộ phận công nghệ thông tin (IT) về kho dữ liệu b�
 
 </Concept>
 
-## Bài 2.5. Normalization và denormalization <span class="badge lvl7">[7]</span>
+## Bài 2.5. Normalization và denormalization <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Vì sao hệ thống bán hàng lưu dữ liệu trong nhiều bảng khác nhau nhưng tệp bạn nhận được lại chứa tất cả thông tin trong một bảng lớn? Hai khái niệm trong bài học này sẽ giúp bạn trả lời câu hỏi đó. Quan trọng hơn, bạn sẽ hiểu vì sao cần thận trọng mỗi khi nối các bảng dữ liệu.
 
@@ -865,7 +865,7 @@ Hằng tuần, bộ phận IT gửi cho bạn tệp "Báo cáo bán hàng tổng
 
 <div class="callout trap">**Bẫy:** Khi nối bảng, nếu khoá trong bảng dimension bị trùng (một Product ID xuất hiện 2 lần), các dòng fact mang mã đó sẽ bị nhân đôi. Tổng Sales khi đó sẽ cao hơn thực tế. Hiện tượng này gọi là **fan-out**. Bạn sẽ thực hành cách nhận biết lỗi này ở Tuần 5.</div>
 
-## Thực hành Python <span class="badge">[6]</span>
+## Thực hành Python <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Tuần này bạn làm quen với **pandas**, thư viện Python dùng để làm việc với bảng dữ liệu. Đọc 4 khối nền dưới đây trước, rồi làm 6 ô code. Dữ liệu là bản giả lập theo cấu trúc Superstore. Bấm **▶ Chạy**: lần đầu Python cần 10 đến 20 giây để khởi động, những lần sau chạy ngay.
 

@@ -94,7 +94,7 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 
 </div>
 
-## Bài 1.1. Ba loại dữ liệu <span class="badge lvl7">[7]</span>
+## Bài 1.1. Ba loại dữ liệu <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 **Cả phòng đặt bao nhiêu suất cơm gà?**
 
@@ -317,7 +317,7 @@ Trước phần kiểm tra nhanh (checkpoint), bạn hãy thử nêu hai ví d�
 { q: "500 bình luận khách hàng để lại trên fanpage. Đây là loại nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 2, explain: "Văn bản tự do, không có cột hay trường định sẵn cho nội dung: phi cấu trúc." },
 ]} />
 
-## Bài 1.2. Dữ liệu sinh ra từ đâu <span class="badge lvl7">[7]</span>
+## Bài 1.2. Dữ liệu sinh ra từ đâu <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Tháng 6, báo cáo tổng đài cho thấy số cuộc gọi giảm 30%. Khách ít gọi hơn hay tổng đài đã đổi cách đếm?
 
@@ -531,7 +531,7 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
   { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit được tính từ doanh thu trừ chi phí và phụ thuộc cách phân bổ chi phí. Order Date và Quantity thường được ghi trực tiếp khi đặt hàng." },
 ]} />
 
-## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7">[7]</span>
+## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Phiếu gọi món ghi “Bàn 12, 3 suất cơm gà”. Cả 12 và 3 đều viết bằng chữ số. Nhà bếp cộng số suất để biết cần chuẩn bị bao nhiêu phần cơm. Nhân viên nhìn số bàn để biết cần mang cơm đến đâu.
 
@@ -727,7 +727,7 @@ Hai cửa hàng đều nhận 10 phiếu. Cửa hàng A có cả 10 khách chọ
 
 </Concept>
 
-<Concept id="c-interval" title="Thang đo interval (khoảng) [5]" summary="Bạn đo được mức chênh lệch giữa hai giá trị. Mốc 0 do quy ước nên không thể dựa vào hai số đo để nói giá trị này gấp đôi giá trị kia.">
+<Concept id="c-interval" title="Thang đo interval (khoảng), mức đọc hiểu" summary="Bạn đo được mức chênh lệch giữa hai giá trị. Mốc 0 do quy ước nên không thể dựa vào hai số đo để nói giá trị này gấp đôi giá trị kia.">
 
 #### Khái niệm
 
@@ -763,7 +763,7 @@ Trong Superstore, lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngà
 
 </Concept>
 
-<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ) [5]" summary="Thang đo có đơn vị đều và mốc 0 thể hiện lượng đang đo bằng 0. Bạn có thể so sánh gấp mấy lần khi số dùng làm mốc lớn hơn 0.">
+<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ), mức đọc hiểu" summary="Thang đo có đơn vị đều và mốc 0 thể hiện lượng đang đo bằng 0. Bạn có thể so sánh gấp mấy lần khi số dùng làm mốc lớn hơn 0.">
 
 #### Khái niệm
 
@@ -857,7 +857,7 @@ Với `Sales`, doanh thu bằng 0 cho biết số tiền ghi nhận bằng 0. Ch
   { q: "Câu nào đúng?", options: ["Ngày 20 'gấp đôi' ngày 10", "Doanh thu 200 triệu gấp đôi 100 triệu", "Nhiệt độ 20 °C nóng gấp đôi 10 °C"], answer: 1, explain: "Khi cùng đơn vị tiền và cùng cách tính, 200 triệu gấp đôi 100 triệu. Ngày trên lịch và nhiệt độ theo độ C có mốc quy ước nên cách so sánh này không áp dụng được." },
 ]} />
 
-## Thực hành Python <span class="badge">[6]</span>
+## Thực hành Python <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Tuần này chỉ cần Python cơ bản: biến, kiểu dữ liệu, list, dict, vòng lặp, điều kiện và function. Đọc 5 khối nền dưới đây trước (mỗi khối kèm ví dụ chạy được trong đầu), rồi làm 4 ô code. Mỗi ô đã có sẵn code chuẩn: bấm **▶ Chạy** để xem kết quả, bấm **✓ Kiểm tra** để chấm. Đọc chú thích sau dấu `#` để hiểu từng dòng, rồi thử đổi số liệu để xem kết quả thay đổi thế nào.
 

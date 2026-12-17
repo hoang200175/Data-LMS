@@ -88,7 +88,7 @@ Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự v�
 
 </div>
 
-## Bài 8.1. Xác suất có điều kiện <span class="badge lvl7">[7]</span>
+## Bài 8.1. Xác suất có điều kiện <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Hầu hết các con số tỷ lệ trong báo cáo đều là xác suất có điều kiện, dù không ai gọi tên chúng như vậy. Hiểu điều kiện nằm ở đâu là chìa khoá để đọc đúng.
 
@@ -214,7 +214,7 @@ tests={[
 
 Đọc kết quả: khách hợp đồng tháng rời bỏ khoảng 43%, gấp hơn 15 lần khách hợp đồng 2 năm (khoảng 3%). Nhưng đây là **tương quan**: khách định đi thì ít khi ký hợp đồng dài. Muốn biết "đẩy khách sang hợp đồng năm có giữ được khách không" thì cần thí nghiệm (Tuần 9, 10).
 
-## Bài 8.2. Base rate: bảng tần suất 1.000 người <span class="badge lvl7">[7]</span>
+## Bài 8.2. Base rate: bảng tần suất 1.000 người <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Đây là bài toán mà phần lớn mọi người, kể cả bác sĩ và nhà quản lý, đều đoán sai. Tin tốt là có một cách giải không cần công thức: lập bảng tần suất.
 
@@ -321,9 +321,9 @@ tests={[
   { code: "assert abs(mo_phong - p_benh_khi_duong) < 0.01, f'Mô phỏng ra {mo_phong:.4f}'", message: "Mô phỏng khớp bảng tần suất" },
 ]} />
 
-## Bài 8.3. Luật số lớn và định lý giới hạn trung tâm <span class="badge">[5]</span>
+## Bài 8.3. Luật số lớn và định lý giới hạn trung tâm <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Hai kết quả nền tảng của xác suất, ở mức [5] (đọc hiểu, giải thích được). Chúng trả lời hai câu: vì sao mẫu nhỏ đánh lừa ta, và vì sao trung bình của mẫu lại đủ tin cậy để ra quyết định.
+Hai kết quả nền tảng của xác suất, ở mức đọc hiểu (hiểu và giải thích được, không cần tự tính tay). Chúng trả lời hai câu: vì sao mẫu nhỏ đánh lừa ta, và vì sao trung bình của mẫu lại đủ tin cậy để ra quyết định.
 
 <Concept id="c-lln" title="Luật số lớn (LLN)" summary="Càng lặp lại nhiều lần, tỷ lệ quan sát được càng tiến gần xác suất thật. Mẫu lớn ổn định, mẫu nhỏ dao động mạnh.">
 
@@ -447,7 +447,7 @@ Khảo sát 400 khách cho điểm hài lòng trung bình 7,6, sd 2. SE = 2 / �
   { q: "Cửa hàng có ít khách nhất xuất hiện ở cả top 5 tốt nhất và top 5 tệ nhất về tỷ lệ chuyển đổi. Vì sao?", options: ["Quản lý thất thường", "Mẫu nhỏ dao động mạnh (luật số lớn)", "Lỗi dữ liệu"], answer: 1, explain: "Ít quan sát thì tỷ lệ dao động nhiều. Cửa hàng lớn có tỷ lệ ổn định hơn." },
 ]} />
 
-## Thực hành Python <span class="badge">[6]</span>
+## Thực hành Python <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Ô code `crosstab` và ô base rate nằm trong bài ở trên. Hai khối dưới đây giải thích công cụ cho ô code cuối cùng (mô phỏng LLN và CLT), và tóm tắt lại `crosstab`.
 
@@ -587,7 +587,7 @@ tests={[
 - LLN: mẫu lớn ổn định, mẫu nhỏ dao động mạnh. Bảng xếp hạng theo tỷ lệ phải kèm cỡ mẫu. Không có "cân bằng lại" (gambler's fallacy).
 - CLT: trung bình mẫu gần normal, sai số chuẩn = sd / √n. Gấp 4 lần dữ liệu mới giảm được một nửa sai số.
 
-<div class="callout">**Checkpoint 3** (cuối tuần này): phần A giải thích closed-book xác suất có điều kiện, base rate, long tail [7], normal, EV [6], binomial, LLN, CLT [5]; phần B 6 bài numpy, đã có ở các ô code tuần 7–8; phần C 5 tình huống (test 99%, đồng xu, tỷ phú, EV, doanh thu trung bình). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 3.</div>
+<div class="callout">**Checkpoint 3** (cuối tuần này): phần A giải thích closed-book xác suất có điều kiện, base rate, long tail (trọng tâm), normal, EV (nên biết), binomial, LLN, CLT (đọc hiểu); phần B 6 bài numpy, đã có ở các ô code tuần 7–8; phần C 5 tình huống (test 99%, đồng xu, tỷ phú, EV, doanh thu trung bình). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem tóm tắt trong Sổ tay Phase 3.</div>
 
 
 ### Bài test review

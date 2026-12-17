@@ -88,7 +88,7 @@ Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con
 
 </div>
 
-## Bài 12.1. Supervised và unsupervised <span class="badge">[5]</span>
+## Bài 12.1. Supervised và unsupervised <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
 Trước khi đánh giá model, cần nói chung một ngôn ngữ: model học từ cái gì, và để làm gì.
 
@@ -152,7 +152,7 @@ Hãng bay có ba câu hỏi: (1) khách nào sẽ mua thêm hành lý? (phân lo
 
 </Concept>
 
-## Bài 12.2. Train/test và baseline <span class="badge lvl7">[7]</span>
+## Bài 12.2. Train/test và baseline <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Hai câu hỏi đầu tiên với bất kỳ model nào: "điểm này chấm trên dữ liệu nào?" và "so với cách đoán ngây thơ thì sao?".
 
@@ -287,7 +287,7 @@ tests={[
   { code: "assert acc_model > acc_baseline + 0.3", message: "Model thắng baseline rõ rệt" },
 ]} />
 
-## Bài 12.3. Overfitting <span class="badge lvl7">[7]</span>
+## Bài 12.3. Overfitting <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Model càng phức tạp càng khớp dữ liệu train. Bài này giải thích vì sao khớp quá lại là vấn đề.
 
@@ -383,7 +383,7 @@ tests={[
 
 Lưu ý: cây không giới hạn ở đây vẫn có MAE test hơi thấp hơn cây độ sâu 3. Overfitting không có nghĩa model vô dụng, mà nghĩa là **điểm train đánh lừa**: nếu chỉ báo điểm train (MAE ≈ 0), bạn sẽ hứa hẹn một model hoàn hảo, trong khi thực tế sai khoảng 0,5 điểm.
 
-## Bài 12.4. Data leakage <span class="badge">[6]</span>
+## Bài 12.4. Data leakage <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Leakage là cách phổ biến nhất khiến một model "98%" trên giấy trở thành vô dụng khi chạy thật.
 
