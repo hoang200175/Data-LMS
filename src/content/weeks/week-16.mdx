@@ -216,7 +216,7 @@ Việc cần làm:
 
 1. **Kịch bản:** ô code khung tính lợi nhuận khi giữ lại 0%, 30%, 60%, 90% doanh thu chiết khấu sâu, so với hiện tại.
 2. **Độ nhạy:** giả định nào làm kết luận đổi chiều? Có điểm hoà vốn không?
-3. **So-what 3 dòng:** điền vào biến `so_what` bằng số của bạn (test cuối kiểm tra bạn đã điền).
+3. **So-what 3 dòng:** biến `so_what` đã có sẵn một bản mẫu lấy số trực tiếp từ kết quả. Khi làm đề của bạn, viết lại 3 dòng này bằng số của bạn.
 
 #### Đặc điểm
 
@@ -269,7 +269,7 @@ Một người trong team hỏi: "Lỗ 47 nghìn có phải do vài đơn bất 
 
 ### Khung code để bắt đầu
 
-Ô dưới đây là khung cho đề bài chiết khấu: mỗi bước có sẵn một `assert` đối soát. Bạn sửa, thêm bước tuỳ ý. Kiểm tra chỉ xác nhận khung chạy đúng; chất lượng phân tích bạn tự chấm bằng checklist ở dưới.
+Ô dưới đây là bài mẫu hoàn chỉnh cho đề bài chiết khấu, bấm **▶ Chạy** là ra kết quả: mỗi bước có sẵn một `assert` đối soát. Bạn dùng làm khung, sửa và thêm bước tuỳ ý cho đề của mình. Kiểm tra chỉ xác nhận khung chạy đúng; chất lượng phân tích bạn tự chấm bằng checklist ở dưới.
 
 <PythonCell client:visible id="w16-py-capstone" title="Khung capstone: mô tả → chẩn đoán → dự báo → đề xuất" code={`import numpy as np
 import pandas as pd
@@ -280,7 +280,7 @@ gia_thuyet = "Các dòng chiết khấu từ 30% trở lên đang lỗ; giới h
 
 # ===== 1. Mô tả: grain, data quality, đối soát =====
 tho = pd.read_csv("superstore_sample.csv")
-df = tho.drop_duplicates()
+df = tho.drop_duplicates().copy()   # .copy() để thêm cột mới mà không bị cảnh báo
 print("Grain: một dòng = một sản phẩm trong một đơn | số dòng trùng đã xoá:", len(tho) - len(df))
 tong_sales = df["Sales"].sum()
 
@@ -309,11 +309,14 @@ kich_ban = {f"giữ {int(g * 100)}%": nong["Profit"].sum() + g * sau["Sales"].su
 kich_ban["hiện tại"] = df["Profit"].sum()
 print({k: round(v) for k, v in kich_ban.items()})
 
+lo_sau = sau["Profit"].sum()
 so_what = [
-    "Kết luận: ...",
-    "Đề xuất: ...",
-    "Tác động: ...",
-]`}
+    f"Kết luận: các dòng chiết khấu từ 30% trở lên lỗ {-lo_sau:,.0f} trên {sau['Sales'].sum():,.0f} doanh thu, lỗ ở cả 3 Category.",
+    "Đề xuất: giới hạn chiết khấu tối đa 20%; theo dõi doanh thu nhóm khách từng nhận chiết khấu sâu trong 3 tháng đầu.",
+    f"Tác động: lợi nhuận từ {kich_ban['hiện tại']:,.0f} lên khoảng {kich_ban['giữ 60%']:,.0f} nếu giữ 60% doanh thu đó; mất hết vẫn còn {kich_ban['giữ 0%']:,.0f}.",
+]
+for dong in so_what:
+    print(dong)`}
 tests={[
   { code: "assert abs(theo_ck['sales'].sum() - df['Sales'].sum()) < 1e-6", message: "Đối soát tổng sau groupby" },
   { code: "assert len(cau_hoi) > 10 and len(gia_thuyet) > 10", message: "Có câu hỏi và giả thuyết viết trước" },

@@ -228,7 +228,7 @@ thuc_te = (rng.random(100000) < 0.01).astype(int)   # 1% là gian lận
 
 du_doan_ngay_tho = np.zeros_like(thuc_te)            # luôn đoán "không gian lận"
 acc = accuracy_score(thuc_te, du_doan_ngay_tho)
-recall = ...                 # recall_score(thuc_te, du_doan_ngay_tho)
+recall = recall_score(thuc_te, du_doan_ngay_tho)   # bắt được bao nhiêu % ca gian lận thật
 
 print(f"Accuracy: {acc:.1%} | Recall lớp gian lận: {recall:.0%}")`}
 tests={[
@@ -289,9 +289,9 @@ print(cm)
 # Tự tính cho lớp 1 (versicolor)
 TP = cm[1, 1]
 FP = cm[:, 1].sum() - TP     # dự đoán là versicolor nhưng thực tế không phải
-FN = ...                     # thực tế là versicolor nhưng dự đoán sai
+FN = cm[1, :].sum() - TP     # thực tế là versicolor nhưng dự đoán sai
 precision_tay = TP / (TP + FP)
-recall_tay = ...             # TP / (TP + FN)
+recall_tay = TP / (TP + FN)
 
 print(f"Tự tính: precision {precision_tay:.3f}, recall {recall_tay:.3f}")
 print(f"scikit-learn: precision {precision_score(y_test, du_doan, average=None)[1]:.3f}, recall {recall_score(y_test, du_doan, average=None)[1]:.3f}")`}
@@ -410,7 +410,7 @@ w = pd.read_csv("winequality_red.csv")
 X, y = w.drop(columns="quality"), w["quality"]
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
 
-mae_baseline = ...           # MAE khi luôn đoán y_train.mean(). Gợi ý: mean_absolute_error(y_test, np.full(len(y_test), y_train.mean()))
+mae_baseline = mean_absolute_error(y_test, np.full(len(y_test), y_train.mean()))   # MAE khi luôn đoán điểm trung bình của train
 
 lr = LinearRegression().fit(X_train, y_train)
 mae_lr = mean_absolute_error(y_test, lr.predict(X_test))

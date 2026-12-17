@@ -275,7 +275,7 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_
 
 # Baseline: luôn đoán loài xuất hiện nhiều nhất trong train
 lop_pho_bien = np.bincount(y_train).argmax()
-acc_baseline = ...           # accuracy khi đoán lop_pho_bien cho mọi bông trong test. Gợi ý: (y_test == lop_pho_bien).mean()
+acc_baseline = (y_test == lop_pho_bien).mean()   # accuracy khi đoán lop_pho_bien cho mọi bông trong test
 
 model = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)
 acc_model = accuracy_score(y_test, model.predict(X_test))
@@ -371,7 +371,7 @@ ket_qua = {}
 for do_sau in [None, 3]:
     cay = DecisionTreeRegressor(max_depth=do_sau, random_state=0).fit(X_train, y_train)
     mae_train = mean_absolute_error(y_train, cay.predict(X_train))
-    mae_test = ...           # MAE trên tập test
+    mae_test = mean_absolute_error(y_test, cay.predict(X_test))   # MAE trên tập test
     ket_qua[str(do_sau)] = (round(mae_train, 3), round(mae_test, 3))
 
 print("(MAE train, MAE test):", ket_qua)`}
@@ -440,7 +440,7 @@ def cham_diem(cot):
     return accuracy_score(d, m.predict(b)), 1 - d.mean()
 
 acc_ro_ri, baseline = cham_diem(["so_thang", "so_ticket", "gia_goi", "ngay_huy"])
-acc_sach = ...               # cham_diem với 3 feature, bỏ ngay_huy; lấy phần tử đầu
+acc_sach = cham_diem(["so_thang", "so_ticket", "gia_goi"])[0]   # bỏ ngay_huy, lấy accuracy (phần tử đầu)
 
 print(f"Baseline (đoán không ai huỷ): {baseline:.1%}")
 print(f"Có ngay_huy: {acc_ro_ri:.1%} | Bỏ ngay_huy: {acc_sach:.1%}")`}

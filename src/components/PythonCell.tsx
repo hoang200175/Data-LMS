@@ -14,6 +14,10 @@ type Props = {
 
 type Status = 'idle' | 'loading' | 'running';
 
+// Bản cũ của bài tập để trống bằng "..." cho người học tự điền. Nay code chuẩn đã có sẵn,
+// nên code đã lưu từ bản cũ mà vẫn còn chỗ trống thì bỏ qua, dùng code chuẩn.
+const BLANK = /(=\s*\.\.\.\s*(#|$))|(^\s*\.\.\.\s*(#|$))/m;
+
 export default function PythonCell({ id, code, tests = [], title }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
@@ -25,8 +29,11 @@ export default function PythonCell({ id, code, tests = [], title }: Props) {
   useEffect(() => {
     const p = loadProgress();
     setDone(!!p.done[id]);
+    const saved = p.code[id];
+    const usable = saved !== undefined && !BLANK.test(saved);
+    if (saved !== undefined && !usable) update((p) => void delete p.code[id]);
     view.current = new EditorView({
-      doc: p.code[id] ?? code,
+      doc: usable ? saved : code,
       extensions: [
         basicSetup,
         python(),
@@ -72,6 +79,7 @@ export default function PythonCell({ id, code, tests = [], title }: Props) {
         <span className="cell-title">{title ?? 'Python'}</span>
         {done && <span className="badge good">Đã đạt</span>}
       </div>
+      <p className="cell-note">Code chuẩn đã có sẵn: bấm <b>▶ Chạy</b> để xem kết quả{tests.length > 0 && <>, <b>✓ Kiểm tra</b> để chấm</>}. Đọc chú thích sau dấu # để hiểu từng dòng, rồi thử sửa số liệu hoặc cột để xem kết quả đổi thế nào.</p>
       <div ref={host} className="cell-editor" />
       <div className="cell-actions">
         <button onClick={() => go(false)} disabled={busy}>▶ Chạy</button>
