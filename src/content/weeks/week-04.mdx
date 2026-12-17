@@ -1,7 +1,7 @@
 ---
 week: 4
 title: Tóm tắt một biến
-minutes: 195
+minutes: 215
 goals:
   - "Chọn đúng mean hay median để báo cáo, và giải thích vì sao."
   - "Đo độ phân tán bằng độ lệch chuẩn, IQR và percentile."
@@ -78,121 +78,152 @@ Cách học như các tuần trước: xem video và lật **slide tóm tắt 80
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 4 bài lý thuyết (16 khối) | 35 đến 45 phút |
+| Đọc 4 bài lý thuyết (16 khối) | 55 đến 65 phút |
 | Câu hỏi nhanh | 10 phút |
 | Đọc phần nền Python (3 khối) và làm 5 ô code | 50 đến 60 phút |
 | Tình huống Anscombe | 15 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 6 phút |
-| **Tổng** | **khoảng 3 giờ 5 phút** |
+| **Tổng** | **khoảng 3 giờ 25 phút** |
 
 </div>
 
 ## Bài 4.1. Mean, median và khi nào chúng khác nhau <span class="badge lvl7">[7]</span>
 
-Khi phải mô tả cả nghìn con số bằng một con số, ta cần một **thước đo trung tâm**: con số "đại diện" cho cả nhóm. Có ba lựa chọn phổ biến, và chọn sai là nguồn gốc của rất nhiều báo cáo gây hiểu lầm. Mỗi khi ai đó báo "trung bình", hãy tập thói quen hỏi lại: trung bình kiểu gì, và nó đại diện cho ai?
+Một phòng có mức lương trung bình 50 triệu đồng mỗi người mỗi tháng. Liệu phần lớn nhân viên có nhận được khoảng 50 triệu đồng không?
 
-<Concept id="c-mean" title="Mean (trung bình cộng)" summary="Tổng chia số phần tử. Dùng mọi giá trị nên nhạy với giá trị cực đoan. Là con số duy nhất 'nhân ngược' lại ra tổng.">
+Khi muốn biết các giá trị trong nhóm tập trung quanh mức nào, bạn có thể dùng **thước đo trung tâm**. Bài này giới thiệu ba cách xác định mức đó.
+
+<Concept id="c-mean" title="Mean (trung bình cộng)" summary="Cộng tất cả các giá trị rồi chia cho số giá trị. Một khoản rất lớn có thể kéo trung bình lên cao hơn mức của hầu hết mọi người.">
 
 #### Khái niệm
 
-**Mean** (trung bình cộng, average) là **tổng các giá trị chia cho số giá trị**:
+**Trung bình cộng** (mean, thường gọi là average) là tổng các giá trị chia cho số giá trị được tính.
 
 > Mean = (x₁ + x₂ + … + xₙ) / n
 
+Trong công thức, `n` là số giá trị. Các ký hiệu `x₁`, `x₂` đến `xₙ` lần lượt chỉ từng giá trị từ đầu đến cuối.
+
 #### Mô tả
 
-Mean có một tính chất rất hữu ích trong kinh doanh: **mean × số phần tử = tổng**. Doanh thu trung bình 100 triệu/ngày × 30 ngày = 3 tỷ/tháng. Vì thế mean là thước đo đúng khi câu hỏi liên quan tới **tổng**: ngân sách, kế hoạch, dự báo doanh thu. Điểm yếu đi kèm: vì dùng **mọi giá trị**, mean dễ bị một giá trị cực lớn kéo đi rất xa.
+**Tìm hiểu trung bình cộng qua doanh thu của một quán ăn.**
+
+Hãy hình dung bạn chia đều doanh thu cả tháng cho số ngày quán mở cửa. Số tiền chia cho mỗi ngày chính là doanh thu trung bình một ngày mở cửa.
+
+Nếu quán mở 30 ngày và thu trung bình 100 triệu đồng mỗi ngày, bạn có thể tính ngược doanh thu tháng. Lấy 100 triệu × 30 = **3 tỷ đồng**. Doanh thu thực tế của từng ngày có thể cao hoặc thấp hơn 100 triệu đồng.
 
 #### Đặc điểm
 
-- **Dùng cho biến numerical** (interval, ratio). Không có mean của Region hay Customer ID.
-- **Nhạy với outlier:** một giá trị cực đoan đủ làm mean lệch hẳn.
-- **Liên kết trực tiếp với tổng**, nên phù hợp cho lập kế hoạch và dự báo tổng.
-- **Trung bình của các trung bình** thường sai nếu các nhóm có kích thước khác nhau (Tuần 5 sẽ học kỹ).
-- Trong pandas: `df["Sales"].mean()`. Trong Excel: `AVERAGE`.
+- **Chọn đúng cột.** Bạn có thể tính trung bình các đại lượng đo hoặc đếm được như doanh thu, thời gian chờ. Trung bình của mã khách hàng (`Customer ID`) không cho biết khách thường chi bao nhiêu.
+- **Chú ý giá trị ngoại lệ** (outlier). Đây là giá trị khác xa phần lớn các giá trị còn lại. Một khoản rất lớn có thể kéo trung bình lên cao.
+- **Kiểm tra số lượng trong từng nhóm.** Nếu hai nhóm có số người khác nhau, hãy cộng tổng tiền của cả hai nhóm rồi chia cho tổng số người. Lấy trung bình cộng của hai mức bình quân có thể cho kết quả sai. Bạn sẽ học kỹ ở Tuần 5.
+
+Trong Excel, hàm `AVERAGE` tính trung bình cộng. Hàm này bỏ qua ô trống nhưng vẫn tính ô chứa số 0.
+
+Trong ngôn ngữ lập trình Python, bạn có thể dùng công cụ xử lý bảng dữ liệu có tên **pandas**. Lệnh `df["Sales"].mean()` tính trung bình cột doanh thu (`Sales`) trong bảng `df`.
 
 #### Ví dụ minh hoạ
 
-Doanh thu 5 ngày: 80, 90, 100, 110, 120 triệu. Tổng 500, chia 5 ngày: mean = **100 triệu/ngày**.
+**Bước 1. Nhập doanh thu 5 ngày.** Nhập lần lượt 80, 90, 100, 110, 120 vào B2:B6 trong Excel. Đơn vị là triệu đồng.
 
-Nhưng mean dùng **mọi giá trị**, nên một giá trị cực lớn có thể kéo nó đi rất xa. Lương 5 nhân viên: 10, 12, 13, 15, 200 triệu. Mean = 250 / 5 = **50 triệu**, cao hơn lương của 4 trong 5 người.
+**Bước 2. Tính trung bình.** Nhập `=AVERAGE(B2:B6)` vào B7. Tổng doanh thu là 80 + 90 + 100 + 110 + 120 = 500 triệu đồng. Trung bình là **500 / 5 = 100 triệu đồng/ngày**.
+
+**Bước 3. Kiểm tra lại.** Nhập `=SUM(B2:B6)` vào B8 để cộng 5 ngày. Kết quả phải bằng 100 × 5 = 500 triệu đồng.
+
+**Bước 4. Thử với bảng lương đầu bài.** Nhập lương 5 nhân viên là 10, 12, 13, 15, 200 triệu đồng vào C2:C6. Nhập `=AVERAGE(C2:C6)` vào D2. Kết quả là **250 / 5 = 50 triệu đồng**. Kiểm tra lại, 50 × 5 = 250 triệu đồng. Có tới 4 trong 5 người nhận lương thấp hơn mức trung bình.
 
 #### Ví dụ nghiệp vụ
 
-Phòng mua hàng cần ngân sách văn phòng phẩm năm sau cho 200 nhân viên. Chi phí **trung bình** mỗi người năm nay là 1,2 triệu đồng. Ngân sách = 1,2 × 200 = 240 triệu. Ở đây mean là lựa chọn đúng, vì câu hỏi là về **tổng** tiền cần chi.
+Năm nay, chi phí văn phòng phẩm trung bình là 1,2 triệu đồng mỗi người. Nếu mức chi này giữ nguyên, ngân sách năm sau cho 200 nhân viên là **1,2 × 200 = 240 triệu đồng**.
 
 </Concept>
 
-<Concept id="c-median" title="Median (trung vị)" summary="Giá trị đứng giữa khi xếp từ nhỏ đến lớn: một nửa nhỏ hơn, một nửa lớn hơn. Ổn định trước outlier, mô tả 'trường hợp điển hình'.">
+<Concept id="c-median" title="Median (trung vị)" summary="Xếp các giá trị theo thứ tự rồi tìm vị trí giữa. Trung vị thường ít thay đổi khi một vài giá trị ở hai đầu tăng hoặc giảm mạnh.">
 
 #### Khái niệm
 
-**Median** (trung vị) là **giá trị đứng ở giữa** khi xếp dữ liệu từ nhỏ đến lớn. Một nửa số giá trị nhỏ hơn hoặc bằng median, một nửa lớn hơn hoặc bằng.
+**Trung vị** (median) là mốc chia dãy số đã sắp xếp thành hai nửa. Ít nhất một nửa số giá trị nhỏ hơn hoặc bằng trung vị. Ít nhất một nửa lớn hơn hoặc bằng trung vị.
 
 #### Mô tả
 
-Cách tính:
+**Tìm hiểu trung vị qua bảng lương của một phòng làm việc.**
 
-1. Xếp các giá trị từ nhỏ đến lớn.
-2. Số giá trị **lẻ**: median là giá trị chính giữa. Lương 10, 12, **13**, 15, 200 → median = **13 triệu**.
-3. Số giá trị **chẵn**: median là trung bình của hai giá trị giữa. 10, 12, **13, 15**, 200, 210 → median = (13 + 15) / 2 = **14 triệu**.
+1. Xếp lương từ thấp đến cao. Đơn vị là triệu đồng mỗi tháng.
+2. **Khi số người là số lẻ**, chọn giá trị chính giữa. Với 10, 12, **13**, 15, 200, người đứng thứ 3 nhận 13 triệu đồng. Trung vị là **13 triệu đồng**.
+3. **Khi số người là số chẵn**, tính trung bình cộng của hai số giữa. Với 10, 12, **13, 15**, 200, 210, trung vị là (13 + 15) / 2 = **14 triệu đồng**. Trong nhóm này, không ai nhận đúng 14 triệu đồng.
 
 #### Đặc điểm
 
-- **Ổn định (robust) trước outlier:** thay đổi giá trị lớn nhất hay nhỏ nhất không làm median đổi.
-- **Mô tả "trường hợp điển hình"**: khách hàng điển hình, đơn hàng điển hình, thời gian giao điển hình.
-- **Không nhân ngược ra tổng được:** median × số phần tử không bằng tổng. Đừng dùng median để lập ngân sách.
-- **Dùng được cho ordinal** (Tuần 1): median của mức hài lòng "tốt" có nghĩa, mean thì đáng ngờ.
-- Trong pandas: `df["Sales"].median()`. Trong Excel: `MEDIAN`.
+- **Ít nhạy với giá trị ngoại lệ.** Nếu các giá trị ở giữa không đổi, trung vị vẫn giữ nguyên dù mức lương cao nhất tăng mạnh.
+- **Có thể dùng cho dữ liệu thứ bậc**, tức là các mức xếp được theo thứ tự như mức hài lòng ở Tuần 1. Nếu hai vị trí giữa thuộc hai mức khác nhau, bạn có thể nêu cả hai mức.
+- **Không thể dựa vào trung vị để tính lại tổng.** Lấy 13 × 5 chỉ được 65 triệu đồng, trong khi tổng lương thực tế là 250 triệu đồng.
+
+Trong Excel, dùng hàm `MEDIAN`. Trong pandas, dùng `df["Sales"].median()` để tìm trung vị của cột doanh thu.
 
 #### Ví dụ minh hoạ
 
-Với nhóm lương trên, median 13 triệu mô tả "một nhân viên điển hình" tốt hơn nhiều so với mean 50 triệu. Đổi lương cao nhất từ 200 thành 2.000 triệu, median vẫn là 13: nó **không quan tâm** giá trị cực đoan lớn cỡ nào, chỉ quan tâm thứ tự.
+**Bước 1. Tìm trung vị.** Với 5 mức lương ở C2:C6, nhập `=MEDIAN(C2:C6)` vào D3. Bạn được 13 triệu đồng. Trung bình ở D2 là 50 triệu đồng.
+
+**Bước 2. Thay đổi mức lương cao nhất.** Trong ô C6, thay 200 bằng 2.000. Trung bình tăng lên (10 + 12 + 13 + 15 + 2.000) / 5 = **410 triệu đồng**. Trung vị vẫn là **13 triệu đồng**.
+
+**Bước 3. Kiểm tra lại.** Hai mức lương 10 và 12 vẫn nằm dưới 13. Hai mức 15 và 2.000 vẫn nằm trên 13. Giá trị đứng giữa không đổi.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo tuyển dụng: "thời gian tuyển một vị trí trung bình 45 ngày". Nhưng có 2 vị trí chuyên gia mất 300 ngày. Median là 25 ngày. Với câu hỏi "một vị trí thông thường mất bao lâu để tuyển?", trả lời đúng là 25 ngày, kèm ghi chú vị trí chuyên gia lâu hơn nhiều.
+Một báo cáo tuyển dụng ghi thời gian tuyển trung bình là 45 ngày, trung vị là 25 ngày. Có 2 vị trí chuyên gia mất 300 ngày mỗi vị trí.
+
+Ít nhất một nửa số vị trí được tuyển xong trong 25 ngày. Muốn dự trù riêng cho vị trí chuyên gia, bạn cần xem dữ liệu của nhóm này.
 
 </Concept>
 
-<Concept id="c-mode" title="Mode (giá trị phổ biến nhất)" summary="Giá trị xuất hiện nhiều lần nhất. Là thước đo trung tâm duy nhất dùng được cho biến categorical (nominal).">
+<Concept id="c-mode" title="Mode (mốt, giá trị phổ biến nhất)" summary="Đếm số lần từng giá trị xuất hiện. Giá trị có số lần xuất hiện cao nhất là mốt. Nhiều giá trị có thể cùng đứng đầu.">
 
 #### Khái niệm
 
-**Mode** là **giá trị xuất hiện nhiều lần nhất** trong dữ liệu.
+**Mốt** (mode) là giá trị xuất hiện nhiều lần nhất. Số lần một giá trị xuất hiện gọi là **tần số**.
 
 #### Mô tả
 
-Với biến **nominal** như Region, Ship Mode, Category, mode là thước đo trung tâm **duy nhất** có nghĩa, vì không thể cộng hay sắp thứ tự các nhãn (Tuần 1).
+**Tìm hiểu mốt qua việc đặt áo đồng phục cho công ty.**
+
+Bạn tổng hợp các cỡ áo nhân viên đăng ký. Nếu cỡ M được chọn nhiều nhất, mốt là M. Nếu cỡ M và L cùng có số người chọn cao nhất, nhóm có hai mốt.
 
 #### Đặc điểm
 
-- **Dùng được cho mọi thang đo**, kể cả nominal.
-- **Có thể có nhiều mode** (hai giá trị cùng nhiều nhất) hoặc **không có mode rõ ràng** (mọi giá trị xuất hiện một lần, thường gặp với biến liên tục như Sales).
-- Với biến liên tục, mode thường được hiểu là **khoảng giá trị phổ biến nhất**, nhìn từ histogram (Bài 4.4).
-- Mode trả lời câu "**cái gì phổ biến nhất?**", khác với "cái gì ở giữa?" (median) hay "bình quân bao nhiêu?" (mean).
-- Trong pandas: `df["Ship Mode"].mode()` hoặc `df["Ship Mode"].value_counts()` để xem cả bảng tần suất.
+- Với **dữ liệu định danh**, tức là các nhãn không có thứ tự cao thấp như vùng (`Region`) hay nhóm sản phẩm (`Category`), mốt là thước đo phù hợp trong ba cách vừa học.
+- Khi mọi giá trị đều xuất hiện một lần, không có giá trị nào nổi bật về tần số.
+- Với các số đo có nhiều giá trị khác nhau, bạn có thể chia chúng thành các khoảng rộng bằng nhau rồi tìm khoảng có nhiều quan sát nhất. Biểu đồ thể hiện số quan sát theo khoảng gọi là **histogram**. Bạn sẽ học ở Bài 4.4.
+
+Trong pandas, `df["Ship Mode"].mode()` tìm mốt của cột phương thức giao hàng. Lệnh `df["Ship Mode"].value_counts()` đếm số dòng theo từng phương thức. Nếu một đơn có nhiều dòng, hãy kiểm tra cách đếm trước khi báo số đơn.
 
 #### Ví dụ minh hoạ
 
-- Phương thức giao hàng của 10 đơn: Standard, Standard, First, Standard, Second, Standard, Same Day, Standard, First, Standard. Mode = **Standard** (6 lần).
-- Size áo bán ra: M xuất hiện nhiều nhất thì mode là M.
+**Bước 1. Nhập phương thức giao của 10 đơn.** Trên trang tính mới, ghi mỗi đơn một dòng trong A2:A11, theo thứ tự Standard, Standard, First, Standard, Second, Standard, Same Day, Standard, First, Standard.
+
+**Bước 2. Đếm từng phương thức.** Nhập Standard, First, Second, Same Day vào C2:C5. Tại D2, nhập `=COUNTIF($A$2:$A$11,C2)`. Hàm `COUNTIF` đếm các ô có nội dung khớp với C2. Dấu `$` giữ nguyên vùng cần đếm khi bạn sao chép xuống D5. Nếu Excel dùng dấu chấm phẩy, hãy thay dấu `,` giữa hai phần của công thức bằng `;`.
+
+**Bước 3. Tìm mốt và kiểm tra lại.** Số lần xuất hiện lần lượt là 6, 2, 1 và 1. Tổng là 6 + 2 + 1 + 1 = 10 đơn. Mốt là **Standard**, xuất hiện 6 lần.
 
 #### Ví dụ nghiệp vụ
 
-Bộ phận kho cần biết nên đặt sẵn loại thùng carton nào nhiều nhất. Câu hỏi không phải "kích thước trung bình" (có thể không ứng với loại thùng nào), mà là "kích thước nào **phổ biến nhất**": đó là mode.
+Kho muốn biết loại thùng carton nào được dùng nhiều nhất. Hãy đếm số thùng thực tế theo từng loại. Nếu một đơn dùng nhiều thùng, chỉ đếm số đơn sẽ không trả lời đúng câu hỏi.
 
 </Concept>
 
-<Concept id="c-mean-vs-median" title="Khi mean và median cách xa nhau" summary="Mean xa median là tín hiệu phân phối lệch hoặc có outlier. Báo median cho 'điển hình', mean cho 'tổng', và nhìn phân phối.">
+<Concept id="c-mean-vs-median" title="Khi mean và median cách xa nhau" summary="So sánh trung bình và trung vị để biết khi nào cần xem kỹ các giá trị trong nhóm. Hai con số này chưa đủ để xác định hình dạng dữ liệu.">
 
 #### Khái niệm
 
-**Khoảng cách giữa mean và median** là một **tín hiệu chẩn đoán**: khi hai con số gần nhau, dữ liệu khá cân đối; khi cách xa, dữ liệu **lệch** hoặc có **outlier**, và một con số duy nhất không đủ mô tả.
+**Phân phối** mô tả các giá trị tập trung ở đâu và xuất hiện nhiều hay ít ở từng mức. Khi trung bình và trung vị cách xa nhau, hãy kiểm tra xem có một số giá trị rất lớn hoặc rất nhỏ hay không.
 
 #### Mô tả
+
+**Tìm hiểu sự khác nhau giữa trung bình và trung vị qua các đơn đặt cơm.**
+
+Quán thường bán từng suất cho nhân viên văn phòng. Thỉnh thoảng một công ty đặt cơm cho cả phòng. Đơn lớn có thể kéo giá trị trung bình lên cao dù hầu hết đơn vẫn chỉ gồm một suất.
+
+Trên biểu đồ có giá trị tăng từ trái sang phải, phần thưa dần ở hai đầu gọi là **đuôi phân phối**. Bảng sau mô tả những trường hợp thường gặp. Bạn cần xem dữ liệu thực tế để kiểm tra.
 
 | Tình huống | Mean so với median | Ví dụ |
 | --- | --- | --- |
@@ -200,18 +231,23 @@ Bộ phận kho cần biết nên đặt sẵn loại thùng carton nào nhiều
 | Đuôi dài bên phải (vài giá trị rất lớn) | Mean > median | Giá trị đơn hàng, thu nhập, lượt xem |
 | Đuôi dài bên trái (vài giá trị rất nhỏ) | Mean < median | Điểm thi một bài dễ (đa số điểm cao) |
 
-Mẹo nhanh: tính **tỷ số mean / median**. Gần 1 thì yên tâm; từ 1,3 trở lên là nên vẽ phân phối trước khi báo cáo. Ô code số 4 tính tỷ số này cho từng Category.
+Dấu ≈ nghĩa là xấp xỉ. Các quan hệ trong bảng là gợi ý. Trung bình gần trung vị chưa đủ để kết luận phân phối đối xứng.
 
 #### Đặc điểm
 
-- **Không có con số "đúng" chung cho mọi câu hỏi.** Câu hỏi về tổng (ngân sách, dự báo) dùng mean; câu hỏi về điển hình (khách thường chi bao nhiêu) dùng median.
-- **Khi lệch nhiều, báo cả hai** và giải thích vì sao chúng khác nhau.
-- **Mean lệch không phải lỗi dữ liệu.** Doanh thu theo đơn lệch phải là bình thường trong kinh doanh.
-- Đây là ý chính bắt buộc cho checkpoint.
+- Khi cần tính tổng, hãy dùng trung bình cộng và số giá trị tương ứng. Khi muốn tìm mốc ở giữa, hãy dùng trung vị.
+- Ô code số 4 tính tỷ số mean / median theo từng `Category`. Khi trung vị dương, tỷ số 1,3 nghĩa là trung bình cao hơn trung vị 30%. Từ khoảng 1,3 trở lên, nên vẽ phân phối trước khi báo cáo. Mốc 1,3 chỉ để tham khảo. Tỷ số gần 1 cũng chưa đảm bảo dữ liệu cân đối.
+- Nếu trung vị bằng 0, bạn không thể tính tỷ số này. Hãy xem trực tiếp các giá trị hoặc vẽ biểu đồ.
 
 #### Ví dụ nghiệp vụ
 
-"Giá trị đơn hàng trung bình 2,5 triệu" khiến marketing thiết kế ưu đãi "miễn phí giao cho đơn từ 2,5 triệu", nghĩ rằng khách thường đặt quanh mức đó. Nhưng median chỉ 800 nghìn: phần lớn khách đặt đơn nhỏ, vài khách doanh nghiệp kéo mean lên. Ngưỡng 2,5 triệu sẽ không tác động tới đa số khách.
+Bộ phận tiếp thị định miễn phí giao hàng cho đơn từ 2,5 triệu đồng vì giá trị đơn trung bình là 2,5 triệu đồng. Trung vị chỉ là 800 nghìn đồng.
+
+**Bước 1. Đổi về cùng đơn vị.** 2,5 triệu đồng bằng 2.500 nghìn đồng.
+
+**Bước 2. So sánh.** Trung bình gấp 2.500 / 800 = 3,125 lần trung vị. Kiểm tra lại, 800 × 3,125 = 2.500 nghìn đồng.
+
+**Bước 3. Kiểm tra ngưỡng ưu đãi.** Ít nhất một nửa số đơn có giá trị từ 800 nghìn đồng trở xuống. Hãy đếm số đơn từ 2,5 triệu đồng trở lên. Muốn biết ưu đãi có khiến khách mua thêm hay không, bạn cần thử nghiệm.
 
 </Concept>
 
@@ -219,209 +255,279 @@ Mẹo nhanh: tính **tỷ số mean / median**. Gần 1 thì yên tâm; từ 1,3
 
 ## Bài 4.2. Độ phân tán và percentile <span class="badge lvl7">[7]</span>
 
-Hai cửa hàng cùng doanh thu trung bình 100 triệu/ngày. Cửa hàng A dao động 95 đến 105, cửa hàng B dao động 20 đến 300. Chỉ báo mean thì hai cửa hàng giống nhau, nhưng vận hành khác hẳn: B cần dự trữ hàng và nhân sự linh hoạt hơn nhiều. **Độ phân tán** cho biết dữ liệu trải rộng cỡ nào, và luôn nên đi kèm thước đo trung tâm.
+Hai cửa hàng cùng đạt doanh thu trung bình 100 triệu đồng/ngày. Cửa hàng A thu từ 95 đến 105 triệu đồng mỗi ngày. Cửa hàng B có ngày chỉ thu 20 triệu đồng, có ngày thu tới 300 triệu đồng.
 
-<Concept id="c-range" title="Range (khoảng biến thiên)" summary="Lớn nhất trừ nhỏ nhất. Nhìn nhanh được độ trải rộng, nhưng chỉ dựa vào hai giá trị cực đoan nên rất nhạy với outlier.">
+**Độ phân tán** cho biết các giá trị trải rộng đến đâu. Khi lên lịch làm việc cho nhân viên, bạn cần biết cả mức bán bình quân lẫn mức dao động giữa các ngày.
+
+<Concept id="c-range" title="Range (khoảng biến thiên)" summary="Lấy giá trị lớn nhất trừ giá trị nhỏ nhất. Khoảng biến thiên cho biết hai đầu cách nhau bao xa.">
 
 #### Khái niệm
 
-**Range** (khoảng biến thiên) là **hiệu giữa giá trị lớn nhất và nhỏ nhất**:
+**Khoảng biến thiên** (range) là chênh lệch giữa giá trị lớn nhất (max) và giá trị nhỏ nhất (min).
 
 > Range = Max − Min
 
 #### Mô tả
 
-Range đọc nhanh, chỉ một phép trừ. Nhưng nó chỉ dùng **hai** giá trị, nên một ngày bất thường là đủ làm range nhảy vọt, dù mọi ngày còn lại vẫn đều đặn.
+**Tìm hiểu khoảng biến thiên qua thời gian đi làm ở Hà Nội.**
+
+Bạn thường đi làm mất 30 phút. Hôm nhanh nhất mất 25 phút. Hôm lâu nhất mất 60 phút vì mưa lớn. Khoảng biến thiên là 60 − 25 = 35 phút. Hai mốc này chưa cho biết có bao nhiêu hôm bạn đi làm muộn.
 
 #### Đặc điểm
 
-- **Đơn giản, dễ hiểu:** ai cũng hiểu "thấp nhất 95, cao nhất 105".
-- **Rất nhạy với outlier:** một giá trị bất thường quyết định toàn bộ range.
-- **Tăng theo số quan sát:** càng nhiều dữ liệu, càng dễ gặp giá trị cực đoan, range càng lớn. So range của hai nhóm có kích thước khác nhau là không công bằng.
-- Hữu ích nhất khi **kiểm tra chất lượng dữ liệu**: Min âm cho cột Quantity, hay Max = 99.999.999 cho cột tuổi là dấu hiệu lỗi.
+- **Chỉ dùng hai đầu.** Một giá trị ngoại lệ có thể làm khoảng biến thiên tăng mạnh.
+- **Chú ý số quan sát.** Khi giữ dữ liệu cũ và thêm quan sát, khoảng biến thiên có thể tăng hoặc giữ nguyên. Theo dõi cả năm, bạn dễ gặp ngày bất thường hơn khi chỉ theo dõi một tuần.
+- **Kiểm tra dữ liệu.** Nếu cột tuổi có Max = 99.999.999, hãy kiểm tra cách nhập. Nếu cột số lượng (`Quantity`) có giá trị âm, hãy hỏi xem hệ thống có dùng số âm để ghi hàng trả lại không.
 
 #### Ví dụ minh hoạ
 
-Cửa hàng A: doanh thu ngày từ 95 đến 105 → range = 10 triệu. Cửa hàng B: từ 20 đến 300 → range = 280 triệu. Chỉ một phép trừ là thấy B biến động mạnh hơn rất nhiều. Nhưng nếu cửa hàng A có một ngày đặc biệt bán được 500 triệu (một hợp đồng lớn), range của A nhảy lên 405, dù 364 ngày còn lại vẫn đều đặn quanh 100.
+**Bước 1. Tính cho cửa hàng A.** Khoảng biến thiên là 105 − 95 = **10 triệu đồng**.
+
+**Bước 2. Tính cho cửa hàng B.** Khoảng biến thiên là 300 − 20 = **280 triệu đồng**.
+
+**Bước 3. Xem ảnh hưởng của một ngày đặc biệt.** Giả sử A có 364 ngày bán quanh mức 100 triệu đồng, thấp nhất là 95 triệu đồng. Một ngày khác, A nhận hợp đồng lớn và thu 500 triệu đồng. Khoảng biến thiên lúc này là 500 − 95 = **405 triệu đồng**.
+
+**Bước 4. Kiểm tra lại.** Lấy 95 + 405 = 500 triệu đồng. Nếu doanh thu 365 ngày nằm trong B2:B366, bạn có thể nhập `=MAX(B2:B366)-MIN(B2:B366)` trong Excel.
 
 #### Ví dụ nghiệp vụ
 
-Bước đầu tiên khi nhận một file mới: xem Min và Max của mọi cột số. Thấy "Thời gian giao hàng: min = −3 ngày" là biết có đơn mà Ship Date trước Order Date, cần báo lại bộ phận vận hành.
+Bạn lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngày đặt hàng) và thấy Min = −3 ngày. Có dòng ghi ngày gửi sớm hơn ngày đặt 3 ngày. Hãy kiểm tra cách đọc ngày tháng và đối chiếu với đơn gốc. Hai cột này chưa cho biết ngày khách nhận hàng.
 
 </Concept>
 
-<Concept id="c-sd" title="Độ lệch chuẩn (standard deviation)" summary="Khoảng cách 'điển hình' của các giá trị so với mean. Hợp với phân phối gần đối xứng; bị outlier kéo giống như mean.">
+<Concept id="c-sd" title="Độ lệch chuẩn (standard deviation)" summary="Độ lệch chuẩn cho biết các giá trị phân tán quanh trung bình đến đâu. Kết quả có cùng đơn vị với dữ liệu ban đầu.">
 
 #### Khái niệm
 
-**Độ lệch chuẩn** (standard deviation, viết tắt SD hoặc σ) đo **các giá trị nằm cách mean bao xa, tính bình quân**. SD nhỏ: dữ liệu tụ sát quanh mean. SD lớn: dữ liệu trải rộng.
+**Độ lệch chuẩn** (standard deviation, viết tắt SD) đo độ phân tán quanh trung bình cộng. Với cùng một chỉ tiêu và đơn vị, SD nhỏ cho thấy các giá trị thường gần trung bình hơn.
 
 #### Mô tả
 
-Cách tính (để hiểu ý nghĩa, không cần tính tay):
+**Tìm hiểu độ lệch chuẩn qua hai dây chuyền đóng gói gạo.**
 
-1. Lấy từng giá trị trừ mean → độ lệch.
-2. Bình phương từng độ lệch (để số âm không triệt tiêu số dương).
-3. Lấy trung bình các bình phương → **phương sai** (variance).
-4. Lấy căn bậc hai → **độ lệch chuẩn**, đưa về cùng đơn vị với dữ liệu.
+Cả hai dây chuyền đều đóng trung bình 500 gram mỗi gói. Dây chuyền A có SD = 2 gram. Dây chuyền B có SD = 15 gram. Khối lượng các gói của B phân tán quanh 500 gram nhiều hơn.
+
+Sau khi cân từng gói, bạn tính SD theo bốn bước.
+
+1. Lấy khối lượng từng gói trừ trung bình. Kết quả gọi là **độ lệch**.
+2. **Bình phương** từng độ lệch, tức là nhân số đó với chính nó. Lúc này, số âm và số dương không triệt tiêu nhau.
+3. Cộng các bình phương rồi chia cho `n` hoặc `n − 1` theo hướng dẫn bên dưới. Kết quả gọi là **phương sai** (variance).
+4. Lấy **căn bậc hai** của phương sai, tức là tìm số không âm mà khi nhân với chính nó sẽ cho ra phương sai. Kết quả là SD.
 
 #### Đặc điểm
 
-- **Cùng đơn vị với dữ liệu** (triệu đồng, ngày), nên đọc được trực tiếp.
-- **Đi cặp với mean:** "100 ± 15 triệu". Với phân phối gần đối xứng hình chuông, khoảng 2/3 giá trị nằm trong mean ± 1 SD (học kỹ ở Tuần 7).
-- **Nhạy với outlier**, thậm chí hơn mean, vì độ lệch được bình phương.
-- **Với dữ liệu lệch** (đa số dữ liệu business), SD khó diễn giải; dùng percentile và IQR thay thế.
-- pandas dùng công thức chia **n − 1** (độ lệch chuẩn mẫu), Excel có `STDEV.S` (n − 1) và `STDEV.P` (n). Khác biệt không đáng kể khi n lớn.
+- **Tổng thể** là toàn bộ nhóm bạn muốn mô tả. Nếu có đủ `n` giá trị của nhóm, chia tổng bình phương độ lệch cho `n`. Excel dùng `STDEV.P`. Ký hiệu SD tổng thể là σ.
+- **Mẫu** là một phần được chọn từ tổng thể. Khi dùng mẫu để ước tính độ phân tán của tổng thể, cách tính thông dụng chia cho `n − 1`. Excel dùng `STDEV.S`. Trong pandas, hàm `.std()` mặc định cũng chia cho `n − 1`.
+- **Đọc cùng trung bình.** Nếu 100 là trung bình và 15 là SD, “100 ± 15 triệu đồng” chỉ khoảng từ 85 đến 115 triệu đồng. Với dữ liệu gần **phân phối chuẩn**, một dạng phân phối hình chuông đối xứng, khoảng trung bình ± 1 SD chứa khoảng 2/3 số quan sát. Bạn sẽ học kỹ ở Tuần 7.
+- **Chú ý giá trị ngoại lệ.** Bình phương khiến độ lệch lớn có ảnh hưởng mạnh. Khi dữ liệu lệch nhiều, hãy xem thêm các mốc chia dữ liệu theo thứ tự ở phần tiếp theo.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: 80, 90, 100, 110, 120 (mean 100). Độ lệch: −20, −10, 0, 10, 20. Bình phương: 400, 100, 0, 100, 400. Trung bình: 200 (pandas chia cho n − 1 nên ra 250). Căn bậc hai: khoảng **14 đến 16 triệu**. Nghĩa là mỗi ngày thường lệch khỏi mức 100 triệu khoảng 15 triệu.
+Dùng lại doanh thu 5 ngày ở Bài 4.1. Đơn vị là triệu đồng.
+
+**Bước 1. Tính độ lệch.** Dãy 80, 90, 100, 110, 120 có trung bình 100. Lấy từng số trừ 100, bạn được −20, −10, 0, 10, 20.
+
+**Bước 2. Bình phương rồi cộng.** Các bình phương là 400, 100, 0, 100, 400. Tổng bằng 1.000.
+
+**Bước 3. Chọn cách tính phù hợp.**
+
+- Nếu chỉ mô tả đúng 5 ngày này, phương sai là 1.000 / 5 = 200. SD là √200 ≈ **14,14 triệu đồng**.
+- Nếu xem 5 ngày là mẫu để ước tính cho một giai đoạn dài hơn, phương sai mẫu là 1.000 / (5 − 1) = 250. SD mẫu là √250 ≈ **15,81 triệu đồng**.
+
+**Bước 4. Kiểm tra lại trong Excel.** Với 5 số ở B2:B6, nhập `=STDEV.P(B2:B6)` và `=STDEV.S(B2:B6)` vào hai ô trống. Làm tròn đến triệu đồng, hai kết quả lần lượt là 14 và 16 triệu đồng.
 
 #### Ví dụ nghiệp vụ
 
-Hai dây chuyền đóng gói cùng trung bình 500 gram mỗi gói. Dây chuyền A có SD = 2 gram, B có SD = 15 gram. Nhiều gói của B sẽ thiếu cân, gây khiếu nại, dù "trung bình vẫn đạt". SD là con số mà bộ phận chất lượng theo dõi hằng ngày.
+Khi kiểm tra hai dây chuyền đóng gói, bạn biết B có SD lớn hơn. Muốn biết bao nhiêu gói thiếu cân, hãy xác định mức khối lượng tối thiểu rồi đếm số gói dưới mức đó.
 
 </Concept>
 
-<Concept id="c-percentile" title="Percentile (phân vị)" summary="P90 là mức mà 90% giá trị nhỏ hơn. Mô tả được 'phần lớn' và 'phần đuôi' mà không bị outlier làm méo. Median chính là P50.">
+<Concept id="c-percentile" title="Percentile (phân vị)" summary="Phân vị là mốc ở một vị trí trong dãy đã sắp xếp. P50 là trung vị. Muốn biết chính xác bao nhiêu đơn giao đúng hạn, hãy đếm trực tiếp.">
 
 #### Khái niệm
 
-**Percentile** (phân vị) thứ k, viết **Pk**, là giá trị mà **k% số quan sát nhỏ hơn hoặc bằng nó**. Median chính là **P50**. P25 và P75 còn gọi là **tứ phân vị** thứ nhất và thứ ba (Q1, Q3).
+**Phân vị phần trăm** (percentile) thứ k, viết là **Pk**, là mốc ứng với vị trí k% trong dãy đã xếp từ nhỏ đến lớn. **P50** là trung vị. **P25** và **P75** còn gọi là tứ phân vị thứ nhất (Q1) và thứ ba (Q3).
 
 #### Mô tả
 
-Percentile biến một phân phối thành những câu nói người không làm data cũng hiểu. "90% đơn được giao trong 3 ngày" (P90 = 3 trong ví dụ bên dưới) là lời hứa dịch vụ rõ ràng và kiểm chứng được, nói nhiều hơn "trung bình 2 ngày". Và P99 cho thấy có một nhóm nhỏ trải nghiệm rất tệ, đáng tìm hiểu.
+**Tìm hiểu phân vị qua thời gian giao hàng của một cửa hàng bán quần áo.**
+
+Báo cáo ghi “Thời gian giao hàng trung bình là 2 ngày”. Bạn muốn biết bao nhiêu phần trăm đơn đã được giao trong vòng 3 ngày.
+
+P90 giúp bạn xem mốc thời gian ở phía các đơn giao chậm. Nếu P90 bằng 3 ngày, bạn vẫn cần đếm số đơn mất tối đa 3 ngày. Nhiều đơn có thể cùng mất đúng 3 ngày.
 
 #### Đặc điểm
 
-- **Ổn định trước outlier** như median (trừ các phân vị cực cao như P99 khi dữ liệu ít).
-- **Mô tả được hai đầu**: "phần lớn" (P90, P95) và "phần đuôi" (P1, P99).
-- **Hợp với dữ liệu lệch**, vốn rất phổ biến trong kinh doanh.
-- **Dùng nhiều trong cam kết dịch vụ (SLA):** thời gian phản hồi P95, thời gian xử lý P90.
-- Trong pandas: `df["Sales"].quantile(0.9)`. Trong Excel: `PERCENTILE.INC`.
+- P1 và P99 giúp bạn xem hai đầu của dãy. P90 và P95 thường dùng để theo dõi những trường hợp chờ lâu. P99 có thể thay đổi mạnh khi có ít dữ liệu.
+- **Cam kết mức dịch vụ** (service level agreement, viết tắt SLA) có thể quy định thời hạn phản hồi hoặc tỷ lệ đơn cần giao đúng hạn.
+- Trong pandas, `df["Sales"].quantile(0.9)` tính P90 của doanh thu từng dòng. Excel có hàm `PERCENTILE.INC`.
 
 #### Ví dụ minh hoạ
 
-Thời gian giao hàng của 100 đơn, xếp từ nhanh đến chậm:
+**Bước 1. Đọc các mốc.** Giả sử bạn có thời gian giao của 100 đơn, xếp từ nhanh đến chậm. Cột “Đọc gần đúng là” dưới đây là cách hiểu nhanh. Khi nhiều đơn có cùng số ngày, tỷ lệ thực tế có thể cao hơn, nên hãy kiểm tra bằng cách đếm đơn ở Bước 3.
 
-| Phân vị | Giá trị | Đọc là |
+| Phân vị | Giá trị | Đọc gần đúng là |
 | --- | --- | --- |
-| P25 | 1 ngày | 25% đơn giao trong 1 ngày |
-| P50 (median) | 2 ngày | Một nửa số đơn giao trong 2 ngày |
-| P90 | 3 ngày | 90% đơn giao trong 3 ngày |
-| P99 | 9 ngày | 1% đơn chậm nhất mất hơn 9 ngày |
+| P25 | 1 ngày | Khoảng 25% đơn giao trong 1 ngày |
+| P50 (median) | 2 ngày | Khoảng một nửa số đơn giao trong 2 ngày |
+| P90 | 3 ngày | Khoảng 90% đơn giao trong 3 ngày |
+| P99 | 9 ngày | Khoảng 1% đơn chậm nhất mất từ 9 ngày trở lên |
+
+**Bước 2. Tính P90.** Nếu có đủ thời gian giao của 100 đơn tính bằng ngày trong B2:B101, nhập `=PERCENTILE.INC(B2:B101,90%)`. Excel có thể tính một giá trị nằm giữa hai số liền kề. Cách này gọi là **nội suy**.
+
+**Bước 3. Kiểm tra tỷ lệ giao trong 3 ngày.** Nhập `=COUNTIF(B2:B101,"<=3")/100` rồi chọn định dạng phần trăm. Nếu có 90 đơn giao trong tối đa 3 ngày, tỷ lệ là 90 / 100 = 90%. Thay `<=3` bằng `<=1` hoặc `<=2` để kiểm tra hai dòng đầu bảng.
+
+**Bước 4. Kiểm tra nhóm giao chậm.** Nhập `=COUNTIF(B2:B101,">=9")`. Nếu có đúng 1 đơn mất từ 9 ngày trở lên, tỷ lệ là 1 / 100 = 1%. Riêng P99 bằng 9 ngày chưa đủ để kết luận điều này.
 
 #### Ví dụ nghiệp vụ
 
-Bộ phận chăm sóc khách hàng đặt mục tiêu "thời gian phản hồi trung bình dưới 2 giờ". Đạt được, nhưng khách vẫn phàn nàn. Nhìn percentile: P50 = 30 phút, P90 = 8 giờ. 10% khách chờ cả ngày làm việc. Đổi mục tiêu thành "P90 dưới 4 giờ" mới giải quyết được vấn đề khách thật sự gặp.
+Bộ phận chăm sóc khách hàng đạt mục tiêu phản hồi trung bình dưới 2 giờ. P50 là 30 phút nhưng P90 là 8 giờ. Hãy kiểm tra xem có đúng 10% khách chờ từ 8 giờ trở lên hay không. Đặt thêm mục tiêu P90 dưới 4 giờ giúp theo dõi nhóm chờ lâu.
 
 </Concept>
 
-<Concept id="c-iqr" title="IQR (khoảng tứ phân vị)" summary="P75 trừ P25: độ rộng của 50% giá trị ở giữa. Thước đo phân tán ổn định nhất cho dữ liệu lệch, và là nền của quy tắc tìm outlier.">
+<Concept id="c-iqr" title="IQR (khoảng tứ phân vị)" summary="IQR bằng P75 trừ P25. Con số này cho biết khoảng chứa nửa giữa của dữ liệu rộng bao nhiêu.">
 
 #### Khái niệm
 
-**IQR** (interquartile range, khoảng tứ phân vị) là **độ rộng của nửa dữ liệu nằm ở giữa**:
+**Khoảng tứ phân vị** (interquartile range, viết tắt IQR) là khoảng cách giữa hai mốc P25 và P75.
 
 > IQR = P75 − P25 (= Q3 − Q1)
 
 #### Mô tả
 
+**Tìm hiểu khoảng tứ phân vị qua giá thuê văn phòng.**
+
+Bạn xếp giá thuê mỗi mét vuông (m²) từ thấp đến cao. Hai mốc P25 và P75 giúp bạn tập trung vào 50% ở giữa. Lấy mốc trên trừ mốc dưới, bạn biết khoảng giá này rộng bao nhiêu.
+
 | Thước đo | Ý nghĩa | Khi nào dùng |
 | --- | --- | --- |
-| **Range** | Lớn nhất − nhỏ nhất | Nhìn nhanh, kiểm tra lỗi; 1 outlier là sai lệch |
-| **Độ lệch chuẩn** | Khoảng cách điển hình tới mean | Phân phối gần đối xứng |
-| **Percentile** | Pk: k% giá trị nhỏ hơn mức này | Mô tả "phần lớn" và "phần đuôi" |
+| **Range** | Lớn nhất − nhỏ nhất | Nhìn nhanh, kiểm tra lỗi; chỉ 1 outlier cũng làm số này tăng mạnh |
+| **Độ lệch chuẩn** | Mức phân tán điển hình quanh mean | Phân phối gần đối xứng |
+| **Percentile** | Pk: khoảng k% giá trị nhỏ hơn hoặc bằng mức này | Mô tả "phần lớn" và "phần đuôi" |
 | **IQR** | P75 − P25: khoảng của 50% ở giữa | Phân phối lệch, có outlier |
+
+Bảng trên là cách nhớ nhanh. Một giá trị ngoại lệ có thể làm khoảng biến thiên tăng mạnh dù dữ liệu vẫn đúng. Tỷ lệ giá trị nhỏ hơn hoặc bằng Pk cũng có thể khác k% khi nhiều giá trị trùng nhau hoặc khi phần mềm nội suy.
 
 #### Đặc điểm
 
-- **Bỏ qua 25% thấp nhất và 25% cao nhất**, nên outlier không ảnh hưởng.
-- **Đi cặp với median**: "median 600 nghìn, IQR từ 200 nghìn đến 1,2 triệu" là cách mô tả tốt cho dữ liệu lệch.
-- **Là phần "hộp" trong biểu đồ boxplot** (Bài 4.4).
-- **Là thước đo để xác định outlier** theo quy tắc 1,5 × IQR (Bài 4.3).
+- IQR thường ít nhạy với các giá trị ở 25% thấp nhất và 25% cao nhất. Hai mốc P25 và P75 vẫn có thể thay đổi khi bạn thêm hoặc bớt dữ liệu.
+- Trong **biểu đồ hộp** (boxplot), hai mép hộp ứng với P25 và P75. Bạn sẽ học cách đọc ở Bài 4.4.
+- Bài 4.3 dùng quy tắc **1,5 × IQR** để tìm các giá trị cần kiểm tra thêm.
 
 #### Ví dụ minh hoạ
 
-Doanh thu theo đơn: P25 = 200 nghìn, P75 = 1,2 triệu. IQR = **1 triệu**. Nghĩa là 50% đơn "ở giữa" có giá trị trong một khoảng rộng 1 triệu đồng, từ 200 nghìn đến 1,2 triệu.
+Giá trị đơn hàng có trung vị 600 nghìn đồng, P25 bằng 200 nghìn đồng và P75 bằng 1,2 triệu đồng.
+
+**Bước 1. Đổi về cùng đơn vị.** 1,2 triệu đồng bằng 1.200 nghìn đồng.
+
+**Bước 2. Tính IQR.** Lấy 1.200 − 200 = 1.000 nghìn đồng, tức **1 triệu đồng**.
+
+**Bước 3. Kiểm tra lại.** Lấy 200 nghìn cộng 1 triệu, bạn được 1,2 triệu đồng. Hai đầu khoảng là 200 nghìn và 1,2 triệu đồng. IQR là độ rộng 1 triệu đồng.
 
 #### Ví dụ nghiệp vụ
 
-So sánh giá thuê văn phòng hai quận: quận A median 400 nghìn/m², IQR 350 đến 450; quận B median 400 nghìn/m², IQR 250 đến 700. Cùng median, nhưng ở quận B giá rất phân tán, đàm phán có nhiều dư địa hơn, và cần khảo sát nhiều toà nhà hơn trước khi quyết định.
+Hai quận cùng có giá thuê trung vị 400 nghìn đồng/m². Giả sử các báo giá cùng kỳ thuê và cùng loại văn phòng.
+
+- Quận A có P25 và P75 lần lượt là 350 và 450 nghìn đồng/m². IQR = 450 − 350 = **100 nghìn đồng/m²**.
+- Quận B có P25 và P75 lần lượt là 250 và 700 nghìn đồng/m². IQR = 700 − 250 = **450 nghìn đồng/m²**.
+
+Khoảng giá ở giữa của quận B rộng gấp 450 / 100 = 4,5 lần quận A. Bạn cần xem thêm vị trí và tiện ích từng toà nhà trước khi đánh giá khả năng thương lượng.
 
 </Concept>
 
 ## Bài 4.3. Hình dạng phân phối và outlier <span class="badge">[6]</span>
 
-Mean, median và độ phân tán là các con số. Nhưng đằng sau các con số là một **hình dạng**: dữ liệu tụ ở đâu, trải về phía nào, có giá trị nào tách biệt hẳn. Bài này dạy bạn đọc hình dạng đó và xử lý các giá trị bất thường cho đúng.
+Ở quán cơm gần công ty, hầu hết khách trả tiền từng suất. Hôm nay một người trả tiền cho cả phòng. Hoá đơn cao khác thường ấy có thể là một **outlier** (giá trị ngoại lai). Bạn sẽ kiểm tra hoá đơn này thế nào?
 
-<Concept id="c-shape" title="Hình dạng phân phối: đối xứng và lệch" summary="Đối xứng: mean ≈ median. Lệch phải (đuôi dài bên phải): mean > median. Phần lớn dữ liệu business lệch phải.">
+<Concept id="c-shape" title="Hình dạng phân phối và cách nhận biết hướng lệch" summary="Xem các giá trị tập trung ở đâu, phía nào trải xa hơn và có mấy vùng tập trung.">
 
 #### Khái niệm
 
-**Phân phối** (distribution) của một biến mô tả **các giá trị xuất hiện với tần suất bao nhiêu**. Vẽ ra bằng histogram, ta thấy **hình dạng**: đối xứng, lệch phải hay lệch trái, một đỉnh hay nhiều đỉnh.
+**Phân phối** cho biết từng giá trị xuất hiện thường xuyên đến đâu. Để vẽ **histogram** (biểu đồ phân bố) trong bài này, bạn chia dãy số thành các khoảng rộng bằng nhau. Chiều cao mỗi cột cho biết có bao nhiêu giá trị trong khoảng đó.
 
 #### Mô tả
 
-- **Đối xứng:** hai bên đỉnh gần như soi gương nhau. Mean ≈ median. Ví dụ chiều cao người trưởng thành, sai số đo lường.
-- **Lệch phải** (right-skewed, đuôi dài bên phải): phần lớn giá trị nhỏ, một số ít giá trị rất lớn kéo đuôi về bên phải. **Mean > median.** Ví dụ doanh thu theo đơn, thu nhập, số lượt xem video, quy mô khách hàng. **Phần lớn dữ liệu business có dạng này.**
-- **Lệch trái** (đuôi dài bên trái): phần lớn giá trị cao, một số ít rất thấp. **Mean < median.** Ít gặp hơn; ví dụ điểm của một bài kiểm tra dễ, tuổi thọ sản phẩm chất lượng tốt.
-- **Hai đỉnh** (bimodal): thường là dấu hiệu dữ liệu đang **trộn hai nhóm khác nhau**, như đơn của khách lẻ và khách doanh nghiệp. Nên tách ra phân tích riêng.
+**Tìm hiểu hình dạng phân phối qua tiền ăn trưa ở quán cơm văn phòng.**
+
+Bạn đọc biểu đồ từ số tiền nhỏ đến lớn. Vùng có nhiều hoá đơn tạo thành **đỉnh**. Phần thưa dần về mỗi phía gọi là **đuôi**.
+
+- **Đối xứng** nghĩa là hai bên giống như hình soi gương. Chẳng hạn, có 2 hoá đơn 35 nghìn, 5 hoá đơn 40 nghìn và 2 hoá đơn 45 nghìn.
+- **Lệch phải** nghĩa là đuôi bên phải dài hơn. Phần lớn hoá đơn chỉ có một suất cơm. Vài hoá đơn tính tiền cả phòng.
+- **Lệch trái** nghĩa là đuôi bên trái dài hơn. Một bài thi dễ có thể có nhiều điểm cao và vài điểm rất thấp.
+- **Hai đỉnh** là hai vùng tập trung tách biệt. Hãy xem quán có bán cả suất lẻ và cơm theo nhóm hay không.
 
 #### Đặc điểm
 
-- **Lệch phải sinh ra tự nhiên** khi đại lượng không thể âm nhưng có thể rất lớn: tiền, thời gian chờ, số lượng.
-- **Hình dạng quyết định thước đo:** đối xứng thì mean và SD ổn; lệch thì median, percentile, IQR an toàn hơn.
-- **Không thấy hình dạng bằng bảng số.** Phải vẽ histogram hoặc boxplot.
-- Tuần 7 sẽ học kỹ hơn về các phân phối cụ thể (normal, long tail).
+- **Mean** là số trung bình cộng. **Median** là trung vị, tức mức ở giữa khi xếp các giá trị theo thứ tự. Với số lượng chẵn, bạn lấy trung bình hai số giữa.
+- Mean và median thường gần nhau khi phân phối đối xứng. Mean thường cao hơn median khi lệch phải và thấp hơn median khi lệch trái. Hãy xem biểu đồ để kiểm tra.
+- Với dữ liệu khá đối xứng và ít giá trị bất thường, bạn có thể báo mean kèm **độ lệch chuẩn (SD)**, thước đo mức phân tán quanh mean. Khi dữ liệu lệch, median thường hữu ích để mô tả mức điển hình.
+- Tuần 7 sẽ nói thêm về phân phối hình chuông và phân phối có đuôi dài.
 
 #### Ví dụ nghiệp vụ
 
-Histogram Sales mỗi dòng của Superstore (ô code số 3) có hình lệch phải rõ rệt: hàng nghìn dòng giá trị nhỏ (giấy, bút) và một ít dòng rất lớn (bàn hội nghị, điện thoại). Biết vậy, bạn báo "giá trị dòng điển hình" bằng median, không bằng mean.
+**Bước 1.** Nhập 9 hoá đơn vào A2 đến A10 trong Excel, mỗi ô một số. Số tiền tính bằng nghìn đồng, xếp từ nhỏ đến lớn là 30, 35, 35, 40, 40, 40, 45, 50, 135.
+
+**Bước 2.** Công thức `=AVERAGE(A2:A10)` cho mean bằng **50**. Công thức `=MEDIAN(A2:A10)` cho median bằng **40**.
+
+**Bước 3. Kiểm tra lại.** Tổng tiền là 450 nghìn đồng. Lấy 450 chia 9 được 50. Số thứ 5 là 40. Hoá đơn 135 nghìn kéo trung bình lên.
+
+Ô code số 3 vẽ histogram cho cột **Sales** (doanh thu từng dòng sản phẩm) của tệp bán hàng Superstore. Biểu đồ lệch phải. Trong hàng nghìn dòng, có nhiều dòng giá trị nhỏ như giấy, bút và một số dòng giá trị lớn như bàn hội nghị, điện thoại. Để mô tả một dòng điển hình, bạn có thể dùng median. Muốn biết giá trị điển hình của cả đơn, bạn cần cộng các dòng cùng mã đơn trước.
 
 </Concept>
 
-<Concept id="c-outlier" title="Outlier và quy tắc 1,5 × IQR" summary="Giá trị khác biệt hẳn phần còn lại. Quy tắc phổ biến: nằm ngoài khoảng P25 − 1,5×IQR đến P75 + 1,5×IQR.">
+<Concept id="c-outlier" title="Outlier và quy tắc 1,5 × IQR" summary="Đánh dấu những giá trị thấp hơn cận dưới hoặc cao hơn cận trên để kiểm tra. Giá trị đúng bằng cận vẫn nằm trong khoảng.">
 
 #### Khái niệm
 
-**Outlier** (giá trị ngoại lai) là quan sát **khác biệt hẳn so với phần lớn dữ liệu**: quá lớn hoặc quá nhỏ so với những gì ta kỳ vọng.
+**Giá trị ngoại lai** là giá trị khác xa phần lớn dữ liệu trong nhóm đang xét. Hoá đơn 135 nghìn đồng có vẻ cao so với suất lẻ nhưng có thể bình thường với đơn nhóm. Quy tắc này dùng **IQR** (khoảng tứ phân vị), tức độ rộng của nửa giữa dãy số.
 
 #### Mô tả
 
-"Khác biệt hẳn" cần một quy tắc cụ thể để cả nhóm dùng chung. Quy tắc phổ biến nhất dùng IQR:
+**Tìm hiểu quy tắc 1,5 × IQR qua các đơn mua văn phòng phẩm.**
 
-1. Tính P25, P75 và IQR = P75 − P25.
-2. **Cận dưới** = P25 − 1,5 × IQR. **Cận trên** = P75 + 1,5 × IQR.
-3. Giá trị nằm ngoài [cận dưới, cận trên] là outlier.
+Bạn xếp giá trị đơn hàng từ nhỏ đến lớn. **Phân vị** là mốc ứng với một vị trí tính theo phần trăm trong dãy đã xếp. **P25** và **P75** tương ứng với vị trí 25% và 75%.
 
-Đây chính là các "chấm" nằm ngoài "râu" của biểu đồ boxplot.
+1. Tính **IQR = P75 − P25**.
+2. Tính hai ngưỡng để kiểm tra. **Cận dưới = P25 − 1,5 × IQR**. **Cận trên = P75 + 1,5 × IQR**.
+3. Đánh dấu giá trị **nhỏ hơn cận dưới** hoặc **lớn hơn cận trên**.
 
 #### Đặc điểm
 
-- **Quy tắc là quy ước, không phải định luật.** Hệ số 1,5 là phổ biến; một số nơi dùng 3 cho "outlier cực đoan".
-- **Với dữ liệu lệch phải,** quy tắc này thường đánh dấu khá nhiều outlier ở phía trên. Đó là đặc điểm của dữ liệu, không nhất thiết là lỗi.
-- **Có cách khác:** dùng mean ± 3 SD (hợp với dữ liệu đối xứng), hoặc ngưỡng nghiệp vụ ("đơn trên 100 triệu cần duyệt").
-- **Outlier chỉ là tín hiệu để kiểm tra,** chưa phải kết luận. Khối tiếp theo bàn cách xử lý.
+- Hệ số 1,5 là quy ước thường dùng. Một số nơi dùng 3 × IQR để tìm những giá trị xa hơn nữa.
+- Dữ liệu lệch phải có thể có nhiều đơn vượt cận trên dù nhân viên nhập đúng.
+- Với dữ liệu gần dạng chuông, có thể tham khảo khoảng **mean ± 3 SD**, tức từ mean trừ 3 lần SD đến mean cộng 3 lần SD.
+- Quy định “đơn trên 100 triệu đồng cần duyệt” do doanh nghiệp đặt ra. Ngưỡng này có thể khác cận tính từ dữ liệu.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: P25 = 200, P75 = 1.200 (nghìn đồng), IQR = 1.000. Cận trên = 1.200 + 1.500 = **2.700**. Đơn trên 2,7 triệu là outlier. Cận dưới = 200 − 1.500 = −1.300: không đơn nào âm, nên không có outlier phía dưới.
+**Bước 1.** Dùng đơn vị nghìn đồng. Nhập P25 là 200 vào B2 và P75 là 1.200 vào C2 (gõ `1200`). Ở D2, nhập `=C2-B2`. IQR bằng **1.000**.
+
+**Bước 2.** Tính 1,5 × 1.000 = 1.500. Trong Excel, 150% cũng bằng 1,5.
+
+- Cận dưới là 200 − 1.500 = **−1.300**. Công thức là `=B2-150%*D2`.
+- Cận trên là 1.200 + 1.500 = **2.700**. Công thức là `=C2+150%*D2`.
+
+**Bước 3. Kiểm tra lại.** Tính ngược từ hai cận. Bạn thu được P25 vì −1.300 + 1.500 = 200. Bạn thu được P75 vì 2.700 − 1.500 = 1.200.
+
+Trong ví dụ này, mọi đơn đều có giá trị không âm. Chỉ đơn **trên 2,7 triệu đồng** bị đánh dấu. Đơn đúng 2,7 triệu đồng vẫn nằm trong khoảng.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kiểm soát nội bộ áp quy tắc 1,5 × IQR cho chi phí tiếp khách theo từng phòng ban mỗi tháng. Các khoản vượt cận trên được đưa vào danh sách xem xét. Phần lớn có lý do hợp lệ (hội nghị khách hàng), nhưng quy tắc giúp không bỏ sót trường hợp bất thường thật.
+Mỗi tháng, phòng kiểm soát nội bộ dùng quy tắc 1,5 × IQR để rà chi phí tiếp khách trong từng phòng ban. Với khoản vượt cận trên, bạn xem chứng từ. Một hội nghị khách hàng có thể giải thích khoản chi lớn.
 
 </Concept>
 
-<Concept id="c-outlier-handle" title="Xử lý outlier: lỗi hay sự kiện thật?" summary="Trước khi xoá, hỏi outlier là lỗi nhập liệu hay sự kiện thật. Sửa lỗi; giữ sự kiện thật và báo cáo riêng; luôn ghi lại đã làm gì.">
+<Concept id="c-outlier-handle" title="Xử lý outlier khi gặp số liệu bất thường" summary="Đối chiếu chứng từ để tìm nguyên nhân. Giữ dữ liệu gốc và ghi rõ mọi điều chỉnh trong báo cáo.">
 
 #### Khái niệm
 
-**Xử lý outlier** là quyết định **làm gì với các giá trị bất thường** sau khi phát hiện: sửa, loại bỏ, giữ nguyên, hay tách riêng. Quyết định dựa trên **nguyên nhân** của outlier, không dựa trên việc nó "làm xấu" con số.
+**Xử lý giá trị ngoại lai** là quyết định giữ, sửa, tách riêng hay loại giá trị đó khỏi phép tính. Quyết định phụ thuộc vào nguyên nhân và mục đích báo cáo.
 
 #### Mô tả
+
+**Tìm hiểu cách xử lý giá trị ngoại lai qua một đơn đặt bàn ghế cho trường học.**
+
+Trước năm học mới, trường có thể cần tới 500 bộ bàn ghế. Bạn hãy đối chiếu đơn đặt hàng, hoá đơn và phiếu giao hàng.
 
 | Nguyên nhân | Ví dụ | Cách xử lý |
 | --- | --- | --- |
@@ -430,38 +536,49 @@ Phòng kiểm soát nội bộ áp quy tắc 1,5 × IQR cho chi phí tiếp khá
 | Sự kiện thật nhưng hiếm | Khách doanh nghiệp đặt 500 bàn ghế | **Giữ.** Phân tích riêng hoặc báo cáo kèm/không kèm để thấy ảnh hưởng |
 | Nhóm khác lẫn vào | Đơn nội bộ, đơn thử nghiệm | Tách khỏi phân tích, nói rõ trong báo cáo |
 
-Outlier **không phải lúc nào cũng là lỗi**. Xoá outlier thật là xoá mất thông tin quan trọng nhất: khách hàng lớn nhất, sự cố nghiêm trọng nhất, cơ hội lớn nhất.
+Ở dòng đầu, chỉ loại giá trị đã xác nhận sai khỏi phép tính liên quan. Bạn có thể bỏ qua ô tuổi 250 khi tính tuổi trung bình mà vẫn giữ số tiền mua hàng đúng khi tính doanh thu.
 
 #### Đặc điểm
 
-- **Luôn hỏi "vì sao?" trước khi xử lý.** Xem dòng dữ liệu đầy đủ, hỏi người vận hành.
-- **Không xoá chỉ vì nó làm kết quả khó đẹp.** Đó là thao túng dữ liệu.
-- **Ghi lại** mọi dòng đã sửa hoặc loại, kèm lý do, để người khác kiểm tra được.
-- **Cách an toàn khi chưa chắc:** báo cáo hai phiên bản, có và không có outlier, hoặc dùng median và percentile vốn ít bị ảnh hưởng.
+- Giữ bản gốc. Trong bản làm việc, ghi mã dòng, giá trị cũ, giá trị mới và lý do sửa.
+- Nếu chưa xác minh được, đánh dấu “chờ kiểm tra”.
+- Tính mọi giao dịch thật thuộc phạm vi báo cáo vào tổng. Để xem ảnh hưởng của khoản bất thường, bạn có thể tính thêm tổng của các khoản còn lại.
 
 #### Ví dụ nghiệp vụ
 
-Doanh thu tháng 9 của vùng South tăng vọt vì một đơn 2 tỷ đồng từ một trường đại học. Bạn không xoá đơn đó. Báo cáo ghi: "Doanh thu South tháng 9 là 5,1 tỷ, trong đó 2 tỷ từ một đơn dự án; không tính đơn này, South tăng 4% so với tháng 8." Sếp có cả hai thông tin để ra quyết định.
+**Bước 1.** Giả sử doanh thu tháng 9 của vùng South (miền Nam) là **5,1 tỷ đồng**. Trong đó có một đơn hàng **2 tỷ đồng** đã được trường đại học xác nhận.
+
+**Bước 2.** Giữ nguyên tổng doanh thu. Các đơn còn lại mang về 5,1 − 2 = **3,1 tỷ đồng**.
+
+**Bước 3. Kiểm tra lại.** Cộng 3,1 + 2 = 5,1 tỷ đồng. Báo cáo còn ghi mức 3,1 tỷ đồng tăng **4%** so với tháng 8. Bạn cần doanh thu tháng 8 cùng phạm vi để kiểm tra tỷ lệ này.
 
 </Concept>
 
 <Quiz client:visible id="w04-q-center" questions={[
-  { q: "Doanh thu theo khách hàng có mean 5 triệu, median 1,2 triệu. Điều này cho thấy gì?", options: ["Phân phối lệch phải: một số ít khách chi rất nhiều", "Dữ liệu bị lỗi", "Phân phối đối xứng"], answer: 0, explain: "Mean lớn hơn hẳn median nghĩa là đuôi bên phải dài: vài khách lớn kéo mean lên." },
-  { q: "Báo cáo thời gian giao hàng cho khách, con số nào hữu ích nhất?", options: ["Thời gian trung bình", "P90: 90% đơn giao trong bao nhiêu ngày", "Thời gian lâu nhất"], answer: 1, explain: "P90 cho khách biết mức gần như chắc chắn, không bị vài đơn cực chậm hay cực nhanh làm sai lệch." },
+  { q: "Doanh thu theo khách hàng có mean 5 triệu, median 1,2 triệu. Điều này cho thấy gì?", options: ["Phân phối lệch phải: một số ít khách chi rất nhiều", "Dữ liệu bị lỗi", "Phân phối đối xứng"], answer: 0, explain: "Mean 5 triệu cao hơn nhiều so với median 1,2 triệu. Một số khách chi nhiều có thể kéo mean lên. Đây là dấu hiệu gợi ý phân phối lệch phải. Bạn cần xem biểu đồ để kiểm tra." },
+  { q: "Báo cáo thời gian giao hàng cho khách, con số nào hữu ích nhất?", options: ["Thời gian trung bình", "P90: 90% đơn giao trong bao nhiêu ngày", "Thời gian lâu nhất"], answer: 1, explain: "P90 là phân vị thứ 90. Bạn dùng mốc này để ước lượng sau bao lâu thì khoảng 90% số đơn đã được giao. Tỷ lệ thực tế có thể khác 90% nếu nhiều đơn mất cùng số ngày. Đơn tiếp theo vẫn có thể đến muộn hơn." },
   { q: "Bạn thấy một đơn hàng 500 triệu trong khi các đơn khác dưới 20 triệu. Nên làm gì trước?", options: ["Xoá ngay vì là outlier", "Kiểm tra xem đây là lỗi nhập liệu hay đơn thật", "Thay bằng mean"], answer: 1, explain: "Outlier có thể là lỗi hoặc sự kiện thật quan trọng. Phải kiểm tra trước khi xử lý." },
 ]} />
 
 ## Bài 4.4. Chọn chart theo câu hỏi <span class="badge">[6]</span>
 
-Phần trước dạy bạn tóm tắt bằng con số. Nhưng như tình huống Anscombe cuối tuần sẽ cho thấy, con số có thể che giấu cấu trúc dữ liệu. Chart giúp mắt người thấy được hình dạng, xu hướng và so sánh trong vài giây. Chart tốt bắt đầu từ **câu hỏi**, không phải từ dữ liệu.
+**Chart** là biểu đồ. Trong tình huống Anscombe cuối tuần, bạn sẽ thấy các bộ dữ liệu có số trung bình gần như nhau vẫn có thể cho ra hình vẽ rất khác nhau. Vậy bạn nên chọn biểu đồ nào?
 
-<Concept id="c-chart-question" title="Bắt đầu từ câu hỏi, không từ dữ liệu" summary="Mỗi loại câu hỏi có loại chart hợp: phân bố, thời gian, so sánh nhóm, quan hệ hai biến, tỷ trọng. Chọn chart sau khi đã viết ra câu hỏi.">
+<Concept id="c-chart-question" title="Chọn biểu đồ theo câu hỏi" summary="Viết điều bạn muốn biết trước. Sau đó, xem bạn cần số đo, tên nhóm hay mốc thời gian để trả lời.">
 
 #### Khái niệm
 
-Chọn chart theo câu hỏi nghĩa là **viết ra câu hỏi người xem cần trả lời trước**, rồi mới chọn loại biểu đồ phù hợp nhất với câu hỏi đó và với **kiểu biến** liên quan (Tuần 1).
+**Chọn biểu đồ theo câu hỏi** nghĩa là viết ra điều người xem cần biết. Sau đó, bạn chọn các cột dữ liệu và cách vẽ giúp trả lời câu hỏi ấy.
 
 #### Mô tả
+
+**Tìm hiểu cách chọn biểu đồ qua sổ thu tiền của một quán cà phê.**
+
+Muốn biết doanh thu tăng hay giảm, bạn cộng tiền bán hàng theo tháng rồi vẽ đường. Muốn biết món nào bán chạy hơn, bạn đếm số cốc bán ra theo món rồi vẽ cột.
+
+Mỗi đặc điểm được ghi lại gọi là một **biến**. Biến số (*numerical*) là số đo hoặc số đếm. Biến phân loại (*categorical*) dùng để chia nhóm. Ví dụ, **Category** là nhóm sản phẩm. **Chiết khấu** là phần giảm so với giá ban đầu.
+
+Tên các biểu đồ trong bảng gồm **boxplot** (biểu đồ hộp), **line** (đường), **bar** (cột hoặc thanh), **scatter** (phân tán) và **pie** (tròn). **Tỷ trọng** là giá trị của một phần chia cho tổng, thường viết dưới dạng phần trăm. **Bar xếp chồng** ghép các phần đó vào cùng một thanh.
 
 | Câu hỏi | Chart nên dùng | Kiểu biến | Ví dụ |
 | --- | --- | --- | --- |
@@ -473,106 +590,146 @@ Chọn chart theo câu hỏi nghĩa là **viết ra câu hỏi người xem cầ
 
 #### Đặc điểm
 
-- **Một chart, một thông điệp.** Muốn trả lời hai câu hỏi thì vẽ hai chart.
-- **Tiêu đề nên là kết luận**, không chỉ là mô tả: "West dẫn đầu doanh thu, South thấp nhất" tốt hơn "Doanh thu theo vùng".
-- **Kiểu biến loại trừ một số chart:** không vẽ line cho biến nominal, không vẽ histogram cho Region.
-- **Chart đơn giản thắng chart đẹp:** bỏ hiệu ứng 3D, bỏ màu không mang ý nghĩa.
+- Mỗi biểu đồ nên giúp người đọc trả lời một câu hỏi chính.
+- **Region** là tên vùng. Các vùng không có thứ tự tự nhiên. Hãy so sánh bằng thanh, tránh nối tên vùng thành đường.
+- Kiểm tra số liệu rồi mới viết tiêu đề. Tiêu đề nên là kết luận. Với toàn bộ tệp mẫu Superstore, bạn có thể viết “South có tổng doanh thu cao nhất, West thấp nhất” thay cho “Doanh thu theo vùng”.
+- Dùng màu để nhấn vào phần cần chú ý. Tránh hiệu ứng nổi ba chiều (3D) vì có thể khiến người đọc ước lượng sai kích thước.
 
 #### Ví dụ nghiệp vụ
 
-Sếp hỏi "Mảng nào đang kéo lợi nhuận xuống?". Đây là câu so sánh giữa các nhóm: dùng bar ngang Profit theo Sub-Category, xếp từ thấp đến cao, tô đỏ các cột âm. Mười giây là thấy câu trả lời, thay vì dò bảng 17 dòng.
+**Bước 1.** Giả sử một cửa hàng có bảng 17 dòng, mỗi dòng là một **Sub-Category** (nhóm sản phẩm con). **Profit** là lợi nhuận. Bạn muốn biết nhóm nào đang lỗ trong quý.
+
+**Bước 2.** Sắp xếp tổng lợi nhuận từng nhóm từ thấp đến cao. Trong Excel, chọn hai cột tên nhóm và lợi nhuận. Vào **Insert (Chèn)** và chọn biểu đồ thanh ngang.
+
+**Bước 3. Kiểm tra lại.** Đối chiếu các thanh bên trái mốc 0 với những dòng có lợi nhuận âm. Tô nổi các thanh đó. Thử nhìn biểu đồ trong 10 giây. Bạn có phân biệt được nhóm lãi ít nhất với nhóm bị lỗ không?
 
 </Concept>
 
-<Concept id="c-hist-box" title="Histogram và boxplot: nhìn phân phối" summary="Histogram chia giá trị thành các khoảng và đếm; boxplot vẽ median, IQR và outlier. Hai cách nhìn hình dạng một biến số.">
+<Concept id="c-hist-box" title="Histogram và boxplot để xem phân phối" summary="Histogram cho biết mỗi khoảng có bao nhiêu giá trị. Biểu đồ hộp giúp so sánh trung vị và độ phân tán giữa các nhóm.">
 
 #### Khái niệm
 
-- **Histogram:** chia trục giá trị thành các **khoảng** (bin) đều nhau, mỗi cột cao bằng **số quan sát** rơi vào khoảng đó.
-- **Boxplot** (biểu đồ hộp): vẽ một **hộp** từ P25 tới P75 (độ dài hộp là IQR), một vạch ở **median**, hai **râu** kéo tới giá trị xa nhất còn trong cận 1,5 × IQR, và các **chấm** là outlier.
+- Trên **histogram** dạng đếm, mỗi cột ứng với một khoảng số, gọi là **bin**. Các cột thường sát nhau.
+- Trên **boxplot** (biểu đồ hộp), hai mép hộp nằm ở P25 và P75. Độ dài hộp bằng IQR. Vạch trong hộp là trung vị.
+- Theo quy tắc 1,5 × IQR, hai đoạn gọi là **râu** vươn đến giá trị nhỏ nhất và lớn nhất còn trong hai cận. Các điểm vượt cận được vẽ riêng.
 
 #### Mô tả
 
-Histogram cho thấy **hình dạng** đầy đủ: một đỉnh hay hai đỉnh, lệch về đâu, đuôi dài cỡ nào. Boxplot **gọn hơn**, chỉ 5 con số và các outlier, nên rất tiện để **so sánh nhiều nhóm cạnh nhau**: boxplot Sales theo 3 Category đặt cạnh nhau cho thấy ngay nhóm nào có giá trị điển hình cao hơn và nhóm nào phân tán hơn.
+**Tìm hiểu cách đọc hai biểu đồ qua 9 hoá đơn cơm trưa ở Bài 4.3.**
+
+Với histogram, bạn thấy khoảng tiền nào có nhiều hoá đơn. Với biểu đồ hộp, bạn thấy ngay trung vị nằm ở đâu và hoá đơn nào vượt cận. Hai dãy có số đỉnh khác nhau vẫn có thể cho biểu đồ hộp giống nhau.
 
 #### Đặc điểm
 
-- **Số khoảng (bins) của histogram ảnh hưởng tới hình dạng thấy được.** Quá ít thì mất chi tiết, quá nhiều thì lởm chởm. Thử vài mức (20, 40, 60).
-- **Histogram không phải bar chart:** trục ngang là khoảng số liên tục, các cột sát nhau; bar chart thì trục ngang là các nhóm rời rạc.
-- **Boxplot che mất hai đỉnh:** phân phối hai đỉnh và một đỉnh có thể cho boxplot giống nhau. Khi nghi ngờ, vẽ histogram.
-- Với dữ liệu lệch phải mạnh, có thể dùng **trục log** để nhìn rõ phần đông dữ liệu.
+- Với bảng lớn, bạn có thể thử 20, 40 rồi 60 khoảng. Nếu một đỉnh chỉ xuất hiện khi đổi số khoảng, hãy kiểm tra thêm.
+- Histogram nhóm các số theo khoảng. Biểu đồ cột so sánh các nhóm có tên riêng.
+- Với các giá trị dương chênh nhau rất nhiều, bạn có thể dùng **trục logarit**. Trên trục này, khoảng cách từ 1 đến 10 bằng khoảng cách từ 10 đến 100. Cả hai bước đều tăng gấp 10 lần.
+- Khi so sánh **Sales** của 3 nhóm **Category**, hãy đặt các hộp cạnh nhau trên cùng thang đo. So vạch trung vị để biết mức điển hình. So độ dài hộp để biết nửa giữa của nhóm nào trải rộng hơn.
 
 #### Ví dụ nghiệp vụ
 
-So sánh thời gian xử lý hồ sơ ở 5 chi nhánh: 5 boxplot cạnh nhau cho thấy chi nhánh C có median tương đương nhưng hộp dài gấp ba, tức xử lý rất thiếu ổn định. Đó là điểm cần đào sâu, điều mà bảng "thời gian trung bình" không cho thấy.
+**Bước 1.** Dùng lại 9 số ở A2 đến A10, tính bằng nghìn đồng. Chia thành các khoảng rộng 20. Mỗi khoảng lấy số lớn hơn mốc đầu và nhỏ hơn hoặc bằng mốc cuối. Khoảng trên 20 đến 40 có 6 hoá đơn. Khoảng trên 40 đến 60 có 2. Hoá đơn 135 thuộc khoảng trên 120 đến 140.
+
+**Bước 2.** Trong Excel, nhập `=QUARTILE.INC(A2:A10,1)` để tính P25. Đổi số cuối thành 3 để tính P75. Nếu Excel dùng dấu chấm phẩy, hãy nhập `=QUARTILE.INC(A2:A10;1)`.
+
+**Bước 3.** P25 = 35 và P75 = 45. IQR bằng 45 − 35 = 10. Nhân 10 với 1,5 được 15. Hai cận là 35 − 15 = 20 và 45 + 15 = 60. Trong khoảng này, số nhỏ nhất là 30 và lớn nhất là 50. Hai đầu râu nằm ở **30 và 50**. Hoá đơn 135 nằm riêng.
+
+**Bước 4.** Chọn A2 đến A10 rồi vào **Insert → Insert Statistic Chart → Box and Whisker**. Bấm chuột phải vào hộp, chọn **Format Data Series → Inclusive median**. Tuỳ chọn này đưa trung vị vào cả hai nửa dãy. Với 9 số trên, kết quả khớp với `QUARTILE.INC`.
+
+**Bước 5. Kiểm tra lại.** Các khoảng còn lại đều trống. Tổng số hoá đơn là 6 + 2 + 1 = 9. Vạch trung vị nằm ở 40. Chỉ có một điểm ngoài râu, ở 135.
+
+Khi so thời gian xử lý hồ sơ ở 5 chi nhánh, bạn thấy chi nhánh C có trung vị tương đương các nơi khác nhưng hộp dài gấp ba. Điều đó cho biết IQR ở C lớn gấp ba. Hãy xem C có nhận nhiều loại hồ sơ khác nhau hay không.
 
 </Concept>
 
-<Concept id="c-line-bar" title="Line chart và bar chart: thời gian và so sánh nhóm" summary="Line nối các điểm theo thời gian để thấy xu hướng; bar so sánh độ lớn giữa các nhóm, xếp theo độ lớn và bắt đầu từ 0.">
+<Concept id="c-line-bar" title="Biểu đồ đường và biểu đồ cột" summary="Dùng đường để theo dõi thay đổi theo thời gian. Dùng cột hoặc thanh để so sánh độ lớn giữa các nhóm.">
 
 #### Khái niệm
 
-- **Line chart** (biểu đồ đường): các điểm theo **thứ tự thời gian** được nối bằng đường, để thấy **xu hướng, mùa vụ, điểm gãy**.
-- **Bar chart** (biểu đồ cột): mỗi **nhóm** một cột, chiều dài cột tỷ lệ với giá trị, để **so sánh độ lớn** giữa các nhóm.
+- **Line chart** (biểu đồ đường) nối các điểm theo một thứ tự có ý nghĩa. Nó giúp bạn thấy xu hướng tăng giảm hoặc **mùa vụ**, tức biến động lặp lại theo chu kỳ.
+- **Bar chart** (biểu đồ cột hoặc thanh) thể hiện giá trị mỗi nhóm bằng chiều dài tính từ mốc 0.
 
 #### Mô tả
 
-Hai chart này ứng với hai loại dữ liệu ở Tuần 3: **line cho time series**, **bar cho cross-sectional**.
+**Tìm hiểu cách chọn biểu đồ đường hay biểu đồ cột qua hoá đơn tiền điện.**
+
+Để theo dõi tiền điện nhà bạn, hãy nối các điểm theo tháng. Để so tiền điện các căn hộ trong cùng tháng, hãy vẽ một thanh cho mỗi căn.
 
 #### Đặc điểm
 
-- **Line chỉ dùng khi trục ngang có thứ tự liên tục** (thời gian). Nối các vùng East, West, Central bằng đường thẳng là sai: đường gợi ý có "xu hướng" giữa các vùng, điều không tồn tại.
-- **Bar chart phải bắt đầu từ 0.** Chiều dài cột là thứ mắt so sánh; cắt trục làm 105 trông gấp đôi 100.
-- **Line chart không bắt buộc từ 0**, vì mắt đọc độ dốc chứ không đọc độ cao. Nhưng phải ghi rõ trục.
-- **Xếp bar theo độ lớn** (trừ khi nhóm có thứ tự tự nhiên như tháng, mức độ), và **bar ngang** khi tên nhóm dài.
-- Nhiều đường trên một line chart: tối đa 4 đến 5 đường, nhiều hơn sẽ thành "mì spaghetti".
+- Đường nối giữa các vùng East, West và Central dễ khiến người đọc tưởng có xu hướng giữa các vùng.
+- Trục giá trị của biểu đồ cột cần có mốc 0. Nếu trục bắt đầu ở 95, cột 105 chỉ còn cao 10 đơn vị. Cột 100 chỉ còn cao 5 đơn vị. Cột đầu trông cao gấp đôi cột sau.
+- Trục giá trị của biểu đồ đường có thể bắt đầu ở mức khác 0. Ghi rõ các mốc để người xem đánh giá đúng mức thay đổi.
+- Dùng thanh ngang khi tên nhóm dài. Xếp theo độ lớn, trừ khi nhóm có thứ tự sẵn như các tháng trong năm.
+- Với 4 đến 5 đường, nếu khó theo dõi từng đường, hãy tách thành các biểu đồ nhỏ có cùng thang đo.
 
 #### Ví dụ minh hoạ
 
-Doanh thu 24 tháng: line chart cho thấy xu hướng tăng và đỉnh vào cuối năm. Doanh thu 4 vùng: bar chart ngang, xếp từ lớn đến nhỏ, cho thấy ngay vùng dẫn đầu.
+**Bước 1.** Giả sử bạn có doanh thu 24 tháng của một chuỗi cửa hàng ở 4 vùng. Lập hai bảng cho cùng kỳ, một bảng cộng theo tháng và một bảng cộng theo vùng.
+
+**Bước 2.** Trong Excel, chọn bảng theo tháng đã xếp từ cũ đến mới. Chọn **Insert → Line**. Trong ví dụ này, doanh thu có xu hướng tăng và đạt đỉnh vào cuối năm.
+
+**Bước 3.** Chọn bảng theo vùng rồi vào **Insert → Bar**. Giả sử doanh thu 4 vùng lần lượt là 800, 700, 500 và 400 triệu đồng. Xếp thanh từ lớn đến nhỏ để thấy vùng dẫn đầu.
+
+**Bước 4. Kiểm tra lại.** Tổng theo vùng là 800 + 700 + 500 + 400 = 2.400 triệu đồng. Tổng của 24 tháng cũng phải bằng 2.400 triệu đồng. Nếu doanh thu tháng ở B2 đến B25 và doanh thu vùng ở E2 đến E5, nhập `=SUM(B2:B25)-SUM(E2:E5)`. Kết quả cần bằng 0.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo quý có 12 sản phẩm. Bar ngang xếp giảm dần, tô màu nổi cho 3 sản phẩm chủ lực, còn lại màu xám: người đọc thấy ngay thứ tự và trọng tâm. Cùng dữ liệu đó vẽ pie 12 lát thì không ai so sánh nổi.
+Báo cáo quý có 12 sản phẩm. Bạn xếp 12 thanh ngang theo doanh thu giảm dần. Tô nổi 3 sản phẩm chủ lực và để các thanh còn lại màu xám. So độ dài các thanh thường dễ hơn so góc của 12 lát trên biểu đồ tròn.
 
 </Concept>
 
-<Concept id="c-scatter-share" title="Scatter và chart tỷ trọng" summary="Scatter: mỗi điểm là một quan sát, hai trục là hai biến số, để thấy quan hệ. Tỷ trọng: ưu tiên bar xếp chồng; pie chỉ khi 2–3 phần.">
+<Concept id="c-scatter-share" title="Biểu đồ phân tán và biểu đồ tỷ trọng" summary="Dùng các điểm để xem hai đại lượng liên hệ thế nào. Dùng các phần của một thanh hoặc hình tròn để thể hiện tỷ trọng.">
 
 #### Khái niệm
 
-- **Scatter plot** (biểu đồ phân tán): mỗi **quan sát** là một **điểm**, toạ độ ngang và dọc là giá trị của **hai biến số**. Dùng để xem hai biến **liên quan** thế nào.
-- **Chart tỷ trọng:** cho thấy mỗi phần **chiếm bao nhiêu** trong tổng thể: bar xếp chồng 100%, pie, treemap.
+- **Scatter plot** (biểu đồ phân tán) biểu diễn mỗi trường hợp bằng một điểm. Vị trí ngang và dọc cho biết hai giá trị số của cùng trường hợp đó.
+- **Biểu đồ tỷ trọng** cho biết mỗi phần chiếm bao nhiêu trong tổng. Thanh xếp chồng 100% dùng độ dài các đoạn. Biểu đồ tròn dùng các lát. **Treemap** (biểu đồ cây) dùng diện tích các hình chữ nhật.
 
 #### Mô tả
 
-Scatter dành cho quan hệ giữa hai biến số. Còn với tỷ trọng: "Technology chiếm 45% doanh thu" vẽ bằng một bar xếp chồng 100% (một thanh chia ba đoạn) hoặc pie 3 lát đều đọc được. Nhưng khi có 8 phần, pie trở nên khó đọc vì mắt người so sánh góc kém hơn so sánh chiều dài.
+**Tìm hiểu biểu đồ phân tán và tỷ trọng qua sổ bán hàng của một cửa hàng điện máy.**
+
+Để xem đơn giảm giá nhiều có thường lãi ít hơn không, bạn vẽ mỗi đơn thành một điểm. Để xem mỗi nhóm hàng đóng góp bao nhiêu, bạn tính tỷ trọng doanh thu từng nhóm.
+
+Giả sử trong báo cáo riêng của cửa hàng, nhóm Technology (hàng công nghệ) chiếm **45% doanh thu**. Bạn có thể vẽ một thanh chia 3 đoạn hoặc một hình tròn có 3 lát. Khi có 8 phần, dùng thanh ngang riêng cho từng nhóm sẽ dễ so sánh hơn.
 
 #### Đặc điểm
 
-- **Scatter cần đủ điểm** (vài chục trở lên) và cả hai biến là **numerical**.
-- **Nhiều điểm chồng lên nhau** thì làm điểm trong suốt hoặc nhỏ lại để thấy mật độ.
-- **Scatter cho thấy liên quan, không chứng minh nhân quả** (Tuần 9).
-- **Pie chỉ dùng khi 2 đến 3 phần** và tổng có nghĩa là 100%. Không dùng pie để so sánh giữa nhiều kỳ.
-- **Tỷ trọng qua thời gian:** dùng bar xếp chồng 100% theo tháng, hoặc line của từng tỷ trọng.
+- Bạn có thể vẽ biểu đồ phân tán với ít điểm. Khi có vài chục điểm trở lên, bạn thường dễ nhận ra xu hướng hơn. Nếu các điểm che nhau, hãy giảm kích thước hoặc làm chúng mờ bớt.
+- Hai đại lượng cùng thay đổi chưa đủ để kết luận đại lượng này gây ra thay đổi ở đại lượng kia. Tuần 6 và Tuần 9 sẽ giúp bạn tìm hiểu kỹ hơn.
+- Biểu đồ tròn dễ đọc khi có 2 đến 3 phần. Các phần phải không âm, không trùng nhau và cộng lại bằng 100%.
+- Để so sánh tỷ trọng qua nhiều tháng, dùng một thanh xếp chồng 100% cho mỗi tháng. Bạn cũng có thể vẽ một đường cho từng nhóm.
 
 #### Ví dụ minh hoạ
 
-Scatter Discount (trục ngang) và Profit (trục dọc) của các dòng Superstore: khi chiết khấu tăng, các điểm có xu hướng đi xuống, nhiều điểm lỗ ở mức chiết khấu cao. Một hình nói được điều mà bảng hàng nghìn dòng không nói nổi. Tuần 6 và Tuần 9 sẽ học cách đo và diễn giải mối quan hệ này cho đúng.
+**Bước 1.** Trong tệp Superstore, chọn hai cột **Discount** (tỷ lệ giảm giá) và **Profit** (lợi nhuận). Mỗi điểm dùng hai số thuộc cùng một dòng sản phẩm.
+
+**Bước 2.** Trong Excel, chọn **Insert → Scatter** rồi chọn kiểu chỉ có điểm. Kiểm tra trục ngang là Discount và trục dọc là Profit.
+
+**Bước 3.** Tìm mốc 0 trên trục lợi nhuận. Điểm nằm dưới mốc này biểu thị một dòng bị lỗ. Nhìn từ trái sang phải, bạn thấy các điểm có xu hướng đi xuống. Ở mức giảm giá cao, nhiều điểm nằm dưới 0.
+
+**Bước 4. Kiểm tra lại.** Lọc bảng gốc theo một mức giảm giá cao. Đối chiếu các dòng có Profit âm với các điểm dưới 0 ở mức đó. Nhiều điểm có thể nằm chồng lên nhau.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kinh doanh muốn biết "nhân viên gọi nhiều cuộc hơn có bán được nhiều hơn không?". Scatter số cuộc gọi và doanh số của 60 nhân viên cho thấy quan hệ dương nhưng lỏng, kèm hai người gọi ít mà bán rất nhiều: hai trường hợp đáng phỏng vấn để học cách làm.
+Bạn vẽ số cuộc gọi và doanh số tháng của 60 nhân viên. Mỗi người là một điểm. Người gọi nhiều thường bán được nhiều hơn, nhưng các điểm khá phân tán. Hai người gọi ít vẫn bán được rất nhiều. Bạn có thể hỏi họ cách chọn khách để gọi.
 
 </Concept>
 
-<Concept id="c-chart-mistakes" title="Lỗi chart hay gặp và cách tránh" summary="Line cho biến nhóm, bar không bắt đầu từ 0, pie quá nhiều phần, 3D, hai trục tung, thiếu đơn vị. Kiểm tra trước khi gửi.">
+<Concept id="c-chart-mistakes" title="Những lỗi khiến người đọc hiểu sai biểu đồ" summary="Kiểm tra loại biểu đồ, mốc 0, thang đo, đơn vị và kỳ báo cáo. Đối chiếu điều bạn nhìn thấy với số liệu gốc.">
 
 #### Khái niệm
 
-Đây là danh sách **lỗi trình bày** làm chart **gây hiểu sai**, dù dữ liệu đúng. Một chart sai có sức thuyết phục ngang một chart đúng, nên nguy hiểm hơn một bảng số sai.
+**Lỗi trình bày biểu đồ** xảy ra khi cách vẽ khiến người đọc hiểu sai số liệu. Chẳng hạn, hai cột có giá trị gần nhau vẫn có thể trông cao thấp rất khác nhau nếu bị cắt mất phần dưới.
 
 #### Mô tả
+
+**Tìm hiểu cách phát hiện lỗi biểu đồ qua báo cáo mức độ hài lòng của khách tại một siêu thị.**
+
+Với cột đứng, hãy xem trục tung (trục y) bắt đầu ở đâu. Với thanh ngang, bạn kiểm tra mốc bắt đầu trên trục ngang.
+
+Trong bảng, **dot plot** là biểu đồ dùng vị trí chấm để so sánh các nhóm. **2D** là hình phẳng. **Tương quan** mô tả mức độ hai đại lượng biến động cùng nhau. **Chỉ số hoá về cùng gốc** nghĩa là quy giá trị ban đầu của mỗi dãy về cùng một mốc, thường là 100.
 
 | Lỗi | Vì sao sai | Sửa thế nào |
 | --- | --- | --- |
@@ -586,13 +743,19 @@ Phòng kinh doanh muốn biết "nhân viên gọi nhiều cuộc hơn có bán 
 
 #### Đặc điểm
 
-- **Phần lớn lỗi đến từ mặc định của phần mềm,** không phải từ ý đồ. Luôn rà lại chart sau khi tạo.
-- **Đọc chart của người khác cũng cần các câu hỏi này:** trục bắt đầu từ đâu? đơn vị gì? kỳ nào?
-- **Kiểm tra nhanh trước khi gửi:** tiêu đề nói kết luận chưa, trục có đơn vị chưa, nguồn dữ liệu và kỳ có ghi chưa.
+- Với các nhóm không có thứ tự, hãy dùng cột hoặc thanh. Nếu tên nhóm dài, ưu tiên thanh ngang.
+- Hai trục tung có thể khiến hai đường trông như biến động sát nhau. Đổi thang đo chỉ làm thay đổi hình vẽ. Mức tương quan tính từ số liệu gốc vẫn giữ nguyên.
+- Trước khi gửi, hãy đối chiếu tiêu đề với số liệu gốc. Kiểm tra đơn vị, kỳ báo cáo và nguồn dữ liệu.
 
 #### Ví dụ nghiệp vụ
 
-Slide báo cáo: "Tỷ lệ hài lòng tăng vọt" với bar chart từ 82% lên 85%, trục y bắt đầu ở 80%. Cột sau cao gấp hơn hai lần cột trước. Sửa trục về 0, chênh lệch hiện ra đúng mức: tăng 3 pp. Vẫn là tin tốt, nhưng không phải "tăng vọt".
+**Bước 1.** Tỷ lệ khách hài lòng tăng từ 82% lên 85%. Biểu đồ cột đang đặt mốc thấp nhất ở 80%.
+
+**Bước 2.** Dùng **điểm phần trăm (pp)** để đo chênh lệch trực tiếp giữa hai tỷ lệ phần trăm. Phần nhìn thấy của cột đầu là 82 − 80 = 2 pp. Phần nhìn thấy của cột sau là 85 − 80 = 5 pp. Cột sau trông cao gấp 5 ÷ 2 = **2,5 lần** cột trước.
+
+**Bước 3.** Trong Excel, bấm chuột phải vào trục đứng. Chọn **Format Axis (Định dạng trục)**. Trong **Bounds (Giới hạn)**, đặt **Minimum (Giá trị nhỏ nhất)** bằng 0.
+
+**Bước 4. Kiểm tra lại.** Chênh lệch là 85 − 82 = **3 pp**. Cộng 3 điểm phần trăm vào 82% được 85%. Bạn có thể đặt tiêu đề “Tỷ lệ khách hài lòng tăng 3 điểm phần trăm, từ 82% lên 85%”.
 
 </Concept>
 
