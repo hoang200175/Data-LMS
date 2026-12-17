@@ -1,7 +1,7 @@
 ---
 week: 9
 title: Tương quan, nhân quả và bias
-minutes: 195
+minutes: 225
 goals:
   - "Phân biệt tương quan và nhân quả; tìm được confounder trong một kết luận."
   - "Nhận ra sampling bias và 4 loại bias hay gặp: selection, survivorship, confirmation, thiếu dữ liệu không ngẫu nhiên."
@@ -80,15 +80,15 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 5 phần lý thuyết (13 khối), tự nghĩ ví dụ của mình | 50 đến 60 phút |
+| Đọc 5 phần lý thuyết (14 khối), tự nghĩ ví dụ của mình | 55 đến 65 phút |
 | Câu hỏi nhanh | 5 phút |
-| Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
-| 3 tình huống | 35 phút |
+| Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm Bank Marketing) | 60 đến 70 phút |
+| 4 tình huống | 45 phút |
 | Xem video và slide tóm tắt | 15 phút |
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 25 phút** |
+| **Tổng** | **khoảng 3 giờ 40 phút đến 3 giờ 55 phút** |
 
 </div>
 
@@ -254,6 +254,36 @@ Cách chuẩn để có mẫu đại diện: **lấy mẫu ngẫu nhiên**, mỗ
 #### Ví dụ nghiệp vụ
 
 Muốn biết khách nghĩ gì về giá mới, nhóm sản phẩm khảo sát 3.000 khách trong fanpage. Fanpage chủ yếu là khách trẻ và khách trung thành. Kết quả "80% chấp nhận giá mới" không áp dụng được cho khách lớn tuổi hay khách mua lẻ thỉnh thoảng. Cách tốt hơn: chọn ngẫu nhiên 400 khách từ toàn bộ danh sách mua hàng 12 tháng qua.
+
+</Concept>
+
+<Concept id="c-sampling-methods" title="Bốn cách lấy mẫu ngẫu nhiên" summary="Ngẫu nhiên đơn giản, phân tầng, hệ thống, theo cụm. Chọn cách nào tuỳ danh sách bạn có và nhóm nào không được phép thiếu trong mẫu.">
+
+#### Khái niệm
+
+"Lấy mẫu ngẫu nhiên" có 4 cách làm phổ biến. Cả 4 đều dựa trên may rủi chứ không dựa trên ý người chọn, nên đều tránh được sampling bias nếu làm đúng.
+
+#### Mô tả
+
+Ví dụ chung: hãng bay có 100.000 hành khách trong tháng và muốn khảo sát 1.000 người.
+
+| Cách | Làm thế nào | Dùng khi |
+| --- | --- | --- |
+| **Ngẫu nhiên đơn giản** | Bốc thăm 1.000 người từ cả danh sách, ai cũng có cơ hội như nhau | Có danh sách đầy đủ, các nhóm không quá chênh lệch |
+| **Phân tầng** (stratified) | Chia danh sách thành nhóm (Business, Eco Plus, Eco), rồi bốc thăm trong từng nhóm theo tỷ lệ | Có nhóm nhỏ nhưng quan trọng, không được để thiếu trong mẫu |
+| **Hệ thống** (systematic) | Chọn ngẫu nhiên người đầu tiên, sau đó cứ cách 100 người lấy 1 | Danh sách dài, cần làm nhanh và đều theo thời gian |
+| **Theo cụm** (cluster) | Bốc thăm 20 chuyến bay, khảo sát toàn bộ hành khách trên các chuyến đó | Không có danh sách từng người, hoặc đi đến từng người quá tốn kém |
+
+#### Đặc điểm
+
+- **Phân tầng** cho kết quả ổn định hơn khi các nhóm khác nhau rõ. Hạng Eco Plus chỉ chiếm khoảng 7% hành khách: bốc thăm đơn giản có thể ra quá ít khách Eco Plus để kết luận về nhóm này.
+- **Hệ thống** bị lệch nếu danh sách có nhịp lặp lại trùng với bước nhảy. Ví dụ danh sách xếp theo ngày, cứ 7 dòng lấy 1 thì có thể toàn rơi vào thứ Hai.
+- **Theo cụm** rẻ nhưng kém chính xác hơn, vì người trong cùng một cụm thường giống nhau (cùng chuyến bay thì cùng bị trễ, cùng tổ tiếp viên).
+- Cả 4 cách đều vô dụng nếu **danh sách gốc** đã thiếu người: khảo sát qua email thì khách không để lại email không bao giờ có cơ hội vào mẫu.
+
+#### Ví dụ nghiệp vụ
+
+Phòng chất lượng dịch vụ muốn đo mức hài lòng theo hạng vé. Nếu lấy ngẫu nhiên đơn giản 500 phiếu, có thể chỉ được khoảng 35 phiếu hạng Eco Plus, quá ít để so sánh. Lấy mẫu phân tầng: 200 phiếu mỗi hạng, khi tính con số chung thì gán trọng số theo tỷ trọng thật của từng hạng (weighted average, Tuần 5).
 
 </Concept>
 
@@ -594,6 +624,40 @@ tests={[
 
 Viết kết luận của bạn (3 đến 4 câu, theo đủ ba phần: điều tìm thấy, mức độ, điều chưa loại được), rồi so với phần "Mô tả" trong khối EDA ở trên.
 
+### Bài thêm: phản biện đề xuất của một chiến dịch marketing
+
+Một ngân hàng gọi điện mời khách mở sổ tiết kiệm có kỳ hạn suốt một năm. Sau chiến dịch, báo cáo phân tích (case của khoá Big Data BKACAD) đưa ra ba đề xuất:
+
+1. Chỉ chạy chiến dịch vào **tháng 3, 9, 10, 12**, vì tỷ lệ khách đăng ký các tháng này cao nhất (40% trở lên).
+2. **Gọi mỗi khách tối đa 3 lần**, vì gọi càng nhiều thì tỷ lệ đăng ký càng thấp.
+3. **Ưu tiên khách hưu trí và sinh viên**, vì tỷ lệ đăng ký của hai nhóm này cao nhất (khoảng 20%).
+
+File `bank_marketing.csv` là mẫu ngẫu nhiên 8.000 khách từ dữ liệu của chiến dịch. Ô code tính lại cả ba con số. Mỗi dòng có: tuổi (`age`), nghề (`job`), số dư (`balance`), có khoản vay không (`loan`), kênh liên lạc (`contact`), tháng gọi lần cuối (`month`), số lần gọi (`campaign`) và kết quả (`deposit`: yes nếu đăng ký).
+
+<PythonCell client:visible id="w09-py-bank" title="Bank Marketing: tỷ lệ, số lượng và chiều nhân quả" code={`import pandas as pd
+b = pd.read_csv("bank_marketing.csv")
+b["gui"] = (b["deposit"] == "yes").astype(int)      # 1 nếu khách đăng ký, 0 nếu không
+print("Số khách:", len(b), "| Tỷ lệ đăng ký chung:", round(b["gui"].mean(), 3))
+
+# Đề xuất 1: tháng nào tỷ lệ cao? Nhìn cả số cuộc gọi và số người đăng ký
+theo_thang = b.groupby("month")["gui"].agg(so_cuoc_goi="size", so_dang_ky="sum", ty_le="mean")
+print(theo_thang.sort_values("ty_le", ascending=False).round(3))
+
+# Đề xuất 2: gọi nhiều lần thì tỷ lệ thấp? (gộp từ lần 6 trở lên)
+theo_lan_goi = b.groupby(b["campaign"].clip(upper=6))["gui"].agg(so_khach="size", ty_le="mean")
+print(theo_lan_goi.round(3))
+
+# Đề xuất 3: nghề nào tỷ lệ cao, nghề nào mang lại nhiều người đăng ký nhất?
+theo_nghe = b.groupby("job")["gui"].agg(so_khach="size", so_dang_ky="sum", ty_le="mean")
+theo_nghe.sort_values("ty_le", ascending=False).round(3)`}
+tests={[
+  { code: "assert theo_thang.loc['may', 'so_dang_ky'] > theo_thang.loc['mar', 'so_dang_ky'] + theo_thang.loc['dec', 'so_dang_ky']", message: "Tháng 5 tỷ lệ thấp nhưng số người đăng ký nhiều hơn tháng 3 và tháng 12 cộng lại" },
+  { code: "assert theo_thang.loc['dec', 'so_cuoc_goi'] < 100", message: "Tháng 12 có tỷ lệ cao nhưng chưa tới 100 cuộc gọi trong mẫu" },
+  { code: "assert theo_nghe.loc['retired', 'ty_le'] > theo_nghe.loc['management', 'ty_le'] and theo_nghe.loc['management', 'so_dang_ky'] > theo_nghe.loc['retired', 'so_dang_ky']", message: "Hưu trí tỷ lệ cao hơn, nhưng nhóm quản lý mang lại nhiều người đăng ký hơn" },
+]} />
+
+Trước khi đọc tình huống cuối tuần, tự trả lời: trong ba đề xuất, đề xuất nào bạn tin, đề xuất nào cần kiểm tra thêm, và kiểm tra bằng cách nào?
+
 ## Nền tảng Python tuần này
 
 Ba ô code dùng vài công cụ mới của numpy và pandas. Hai khối dưới đây giải thích chúng.
@@ -693,6 +757,18 @@ Muốn biết khách dùng app có mua nhiều hơn thật không, bạn chạy 
 - Đây là **tương quan** từ dữ liệu quan sát, không phải thí nghiệm chia ngẫu nhiên, nên chưa chứng minh nhân quả.
 - **Confounder có thể:** thu nhập và lối sống (người có điều kiện uống cà phê quán, chăm sóc sức khoẻ tốt hơn); sức khoẻ nền (người bệnh thường được khuyên bỏ cà phê, nên nhóm "không uống" có nhiều người bệnh hơn: đảo chiều nhân quả); công việc, mức vận động.
 - Mẫu 400.000 người lớn **không** sửa được confounder.
+
+</Situation>
+
+<Situation client:visible id="w09-th-bank" title="Tình huống: ba đề xuất cho chiến dịch gọi điện" context="Chiến dịch gọi điện mời 45.211 khách mở sổ tiết kiệm. Báo cáo đề xuất: (1) chỉ chạy vào tháng 3, 9, 10, 12 vì tỷ lệ đăng ký trên 40%, trong khi tháng 5 chỉ 5%; (2) gọi mỗi khách tối đa 3 lần vì gọi càng nhiều tỷ lệ càng thấp; (3) ưu tiên khách hưu trí (tỷ lệ 21%) thay vì khách làm quản lý (12%). Trên toàn bộ dữ liệu: tháng 12 có 214 cuộc gọi, tháng 5 có 13.769 cuộc gọi; nhóm hưu trí có 472 người đăng ký, nhóm quản lý 1.133 người." question="Với từng đề xuất: nó dựa trên tương quan hay nhân quả? Có bẫy nào? Bạn sẽ kiểm tra thế nào trước khi áp dụng?">
+
+**Đáp án mẫu**
+
+- **Đề xuất 1 (chọn tháng):** tháng 12 chỉ có 214 cuộc gọi, tháng 5 có 13.769. Tỷ lệ trên một nhóm nhỏ dao động mạnh, và những tháng cuối năm ngân hàng có thể chỉ gọi lại khách đã tỏ ra quan tâm (**selection bias**): tỷ lệ cao vì chọn đúng người, không phải vì đúng tháng. Dồn hết vào 4 tháng thì những khách "dễ" đó không tự nhiều lên. Tháng 5 tuy tỷ lệ thấp nhưng mang lại khoảng 735 người đăng ký, nhiều hơn tháng 3 và tháng 12 cộng lại. **Kiểm tra:** chọn ngẫu nhiên một nhóm khách, gọi ở các tháng khác nhau rồi so sánh.
+- **Đề xuất 2 (tối đa 3 lần):** khả năng cao là **nhân quả đảo chiều**. Khách đồng ý ngay ở lần gọi đầu thì không bị gọi nữa; chỉ khách còn lưỡng lự hoặc khó tính mới bị gọi lần thứ 5, thứ 6. Gọi nhiều là hệ quả của việc khách khó, chưa chắc là nguyên nhân làm khách từ chối. **Kiểm tra:** thí nghiệm chia ngẫu nhiên giới hạn 3 lần và 6 lần, so số người đăng ký và chi phí mỗi người.
+- **Đề xuất 3 (ưu tiên hưu trí):** nhầm **tỷ lệ với số lượng**. Hưu trí có tỷ lệ cao nhưng ít người; nhóm quản lý mang lại gấp hơn hai lần số người đăng ký. Còn có thể có **confounder**: người hưu trí thường lớn tuổi hơn và có số dư cao hơn, nên tỷ lệ cao có thể là do số dư chứ không do nghề. **Kiểm tra:** so tỷ lệ theo nghề trong cùng một nhóm số dư (pivot_table), và tính số người đăng ký kỳ vọng trên mỗi cuộc gọi.
+
+**Lỗi hay gặp:** chỉ nhìn cột tỷ lệ mà bỏ qua số cuộc gọi; coi "gọi nhiều thì tỷ lệ thấp" là bằng chứng gọi nhiều gây hại.
 
 </Situation>
 

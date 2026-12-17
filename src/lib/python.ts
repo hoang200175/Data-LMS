@@ -1,6 +1,14 @@
 // Một worker Python dùng chung cho cả trang (giống một notebook: biến của ô trước dùng được ở ô sau).
 export const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+// Nạp sẵn khi khởi động: các bộ dữ liệu chính.
 const DATASETS = ['superstore_sample.csv', 'titanic.csv', 'winequality_red.csv', 'airpassengers.csv'];
+// Nạp khi cần: chỉ tải khi code của ô nhắc tới tên file (dữ liệu khoá Big Data BKACAD).
+const EXTRA = ['khao_sat_hanh_khach.csv', 'hk_thong_tin.csv', 'hk_danh_gia_t1.csv', 'hk_danh_gia_t2.csv', 'hk_danh_gia_t3.csv', 'bank_marketing.csv'];
+
+function fileUrl(name: string) {
+  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+  return new URL(`${base}datasets/${name}`, location.href).href;
+}
 
 export type TestSpec = { code: string; message: string; hidden?: boolean };
 export type RunResult = {
@@ -31,8 +39,7 @@ export function startPython(): Promise<void> {
     pending.delete(ev.data.id);
     cb?.(ev.data);
   };
-  const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-  const files = DATASETS.map((name) => ({ name, url: new URL(`${base}datasets/${name}`, location.href).href }));
+  const files = DATASETS.map((name) => ({ name, url: fileUrl(name) }));
   ready = call({ type: 'init', indexURL: PYODIDE_URL, files });
   ready.catch(() => (ready = null));
   return ready;
@@ -40,7 +47,9 @@ export function startPython(): Promise<void> {
 
 export async function runPython(code: string, tests?: TestSpec[]): Promise<RunResult> {
   await startPython();
-  return call({ type: 'run', code, tests });
+  const all = code + '\n' + (tests ?? []).map((t) => t.code).join('\n');
+  const files = EXTRA.filter((name) => all.includes(name)).map((name) => ({ name, url: fileUrl(name) }));
+  return call({ type: 'run', code, tests, files });
 }
 
 /** Dừng code chạy quá lâu: huỷ worker, lần chạy sau sẽ khởi động lại (mất biến cũ). */

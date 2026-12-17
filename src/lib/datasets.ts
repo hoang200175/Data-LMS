@@ -19,6 +19,18 @@ export const DATASETS: Dataset[] = [
   { file: 'winequality_red.csv', name: 'Wine Quality (vang đỏ)', weeks: 'Tuần 12, 13, 16',
     about: 'Chỉ số hoá học và điểm chất lượng (0–10) của các mẫu vang đỏ.',
     grain: 'Một dòng là một mẫu vang.', source: 'UCI Machine Learning Repository, công khai.' },
+  { file: 'khao_sat_hanh_khach.csv', name: 'Khảo sát hành khách (có lỗi thật)', weeks: 'Tuần 5',
+    about: '2.000 phiếu khảo sát hài lòng của hành khách một hãng bay: hạng vé, tuổi, số phút trễ chuyến, điểm 0–5 cho wifi, ghế ngồi, vệ sinh, và mức hài lòng chung. Giữ nguyên các lỗi để tập làm sạch.',
+    grain: 'Một dòng là một phiếu khảo sát của một hành khách.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py. Gốc: bộ Airline Passenger Satisfaction công khai.' },
+  { file: 'hk_thong_tin.csv', name: 'Thông tin hành khách', weeks: 'Tuần 5',
+    about: 'Thông tin của các hành khách đã trả lời khảo sát quý 1: giới tính, loại khách, tuổi, mục đích chuyến đi, hạng vé, quãng đường, số phút trễ khi đến. Dùng để ghép với 3 file đánh giá theo tháng.',
+    grain: 'Một dòng là một hành khách (có cài 1 mã khách bị nhập 2 lần).', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py.' },
+  { file: 'hk_danh_gia_t1.csv', name: 'Đánh giá dịch vụ tháng 1 (và tháng 2, 3)', weeks: 'Tuần 5',
+    about: 'Phiếu đánh giá dịch vụ bay theo tháng, mỗi tháng một file: hk_danh_gia_t1.csv, hk_danh_gia_t2.csv, hk_danh_gia_t3.csv, cùng cấu trúc.',
+    grain: 'Một dòng là một phiếu đánh giá, nối với thông tin hành khách qua cột Code.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py.' },
+  { file: 'bank_marketing.csv', name: 'Bank Marketing', weeks: 'Tuần 9',
+    about: 'Mẫu ngẫu nhiên 8.000 khách trong chiến dịch gọi điện mời mở sổ tiết kiệm của một ngân hàng: tuổi, nghề, số dư, khoản vay, kênh liên lạc, tháng gọi, số lần gọi và kết quả.',
+    grain: 'Một dòng là một khách hàng được gọi trong chiến dịch.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py. Gốc: bộ Bank Marketing của UCI (Moro và cộng sự, 2014).' },
 ];
 
 function parseLine(line: string): string[] {
