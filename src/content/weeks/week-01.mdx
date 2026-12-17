@@ -1,7 +1,7 @@
 ---
 week: 1
 title: Dữ liệu là gì
-minutes: 200
+minutes: 230
 review: da-duyet
 goals:
   - "Phân biệt dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc, mỗi loại kể được 2 ví dụ trong công việc."
@@ -83,538 +83,778 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 3 bài lý thuyết (15 khối) | 35 đến 45 phút |
+| Đọc 3 bài lý thuyết (15 khối) | 60 đến 75 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 5 phút, cộng podcast là khoảng 3 giờ 25 phút** |
+| **Tổng** | **khoảng 3 giờ 35 phút, cộng podcast là khoảng 3 giờ 55 phút** |
 
 </div>
 
 ## Bài 1.1. Ba loại dữ liệu <span class="badge lvl7">[7]</span>
 
-Khi nói "dữ liệu", người làm business thường nghĩ ngay tới file Excel. Thực ra file Excel chỉ là **một trong ba** dạng dữ liệu bạn sẽ gặp. Câu hỏi để phân biệt rất đơn giản: *dữ liệu này đã có khuôn sẵn chưa?* Bài này đi qua từng loại, rồi tới cách nhận biết khi gặp một nguồn dữ liệu lạ.
+**Cả phòng đặt bao nhiêu suất cơm gà?**
 
-<Concept id="c-structured" title="Dữ liệu có cấu trúc (structured)" summary="Bảng có hàng và cột cố định, mỗi cột một kiểu giá trị. Phân tích được ngay.">
+Nếu đồng nghiệp đặt cơm qua Zalo, bạn cần đọc từng tin nhắn. Nếu đã ghi các món vào bảng Excel, bạn có thể lọc theo tên món. Còn trên ứng dụng đặt cơm, bạn có thể mở danh sách món trong từng đơn.
+
+Những thông tin được ghi lại ấy gọi là **dữ liệu**. Cách sắp xếp dữ liệu quyết định cách bạn tìm câu trả lời.
+
+<Concept id="c-structured" title="Dữ liệu có cấu trúc (structured)" summary="Trong một bảng có cấu trúc, các dòng dùng chung một bộ cột. Mỗi cột dùng để ghi một loại thông tin, chẳng hạn tên món hoặc số suất.">
 
 #### Khái niệm
 
-Dữ liệu có cấu trúc là dữ liệu đã được xếp sẵn vào một **khuôn cố định dạng bảng**: mỗi dòng là một bản ghi (một đối tượng hoặc một sự kiện), mỗi cột là một thuộc tính, và mọi dòng đều có cùng một bộ cột. Bộ khuôn đó gọi là **schema**: danh sách tên cột, kiểu giá trị của từng cột (số, chữ, ngày tháng) và đôi khi cả quy tắc (cột này không được trống, cột kia không được trùng).
+**Dữ liệu có cấu trúc** là dữ liệu được sắp xếp theo một khuôn đã định. Dạng quen thuộc nhất là bảng.
+
+- Mỗi dòng là một **bản ghi**. Đó có thể là thông tin về một nhân viên trong bảng lương hoặc một món trong đơn cơm.
+- Mỗi cột là một **trường**, tức là một mục thông tin như tên món hoặc số suất.
+- **Kiểu dữ liệu** cho biết một trường chứa loại giá trị nào. Tên món là văn bản. Số suất là số.
+
+Bản mô tả khuôn của bảng gọi là **schema**. Bản mô tả này nêu tên cột và kiểu dữ liệu của từng cột. Bạn cũng có thể đặt thêm quy tắc, chẳng hạn “Mã đơn không được để trống”.
 
 #### Mô tả
 
-Hình dung một sổ bán hàng kẻ sẵn cột: Ngày, Mã đơn, Khách hàng, Sản phẩm, Số lượng, Đơn giá. Mỗi lần bán, nhân viên điền đúng một dòng, đúng từng ô. Vì khuôn có trước, ai mở sổ ra cũng hiểu ngay ô nào chứa gì. Máy tính cũng vậy: nó biết cột Số lượng chứa số nên cộng được, biết cột Ngày chứa ngày nên lọc theo tháng được.
+**Tìm hiểu dữ liệu có cấu trúc qua sổ đặt cơm trưa của một văn phòng.**
 
-Trong doanh nghiệp, phần lớn dữ liệu có cấu trúc nằm trong các hệ thống nghiệp vụ như phần mềm bán hàng, kế toán, nhân sự, kho. Khi bạn bấm "Xuất Excel" hoặc "Export CSV", thứ bạn nhận về chính là một lát cắt của các bảng đó.
+Bạn quy ước mỗi dòng ghi một món trong một đơn. Nếu một đơn có hai món khác nhau, bạn ghi hai dòng cùng mã đơn.
+
+**Bước 1. Nhập bảng vào Excel.** Bắt đầu từ ô A1 để hàng đầu tiên chứa tên cột.
+
+| Mã đơn | Món | Số suất |
+| --- | --- | --- |
+| D01 | Cơm gà | 2 |
+| D01 | Cơm cá | 1 |
+| D02 | Cơm gà | 3 |
+
+**Bước 2. Tính số suất cơm gà.** Nhập `=SUMIF(B2:B4,"Cơm gà",C2:C4)` vào ô E2. Hàm `SUMIF` dùng để cộng có điều kiện. Excel tìm các ô ghi “Cơm gà” trong vùng B2:B4. Với mỗi ô tìm được, Excel cộng thêm số suất ở cùng dòng trong cột C.
+
+Nếu Excel trên máy bạn dùng dấu chấm phẩy, hãy nhập `=SUMIF(B2:B4;"Cơm gà";C2:C4)`.
+
+**Bước 3. Kiểm tra lại.** Đơn D01 có 2 suất cơm gà. Đơn D02 có 3 suất cơm gà. Kết quả ở ô E2 phải là **2 + 3 = 5 suất**.
 
 #### Đặc điểm
 
-- **Schema có trước dữ liệu.** Muốn thêm một loại thông tin mới (ví dụ "kênh bán") phải thêm cột cho cả bảng.
-- **Mỗi ô chứa một giá trị đơn.** Không nhét hai sản phẩm vào cùng một ô.
-- **Kiểu dữ liệu đồng nhất theo cột.** Cột Doanh thu toàn là số; nếu lẫn chữ "chưa có" thì đó là lỗi chất lượng dữ liệu.
-- **Phân tích trực tiếp được:** lọc, sắp xếp, nhóm, cộng, tính trung bình mà không cần xử lý trước.
-- **Dễ kiểm tra:** đếm số dòng, tìm ô trống, tìm giá trị trùng đều làm được nhanh.
+- **Các dòng dùng chung một bộ cột.** Nếu cần ghi thêm giờ giao, bạn thêm cột Giờ giao cho cả bảng.
+- **Mỗi ô nên ghi một giá trị.** Ghi riêng từng món giúp bạn lọc đúng những dòng cần cộng.
+- **Bạn vẫn cần kiểm tra kiểu dữ liệu.** Nếu bạn gõ `3 suất` thay cho `3`, Excel coi đó là chữ. Hàm `SUMIF` sẽ bỏ qua ô này khi cộng.
+- **Mã lặp lại chưa chắc là lỗi.** Hai dòng D01 ghi hai món khác nhau của cùng một đơn.
 
 #### Ví dụ nghiệp vụ
 
-- File Superstore bạn dùng suốt khoá học (`superstore_sample.csv`, xem và tải ở khung bên dưới): mỗi dòng là một sản phẩm trong một đơn hàng, với các cột Order ID, Order Date, Region, Sales, Quantity, Discount, Profit.
+- Tệp Superstore của khoá học có tên `superstore_sample.csv`. **CSV** là dạng tệp văn bản thường dùng dấu phẩy để ngăn cách các trường trên một dòng. Trong tệp này, mỗi dòng ghi một mặt hàng trong một đơn hàng. Một số cột thường dùng là `Order ID` (mã đơn), `Order Date` (ngày đặt hàng), `Region` (vùng), `Sales` (doanh thu), `Quantity` (số lượng), `Discount` (tỷ lệ giảm giá) và `Profit` (lợi nhuận).
 
 <DatasetCard file="superstore_sample.csv" />
-- Bảng lương tháng: mỗi dòng một nhân viên, cột Mã NV, Phòng ban, Lương cơ bản, Phụ cấp.
-- Bảng tồn kho cuối ngày, sao kê ngân hàng tải về dạng Excel.
 
-Lưu ý: **mở được bằng Excel chưa chắc là có cấu trúc.** Một file Excel có ô gộp, nhiều bảng nhỏ đặt cạnh nhau, dòng tiêu đề lặp lại giữa trang, hoặc ghi chú chèn vào giữa các dòng số thì đã phá khuôn. Bạn phải dọn lại thành một bảng phẳng trước khi phân tích.
+- Bảng lương tháng có thể ghi mỗi nhân viên một dòng. Các cột gồm Mã nhân viên, Phòng ban, Lương cơ bản và Phụ cấp.
+- Trong bảng tồn kho cuối ngày, mỗi dòng có thể ghi số lượng của một mặt hàng tại một kho.
+
+Một trang tính Excel có thể chứa nhiều bảng và cả ghi chú. Hãy chọn đúng bảng cần phân tích. Nếu có ô gộp trong vùng dữ liệu, bạn nên tách ô và điền lại giá trị cho từng dòng liên quan.
 
 </Concept>
 
-<Concept id="c-semi" title="Dữ liệu bán cấu trúc (semi-structured)" summary="Có tên trường (key) nhưng mỗi bản ghi có thể khác nhau và lồng nhau, ví dụ JSON. Phải làm phẳng trước khi phân tích.">
+<Concept id="c-semi" title="Dữ liệu bán cấu trúc (semi-structured)" summary="Các bản ghi có thể có những trường khác nhau. Một trường có thể chứa cả danh sách, chẳng hạn danh sách món trong một đơn.">
 
 #### Khái niệm
 
-Dữ liệu bán cấu trúc là dữ liệu **có tên trường đi kèm từng giá trị** (key và value) nhưng **không bắt buộc mọi bản ghi có cùng một bộ trường**, và các trường có thể **lồng vào nhau** nhiều tầng. Dạng phổ biến nhất là **JSON**. Các dạng khác bạn có thể gặp: XML, file log của hệ thống.
+**Dữ liệu bán cấu trúc** thường có tên trường đi kèm giá trị. Các bản ghi không nhất thiết phải có cùng một bộ trường. Một trường có thể chứa cả nhóm thông tin hoặc một danh sách. Cách đặt nhóm thông tin này bên trong nhóm khác gọi là **lồng dữ liệu**.
 
 #### Mô tả
 
-Thay vì kẻ sẵn bảng, mỗi bản ghi tự mang theo "nhãn" của mình (tên trường). Các trường có thể lồng nhau, và bản ghi này có thể có nhiều hoặc ít trường hơn bản ghi kia.
+**Tìm hiểu dữ liệu bán cấu trúc qua đơn đặt cơm trên ứng dụng.**
 
-Cái giá của sự linh hoạt: bạn **không cộng hay lọc trực tiếp được**. Muốn tính tổng số lượng theo sản phẩm, phải **làm phẳng** (flatten) JSON thành bảng trước. Khi làm phẳng, thông tin cấp trên (mã đơn, khách hàng) sẽ lặp lại trên mỗi dòng con.
+Trong sổ Excel, bạn đã ghi đơn D01 thành hai dòng. Ứng dụng có thể ghi mã D01 một lần rồi lưu danh sách hai món bên trong đơn đó. Danh sách của đơn D02 chỉ có một món là cơm gà. Nếu người đặt dùng mã giảm giá, ứng dụng có thể lưu thêm trường Mã giảm giá trong đơn đó.
+
+Ứng dụng có thể lưu đơn dưới dạng **JSON**, một cách viết dữ liệu bằng văn bản để các phần mềm trao đổi với nhau. Trong `"qty": 2`, `qty` là **tên trường** (key). Tên này viết tắt từ *quantity*, nghĩa là số lượng. Số `2` là **giá trị** (value) của trường đó.
 
 #### Đặc điểm
 
-- **Tự mô tả:** tên trường đi cùng giá trị, đọc bằng mắt vẫn hiểu.
-- **Linh hoạt:** bản ghi có thể thiếu trường hoặc có thêm trường. Khi làm phẳng, trường bị thiếu thành ô trống.
-- **Có thể lồng nhau:** một trường chứa một nhóm trường con, hoặc một danh sách.
-- **Phải làm phẳng trước khi phân tích,** và khi làm phẳng phải để ý số dòng tăng lên (một đơn thành nhiều dòng).
+- **Có dấu hiệu nhận biết từng mục.** JSON thường dùng cặp tên trường và giá trị. Một cách ghi khác là **XML**. XML dùng **thẻ** (tag) để đánh dấu nơi bắt đầu và kết thúc của một mục.
+- **Các trường có thể khác nhau.** Nếu một đơn thiếu trường Mã giảm giá, hãy kiểm tra quy ước của ứng dụng trước khi kết luận khách không dùng mã.
+- **Cách xử lý tuỳ câu hỏi.** Bạn có thể đọc mã đơn trực tiếp trong JSON. Để lọc theo mặt hàng trong Excel, bạn có thể **làm phẳng dữ liệu** (flatten). Đó là cách đưa các mục lồng bên trong ra thành hàng và cột.
 
 #### Ví dụ minh hoạ
 
-Một đơn hàng dạng JSON:
+Một công ty đặt mua ghế và giấy. Bạn cần lập bảng số lượng từng mặt hàng từ đơn sau.
 
 ```json
 {"order_id": "OR-01", "customer": {"id": "CU-7", "segment": "Corporate"},
- "items": [{"product": "Chair", "qty": 2}, {"product": "Paper", "qty": 5}]}
+"items": [{"product": "Chair", "qty": 2}, {"product": "Paper", "qty": 5}]}
 ```
 
-Đọc từ trái sang: đơn `OR-01`, khách hàng là một nhóm thông tin con (`id`, `segment`), và `items` là một **danh sách** gồm 2 sản phẩm. Đơn khác có thể có 1 hay 10 sản phẩm, có thể có thêm trường `voucher` mà đơn này không có. Khuôn vì thế linh hoạt: hệ thống thêm thông tin mới mà không phải sửa cả bảng.
+**Bước 1. Đọc thông tin chung của đơn.** `order_id` là mã đơn, ở đây là `OR-01`. Trong nhóm thông tin khách hàng (`customer`), `id` là mã khách `CU-7`. Trường `segment` cho biết nhóm khách hàng. `Corporate` nghĩa là khách hàng doanh nghiệp.
 
-Làm phẳng đơn trên thành 2 dòng:
+**Bước 2. Đọc danh sách mặt hàng.** Trường `items` chứa danh sách hàng đã đặt. Danh sách bắt đầu bằng `[` và kết thúc bằng `]`. Mỗi mục có tên sản phẩm (`product`) và số lượng (`qty`). Ghế (`Chair`) có số lượng 2. Giấy (`Paper`) có số lượng 5. Đơn này không ghi rõ giấy được tính theo tờ hay theo gói.
+
+**Bước 3. Đưa mỗi mặt hàng ra một dòng.** Bạn chép mã đơn và thông tin khách hàng vào cả hai dòng. Dấu chấm trong `customer.id` cho biết `id` nằm trong nhóm `customer`.
 
 | order_id | customer.id | customer.segment | product | qty |
 | --- | --- | --- | --- | --- |
 | OR-01 | CU-7 | Corporate | Chair | 2 |
 | OR-01 | CU-7 | Corporate | Paper | 5 |
 
-Thông tin của đơn (mã đơn, khách hàng) bị **lặp lại** trên mỗi dòng sản phẩm. Đây chính là lý do một Order ID xuất hiện nhiều lần trong file CSV. Bạn sẽ gặp lại hiện tượng này ở Tuần 2 với tên gọi *grain*.
+**Bước 4. Kiểm tra lại.** Danh sách có 2 mục nên bảng có 2 dòng. Số lượng vẫn là 2 ở dòng ghế và 5 ở dòng giấy. Cả hai dòng cùng mang mã `OR-01` nên bạn chỉ có **1 đơn hàng**.
+
+Câu hỏi “Mỗi dòng đại diện cho điều gì?” giúp bạn xác định **mức độ chi tiết của dữ liệu** (grain). Ở đây, mỗi dòng đại diện cho một mặt hàng trong đơn. Bạn sẽ gặp lại khái niệm này ở Tuần 2.
 
 #### Ví dụ nghiệp vụ
 
-- Dữ liệu lấy từ API của sàn thương mại điện tử, cổng thanh toán, hệ thống CRM.
-- Nhật ký giao dịch, nhật ký truy cập ứng dụng do bộ phận IT lưu.
-- Email: phần tiêu đề có trường rõ ràng (người gửi, người nhận, ngày, chủ đề) nhưng phần nội dung là chữ tự do. Đây là ví dụ kinh điển của "nửa có khuôn, nửa không".
+- Sàn thương mại điện tử có thể gửi đơn hàng dạng JSON qua **API**. API là bộ quy tắc để một phần mềm gửi yêu cầu và nhận kết quả từ phần mềm khác.
+- Nhật ký truy cập là danh sách các lần người dùng truy cập ứng dụng. Mỗi lần truy cập có thể được ghi dưới dạng JSON với các trường khác nhau.
+- Thư điện tử có các mục như người gửi, người nhận và chủ đề. Người viết có thể trình bày nội dung thư theo cách riêng.
 
 </Concept>
 
-<Concept id="c-unstructured" title="Dữ liệu phi cấu trúc (unstructured)" summary="Văn bản tự do, ảnh, âm thanh, video. Không có khuôn định sẵn, phải trích xuất thông tin trước.">
+<Concept id="c-unstructured" title="Dữ liệu phi cấu trúc (unstructured)" summary="Thông tin bạn cần tìm nằm trong câu chữ, hình ảnh, âm thanh hoặc video. Chẳng hạn, một tin nhắn có thể chứa cả lời khen và lời chê.">
 
 #### Khái niệm
 
-Dữ liệu phi cấu trúc là dữ liệu **không có khuôn hay trường định sẵn cho nội dung**. Thông tin nằm lẫn trong chữ, hình ảnh, âm thanh hoặc video, và máy tính không biết sẵn phần nào là "tên khách", phần nào là "số tiền".
+**Dữ liệu phi cấu trúc** có phần nội dung không được chia sẵn thành các trường cho từng ý. Chẳng hạn, khi đọc một bình luận, bạn phải tự tìm xem khách khen điều gì và chê điều gì.
 
 #### Mô tả
 
-Thông tin nằm trong nội dung chứ không nằm trong cột, nên muốn đếm hay cộng phải trích xuất nó ra trước. Phần lớn dữ liệu trên thế giới là phi cấu trúc. Nhưng phần lớn phân tích kinh doanh hằng ngày dựa trên dữ liệu có cấu trúc, vì nó rẻ và nhanh để xử lý.
+**Tìm hiểu dữ liệu phi cấu trúc qua tin nhắn Zalo gửi cho một tiệm bánh.**
+
+Khách nhắn “Hộp bánh móp mất một góc, may mà bánh bên trong vẫn nguyên”. Khách gửi kèm một bức ảnh.
+
+Bạn đọc tin nhắn để biết hộp bị móp. Bạn xem ảnh để biết góc nào bị móp. Để đếm số phản hồi về bao bì, bạn cần ghi lại vấn đề được nhắc đến trong từng phản hồi.
+
+Việc lấy thông tin cần dùng từ nội dung gọi là **trích xuất thông tin**. Khi bạn đánh dấu tin nhắn trên là “Hộp bị móp”, bạn đang **gắn nhãn**, tức là dùng một tên gọi chung cho các phản hồi cùng nói về một vấn đề.
 
 #### Đặc điểm
 
-- **Không có schema:** không có cột, không có tên trường cho nội dung.
-- **Giàu thông tin nhưng khó đếm:** một đoạn văn có thể chứa nhiều ý, nhiều cảm xúc.
-- **Phải chuyển thành có cấu trúc** (gắn nhãn, trích số liệu) trước khi tổng hợp.
-- **Thường kèm một ít thông tin có cấu trúc** gọi là metadata: ngày tạo, người tạo, kích thước file. Metadata thì phân tích được ngay.
+- **Một nội dung có thể có nhiều ý.** Bạn có thể gắn nhiều nhãn cho cùng một bình luận.
+- **Cùng một ý có nhiều cách diễn đạt.** Nếu chỉ tìm cụm “giao chậm”, bạn có thể bỏ sót câu “Hàng đến trễ hai hôm”.
+- **Thông tin đi kèm có thể có cấu trúc.** Ngày gửi và mã người gửi là ví dụ về **siêu dữ liệu** (metadata), tức là thông tin mô tả một tin nhắn hoặc một tệp.
 
 #### Ví dụ minh hoạ
 
-Một bình luận "Giao hàng chậm 3 ngày, nhưng nhân viên rất nhiệt tình" chứa ít nhất hai thông tin: chê tốc độ giao, khen thái độ. Nhưng không có cột "tốc độ giao" hay cột "thái độ" nào cả. Muốn đếm "bao nhiêu khách phàn nàn về giao hàng", phải có người (hoặc công cụ) đọc từng bình luận rồi **gắn nhãn**, tức là biến nó thành dữ liệu có cấu trúc. Bước đó gọi là **trích xuất thông tin**, và nằm ngoài phạm vi lộ trình này.
+Cửa hàng nhận 4 bình luận. Có bao nhiêu **bình luận** chê giao chậm? Có bao nhiêu **khách khác nhau** chê giao chậm?
+
+**Bước 1. Quy ước cách ghi.** Mỗi dòng ghi một bình luận. Mỗi khách có một mã riêng. Ở cột Chê giao chậm, ghi `1` nếu khách phàn nàn về việc giao trễ. Ghi `0` nếu bình luận không có lời phàn nàn này.
+
+**Bước 2. Đọc và gắn nhãn.** Trên một trang tính mới, nhập bảng dưới đây từ ô A1. Trong bình luận đầu tiên, khách khen nhân viên nhưng vẫn chê giao chậm. Bạn ghi `1` vào ô C2.
+
+| Mã khách | Bình luận | Chê giao chậm |
+| --- | --- | --- |
+| K01 | Giao hàng chậm 3 ngày, nhưng nhân viên rất nhiệt tình. | 1 |
+| K02 | Hộp bánh bị móp một góc. | 0 |
+| K01 | Đơn hôm nay lại đến muộn. | 1 |
+| K03 | Quá ngày hẹn mới nhận được bánh. | 1 |
+
+**Bước 3. Đếm bình luận.** Nhập `=SUM(C2:C5)` vào ô E2. Hàm `SUM` cộng các số trong vùng ô bạn chọn. Kết quả là **1 + 0 + 1 + 1 = 3 bình luận**.
+
+**Bước 4. Kiểm tra lại và đếm khách.** Chọn vùng A1:C5. Vào **Data (Dữ liệu) > Filter (Bộ lọc)**. Ở cột Chê giao chậm, chỉ chọn `1`. Bạn thấy 3 dòng. Mã K01 xuất hiện 2 lần, mã K03 xuất hiện 1 lần. Có **2 khách khác nhau** chê giao chậm.
 
 #### Ví dụ nghiệp vụ
 
-- Phản hồi khách hàng, bình luận trên fanpage, nội dung khiếu nại.
-- Ảnh chụp hoá đơn, hợp đồng dạng PDF scan.
-- File ghi âm cuộc gọi tổng đài, video camera cửa hàng.
+- Lời khách viết trên trang Facebook của cửa hàng (fanpage) hoặc trong thư khiếu nại.
+- Ảnh chụp hoá đơn và bản chụp hợp đồng lưu dưới dạng PDF, một định dạng tệp giữ nguyên bố cục trang.
+- Bản ghi âm cuộc gọi đến tổng đài và video từ camera cửa hàng.
 
-Trong công việc, bạn hay gặp tình huống "dữ liệu lai": một bảng khiếu nại có cột Ngày, Mã khách, Kênh (có cấu trúc) và cột Nội dung (phi cấu trúc). Phân tích được ngay phần có cấu trúc, còn phần nội dung cần đọc hoặc gắn nhãn riêng.
+Ngay trong bảng trên, cột Mã khách và cột Chê giao chậm có cấu trúc. Lời khách viết trong cột Bình luận vẫn là văn bản tự do.
 
 </Concept>
 
-<Concept id="c-identify" title="Cách nhận biết loại dữ liệu khi gặp nguồn mới" summary="Ba câu hỏi: có cột cố định không, có tên trường không, phải làm gì trước khi cộng được.">
+<Concept id="c-identify" title="Cách nhận biết loại dữ liệu khi gặp nguồn mới" summary="Xác định thông tin bạn cần tìm. Xem thông tin đó đã nằm trong cột, nằm trong một nhóm có tên hay còn ẩn trong nội dung tự do.">
 
 #### Khái niệm
 
-Nhận biết loại dữ liệu là bước **đầu tiên** khi nhận một nguồn mới, vì loại dữ liệu quyết định khối lượng công việc trước khi bạn có thể trả lời câu hỏi kinh doanh. Có cấu trúc thì bắt tay phân tích ngay; bán cấu trúc thì phải làm phẳng; phi cấu trúc thì phải trích xuất.
+Để **nhận biết loại dữ liệu**, bạn hãy xác định thông tin cần tìm trước. Sau đó, xem người gửi đã ghi thông tin ấy ở đâu và theo cách nào.
 
 #### Mô tả
 
-Hãy lần lượt hỏi ba câu:
+**Tìm hiểu cách nhận biết loại dữ liệu qua ba cách ghi đơn cơm trưa.**
 
-1. **Mọi bản ghi có cùng một bộ cột cố định không?** Có thì là có cấu trúc.
-2. **Nếu không, mỗi giá trị có đi kèm tên trường không?** Có (dạng `"tên": giá trị`, có thể lồng nhau) thì là bán cấu trúc.
-3. **Nếu không có cả cột lẫn tên trường cho nội dung,** đó là phi cấu trúc.
+Bạn cần tính số suất cơm gà. Hãy lần lượt đặt ba câu hỏi sau.
 
-Sau đó hỏi thêm câu thứ tư, quan trọng cho công việc: **phải làm gì trước khi cộng được con số mình cần?** Câu trả lời giúp bạn ước lượng thời gian và báo trước cho sếp.
+1. **Tên món và số suất đã nằm trong hai cột riêng chưa?** Nếu mỗi dòng trong sổ đều theo khuôn này, bạn đang xem dữ liệu có cấu trúc.
+2. **Nếu chưa, mỗi đơn có một danh sách món kèm tên và số suất không?** Nếu ứng dụng lưu danh sách này bên trong từng đơn JSON, bạn đang xem dữ liệu bán cấu trúc.
+3. **Bạn có phải tự tìm tên món và số suất trong lời nhắn không?** Câu “Cho mình hai suất cơm gà với một suất cơm cá nhé” là dữ liệu phi cấu trúc.
 
-| | Có cấu trúc | Bán cấu trúc | Phi cấu trúc |
+| Điều cần xem | Có cấu trúc | Bán cấu trúc | Phi cấu trúc |
 | --- | --- | --- | --- |
-| Khuôn | Cố định, có trước | Có tên trường, linh hoạt | Không có |
-| Ví dụ | CSV, bảng lương | JSON từ API, log | Bình luận, ảnh, ghi âm |
-| Trước khi phân tích | Kiểm tra chất lượng | Làm phẳng thành bảng | Trích xuất, gắn nhãn |
-| Công sức | Thấp | Trung bình | Cao |
+| Cách ghi | Các dòng có chung bộ cột | Có tên trường hoặc thẻ, có thể lồng nhau | Nội dung diễn đạt tự do |
+| Ví dụ | Sổ đặt cơm, bảng lương | Đơn JSON có danh sách món, thư điện tử | Lời nhắn Zalo, ảnh hoá đơn |
+| Cách tìm số suất cơm gà | Lọc theo món rồi cộng số suất tương ứng | Mở danh sách món của từng đơn để lấy số suất cơm gà | Đọc tin nhắn rồi ghi lại số suất cơm gà |
 
 #### Đặc điểm
 
-- Phân loại theo **cách dữ liệu được tổ chức**, không theo phần mềm mở nó. JSON mở bằng Notepad vẫn là bán cấu trúc; Excel lộn xộn vẫn chưa phải có cấu trúc.
-- Một nguồn có thể **lai** nhiều loại, như email hay bảng khiếu nại có cột nội dung tự do.
-- Phân loại là để **lên kế hoạch xử lý**, không phải để học thuộc.
+- **Xem cách ghi thông tin.** Đuôi tệp và phần mềm mở tệp chỉ là gợi ý.
+- **Xét riêng từng phần của cùng một nguồn.** Bạn có thể lọc thư theo ngày nhận. Muốn biết khách chê điều gì, bạn cần xem nội dung thư.
+- **Ước lượng công việc theo câu hỏi cụ thể.** Đọc một tin nhắn có thể nhanh hơn kiểm tra một bảng có nhiều dòng sai.
 
 #### Ví dụ nghiệp vụ
 
-Sếp nhờ bạn "xem khách chê gì nhiều nhất tháng này" và gửi kèm ba nguồn: báo cáo số lượng khiếu nại theo kênh (Excel), dữ liệu đánh giá sao từ app (JSON), và 800 bình luận chữ. Bạn trả lời được ngay "kênh nào nhiều khiếu nại nhất" từ file Excel, làm phẳng JSON để có điểm sao trung bình theo sản phẩm, còn câu "chê gì nhiều nhất" cần gắn nhãn 800 bình luận, nên báo sếp cần thêm thời gian hoặc chọn mẫu đọc trước 100 bình luận.
+Quản lý hỏi “Tháng này, khách phàn nàn nhiều nhất về điều gì?” Bạn nhận được ba nguồn dữ liệu.
+
+- Bảng Excel ghi số khiếu nại theo kênh tiếp nhận, chẳng hạn điện thoại hoặc thư điện tử.
+- Tệp JSON chứa số sao khách đánh giá từng sản phẩm.
+- 800 bình luận của khách trong tháng.
+
+**Bước 1. Chọn nguồn phù hợp.** Bảng Excel cho biết khách gửi khiếu nại qua đâu. Điểm sao cho biết khách đánh giá sản phẩm cao hay thấp. Muốn biết lý do, bạn cần đọc các bình luận.
+
+**Bước 2. Thống nhất cách đếm.** Bạn và quản lý chọn đếm số bình luận phàn nàn về từng vấn đề. Tạo một cột cho mỗi vấn đề và ghi `1` hoặc `0` như ở ví dụ trên. Nếu một bình luận chê cả giao chậm lẫn hộp móp, bạn ghi `1` ở cả hai cột.
+
+**Bước 3. Đọc thử 100 bình luận.** Bạn chọn ngẫu nhiên 100 trong số 800 bình luận. Nhóm được chọn gọi là **mẫu**. Giả sử 36 bình luận chê giao chậm, 24 bình luận chê hộp móp. Mỗi vấn đề khác xuất hiện trong ít hơn 24 bình luận.
+
+**Bước 4. Tính tỷ lệ.** Giao chậm được nhắc đến nhiều nhất trong mẫu. Tỷ lệ bình luận chê giao chậm là **36 / 100 = 36%**.
+
+**Bước 5. Kiểm tra lại.** Lọc cột Chê giao chậm theo giá trị `1`. Bạn cần thấy 36 dòng. Kiểm tra bằng phép tính ngược **100 × 36% = 36 bình luận**.
+
+Bạn có thể báo quản lý “Trong 100 bình luận đọc thử, có 36 bình luận chê giao chậm. Đây là vấn đề khách phàn nàn nhiều nhất trong mẫu.” Để kết luận chính xác cho cả 800 bình luận, bạn cần phân loại và đếm cả những bình luận còn lại.
+
+Trước phần kiểm tra nhanh (checkpoint), bạn hãy thử nêu hai ví dụ cho mỗi loại dữ liệu.
 
 </Concept>
 
 <div class="callout">**Ý chính bắt buộc (dùng cho checkpoint):** có schema cố định dạng bảng / có key–tag nhưng cấu trúc linh hoạt / không có cấu trúc định sẵn. Mỗi loại 2 ví dụ.</div>
 
 <Quiz client:visible id="w01-q-types" questions={[
-  { q: "File Excel danh sách nhân viên, mỗi dòng một người, cột Họ tên, Phòng ban, Lương. Đây là loại dữ liệu nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 0, explain: "Mỗi dòng có cùng các cột, mỗi cột cùng kiểu: đúng nghĩa có cấu trúc." },
-  { q: "Dữ liệu trả về từ API của sàn thương mại điện tử, mỗi đơn có danh sách sản phẩm lồng bên trong. Đây là loại nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 1, explain: "Có tên trường rõ ràng nhưng lồng nhau và mỗi đơn có số sản phẩm khác nhau: bán cấu trúc (JSON)." },
-  { q: "500 bình luận khách hàng để lại trên fanpage. Đây là loại nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 2, explain: "Văn bản tự do, không có cột hay trường định sẵn cho nội dung: phi cấu trúc." },
+{ q: "File Excel danh sách nhân viên, mỗi dòng một người, cột Họ tên, Phòng ban, Lương. Đây là loại dữ liệu nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 0, explain: "Mỗi dòng có cùng các cột, mỗi cột cùng kiểu: đúng nghĩa có cấu trúc." },
+{ q: "Dữ liệu trả về từ API của sàn thương mại điện tử, mỗi đơn có danh sách sản phẩm lồng bên trong. Đây là loại nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 1, explain: "Có tên trường rõ ràng nhưng lồng nhau và mỗi đơn có số sản phẩm khác nhau: bán cấu trúc (JSON)." },
+{ q: "500 bình luận khách hàng để lại trên fanpage. Đây là loại nào?", options: ["Có cấu trúc", "Bán cấu trúc", "Phi cấu trúc"], answer: 2, explain: "Văn bản tự do, không có cột hay trường định sẵn cho nội dung: phi cấu trúc." },
 ]} />
 
 ## Bài 1.2. Dữ liệu sinh ra từ đâu <span class="badge lvl7">[7]</span>
 
-Mỗi con số trong file đều được **một ai đó hoặc một hệ thống nào đó ghi lại vào một thời điểm nào đó**. Bài này giúp bạn tập thói quen quan trọng nhất của người làm dữ liệu: trước khi tính bất cứ thứ gì, hỏi xem dữ liệu được tạo ra như thế nào.
+Tháng 6, báo cáo tổng đài cho thấy số cuộc gọi giảm 30%. Khách ít gọi hơn hay tổng đài đã đổi cách đếm?
 
-<Concept id="c-dgp" title="Data-generating process (DGP)" summary="Chuỗi sự kiện và quy trình tạo ra từng dòng dữ liệu: ai ghi, ghi khi nào, ghi theo quy tắc nào.">
+Trước khi giải thích một con số, bạn hãy tìm hiểu **chuyện gì đã xảy ra và chuyện đó được ghi lại như thế nào**.
+
+<Concept id="c-dgp" title="Quá trình sinh dữ liệu (Data-generating process, DGP)" summary="Tìm hiểu sự việc nào tạo ra dữ liệu, ai ghi lại, ghi lúc nào và trường hợp nào bị bỏ qua.">
 
 #### Khái niệm
 
-**Data-generating process** (quá trình sinh dữ liệu, viết tắt DGP) là **chuỗi sự kiện, con người, hệ thống và quy tắc** dẫn tới việc một dòng dữ liệu xuất hiện trong file. Hiểu DGP nghĩa là trả lời được: ai hoặc cái gì ghi lại, ghi lúc nào, ghi theo quy tắc nào, và cái gì không được ghi.
+**Quá trình sinh dữ liệu** (Data-generating process, viết tắt là DGP) bao gồm những gì khiến một sự việc xảy ra và cách thông tin về sự việc đó được ghi lại.
+
+Điều gì khiến khách gọi đến tổng đài? Tổng đài đưa những cuộc gọi nào vào báo cáo?
 
 #### Mô tả
 
-Mỗi dòng dữ liệu là dấu vết của một chuỗi bước nghiệp vụ. Hiểu chuỗi đó, bạn biết dòng dữ liệu nói gì và không nói gì. Cách tìm hiểu DGP trong thực tế: hỏi người vận hành quy trình (nhân viên bán hàng, kế toán, IT), xem màn hình nhập liệu của phần mềm, đọc tài liệu mô tả trường dữ liệu nếu có, và tự xem thử vài chục dòng đầu.
+**Tìm hiểu quá trình sinh dữ liệu qua một đơn cơm đặt bằng điện thoại.**
+
+Bạn gọi cho quán cơm. Sau vài giây, cuộc gọi bị ngắt. Bạn gọi lại và đặt được cơm. Nhân viên chỉ ghi vào sổ bán hàng khi bạn chốt đơn.
+
+Điện thoại ghi **2 cuộc gọi**. Sổ bán hàng ghi **1 đơn**. Cả hai con số đều đúng vì mỗi nơi đếm một việc khác nhau.
 
 #### Đặc điểm
 
-- **DGP quyết định một dòng là gì.** Một giao dịch, một sản phẩm, một khách, hay một ngày.
-- **DGP quyết định cái gì bị bỏ sót.** Thứ không đi qua quy trình thì không có trong file.
-- **DGP có thể thay đổi theo thời gian.** Đổi phần mềm, đổi quy định nhập liệu, đổi cách tính làm số liệu trước và sau "gãy" dù kinh doanh không đổi.
-- **DGP không nằm trong file.** Phải hỏi, quan sát, hoặc suy luận từ nghiệp vụ.
+- **Mỗi dòng có ý nghĩa riêng.** Hãy hỏi một dòng ghi một cuộc gọi, một đơn hàng hay một món trong đơn.
+- **Mỗi nơi có quy tắc ghi nhận riêng.** Quán chỉ ghi đơn đã chốt nên bạn không thể dùng sổ bán hàng để đếm số người gọi hỏi giá.
+- **Quy tắc có thể thay đổi.** Khi số liệu tăng hoặc giảm đột ngột, hãy kiểm tra ngày đổi phần mềm hoặc đổi cách đếm.
+- **Tệp dữ liệu thường chỉ cho biết một phần quy trình.** Hãy hỏi người nhập liệu, xem cách họ ghi đơn và đối chiếu vài đơn với báo cáo.
 
 #### Ví dụ minh hoạ
 
-Lấy dữ liệu bán hàng Superstore làm ví dụ. Một dòng trong file ra đời qua các bước:
+Quay lại tổng đài ở đầu bài. Giả sử bạn có cả báo cáo tháng và nhật ký cuộc gọi, tức là danh sách từng cuộc gọi kèm thời lượng.
 
-1. Khách đặt hàng → hệ thống tạo **Order ID** và ghi **Order Date**.
-2. Mỗi sản phẩm trong đơn được ghi thành **một dòng**, kèm giá, số lượng, chiết khấu.
-3. Khi giao hàng → hệ thống cập nhật **Ship Date**.
-4. Cuối kỳ, kế toán tính **Profit** theo quy tắc phân bổ chi phí.
+**Bước 1. Đọc báo cáo.** Báo cáo tháng 5 ghi 1.000 cuộc gọi. Báo cáo tháng 6 ghi 700 cuộc gọi.
 
-Đọc chuỗi này, bạn rút ra được những điều *không ghi trong file nhưng rất quan trọng*: một dòng là một sản phẩm chứ không phải một đơn; Ship Date có thể trống với đơn chưa giao; Profit phụ thuộc quy tắc kế toán.
+**Bước 2. Tính mức giảm.** Số cuộc gọi trên báo cáo giảm 1.000 − 700 = 300 cuộc. Lấy số giảm chia cho số cuộc gọi tháng 5, bạn được **300 / 1.000 = 30%**.
+
+**Bước 3. Hỏi người lập báo cáo.** Tháng 5, báo cáo tính mọi cuộc gọi. Từ tháng 6, báo cáo chỉ tính cuộc gọi kéo dài từ 10 giây trở lên.
+
+**Bước 4. Kiểm tra lại bằng cùng một quy tắc.** Nhật ký cho thấy mỗi tháng có 1.000 cuộc gọi, trong đó có 300 cuộc dưới 10 giây. Nếu cùng áp dụng quy tắc mới, mỗi tháng đều có **1.000 − 300 = 700 cuộc gọi**.
+
+Mức giảm 30% xuất hiện do cách đếm thay đổi. Các số liệu này chưa cho biết chất lượng dịch vụ có cải thiện hay không.
 
 #### Ví dụ nghiệp vụ
 
-Số cuộc gọi tổng đài "giảm 30%" sau tháng 6. Tìm hiểu DGP mới biết: từ tháng 6, cuộc gọi dưới 10 giây không còn được ghi nhận (để lọc cuộc gọi nhầm). Lượng khách gọi thật không đổi; chỉ quy tắc ghi nhận thay đổi. Nếu không hỏi DGP, bạn có thể báo cáo "chất lượng dịch vụ cải thiện" một cách sai lầm.
+Tệp bán hàng Superstore có dạng CSV, tức là tệp văn bản thường dùng dấu phẩy để ngăn cách các cột.
+
+- `Order ID` là mã đơn hàng. Mỗi dòng ghi một mặt hàng trong đơn. Các dòng cùng mã đơn có thể ghi những mặt hàng khác nhau.
+- `Order Date` là ngày đặt hàng. `Ship Date` là ngày gửi hàng. Muốn biết ngày khách thực nhận, bạn cần thêm thông tin giao nhận.
+- `Quantity` là số lượng của mặt hàng trên dòng đó. `Discount` là tỷ lệ giảm giá. `Profit` là lợi nhuận.
+
+Chỉ nhìn tên cột, bạn chưa biết ai tính lợi nhuận, tính vào lúc nào hay đã trừ những chi phí nào. Hãy tìm tài liệu giải thích từng cột hoặc hỏi người tạo báo cáo.
 
 </Concept>
 
-<Concept id="c-represent" title="Dữ liệu đại diện cho ai, bỏ sót ai" summary="Dữ liệu chỉ nói về những đối tượng đã đi qua quy trình ghi nhận. Luôn hỏi: kết luận này áp dụng cho ai?">
+<Concept id="c-represent" title="Dữ liệu đại diện cho ai, bỏ sót ai" summary="Phân biệt nhóm bạn muốn tìm hiểu với nhóm thực sự có dữ liệu. Khi báo cáo một tỷ lệ, hãy nói rõ bạn tính trên nhóm nào.">
 
 #### Khái niệm
 
-Mỗi bộ dữ liệu chỉ **đại diện** cho nhóm đối tượng mà quy trình ghi nhận được. Nhóm bạn muốn kết luận (ví dụ "toàn bộ khách hàng") có thể **rộng hơn** nhóm thực sự có trong dữ liệu (ví dụ "khách đã mua"). Phần chênh lệch giữa hai nhóm là phần **bị bỏ sót**, và nó có thể làm kết luận sai lệch.
+**Tính đại diện** cho biết nhóm bạn quan sát phản ánh nhóm bạn muốn tìm hiểu sát đến đâu. Chẳng hạn, ý kiến của những khách trả lời khảo sát có phản ánh mức độ hài lòng của tất cả khách hàng không?
 
 #### Mô tả
 
-Không có dữ liệu nào đại diện cho tất cả. Vấn đề không phải là dữ liệu bỏ sót, mà là **kết luận vượt quá phạm vi** dữ liệu. Câu "khách hàng hài lòng 90%" nghe khác hẳn câu "90% khách trả lời khảo sát (chỉ gửi cho khách mua từ 3 lần) hài lòng".
+**Tìm hiểu tính đại diện qua phiếu khảo sát của một quán cà phê.**
+
+Quán chỉ gửi phiếu qua Zalo cho khách đã mua từ 3 lần trở lên trong tháng. Có hai nhóm bạn chưa biết ý kiến.
+
+- Khách mua 1 hoặc 2 lần nên không nhận được phiếu.
+- Khách nhận được phiếu nhưng không trả lời.
 
 #### Đặc điểm
 
-- **Đại diện là câu hỏi về phạm vi,** không phải về độ lớn. 1 triệu dòng vẫn có thể chỉ đại diện cho một nhóm hẹp.
-- **Phần bị bỏ sót thường khác phần được ghi** theo một cách có hệ thống: khách không mua khác khách đã mua; khách không trả lời khảo sát khác khách trả lời.
-- **Cách xử lý đơn giản nhất:** nói rõ phạm vi trong kết luận. "Trong số khách đã mua…", "Trong số đơn đã xác nhận…".
-- Tuần 9 sẽ quay lại chủ đề này với các loại sai lệch cụ thể. Tuần này chỉ cần tập thói quen đặt câu hỏi.
+- **Nhiều dòng chưa chắc đã đại diện tốt.** Một khách quen có thể xuất hiện trong rất nhiều đơn hàng.
+- **Mua nhiều lần chưa chắc đã hài lòng hơn.** Khách có thể quay lại chỉ vì quán gần cơ quan. Cả khách rất hài lòng lẫn khách rất thất vọng đều có thể muốn góp ý.
+- **Nêu rõ phạm vi kết luận.** Hãy nói rõ ai được mời và bao nhiêu người đã trả lời.
+
+Ở Tuần 9, bạn sẽ tìm hiểu kỹ hơn về **sai lệch**, tức là khi cách thu thập hoặc xử lý dữ liệu khiến kết quả có xu hướng lệch về một phía.
 
 #### Ví dụ minh hoạ
 
-Từ DGP của Superstore, ta thấy:
+Giả sử quán có 500 khách đã mua hàng trong tháng. Mỗi khách chỉ được trả lời một lần.
 
-- Khách **xem mà không mua** không có trong dữ liệu. File bán hàng không cho biết tỷ lệ chuyển đổi, cũng không cho biết vì sao khách bỏ đi.
-- Đơn **bị huỷ trước khi xác nhận** có thể không được ghi. Tỷ lệ huỷ tính từ file này có thể thấp hơn thực tế.
-- Khách đã **ngừng mua** từ năm ngoái chỉ có dữ liệu cũ. Nhìn riêng năm nay, bạn chỉ thấy những khách "sống sót".
+**Bước 1. Xác định nhóm nhận phiếu.** Có 200 khách mua từ 3 lần trở lên trong tháng. Quán gửi phiếu cho cả 200 người. Còn 500 − 200 = 300 khách không được mời.
+
+**Bước 2. Đếm người trả lời.** Quán nhận 100 phiếu. Có 90 người chọn “Hài lòng” và 10 người chọn “Không hài lòng”. Còn 200 − 100 = 100 người nhận phiếu nhưng không trả lời.
+
+**Bước 3. Tính tỷ lệ hài lòng.** Trong Excel, nhập `=90/100` rồi chọn định dạng phần trăm (`%`). Kết quả là **90%**. Bạn chia cho 100 vì đây là số người đã trả lời.
+
+**Bước 4. Kiểm tra lại.** Hai lựa chọn cộng lại được 90 + 10 = 100 phiếu. Có 300 khách không được mời, 100 khách được mời nhưng không trả lời và 100 khách đã trả lời. Tổng cộng **300 + 100 + 100 = 500 khách**, khớp với số ban đầu.
+
+Bạn có thể báo cáo “Trong 100 khách trả lời khảo sát, 90% cho biết họ hài lòng. Quán chỉ mời khách mua từ 3 lần trở lên trong tháng.”
 
 #### Ví dụ nghiệp vụ
 
-Phòng nhân sự phân tích "lý do nghỉ việc" từ phiếu phỏng vấn khi nghỉ. Nhưng chỉ người nghỉ theo đúng quy trình mới được phỏng vấn; người bỏ ngang không có phiếu. Kết luận đúng là "lý do nghỉ việc của những người nghỉ theo quy trình", và nên ghi chú rằng nhóm bỏ ngang có thể có lý do khác.
+Khi dùng Superstore, hãy kiểm tra xem tệp bán hàng có đủ thông tin cho câu hỏi của bạn không.
+
+- **Bao nhiêu phần trăm người xem hàng đã mua?** Để tính **tỷ lệ chuyển đổi** này, bạn lấy số người xem rồi mua chia cho tổng số người xem trong cùng kỳ. Bạn cần thêm dữ liệu để nhận biết từng người xem, kể cả người không mua. Mỗi người chỉ được đếm một lần trong mỗi nhóm.
+- **Bao nhiêu đơn bị huỷ?** Cần biết đơn bị huỷ có được lưu hay không và dựa vào đâu để nhận biết chúng.
+- **Khách cũ có mua lại không?** Lấy danh sách khách kỳ trước rồi tìm mã khách hàng (`Customer ID`) của họ trong kỳ này. Nếu chỉ xem khách kỳ này, bạn sẽ bỏ qua người chưa mua lại.
+
+Ở phòng nhân sự, phiếu phỏng vấn nghỉ việc cũng chỉ cho biết lý do những người tham gia đã nêu. Người nghỉ ngang có thể có lý do khác.
 
 </Concept>
 
-<Concept id="c-derived" title="Dữ liệu ghi trực tiếp và con số tính ra" summary="Có cột ghi lại sự việc (ngày, số lượng), có cột tính theo quy tắc (lợi nhuận, xếp hạng). Đổi quy tắc là đổi con số.">
+<Concept id="c-derived" title="Dữ liệu ghi trực tiếp và con số tính ra" summary="Thu ngân đếm số hộp sữa. Phần mềm tính tiền hàng. Muốn hiểu số tiền trên hoá đơn, bạn cần biết cách tính.">
 
 #### Khái niệm
 
-Trong một bảng thường có hai loại cột:
-
-- **Cột ghi trực tiếp** (dữ liệu gốc): ghi lại một sự việc khi nó xảy ra. Ví dụ Order Date, Quantity, đơn giá niêm yết.
-- **Cột tính ra** (dữ liệu dẫn xuất, derived): được tính từ các cột khác theo **một quy tắc** do con người đặt ra. Ví dụ Profit, phân hạng khách VIP, "khách mới/khách cũ".
+- **Dữ liệu ghi trực tiếp** có được từ việc quan sát hoặc đo đếm. Ví dụ, thu ngân đếm rồi nhập số hộp sữa khách mua.
+- **Dữ liệu dẫn xuất** (derived data) là kết quả tính toán hoặc xếp loại từ dữ liệu khác. Ví dụ, phần mềm tính tiền hàng bằng cách nhân số hộp với đơn giá (giá một hộp).
 
 #### Mô tả
 
-Cột ghi trực tiếp vẫn có thể sai (nhập nhầm), nhưng ý nghĩa của nó rõ ràng: số lượng là số lượng. Cột tính ra thì **ý nghĩa phụ thuộc vào quy tắc**. Profit của một dòng phụ thuộc cách kế toán phân bổ chi phí vận chuyển, kho bãi, marketing. Đổi quy tắc phân bổ thì Profit đổi, dù không có thêm đơn hàng nào.
+**Tìm hiểu dữ liệu ghi trực tiếp và dữ liệu dẫn xuất qua hoá đơn siêu thị.**
+
+Bạn mua sữa và đưa mã giảm giá cho thu ngân. Thu ngân nhập số hộp. Phần mềm tính tiền hàng rồi trừ khoản giảm giá, còn gọi là **chiết khấu**.
+
+Nếu bạn chỉ nhìn thấy cột “Thành tiền”, hãy hỏi số tiền đó đã trừ chiết khấu chưa. Khi xuất sang Excel, phần mềm có thể chỉ gửi kết quả. Bạn sẽ không thấy công thức dù con số đó đã qua tính toán.
 
 #### Đặc điểm
 
-- Cột tính ra **luôn có một định nghĩa đằng sau.** Trước khi dùng, hãy hỏi định nghĩa đó và ai đặt ra nó.
-- Định nghĩa có thể **thay đổi theo thời gian,** làm số liệu giữa các kỳ không so sánh được.
-- Hai phòng ban có thể dùng **cùng tên nhưng khác định nghĩa** (doanh thu trước hay sau chiết khấu, trước hay sau thuế).
-- Khi so sánh con số từ hai nguồn lệch nhau, điều đầu tiên cần kiểm tra là **định nghĩa** có giống nhau không.
+- **Giá trị ghi trực tiếp vẫn cần kiểm tra.** Nhân viên có thể nhập nhầm số hộp hoặc nhầm đơn vị giữa hộp và thùng.
+- **Cùng tên cột có thể có nhiều cách tính.** Với `Profit` (lợi nhuận), hãy hỏi những chi phí nào đã được trừ. Cách chia chi phí chung cho từng đơn gọi là **phân bổ chi phí**. Đổi cách chia có thể làm lợi nhuận từng đơn thay đổi.
+- **Quy tắc có thể thay đổi.** Khi so sánh hai kỳ, hãy kiểm tra cả hai kỳ có dùng cùng định nghĩa hay không.
 
 #### Ví dụ minh hoạ
 
-Tương tự, "khách VIP" có thể là khách mua trên 50 triệu một năm, hoặc khách mua trên 10 đơn. Hai định nghĩa cho hai danh sách khác nhau và hai bức tranh khác nhau.
+Một cửa hàng thời trang muốn chọn khách VIP, tức là nhóm khách được hưởng ưu đãi đặc biệt.
 
-#### Ví dụ nghiệp vụ
+**Bước 1. Đọc hai quy tắc.** Cách A chọn khách chi **trên 50 triệu đồng** trong năm. Cách B chọn khách có **trên 10 đơn** trong cùng năm. Cả hai cách chỉ xét đơn đã hoàn tất và không bị trả lại.
 
-Báo cáo của phòng Kinh doanh ghi doanh thu quý là 12,5 tỷ, báo cáo của phòng Kế toán ghi 11,8 tỷ. Không ai sai: Kinh doanh tính theo ngày ký hợp đồng và trước chiết khấu, Kế toán tính theo ngày xuất hoá đơn và sau chiết khấu. Ghi rõ định nghĩa bên cạnh con số sẽ tránh được cả buổi họp tranh cãi.
+**Bước 2. Nhập bảng vào Excel từ ô A1.** Cột B tính bằng triệu đồng nên bạn nhập `60` cho 60 triệu đồng.
 
-</Concept>
-
-<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Phát sinh → ghi nhận → lưu trữ → xử lý → sử dụng → lưu trữ dài hạn hoặc xoá. Bước nào cũng có thể làm sai dữ liệu.">
-
-#### Khái niệm
-
-**Vòng đời dữ liệu** là các giai đoạn một dữ liệu đi qua, từ lúc sự việc xảy ra tới lúc dữ liệu bị lưu kho hoặc xoá bỏ: **phát sinh → ghi nhận → lưu trữ → xử lý/biến đổi → sử dụng → lưu trữ dài hạn hoặc xoá**.
-
-#### Mô tả
-
-Bạn thường chỉ nhìn thấy giai đoạn "sử dụng". Nhưng con số bạn cầm trên tay đã đi qua cả chuỗi phía trước.
-
-#### Đặc điểm
-
-- **Lỗi tích luỹ theo chuỗi:** lỗi ở giai đoạn đầu đi tiếp tới báo cáo nếu không ai phát hiện.
-- **Giai đoạn xử lý là nơi dễ mất hoặc nhân đôi dữ liệu nhất:** lọc, ghép bảng, làm phẳng. Tuần 5 sẽ học cách đối soát.
-- **Biết dữ liệu đang ở giai đoạn nào** giúp bạn biết hỏi ai khi số liệu bất thường: hỏi nhân viên nhập liệu, hỏi IT, hay hỏi người làm báo cáo.
-
-#### Ví dụ minh hoạ
-
-Cùng theo một đơn hàng:
-
-| Giai đoạn | Chuyện gì xảy ra | Lỗi có thể xảy ra |
+| Khách | Số tiền đã chi (triệu đồng) | Số đơn |
 | --- | --- | --- |
-| Phát sinh | Khách đặt mua 2 cái ghế | Khách đặt qua điện thoại, không qua hệ thống |
-| Ghi nhận | Nhân viên nhập đơn vào phần mềm | Nhập 20 thay vì 2; chọn nhầm vùng |
-| Lưu trữ | Đơn nằm trong cơ sở dữ liệu bán hàng | Đồng bộ lỗi, mất một số đơn trong ngày |
-| Xử lý/biến đổi | IT xuất dữ liệu, ghép với bảng khách hàng, tính Profit | Ghép sai làm nhân đôi dòng; lọc mất đơn trả hàng |
-| Sử dụng | Bạn làm báo cáo doanh thu theo vùng | Hiểu sai một dòng là một đơn |
-| Lưu trữ dài hạn/xoá | Dữ liệu cũ hơn 5 năm được chuyển kho hoặc xoá | So sánh dài hạn thiếu năm cũ |
+| Lan | 60 | 8 |
+| Minh | 42 | 12 |
+| Hà | 50 | 10 |
+
+**Bước 3. Thử từng quy tắc.** Đặt tên cột D là Cách A và cột E là Cách B. Nhập `=B2>50` vào D2 và `=C2>10` vào E2. Dấu `>` nghĩa là lớn hơn. Chọn D2:E2 rồi kéo chấm vuông ở góc dưới bên phải xuống hết dòng 4. Excel trả về `TRUE` nếu khách đạt điều kiện và `FALSE` nếu khách chưa đạt.
+
+**Bước 4. Kiểm tra lại.** Lan chỉ đạt tiêu chí A vì đã chi 60 triệu đồng nhưng mới có 8 đơn. Minh chỉ đạt tiêu chí B vì có 12 đơn nhưng mới chi 42 triệu đồng. Hà chi đúng 50 triệu đồng và có đúng 10 đơn nên không vượt ngưỡng nào.
+
+Mỗi cách đều chọn được **1 khách VIP**, nhưng người nhận ưu đãi lại khác nhau.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo tuần cho thấy vùng Central đột nhiên tăng doanh thu gấp đôi. Đi ngược vòng đời: ở bước xử lý, một bảng khách hàng mới được ghép vào có khách trùng mã, làm mỗi đơn của các khách này bị nhân đôi. Doanh thu thật không đổi.
+Hai báo cáo cùng dùng tên “Doanh thu quý”.
+
+- Phòng Kinh doanh cộng giá trị các hợp đồng ký trong quý, trước khi trừ chiết khấu. Kết quả là 12,5 tỷ đồng.
+- Phòng Kế toán cộng tiền hàng trên các hoá đơn xuất trong quý, sau khi trừ chiết khấu. Kết quả là 11,8 tỷ đồng.
+
+Chênh lệch là **12,5 − 11,8 = 0,7 tỷ đồng**. Kiểm tra ngược, bạn có 11,8 + 0,7 = 12,5 tỷ đồng.
+
+Để giải thích phần chênh lệch, hãy đối chiếu từng hợp đồng với hoá đơn liên quan. Kiểm tra cả ngày ký, ngày xuất hoá đơn và khoản giảm giá.
+
+</Concept>
+
+<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Khi báo cáo có số liệu bất thường, hãy lần lại các bước từ lúc ghi nhận đến lúc sử dụng để tìm nguyên nhân.">
+
+#### Khái niệm
+
+**Vòng đời dữ liệu** gồm các giai đoạn phát sinh, ghi nhận, lưu trữ, xử lý, sử dụng và cuối cùng là lưu lâu dài hoặc xoá. Bạn có thể xử lý và sử dụng cùng một bộ dữ liệu nhiều lần.
+
+#### Mô tả
+
+**Tìm hiểu vòng đời dữ liệu qua một đơn mua ghế tại cửa hàng nội thất.**
+
+Bạn gọi điện đặt 2 chiếc ghế. Nhân viên nhập đơn vào phần mềm. Cuối tuần, quản lý mở báo cáo và thấy đơn này có tới 4 chiếc ghế.
+
+Bạn hãy so sánh đơn đã xác nhận với dữ liệu trong phần mềm và báo cáo. Số lượng bắt đầu đổi từ 2 thành 4 ở bước nào?
+
+#### Đặc điểm
+
+- **Lỗi có thể đi theo dữ liệu.** Nếu nhân viên nhập nhầm 20 thay cho 2, báo cáo có thể cộng cả 20 chiếc.
+- **Kiểm tra sau khi xử lý.** Lọc nhầm có thể loại mất dòng cần giữ. Khi **ghép bảng**, bạn nối thông tin từ hai bảng theo một giá trị chung. Một dòng có thể khớp với nhiều dòng ở bảng kia.
+- **Tìm đúng người để hỏi.** Nhân viên bán hàng có thể kiểm tra đơn gốc. Người lập báo cáo có thể giải thích cách lọc và ghép bảng.
+
+Việc so sánh số liệu giữa các bước để tìm chênh lệch gọi là **đối soát**. Bạn sẽ thực hành ở Tuần 5.
+
+#### Ví dụ minh hoạ
+
+Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm giá và không thu thêm phí.
+
+| Giai đoạn | Điều xảy ra với đơn mua ghế | Điều cần kiểm tra |
+| --- | --- | --- |
+| **Bước 1. Phát sinh** | Bạn gọi điện đặt 2 chiếc ghế. | Nhân viên có nghe đúng số lượng không? |
+| **Bước 2. Ghi nhận** | Nhân viên nhập số lượng và chọn địa chỉ giao hàng có mã riêng. | Số lượng và địa chỉ có đúng không? |
+| **Bước 3. Lưu trữ** | Phần mềm lưu đơn để tra cứu sau này. | Khi mở lại, đơn có đủ thông tin không? |
+| **Bước 4. Xử lý** | Phần mềm tính 2 × 500.000 = 1.000.000 đồng rồi ghép thêm địa chỉ giao hàng. | Sau khi ghép, đơn có bị lặp không? |
+| **Bước 5. Sử dụng** | Quản lý xem tổng số ghế và tiền hàng. | Riêng đơn này đóng góp bao nhiêu vào tổng? |
+| **Bước 6. Lưu lâu dài hoặc xoá** | Cửa hàng xử lý đơn cũ theo quy định lưu giữ. | Bạn còn tra được đơn khi cần so sánh các năm không? |
+
+**Kiểm tra lại.** Lấy 1.000.000 đồng chia cho 500.000 đồng mỗi chiếc, bạn được đúng 2 chiếc như trên đơn.
+
+#### Ví dụ nghiệp vụ
+
+**Bước 1. Kiểm tra đơn gốc.** Trước khi ghép, đơn có 1 dòng ghi 2 chiếc ghế và 1.000.000 đồng tiền hàng.
+
+**Bước 2. Tìm nguyên nhân.** Bạn đã lưu 2 địa chỉ, một ở nhà và một ở cơ quan. Người lập báo cáo ghép theo mã khách hàng nên cả hai địa chỉ đều khớp. Dòng bán hàng xuất hiện 2 lần.
+
+**Bước 3. Tính mức ảnh hưởng.** Báo cáo cộng thành 2 + 2 = 4 chiếc ghế. Tiền hàng cũng bị cộng hai lần thành 1.000.000 × 2 = 2.000.000 đồng.
+
+**Bước 4. Sửa và kiểm tra lại.** Dùng thêm mã địa chỉ giao hàng ghi trên đơn để chọn đúng địa chỉ. Kết quả sau khi ghép phải khớp với đơn gốc gồm 1 dòng, 2 chiếc ghế và 1.000.000 đồng.
 
 </Concept>
 
 <div class="callout trap">**Bẫy:** coi file CSV là "sự thật". File chỉ chứa những gì quy trình ghi lại. Luôn hỏi: *ai/hệ thống nào ghi, ghi khi nào, cái gì không được ghi?*</div>
 
 <Quiz client:visible id="w01-q-dgp" questions={[
-  { q: "Bạn có dữ liệu khảo sát hài lòng chỉ gửi cho khách đã mua hàng 3 lần trở lên. Kết luận nào hợp lý nhất?", options: ["Kết quả đại diện cho toàn bộ khách hàng", "Kết quả chỉ đại diện cho khách trung thành, có thể cao hơn thực tế", "Không dùng được dữ liệu này"], answer: 1, explain: "DGP chọn sẵn khách trung thành, nên kết quả nghiêng về phía hài lòng. Vẫn dùng được, nhưng phải nói rõ đại diện cho ai." },
-  { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit phụ thuộc cách phân bổ chi phí. Order Date và Quantity được ghi trực tiếp khi đặt hàng." },
+  { q: "Bạn có dữ liệu khảo sát hài lòng chỉ gửi cho khách đã mua hàng 3 lần trở lên. Kết luận nào hợp lý nhất?", options: ["Kết quả đại diện cho toàn bộ khách hàng", "Kết quả chỉ đại diện cho khách trung thành, có thể cao hơn thực tế", "Không dùng được dữ liệu này"], answer: 1, explain: "DGP chỉ mời khách mua từ 3 lần trở lên, nên kết quả chỉ nói về nhóm này và có thể lệch so với toàn bộ khách (thường là cao hơn, nhưng cần kiểm chứng). Vẫn dùng được, nhưng phải nói rõ đại diện cho ai." },
+  { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit được tính từ doanh thu trừ chi phí và phụ thuộc cách phân bổ chi phí. Order Date và Quantity thường được ghi trực tiếp khi đặt hàng." },
 ]} />
 
 ## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7">[7]</span>
 
-Mỗi cột trong bảng là một **biến**. Trước khi tính toán, hãy xếp biến vào đúng loại, vì loại biến quyết định **phép tính nào có nghĩa**. Bài này đi từ khái niệm biến, qua hai nhóm lớn, rồi tới bốn thang đo.
+Phiếu gọi món ghi “Bàn 12, 3 suất cơm gà”. Cả 12 và 3 đều viết bằng chữ số. Nhà bếp cộng số suất để biết cần chuẩn bị bao nhiêu phần cơm. Nhân viên nhìn số bàn để biết cần mang cơm đến đâu.
 
-<Concept id="c-variable" title="Biến và quan sát" summary="Mỗi cột là một biến (một đặc điểm được ghi lại), mỗi dòng là một quan sát (một đối tượng hoặc sự kiện).">
+Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá trị trong cột có ý nghĩa gì**.
 
-#### Khái niệm
-
-- **Biến** (variable) là một đặc điểm được ghi lại và **có thể nhận các giá trị khác nhau** giữa các đối tượng. Trong bảng, mỗi cột là một biến.
-- **Quan sát** (observation, bản ghi) là một đối tượng hoặc một sự kiện được ghi lại. Trong bảng, mỗi dòng là một quan sát.
-- **Giá trị** là nội dung một ô: giá trị của một biến tại một quan sát.
-
-#### Mô tả
-
-Gọi là "biến" vì giá trị **biến đổi**. Nếu một cột có cùng một giá trị ở mọi dòng (ví dụ cột Country toàn là "United States"), nó gần như không giúp gì cho phân tích trong bảng đó, dù vẫn là thông tin hữu ích về phạm vi.
-
-#### Đặc điểm
-
-- Mỗi biến có một **tên** (tên cột) và một **tập giá trị có thể có** (ví dụ Region chỉ có 4 giá trị; Sales là bất kỳ số không âm nào).
-- Mỗi biến thuộc một **loại** (categorical hay numerical) và một **thang đo** (nominal, ordinal, interval, ratio). Hai khối tiếp theo giải thích.
-- Loại biến là **tính chất của ý nghĩa,** không phải của cách viết. Cột chứa chữ số chưa chắc là biến định lượng.
-
-#### Ví dụ minh hoạ
-
-Trong Superstore, "Region" là một biến vì nó thay đổi giữa các dòng: dòng này là East, dòng kia là West. "Sales" là một biến. Một dòng (một sản phẩm trong một đơn) là một quan sát. Ô giao giữa dòng thứ 5 và cột Region có giá trị "Central".
-
-#### Ví dụ nghiệp vụ
-
-Bảng nhân sự 200 dòng và 8 cột nghĩa là 200 quan sát (nhân viên) và 8 biến (Mã NV, Họ tên, Phòng ban, Chức danh, Ngày vào làm, Lương, Bậc đánh giá, Giới tính). Câu đầu tiên khi nhận một bảng mới nên là: "Một dòng là gì, có bao nhiêu dòng, mỗi cột là biến gì?"
-
-</Concept>
-
-<Concept id="c-cat-num" title="Categorical và numerical" summary="Categorical là nhãn để chia nhóm; numerical là số đo được, cộng trừ có nghĩa. Numerical chia tiếp thành rời rạc và liên tục.">
+<Concept id="c-variable" title="Biến, quan sát và giá trị" summary="Đọc theo dòng để hiểu một quan sát. Đọc theo cột để so sánh cùng một đặc điểm giữa các quan sát.">
 
 #### Khái niệm
 
-- **Categorical** (biến phân loại, định tính): giá trị là **nhãn**, dùng để chia các quan sát thành nhóm.
-- **Numerical** (biến định lượng): giá trị là **số đo hoặc số đếm**, và các phép cộng trừ trên đó có ý nghĩa.
+- **Biến** (variable) là một đặc điểm có thể nhận những giá trị khác nhau, chẳng hạn số suất cơm khách đặt.
+- **Quan sát** (observation) là tập hợp thông tin ghi lại về một đối tượng hoặc sự việc. Chẳng hạn, bạn ghi số bàn, tên món và số suất cho một món khách gọi.
+- **Giá trị** (value) là thông tin cụ thể của một biến trong một quan sát. Ví dụ, số suất khách đặt là 3.
 
-Biến numerical chia tiếp thành hai loại:
-
-- **Rời rạc** (discrete): giá trị là số nguyên đếm được. Ví dụ số lượng sản phẩm, số khách.
-- **Liên tục** (continuous): giá trị có thể nhận bất kỳ số nào trong một khoảng, kể cả số lẻ. Ví dụ doanh thu, cân nặng, thời gian.
+Trong bảng dùng để phân tích, mỗi cột thường ghi một biến và mỗi dòng ghi một quan sát.
 
 #### Mô tả
 
-Phép thử nhanh: **"cộng hai giá trị lại có ra một thứ có nghĩa không?"** 3 sản phẩm cộng 2 sản phẩm bằng 5 sản phẩm: có nghĩa, là numerical. "East" cộng "West" không ra gì: categorical. Mã khách 1024 cộng mã khách 512 bằng 1536, ra một con số nhưng **không có nghĩa**: vẫn là categorical dù viết bằng chữ số.
+**Tìm hiểu biến, quan sát và giá trị qua sổ gọi món của một quán cơm.**
 
-Với categorical, bạn đếm và tính tỷ trọng: bao nhiêu đơn ở vùng East, chiếm bao nhiêu phần trăm. Với numerical, bạn tính tổng, trung bình, chênh lệch: tổng doanh thu, doanh thu trung bình mỗi đơn.
+Quán quy ước mỗi dòng ghi một món trong một lần gọi. Nếu khách gọi hai món khác nhau cùng lúc, nhân viên ghi hai dòng.
 
-#### Đặc điểm
-
-| | Categorical | Numerical |
+| Bàn | Món | Số suất |
 | --- | --- | --- |
-| Giá trị | Nhãn | Số đo hoặc số đếm |
-| Vai trò thường gặp | Chia nhóm, lọc (Region, Segment) | Tính toán (Sales, Quantity) |
-| Phép tính hợp lệ | Đếm, tỷ trọng, mode | Tổng, trung bình, min, max, chênh lệch |
-| Dễ nhầm | Mã số trông như con số | Số được mã hoá từ nhãn |
+| 12 | Cơm gà | 3 |
+| 12 | Cơm cá | 1 |
+| 15 | Cơm gà | 2 |
 
-- Một biến numerical có thể được **chuyển thành** categorical bằng cách chia khoảng (doanh thu thành "thấp/vừa/cao"). Chiều ngược lại thì không: gán số cho nhãn không biến nó thành số đo.
-- Rời rạc hay liên tục chủ yếu ảnh hưởng tới cách vẽ biểu đồ (Tuần 4). Tuần này chỉ cần nhận biết.
-
-#### Ví dụ nghiệp vụ
-
-Bảng khảo sát nhân viên có cột "Số năm làm việc" (numerical, rời rạc nếu ghi số nguyên), "Phòng ban" (categorical), "Thu nhập" (numerical, liên tục), "Mã nhân viên" (categorical dù toàn chữ số). Báo cáo đúng là "thu nhập trung bình theo phòng ban", không phải "mã nhân viên trung bình".
-
-</Concept>
-
-<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Nhãn không có thứ tự. Chỉ đếm, tính tỷ trọng và tìm giá trị phổ biến nhất.">
-
-#### Khái niệm
-
-**Nominal** là thang đo "thấp" nhất: giá trị chỉ là **tên gọi để phân biệt**, giữa các giá trị **không có thứ tự** lớn nhỏ hay tốt xấu.
-
-#### Mô tả
-
-Mã số thuộc nhóm này: Customer ID, mã sản phẩm, mã bưu điện, số điện thoại. Chữ số trong mã chỉ là cách đặt tên. Customer ID 1024 không "lớn hơn" Customer ID 512, và trung bình của mã bưu điện là vô nghĩa.
+Đọc ngang dòng đầu, bạn biết bàn 12 gọi 3 suất cơm gà. Đọc dọc cột Số suất, bạn thấy ba giá trị là 3, 1 và 2.
 
 #### Đặc điểm
 
-- **Được làm:** đếm số quan sát theo từng nhãn, tính tỷ trọng, tìm **mode** (giá trị xuất hiện nhiều nhất), lọc, nhóm.
-- **Không được làm:** sắp thứ tự có ý nghĩa, tính trung bình, median, cộng trừ.
-- Hai nhãn chỉ có thể **giống nhau hoặc khác nhau,** không thể so "hơn kém".
-- Cẩn thận lỗi chính tả: "Ha Noi", "Hà Nội", "HN" là ba nhãn khác nhau với máy tính. Phải chuẩn hoá trước khi đếm.
+- **Xác định một dòng ghi gì trước khi đếm.** Sổ có 3 dòng dữ liệu. Chỉ có 2 bàn khác nhau là bàn 12 và bàn 15.
+- **Một cột có thể chỉ có một giá trị trong bảng đang xem.** Nếu cột `Country` (quốc gia) toàn là `United States` (Hoa Kỳ), bạn biết phạm vi của bảng. Bạn chưa thể so sánh giữa các quốc gia.
+- **Kiểu biến** cho biết cột dùng để phân nhóm hay ghi số đo, số đếm. **Thang đo** cho biết bạn có thể so sánh các giá trị theo cách nào.
 
 #### Ví dụ minh hoạ
 
-Region gồm East, West, Central, South. Không vùng nào "lớn hơn" vùng nào theo nghĩa của biến; sắp theo bảng chữ cái chỉ là để dễ nhìn. Category gồm Furniture, Office Supplies, Technology cũng vậy.
+Hãy thử đọc một ô trong tệp bán hàng Superstore.
+
+**Bước 1. Xác định quan sát.** Mỗi dòng ghi một mặt hàng trong một đơn. Tìm dòng dữ liệu thứ 5, bỏ qua hàng tiêu đề. Trong tệp gốc, đây là dòng có `Row ID` bằng 5.
+
+**Bước 2. Xác định biến.** Tìm cột `Region` (vùng). Ô ở dòng dữ liệu thứ 5 của cột `Region` ghi `West` (miền Tây).
+
+**Bước 3. Kiểm tra lại.** `Region` là tên biến. `West` là giá trị trên dòng đang xem. Nếu kết quả khác, hãy kiểm tra xem bảng đã được sắp xếp lại chưa.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo "cơ cấu doanh thu theo kênh bán: cửa hàng 45%, online 35%, đại lý 20%" là cách dùng đúng thang nominal: đếm hoặc cộng measure theo nhãn rồi tính tỷ trọng. Còn nếu ai đó mã hoá kênh thành 1, 2, 3 rồi tính "kênh trung bình là 1,75" thì con số đó không mang nghĩa gì.
+Một bảng nhân sự có 200 dòng dữ liệu và 8 cột gồm Mã nhân viên, Họ tên, Phòng ban, Chức danh, Ngày vào làm, Lương, Bậc đánh giá và Giới tính.
+
+Nếu mỗi nhân viên xuất hiện đúng một lần, bảng có 200 quan sát về 200 nhân viên và 8 biến. Nếu mỗi nhân viên có một dòng lương cho từng tháng, bạn cần đếm các mã nhân viên khác nhau để biết có bao nhiêu người.
 
 </Concept>
 
-<Concept id="c-ordinal" title="Thang đo ordinal (thứ bậc)" summary="Có thứ tự nhưng khoảng cách giữa các mức không chắc đều. Dùng median và tỷ lệ theo mức, cẩn thận với trung bình.">
+<Concept id="c-cat-num" title="Biến phân loại và biến định lượng" summary="Biến phân loại cho biết đối tượng thuộc nhóm nào. Biến định lượng cho biết có bao nhiêu hoặc đo được bao nhiêu.">
 
 #### Khái niệm
 
-**Ordinal** là thang đo mà các giá trị **có thứ tự rõ ràng** (thấp đến cao, kém đến tốt), nhưng **khoảng cách giữa các mức không chắc bằng nhau** và thường không đo được.
+- **Biến phân loại** (categorical) dùng nhãn để phân biệt các nhóm hoặc đối tượng. Nhãn có thể là tên, ký hiệu hoặc mã số.
+- **Biến định lượng** (numerical) ghi số đếm hoặc số đo, chẳng hạn số khách hoặc thời gian chờ.
+
+Biến định lượng có hai dạng.
+
+- **Rời rạc** (discrete) nghĩa là bạn có thể liệt kê lần lượt từng giá trị có thể có. Số khách có thể là 1, 2 hoặc 3. Bạn không đếm được 2,5 khách.
+- **Liên tục** (continuous) nghĩa là về lý thuyết, đại lượng có thể nhận bất kỳ giá trị nào trong một khoảng. Thời gian chờ có thể là 2 phút, 2,5 phút hoặc 2,51 phút.
 
 #### Mô tả
 
-Biết thứ tự nhưng không biết khoảng cách là điểm mấu chốt. Mức hài lòng "rất tệ, tệ, bình thường, tốt, rất tốt" là ví dụ điển hình. Người ta hay mã hoá thành 1 đến 5 rồi tính trung bình 3,8. Cách này phổ biến, nhưng có giả định ngầm: khoảng cách từ "tệ" lên "bình thường" bằng khoảng cách từ "tốt" lên "rất tốt". Giả định đó thường không được kiểm chứng. Cách an toàn hơn là báo **median** và **tỷ lệ theo mức**, ví dụ "68% chọn tốt hoặc rất tốt".
+**Tìm hiểu biến phân loại và biến định lượng qua phiếu thuê sân cầu lông.**
+
+Phiếu ghi sân số 3, có 4 người chơi. Số 3 giúp bạn tìm đúng sân. Số 4 cho biết nhóm có bao nhiêu người.
+
+Giả sử chủ sân chỉ cho đặt theo từng nửa giờ. Thời lượng đặt sân có thể là 0,5 giờ, 1 giờ, 1,5 giờ. Đây là biến **rời rạc** dù có số lẻ. Thời gian khách thực sự chơi là đại lượng **liên tục**, dù đồng hồ có thể chỉ hiển thị đến phút.
 
 #### Đặc điểm
 
-- **Được làm:** mọi thứ của nominal, cộng thêm **sắp thứ tự**, so sánh hơn kém, **median**, percentile, tỷ lệ chọn từ một mức trở lên.
-- **Cẩn thận:** tính trung bình như số thật. Nếu dùng, nói rõ đó là điểm quy ước và xem kèm phân bố từng mức.
-- Mức ordinal thường do **con người đặt ra:** bậc lương, xếp loại A/B/C, mức ưu tiên cao/vừa/thấp.
-- Một biến numerical chia thành các khoảng có thứ tự sẽ thành ordinal: tuổi thành nhóm "dưới 25, 25–40, trên 40".
+| Câu hỏi | Biến phân loại | Biến định lượng |
+| --- | --- | --- |
+| Cột cho biết điều gì? | Ai, loại nào, nhóm nào? | Bao nhiêu, bao lâu, nặng bao nhiêu? |
+| Ví dụ trong Superstore | `Region` (vùng), `Segment` (nhóm khách hàng) | `Sales` (doanh thu), `Quantity` (số lượng) |
+| Thường dùng để làm gì? | Lọc, chia nhóm, đếm số dòng từng nhóm | Tính chênh lệch, trung bình hoặc tổng khi phù hợp |
+
+- Bạn có thể chia doanh thu thành các nhóm thấp, vừa và cao. Nếu chỉ giữ tên nhóm, bạn sẽ mất số tiền chính xác.
+- Gán mã 1, 2, 3 cho các phòng ban chỉ thay đổi cách ghi tên phòng.
+- Số tiền ghi đến từng đồng là dữ liệu rời rạc. Khi phân tích thu nhập hàng triệu đồng, bạn có thể coi thu nhập là liên tục nếu chênh lệch 1 đồng không đáng kể.
+- Ở Tuần 4, bạn sẽ dùng cách phân loại này để chọn biểu đồ.
+
+#### Ví dụ nghiệp vụ
+
+Hai nhân viên phòng Kinh doanh có mã 1024 và 512. Thu nhập tháng này lần lượt là 12 và 16 triệu đồng.
+
+**Bước 1. Chọn cột.** Lọc theo Phòng ban rồi tính trung bình cột Thu nhập.
+
+**Bước 2. Tính trung bình.** Nhập `12` và `16` vào B2 và B3. Tại B4, nhập `=AVERAGE(B2:B3)`. Hàm `AVERAGE` cộng các số rồi chia cho số ô chứa số. Kết quả là **(12 + 16) / 2 = 14 triệu đồng**.
+
+**Bước 3. Kiểm tra lại.** Tổng thu nhập là 14 × 2 = 28 triệu đồng, khớp với 12 + 16. Còn 1024 + 512 = 1536 chỉ là tổng hai mã, không cho biết điều gì về thu nhập.
+
+</Concept>
+
+<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Các giá trị là nhãn dùng để phân biệt nhóm hoặc đối tượng. Bản thân các nhãn không có thứ tự cao thấp.">
+
+#### Khái niệm
+
+**Thang đo định danh** (nominal) dùng để phân biệt các đối tượng hoặc nhóm mà không xếp chúng theo thứ bậc. Ví dụ, tên tỉnh cho biết một địa chỉ thuộc tỉnh nào.
+
+#### Mô tả
+
+**Tìm hiểu thang đo định danh qua địa chỉ nhận hàng của khách.**
+
+Ba khách ghi nơi nhận là “HN”, “Ha Noi” và “Hà Nội”. Nếu cả ba cùng chỉ thành phố Hà Nội, bạn nên đổi về một cách viết trước khi đếm. Việc đưa các cách ghi cùng nghĩa về một dạng thống nhất gọi là **chuẩn hoá cách ghi**.
+
+Bạn có thể sắp tên tỉnh theo bảng chữ cái để dễ tìm. Thứ tự đó không cho biết tỉnh nào có nhiều khách hơn.
+
+#### Đặc điểm
+
+- Nhãn xuất hiện nhiều nhất gọi là **mốt** (mode). Có thể có nhiều nhãn cùng đứng đầu.
+- **Tỷ trọng** cho biết một phần chiếm bao nhiêu trong tổng. Bạn có thể tính tỷ trọng số đơn hoặc tỷ trọng doanh thu của mỗi nhóm.
+- Mã khách hàng (`Customer ID`), mã sản phẩm và mã bưu điện đều thuộc thang định danh. Tính trung bình các mã này không giúp bạn mô tả khách hàng hay sản phẩm.
 
 #### Ví dụ minh hoạ
 
-Hạng trong cuộc thi: hạng 1 hơn hạng 2, hạng 2 hơn hạng 3. Nhưng hạng 1 và hạng 2 có thể cách nhau 1 giây, còn hạng 2 và hạng 3 cách nhau 10 phút. Biết thứ tự, không biết khoảng cách.
+Một cửa hàng bán qua 3 kênh. Bạn cần biết mỗi kênh đóng góp bao nhiêu phần trăm doanh thu.
+
+**Bước 1. Nhập bảng vào Excel từ ô A1.**
+
+| Kênh bán | Doanh thu (triệu đồng) |
+| --- | --- |
+| Cửa hàng | 45 |
+| Trực tuyến | 35 |
+| Đại lý | 20 |
+
+**Bước 2. Tính tổng.** Tại B5, nhập `=SUM(B2:B4)`. Hàm `SUM` cộng các số trong vùng đã chọn. Tổng doanh thu là 45 + 35 + 20 = 100 triệu đồng.
+
+**Bước 3. Tính tỷ trọng.** Nhập `=B2/$B$5` vào C2. Dấu `$` giữ cố định ô B5 khi bạn sao chép công thức xuống C3 và C4. Chọn định dạng phần trăm (`%`). Ba kênh lần lượt chiếm **45%, 35% và 20%**.
+
+**Bước 4. Kiểm tra lại.** Ba kênh chiếm 45% + 35% + 20% = 100% doanh thu. Muốn biết kênh nào có nhiều đơn nhất, bạn cần thêm số đơn của mỗi kênh.
+
+Thử gán mã 1, 2, 3 cho ba kênh theo thứ tự trên. Nhân từng mã với tỷ trọng doanh thu rồi cộng lại, bạn được 1 × 45% + 2 × 35% + 3 × 20% = 1,75. Đổi chỗ mã 1 và 3, kết quả thành 2,25. Doanh thu từng kênh vẫn y nguyên. “Kênh trung bình” không có ý nghĩa.
 
 #### Ví dụ nghiệp vụ
 
-Hai cửa hàng cùng có điểm hài lòng trung bình 3,0. Cửa hàng A: mọi khách chọn "bình thường". Cửa hàng B: nửa chọn "rất tệ", nửa chọn "rất tốt". Trung bình giống nhau nhưng tình hình hoàn toàn khác. Báo tỷ lệ theo từng mức sẽ thấy ngay cửa hàng B có vấn đề cần điều tra.
+Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `South`. Cột `Category` (nhóm sản phẩm) gồm `Furniture` (nội thất), `Office Supplies` (văn phòng phẩm) và `Technology` (công nghệ). Cả hai cột đều dùng để chia nhóm.
 
 </Concept>
 
-<Concept id="c-interval" title="Thang đo interval (khoảng) [5]" summary="Khoảng cách đều nên cộng trừ có nghĩa, nhưng điểm 0 chỉ là quy ước. Không nói được 'gấp đôi'.">
+<Concept id="c-ordinal" title="Thang đo ordinal (thứ bậc)" summary="Bạn biết mức nào cao hơn. Bạn chưa biết khoảng cách từ mức này sang mức tiếp theo có bằng nhau hay không.">
 
 #### Khái niệm
 
-**Interval** là thang đo số mà **khoảng cách giữa các giá trị bằng nhau và có ý nghĩa**, nhưng **điểm 0 không có nghĩa là "không có gì"**, chỉ là một mốc quy ước.
+**Thang đo thứ bậc** (ordinal) dùng các mức có thứ tự rõ ràng. Chỉ biết thứ tự thì chưa đủ để đo mức chênh lệch giữa hai bậc.
 
 #### Mô tả
 
-Ngày tháng là interval. Ngày 20/3 trừ ngày 10/3 là 10 ngày: có nghĩa. Nhưng "ngày 20 gấp đôi ngày 10" vô nghĩa, vì mốc tính ngày (đầu tháng, Công nguyên) là quy ước.
+**Tìm hiểu thang đo thứ bậc qua kết quả một cuộc thi chạy.**
+
+Bạn về hạng 2. Người hạng 1 về đích trước bạn 1 giây. Người hạng 3 về đích sau bạn 10 phút.
+
+Mỗi người cách bạn đúng một hạng. Muốn biết họ chạy nhanh hay chậm hơn bạn bao lâu, bạn phải xem thêm thời gian về đích.
 
 #### Đặc điểm
 
-- **Được làm:** cộng trừ, tính chênh lệch, trung bình (trung bình nhiệt độ tuần có nghĩa).
-- **Không được làm:** chia để nói "gấp mấy lần", tính tỷ lệ phần trăm tăng trên chính giá trị đó.
-- **Mẹo thực hành:** lấy hiệu của hai giá trị interval sẽ ra một đại lượng ratio. Ship Date trừ Order Date ra "số ngày giao hàng", và 4 ngày đúng là gấp đôi 2 ngày.
-- Trong công việc kinh doanh, interval chủ yếu gặp ở **ngày giờ**. Chỉ cần nhận biết, không cần học sâu.
+- Bạn có thể xếp thứ tự các mức, đếm số người ở từng mức hoặc tính tỷ lệ người đạt từ một mức trở lên.
+- **Trung vị** (median) là giá trị ở giữa sau khi sắp xếp. Nếu có hai vị trí giữa và chúng thuộc hai mức khác nhau, bạn có thể nêu cả hai mức.
+- Khi gán điểm từ 1 đến 5 cho mức hài lòng, việc tính điểm trung bình ngầm coi các bước tăng 1 điểm có ý nghĩa như nhau. Hãy xem thêm số người chọn từng mức.
+- Chia tuổi thành các nhóm dưới 25, từ 25 đến 40 và trên 40 cũng tạo ra một biến thứ bậc.
 
 #### Ví dụ minh hoạ
 
-Nhiệt độ °C: từ 10 °C lên 20 °C và từ 20 °C lên 30 °C đều tăng đúng 10 độ, nên phép trừ có nghĩa. Nhưng 0 °C không phải "không có nhiệt độ", chỉ là mốc nước đóng băng. Vì vậy 20 °C **không** "nóng gấp đôi" 10 °C.
+Một quán ăn nhận 25 phiếu đánh giá. Mỗi khách chọn một mức.
+
+**Bước 1. Xếp các mức từ thấp đến cao.**
+
+| Điểm quy ước | Mức đánh giá | Số phiếu |
+| --- | --- | --- |
+| 1 | Rất tệ | 1 |
+| 2 | Tệ | 2 |
+| 3 | Bình thường | 5 |
+| 4 | Tốt | 10 |
+| 5 | Rất tốt | 7 |
+
+**Bước 2. Tìm trung vị.** Xếp 25 phiếu theo điểm từ thấp đến cao. Vị trí ở giữa là (25 + 1) / 2 = 13. Ba mức đầu có 1 + 2 + 5 = 8 phiếu. Mức Tốt chiếm các vị trí từ 9 đến 18. Trung vị là **Tốt**.
+
+**Bước 3. Tính tỷ lệ đánh giá tích cực.** Quán quy ước tích cực là Tốt hoặc Rất tốt. Có 10 + 7 = 17 phiếu đạt hai mức này. Tỷ lệ là **17 / 25 = 68%**.
+
+**Bước 4. Kiểm tra lại.** Có 8 phiếu ở ba mức còn lại. Tổng là 17 + 8 = 25 phiếu. Phiếu thứ 13 có đúng 12 phiếu đứng trước và 12 phiếu đứng sau.
+
+**Bước 5. Tính thêm điểm trung bình nếu quán yêu cầu.** Nhân từng mức điểm với số phiếu tương ứng rồi cộng lại. Tổng điểm là 1 × 1 + 2 × 2 + 3 × 5 + 4 × 10 + 5 × 7 = 95. Điểm trung bình theo quy ước là **95 / 25 = 3,8**. Kiểm tra lại, 3,8 × 25 = 95 điểm.
 
 #### Ví dụ nghiệp vụ
 
-Bạn không nói "đơn đặt ngày 30 muộn gấp 3 lần đơn đặt ngày 10". Nhưng bạn có thể nói "thời gian giao hàng trung bình tháng này là 4 ngày, gấp đôi tháng trước (2 ngày)", vì thời gian giao hàng là hiệu của hai ngày, và là ratio.
+Hai cửa hàng đều nhận 10 phiếu. Cửa hàng A có cả 10 khách chọn mức 3. Cửa hàng B có 5 khách chọn mức 1 và 5 khách chọn mức 5.
+
+Điểm trung bình của A là (10 × 3) / 10 = 3. Điểm trung bình của B cũng là (5 × 1 + 5 × 5) / 10 = 3. Kiểm tra lại, cả hai đều có 30 điểm. Riêng cửa hàng B có tới một nửa số khách đánh giá Rất tệ.
 
 </Concept>
 
-<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ) [5]" summary="Khoảng cách đều và điểm 0 là 'không có gì'. Làm được mọi phép tính, kể cả 'gấp đôi' và phần trăm thay đổi.">
+<Concept id="c-interval" title="Thang đo interval (khoảng) [5]" summary="Bạn đo được mức chênh lệch giữa hai giá trị. Mốc 0 do quy ước nên không thể dựa vào hai số đo để nói giá trị này gấp đôi giá trị kia.">
 
 #### Khái niệm
 
-**Ratio** là thang đo "cao" nhất: khoảng cách giữa các giá trị đều, **và điểm 0 có nghĩa thật** là "không có gì".
+**Thang đo khoảng** (interval) có hai đặc điểm. Mỗi đơn vị biểu thị cùng một mức thay đổi ở mọi vị trí trên thang. Mốc 0 được chọn theo quy ước.
 
 #### Mô tả
 
-Phần lớn các **measure** (đại lượng để cộng) trong báo cáo kinh doanh là ratio: doanh thu, chi phí, số đơn, số lượng, thời gian xử lý.
+**Tìm hiểu thang đo khoảng qua nhiệt độ hiển thị trên điều hoà.**
+
+Điều hoà hiển thị nhiệt độ theo độ C (°C). Bạn tăng nhiệt độ cài đặt từ 24 °C lên 26 °C. Một người khác tăng từ 26 °C lên 28 °C. Cả hai lần đều tăng 2 độ C.
+
+Mốc 0 °C vẫn là một mức nhiệt độ. Nói 20 °C nóng gấp đôi 10 °C là sai.
 
 #### Đặc điểm
 
-- **Được làm:** mọi phép tính của các thang dưới, cộng thêm **nhân chia, so sánh "gấp mấy lần", tính phần trăm thay đổi.**
-- Có thể có giá trị âm trong một số trường hợp đặc biệt (Profit âm là lỗ). Điểm 0 vẫn có nghĩa thật (hoà vốn), nhưng cẩn thận khi tính phần trăm thay đổi quanh 0: từ lỗ 10 sang lãi 5 thì "tăng bao nhiêu phần trăm" không có câu trả lời hợp lý.
-- Cách nhận biết interval hay ratio chỉ một câu: **điểm 0 có nghĩa là "không có gì" không?**
-
-| Thang đo | Thứ tự | Khoảng cách đều | 0 thật | Phép tính đặc trưng | Ví dụ |
-| --- | --- | --- | --- | --- | --- |
-| Nominal | Không | Không | Không | Đếm, tỷ trọng, mode | Region, Customer ID |
-| Ordinal | Có | Không | Không | + Sắp xếp, median | Hạng, mức hài lòng |
-| Interval | Có | Có | Không | + Cộng trừ, trung bình | °C, ngày tháng |
-| Ratio | Có | Có | Có | + Gấp mấy lần, % thay đổi | Doanh thu, số lượng |
+- Bạn có thể tính chênh lệch hoặc trung bình của các số đo cùng thang, chẳng hạn nhiệt độ trung bình trong tuần. Cộng hai nhiệt độ để tìm “tổng nhiệt độ” thường không có ý nghĩa.
+- Bạn không nên tính phần trăm tăng của nhiệt độ dựa trên số đo bằng độ C.
+- Ngày trên lịch là một mốc thời gian. Trừ hai ngày cho nhau, bạn biết hai mốc cách nhau bao nhiêu ngày.
 
 #### Ví dụ minh hoạ
 
-Doanh thu 0 là không bán được gì. Vì thế 200 triệu đúng là gấp đôi 100 triệu, và tăng từ 100 lên 150 triệu là tăng 50%. Số lượng, cân nặng, thời gian (đo bằng số ngày, số phút), khoảng cách, số khách đều là ratio.
+Bạn đặt in thiệp ngày 10/03/2026. Nhà in hẹn trả ngày 20/03/2026. Hai ngày cách nhau bao lâu?
+
+**Bước 1. Nhập ngày vào Excel.** Nhập ngày đặt vào A2 và ngày hẹn vào B2. Kiểm tra cả hai ô đều là ngày trong tháng 3.
+
+**Bước 2. Tính khoảng cách.** Nhập `=B2-A2` vào C2. Chọn định dạng Number (Số) nếu Excel hiển thị kết quả dưới dạng ngày. Hai mốc cách nhau **10 ngày**.
+
+**Bước 3. Kiểm tra lại.** Nhập `=A2+C2` vào D2 rồi chọn định dạng Date (Ngày). Kết quả phải là 20/03/2026.
 
 #### Ví dụ nghiệp vụ
 
-"Chi phí vận chuyển quý 3 là 80 triệu, gấp 1,6 lần quý 2 (50 triệu), tức tăng 60%." Mọi phép tính trong câu này hợp lệ vì chi phí là ratio. Tuần 3 sẽ học kỹ cách nói phần trăm và điểm phần trăm cho đúng.
+Trong Superstore, lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngày đặt hàng) cho biết hai mốc cách nhau bao nhiêu ngày theo lịch. Muốn tính đến lúc khách nhận hàng, bạn cần thêm ngày nhận.
 
 </Concept>
 
-<Concept id="c-classify" title="Quy trình phân loại một cột trong 4 câu hỏi" summary="Nhãn hay số đo? Có thứ tự không? Khoảng cách có đều không? Số 0 có nghĩa thật không? Dừng ở câu trả lời 'không' đầu tiên.">
+<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ) [5]" summary="Thang đo có đơn vị đều và mốc 0 thể hiện lượng đang đo bằng 0. Bạn có thể so sánh gấp mấy lần khi số dùng làm mốc lớn hơn 0.">
 
 #### Khái niệm
 
-Đây là cách **áp dụng** cả bài vào một cột bất kỳ: trả lời lần lượt 4 câu hỏi có/không, dừng ở câu "không" đầu tiên. Kết quả cho biết thang đo, từ đó biết phép tính nào được dùng.
+**Thang đo tỷ lệ** (ratio) có đơn vị đo đều nhau và **mốc 0 thực**. Mốc này cho biết lượng đang đo bằng 0. Ví dụ, quãng đường đã đi là 0 km khi bạn chưa di chuyển.
 
 #### Mô tả
 
-1. **Giá trị có thứ tự không?** Không → **nominal.** (Mã số, tên vùng, kênh bán.)
-2. **Khoảng cách giữa các mức có đều và đo được không?** Không → **ordinal.** (Hạng, mức hài lòng, bậc lương.)
-3. **Điểm 0 có nghĩa là "không có gì" không?** Không → **interval.** (°C, ngày tháng.)
-4. Có → **ratio.** (Doanh thu, số lượng, số ngày giao hàng.)
+**Tìm hiểu thang đo tỷ lệ qua hai lần chờ xe buýt.**
 
-Trước câu 1, nhớ hai câu "thần chú":
+Hôm qua bạn chờ 2 phút. Hôm nay bạn chờ 4 phút. Bạn có thể nói hôm nay chờ lâu gấp đôi vì 4 / 2 = 2. Nếu xe tới ngay lúc bạn ra bến, thời gian chờ là 0 phút.
 
-- **Mã số không phải con số.** Cột chỉ chứa chữ số vẫn có thể là nominal.
-- **Có thứ tự chưa chắc có khoảng cách đều.** Mã hoá 1 đến 5 không biến ordinal thành ratio.
+Hãy phân biệt **thời điểm** xe đến với **thời lượng** bạn chờ. Bạn không thể nói 8 giờ sáng muộn gấp đôi 4 giờ sáng.
 
 #### Đặc điểm
 
-- Thang đo là **tính chất của ý nghĩa**, nên cùng một cột có thể phải hỏi lại người tạo ra nó (gắn với DGP ở Bài 1.2). Ví dụ cột "Mức độ" chứa 1, 2, 3 có thể là ordinal (mức ưu tiên) hoặc ratio (số lần vi phạm).
-- **Phân loại sai dẫn tới phép tính sai mà máy vẫn chạy.** Python và Excel vui vẻ tính trung bình Customer ID cho bạn. Máy không biết ý nghĩa; bạn phải biết.
-- Nên phân loại tất cả các cột **ngay khi nhận bảng,** trước khi làm bất kỳ phép tính nào. Ghi thành một bảng nhỏ "tên cột, ý nghĩa, thang đo" để dùng lại.
+- Khi so sánh hai số tiền dương, bạn lấy số mới chia cho số cũ để biết gấp mấy lần. Muốn tính phần trăm tăng, hãy lấy phần tăng chia cho số cũ.
+- Nếu giá trị cũ bằng 0, phép chia không xác định. Hãy báo mức thay đổi bằng số đơn, số tiền hoặc đơn vị đang dùng.
+- Khi chuyển từ lỗ sang lãi, hãy nêu số tiền thay đổi. Ví dụ, từ lỗ 10 triệu sang lãi 5 triệu là cải thiện 5 − (−10) = 15 triệu đồng. Kiểm tra lại, −10 + 15 = 5 triệu đồng.
 
-#### Ví dụ nghiệp vụ
-
-Áp dụng cho Superstore:
-
-| Cột | Có thứ tự? | Khoảng đều? | 0 thật? | Thang đo |
+| Thang đo | Có thứ tự? | Đo được khoảng cách theo đơn vị đều? | Mốc 0 thực? | Ví dụ |
 | --- | --- | --- | --- | --- |
-| Region, Segment, Customer ID | Không | | | Nominal |
-| Ship Mode (Same Day, First Class, Second Class, Standard) | Có (theo tốc độ) | Không | | Ordinal |
-| Order Date | Có | Có | Không | Interval |
-| Sales, Quantity, Profit | Có | Có | Có | Ratio |
+| Định danh | Không | Không | Không áp dụng | Mã khách hàng |
+| Thứ bậc | Có | Chưa biết | Không áp dụng | Hạng thi chạy |
+| Khoảng | Có | Có | Không | Nhiệt độ °C |
+| Tỷ lệ | Có | Có | Có | Thời gian chờ |
+
+#### Ví dụ minh hoạ
+
+Một cửa hàng tính doanh thu theo cùng một cách trong ba tháng. Kết quả lần lượt là 100 triệu, 150 triệu và 200 triệu đồng.
+
+**Bước 1. Chọn tháng đầu làm mốc.** Nhập lần lượt `100`, `150`, `200` vào B2, B3, B4.
+
+**Bước 2. Tính phần trăm tăng.** Tại C3, nhập `=(B3-B2)/B2` rồi chọn định dạng phần trăm. Tháng thứ hai tăng **(150 − 100) / 100 = 50%** so với tháng đầu.
+
+**Bước 3. Tính số lần.** Tại D4, nhập `=B4/B2`. Doanh thu tháng thứ ba gấp **200 / 100 = 2 lần** tháng đầu.
+
+**Bước 4. Kiểm tra lại.** Tháng thứ hai có 100 + 100 × 50% = 150 triệu đồng. Tháng thứ ba có 100 × 2 = 200 triệu đồng.
+
+#### Ví dụ nghiệp vụ
+
+Chi phí vận chuyển quý 2 là 50 triệu đồng. Quý 3 là 80 triệu đồng. Chi phí quý 3 gấp 80 / 50 = 1,6 lần quý 2, tức tăng (80 − 50) / 50 = 60%. Kiểm tra lại, 50 × 1,6 = 80 triệu đồng.
+
+Ở Tuần 3, bạn sẽ học cách phân biệt phần trăm thay đổi với **điểm phần trăm**, đơn vị dùng để biểu thị chênh lệch giữa hai tỷ lệ phần trăm.
+
+</Concept>
+
+<Concept id="c-classify" title="Quy trình phân loại một cột trong 4 câu hỏi" summary="Tìm hiểu cột ghi gì. Sau đó kiểm tra thứ tự, ý nghĩa của khoảng cách và mốc 0. Dừng khi bạn đã xác định được thang đo.">
+
+#### Khái niệm
+
+**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị.
+
+#### Mô tả
+
+**Tìm hiểu cách phân loại một cột qua phiếu khám sức khoẻ.**
+
+Trên phiếu có số phòng, mức ưu tiên, nhiệt độ cơ thể và cân nặng. Hãy thử lần lượt bốn câu hỏi sau với từng mục.
+
+1. **Cột này ghi gì?** Đọc tên cột, đơn vị và cách ghi. Ví dụ, số 3 có thể là mã phòng hoặc số lần đến khám.
+2. **Các giá trị có thứ tự cao thấp theo ý nghĩa của cột không?** Nếu không, đây là thang **định danh**. Ví dụ, phòng 3 và phòng 5 chỉ là hai phòng khác nhau. Nếu có, sang câu 3.
+3. **Chênh lệch một đơn vị ở các mức khác nhau có cùng ý nghĩa không?** Nếu chỉ biết thứ tự, đây là thang **thứ bậc**. Ví dụ, mức ưu tiên thấp, vừa và cao. Nếu đo được chênh lệch theo đơn vị đều, sang câu 4.
+4. **Số 0 ở đây có nghĩa gì?** Nếu 0 là mốc quy ước như 0 °C, đây là thang **khoảng**. Nếu 0 nghĩa là không có lượng nào của thứ đang đo, đây là thang **tỷ lệ**. Ví dụ, cân chỉ 0 kg khi chưa đặt gì lên cân.
+
+#### Đặc điểm
+
+- **Xem ý nghĩa trước khi tính.** Excel vẫn có thể tính trung bình một cột mã ghi bằng số. Bạn cần tự xét kết quả đó có trả lời được câu hỏi nào không.
+- **Hỏi người tạo bảng như ở Bài 1.2.** Các số 1, 2, 3 trong cột “Mức độ” có thể là mức ưu tiên hoặc số lần vi phạm.
+- **Ghi lại cách hiểu từng cột.** Bạn có thể lập một bảng nhỏ gồm tên cột, ý nghĩa, đơn vị và thang đo để dùng lại.
+
+#### Ví dụ nghiệp vụ
+
+Áp dụng cho một số cột trong Superstore.
+
+| Cột | Giá trị cho biết điều gì? | Thang đo |
+| --- | --- | --- |
+| `Region`, `Segment`, `Customer ID` | Vùng, nhóm khách và mã khách | Định danh |
+| `Ship Mode` (có trong bộ Superstore gốc, tệp mẫu của khoá học không có cột này) | Tên dịch vụ giao hàng | Định danh khi dùng làm tên dịch vụ. Thứ bậc khi có quy định xếp hạng theo tốc độ cam kết. |
+| `Order Date` | Ngày đặt hàng | Khoảng |
+| `Sales`, `Quantity` | Doanh thu và số lượng | Tỷ lệ khi so sánh cùng đơn vị và cùng cách ghi nhận |
+| `Profit` | Lợi nhuận, có thể âm khi lỗ | Tỷ lệ với mốc 0 là hoà vốn (không lãi, không lỗ). Khi đổi dấu, ưu tiên so sánh chênh lệch bằng tiền. |
+
+Với `Ship Mode`, các nhãn `Same Day`, `First Class`, `Second Class` và `Standard` cho biết loại dịch vụ. Muốn biết đơn nào đến tay khách nhanh hơn, bạn cần xem thời gian giao thực tế.
+
+Với `Sales`, doanh thu bằng 0 cho biết số tiền ghi nhận bằng 0. Chỉ dựa vào đó, bạn chưa thể kết luận số lượng hàng giao bằng 0.
 
 </Concept>
 
 <Quiz client:visible id="w01-q-scales" questions={[
-  { q: "Đồng nghiệp mã hoá Region thành East=1, West=2, Central=3, South=4 rồi tính trung bình được 2,4. Con số này có ý nghĩa không?", options: ["Có, nghĩa là khách tập trung ở West", "Không, Region là nominal, mã số chỉ là nhãn", "Có, nếu số khách mỗi vùng bằng nhau"], answer: 1, explain: "Gán số cho nhãn không biến nó thành số đo. Với nominal chỉ đếm và tính tỷ trọng." },
+  { q: "Đồng nghiệp mã hoá Region thành East=1, West=2, Central=3, South=4 rồi tính trung bình được 2,4. Con số này có ý nghĩa không?", options: ["Có, nghĩa là khách tập trung ở West", "Không, Region là nominal, mã số chỉ là nhãn", "Có, nếu số khách mỗi vùng bằng nhau"], answer: 1, explain: "Region là biến định danh. Đổi mã có thể làm số trung bình thay đổi dù khách vẫn ở nguyên vùng cũ. Muốn tìm vùng có nhiều khách nhất, hãy đếm số mã khách khác nhau trong từng vùng." },
   { q: "Mức độ hài lòng được hỏi theo thang 1 (rất tệ) đến 5 (rất tốt). Thống kê nào an toàn nhất để mô tả?", options: ["Trung bình", "Median và tỷ lệ chọn 4–5", "Tổng điểm"], answer: 1, explain: "Đây là ordinal: có thứ tự nhưng khoảng cách giữa các mức không chắc đều. Median và tỷ lệ theo mức an toàn hơn trung bình." },
-  { q: "Câu nào đúng?", options: ["Ngày 20 'gấp đôi' ngày 10", "Doanh thu 200 triệu gấp đôi 100 triệu", "Nhiệt độ 20 °C nóng gấp đôi 10 °C"], answer: 1, explain: "Doanh thu là ratio (0 có nghĩa thật) nên nói 'gấp đôi' được. Ngày và °C là interval." },
+  { q: "Câu nào đúng?", options: ["Ngày 20 'gấp đôi' ngày 10", "Doanh thu 200 triệu gấp đôi 100 triệu", "Nhiệt độ 20 °C nóng gấp đôi 10 °C"], answer: 1, explain: "Khi cùng đơn vị tiền và cùng cách tính, 200 triệu gấp đôi 100 triệu. Ngày trên lịch và nhiệt độ theo độ C có mốc quy ước nên cách so sánh này không áp dụng được." },
 ]} />
 
 ## Thực hành Python <span class="badge">[6]</span>
