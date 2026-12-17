@@ -168,10 +168,10 @@ df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 theo_vung = pd.crosstab(df["Region"], df["Category"], normalize="index")
 
 # Mỗi cột (Category) cộng lại 100%: P(Region | Category)
-theo_nhom = ...              # gợi ý: normalize="columns"
+theo_nhom = pd.crosstab(df["Region"], df["Category"], normalize="columns")
 
 p_tech_khi_west = theo_vung.loc["West", "Technology"]
-p_west_khi_tech = ...        # P(Region = West | Category = Technology)
+p_west_khi_tech = theo_nhom.loc["West", "Technology"]   # P(Region = West | Category = Technology)
 
 print(f"P(Technology | West) = {p_tech_khi_west:.1%}")
 print(f"P(West | Technology) = {p_west_khi_tech:.1%}")
@@ -272,7 +272,7 @@ n = 1000
 benh = n * ty_le_nen
 benh_duong = benh * do_nhay
 khoe_duong = (n - benh) * duong_gia
-p_benh_khi_duong = ...       # benh_duong / (benh_duong + khoe_duong)
+p_benh_khi_duong = benh_duong / (benh_duong + khoe_duong)   # người bệnh trong tổng số người dương tính
 
 # Cách 2: mô phỏng 200.000 người và lập bảng bằng crosstab
 rng = np.random.default_rng(8)
@@ -280,7 +280,7 @@ m = 200000
 la_benh = rng.random(m) < ty_le_nen
 duong_tinh = np.where(la_benh, rng.random(m) < do_nhay, rng.random(m) < duong_gia)
 bang = pd.crosstab(pd.Series(la_benh, name="Bệnh"), pd.Series(duong_tinh, name="Dương tính"))
-mo_phong = ...               # trong cột Dương tính = True, tỷ lệ Bệnh = True. Gợi ý: bang.loc[True, True] / bang[True].sum()
+mo_phong = bang.loc[True, True] / bang[True].sum()   # trong cột Dương tính = True, tỷ lệ Bệnh = True
 
 print(f"Bảng tần suất: {p_benh_khi_duong:.1%} | Mô phỏng: {mo_phong:.1%}")
 bang`}
@@ -501,7 +501,7 @@ print("Tỷ lệ ngửa:", ty_le_ngua)
 goc = rng.lognormal(mean=3, sigma=0.8, size=200000)
 tb_mau = rng.choice(goc, size=(5000, 50)).mean(axis=1)
 
-sd_ly_thuyet = ...           # goc.std() / np.sqrt(50)
+sd_ly_thuyet = goc.std() / np.sqrt(50)       # sd / √n với n = 50
 
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.4))
 ax[0].hist(goc, bins=80); ax[0].set_title("Dữ liệu gốc: lệch phải")

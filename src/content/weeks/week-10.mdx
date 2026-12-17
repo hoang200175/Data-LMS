@@ -162,7 +162,7 @@ Khảo sát 400 khách: 62% hài lòng. CI 95% ≈ 62% ± 1,96 × √(0,62 × 0,
 <PythonCell client:visible id="w10-py-ci" title="Tính CI 95% cho tỷ lệ chuyển đổi" code={`import numpy as np
 
 def ci_95(p, n):
-    sai_so = ...             # 1.96 * căn(p * (1 - p) / n)
+    sai_so = 1.96 * np.sqrt(p * (1 - p) / n)   # biên sai số 95%
     return p - sai_so, p + sai_so
 
 for n in [100, 1000, 10000]:
@@ -409,8 +409,8 @@ def ab_test(n, ty_le_A=0.10, ty_le_B=0.12):
     chi2, p, dof, ky_vong = chi2_contingency(bang)
     return p
 
-p_1000 = ...                 # ab_test với n = 1.000 mỗi nhóm
-p_10000 = ...                # ab_test với n = 10.000 mỗi nhóm
+p_1000 = ab_test(1000)       # n = 1.000 mỗi nhóm
+p_10000 = ab_test(10000)     # n = 10.000 mỗi nhóm
 
 print(f"n = 1.000 mỗi nhóm:  p = {p_1000:.3f}")
 print(f"n = 10.000 mỗi nhóm: p = {p_10000:.6f}")`}
@@ -551,7 +551,7 @@ chenh_lech = don_B.mean() - don_A.mean()
 print(f"Chênh lệch trung bình: {chenh_lech:.1f} nghìn | p = {ket_qua.pvalue:.4f}")
 
 def co_mau(p, delta):
-    ...                      # 16 * p * (1 - p) / delta**2, làm tròn bằng round()
+    return round(16 * p * (1 - p) / delta**2)   # quy tắc nhanh: 16 × p × (1 − p) / delta²
 
 print("Cần mỗi nhóm:", co_mau(0.10, 0.02), "người để phát hiện +2 pp")
 print("Cần mỗi nhóm:", co_mau(0.10, 0.01), "người để phát hiện +1 pp")`}

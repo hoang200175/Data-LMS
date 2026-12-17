@@ -748,7 +748,7 @@ df.head()`} />
 
 ### 2. Tìm grain
 
-Hoàn thành code để đếm số đơn hàng thật, rồi bấm **✓ Kiểm tra**.
+Code dưới đây đếm số đơn hàng thật. Bấm **▶ Chạy** để so số dòng với số đơn, rồi bấm **✓ Kiểm tra**.
 
 <PythonCell client:visible id="w02-grain" title="Đếm đúng số đơn hàng" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv")
@@ -757,7 +757,7 @@ df = pd.read_csv("superstore_sample.csv")
 so_dong = len(df)
 
 # 2) Số đơn hàng thật: đếm số Order ID khác nhau
-so_don = ...   # gợi ý: df["Order ID"].nunique()
+so_don = df["Order ID"].nunique()   # đếm số Order ID khác nhau
 
 print("Số dòng:", so_dong, "| Số đơn:", so_don)`}
 tests={[

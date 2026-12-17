@@ -271,7 +271,7 @@ Bạn tìm thấy r ≈ −0,47 giữa Discount và Profit ở ô code dưới �
 import matplotlib.pyplot as plt
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 
-r = ...                      # gợi ý: df["Discount"].corr(df["Profit"])
+r = df["Discount"].corr(df["Profit"])       # hệ số tương quan Pearson
 
 fig, ax = plt.subplots(figsize=(6, 3.6))
 ax.scatter(df["Discount"], df["Profit"], alpha=0.3, s=10)
@@ -366,9 +366,9 @@ Một ngân hàng thấy số thẻ tín dụng hoạt động tăng 15% năm na
 
 phieu = pd.Series({"Truy cập": 10000, "Thêm vào giỏ": 3000, "Checkout": 1200, "Mua": 900})
 
-ty_le_buoc = ...             # gợi ý: phieu / phieu.shift(1), bỏ bước đầu bằng .iloc[1:]
-ty_le_tong = ...             # bước cuối / bước đầu
-buoc_roi_nhieu_nhat = ...    # tên bước có ty_le_buoc nhỏ nhất: ty_le_buoc.idxmin()
+ty_le_buoc = (phieu / phieu.shift(1)).iloc[1:]   # mỗi bước chia bước liền trước, bỏ bước đầu
+ty_le_tong = phieu.iloc[-1] / phieu.iloc[0]      # bước cuối / bước đầu
+buoc_roi_nhieu_nhat = ty_le_buoc.idxmin()        # tên bước có tỷ lệ chuyển đổi nhỏ nhất
 
 print("Tỷ lệ tổng:", f"{ty_le_tong:.1%}")
 print("Rơi rụng lớn nhất ở bước:", buoc_roi_nhieu_nhat)
@@ -390,7 +390,7 @@ df = df.merge(nam_dau, on="Customer ID", how="left", validate="many_to_one")
 
 # Số khách mua ở mỗi năm, theo cohort
 so_khach = df.groupby(["cohort", "nam"])["Customer ID"].nunique().unstack()
-quy_mo = ...                 # quy mô mỗi cohort: số khách ở chính năm cohort. Gợi ý: nam_dau.value_counts().sort_index()
+quy_mo = nam_dau.value_counts().sort_index()   # quy mô mỗi cohort: số khách có năm mua đầu là năm đó
 
 ty_le_quay_lai = so_khach.div(quy_mo, axis=0)
 ty_le_quay_lai.round(2)`}
@@ -469,10 +469,10 @@ import matplotlib.pyplot as plt
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 
 theo_khach = df.groupby("Customer ID")["Sales"].sum().sort_values(ascending=False)
-ty_trong = ...               # tỷ trọng Sales của từng khách: theo_khach / theo_khach.sum()
+ty_trong = theo_khach / theo_khach.sum()        # tỷ trọng Sales của từng khách
 
 n_top = int(len(theo_khach) * 0.2)
-ty_trong_top20 = ...         # tổng tỷ trọng của n_top khách đầu: ty_trong.iloc[:n_top].sum()
+ty_trong_top20 = ty_trong.iloc[:n_top].sum()    # tổng tỷ trọng của n_top khách đầu
 
 print(f"{len(theo_khach)} khách, top {n_top} khách đóng góp {ty_trong_top20:.1%} Sales")
 
@@ -625,11 +625,11 @@ df["thang"] = pd.to_datetime(df["Order Date"]).dt.to_period("M").dt.to_timestamp
 rong = df.pivot_table(index="thang", columns="Category", values="Sales", aggfunc="sum")
 
 # Rộng → dài
-dai = ...                    # gợi ý: rong.reset_index().melt(id_vars="thang", var_name="Category", value_name="Sales")
+dai = rong.reset_index().melt(id_vars="thang", var_name="Category", value_name="Sales")
 
 # Tổng theo tháng và trung bình trượt 3 tháng
 tong_thang = rong.sum(axis=1)
-truot_3 = ...                # gợi ý: tong_thang.rolling(3).mean()
+truot_3 = tong_thang.rolling(3).mean()          # trung bình 3 tháng gần nhất
 
 fig, ax = plt.subplots(figsize=(8, 3.4))
 ax.plot(tong_thang.index, tong_thang.values, alpha=0.4, label="Theo tháng")

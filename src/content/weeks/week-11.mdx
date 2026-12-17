@@ -177,8 +177,8 @@ g["V"] = g["S"] / g["N"]      # giá trị mỗi dòng
 k0, k1 = g.loc[2023], g.loc[2024]
 
 dg_so_don = (k1.O - k0.O) * k0.L * k0.V
-dg_dong_moi_don = ...        # O1 × (L1 − L0) × V0
-dg_gia_tri_dong = ...        # O1 × L1 × (V1 − V0)
+dg_dong_moi_don = k1.O * (k1.L - k0.L) * k0.V   # O1 × (L1 − L0) × V0
+dg_gia_tri_dong = k1.O * k1.L * (k1.V - k0.V)   # O1 × L1 × (V1 − V0)
 tong_chenh = k1.S - k0.S
 
 print(g.round(2))
@@ -290,7 +290,7 @@ gia_tb_0 = S0.sum() / Q0.sum()
 
 volume = (Q1.sum() - Q0.sum()) * gia_tb_0
 mix = ((Q1 / Q1.sum() - Q0 / Q0.sum()) * Q1.sum() * P0).sum()
-price = ...                  # tổng (P1 − P0) × Q1
+price = ((P1 - P0) * Q1).sum()   # tổng (P1 − P0) × Q1
 tong_chenh = S1.sum() - S0.sum()
 
 print(pd.DataFrame({"Q 2023": Q0, "Q 2024": Q1, "Giá 2023": P0.round(1), "Giá 2024": P1.round(1)}))
@@ -448,11 +448,11 @@ mua_vu = np.array([0.9, 0.8, 0.95, 1.0, 1.0, 0.95, 0.9, 0.95, 1.0, 1.05, 1.2, 1.
 doanh_so = pd.Series(1000 * (1 + 0.01 * np.arange(48)) * np.tile(mua_vu, 4) * rng.normal(1, 0.03, 48), index=thang)
 
 theo_thang_trong_nam = doanh_so.groupby(doanh_so.index.month).mean()
-thang_cao_diem = ...         # tháng có theo_thang_trong_nam lớn nhất: .idxmax()
+thang_cao_diem = theo_thang_trong_nam.idxmax()   # tháng có doanh số trung bình lớn nhất
 
 # So tháng 12/2025 với tháng 11/2025, và với tháng 12/2024
 so_thang_truoc = doanh_so["2025-12-01"] / doanh_so["2025-11-01"] - 1
-so_cung_ky = ...             # doanh_so["2025-12-01"] / doanh_so["2024-12-01"] - 1
+so_cung_ky = doanh_so["2025-12-01"] / doanh_so["2024-12-01"] - 1   # so với tháng 12 năm trước
 
 doanh_so.plot(figsize=(9, 3.2), title="Doanh số theo tháng")
 print(f"Tháng cao điểm: {thang_cao_diem} | 12 so với 11: {so_thang_truoc:+.0%} | so cùng kỳ: {so_cung_ky:+.0%}")`}

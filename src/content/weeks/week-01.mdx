@@ -619,7 +619,7 @@ Trước câu 1, nhớ hai câu "thần chú":
 
 ## Thực hành Python <span class="badge">[6]</span>
 
-Tuần này chỉ cần Python cơ bản: biến, kiểu dữ liệu, list, dict, vòng lặp, điều kiện và function. Đọc 5 khối nền dưới đây trước (mỗi khối kèm ví dụ chạy được trong đầu), rồi làm 4 ô code. Mỗi ô có nút **✓ Kiểm tra**. Bạn được tra tài liệu, chỉ không xem lời giải.
+Tuần này chỉ cần Python cơ bản: biến, kiểu dữ liệu, list, dict, vòng lặp, điều kiện và function. Đọc 5 khối nền dưới đây trước (mỗi khối kèm ví dụ chạy được trong đầu), rồi làm 4 ô code. Mỗi ô đã có sẵn code chuẩn: bấm **▶ Chạy** để xem kết quả, bấm **✓ Kiểm tra** để chấm. Đọc chú thích sau dấu `#` để hiểu từng dòng, rồi thử đổi số liệu để xem kết quả thay đổi thế nào.
 
 <Concept id="c-py-types" title="Biến và kiểu dữ liệu trong Python" summary="Biến là cái tên gắn vào một giá trị. Bốn kiểu cơ bản: số nguyên, số thực, chuỗi, đúng/sai.">
 
@@ -799,14 +799,14 @@ don_gia = 25.5
 vung = "West"
 
 # 1) Đổi so_luong_text thành số nguyên
-so_luong = ...
+so_luong = int(so_luong_text)          # int() đổi chuỗi "12" thành số 12
 
 # 2) Tính thành tiền = số lượng × đơn giá
-thanh_tien = ...
+thanh_tien = so_luong * don_gia         # 12 × 25.5 = 306.0
 
 # 3) Biến kiem_tra là True nếu vung là "West", ngược lại False
 #    (gợi ý: dùng phép so sánh ==)
-kiem_tra = ...
+kiem_tra = vung == "West"               # phép so sánh == trả về True hoặc False
 
 print(type(so_luong), thanh_tien, kiem_tra)`}
 tests={[
@@ -823,13 +823,16 @@ doanh_thu = [120, 95, 130, 0, 150, 210, 180]
 # 1) Tính tổng bằng vòng lặp for (chưa dùng hàm sum)
 tong = 0
 for x in doanh_thu:
-    ...  # cộng dồn x vào tong
+    tong = tong + x   # cộng dồn x vào tong
 
 # 2) Trung bình = tổng / số ngày
-trung_binh = ...
+trung_binh = tong / len(doanh_thu)     # len() đếm số phần tử của list
 
 # 3) Đếm số ngày doanh thu trên 100
-so_ngay_tren_100 = ...
+so_ngay_tren_100 = 0
+for x in doanh_thu:
+    if x > 100:
+        so_ngay_tren_100 = so_ngay_tren_100 + 1
 
 print(tong, trung_binh, so_ngay_tren_100)`}
 tests={[
@@ -844,15 +847,15 @@ tests={[
 <PythonCell client:visible id="w01-py-dict" title="Doanh thu theo vùng" code={`doanh_thu_vung = {"East": 140, "West": 120, "Central": 80, "South": 60}
 
 # 1) Tổng doanh thu các vùng
-tong = ...
+tong = sum(doanh_thu_vung.values())    # cộng các giá trị của dict
 
 # 2) Tỷ trọng của từng vùng (dict mới: vùng -> tỷ trọng, ví dụ 0.35)
 ty_trong = {}
 for vung, dt in doanh_thu_vung.items():
-    ...
+    ty_trong[vung] = dt / tong
 
 # 3) Vùng có doanh thu lớn nhất
-vung_lon_nhat = ...   # gợi ý: max(doanh_thu_vung, key=doanh_thu_vung.get)
+vung_lon_nhat = max(doanh_thu_vung, key=doanh_thu_vung.get)   # lấy khoá có giá trị lớn nhất
 
 print(tong, ty_trong, vung_lon_nhat)`}
 tests={[
@@ -867,7 +870,9 @@ tests={[
 <PythonCell client:visible id="w01-py-func" title="Viết hàm tính tăng trưởng" code={`def tang_truong(ky_truoc, ky_nay):
     """Trả về % tăng trưởng dạng số thập phân (0.5 nghĩa là +50%).
     Nếu ky_truoc bằng 0 thì trả về None, vì không chia được."""
-    ...
+    if ky_truoc == 0:
+        return None
+    return (ky_nay - ky_truoc) / ky_truoc
 
 print(tang_truong(100, 150))   # kỳ vọng 0.5
 print(tang_truong(0, 50))      # kỳ vọng None`}

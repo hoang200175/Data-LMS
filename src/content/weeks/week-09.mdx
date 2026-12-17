@@ -397,7 +397,7 @@ thang_1 = nang_luc + rng.normal(0, 15, so_ch)  # cộng may rủi tháng 1
 thang_2 = nang_luc + rng.normal(0, 15, so_ch)  # may rủi tháng 2, KHÔNG có đào tạo
 
 te_nhat = np.argsort(thang_1)[:10]             # 10 cửa hàng tệ nhất tháng 1
-cai_thien = ...              # trung bình (thang_2 - thang_1) của 10 cửa hàng te_nhat
+cai_thien = (thang_2[te_nhat] - thang_1[te_nhat]).mean()   # thay đổi trung bình của 10 cửa hàng te_nhat
 
 tot_nhat = np.argsort(thang_1)[-10:]
 thay_doi_tot = (thang_2[tot_nhat] - thang_1[tot_nhat]).mean()
@@ -487,8 +487,8 @@ tu_chon = rng.random(n) < (trung_thanh / 100)
 lech_tu_chon = trung_thanh[tu_chon].mean() - trung_thanh[~tu_chon].mean()
 
 # Cách 2: chia ngẫu nhiên 50/50
-ngau_nhien = ...             # gợi ý: rng.random(n) < 0.5
-lech_ngau_nhien = ...        # chênh lệch mean trung_thanh giữa 2 nhóm ngẫu nhiên
+ngau_nhien = rng.random(n) < 0.5             # tung đồng xu cho từng khách
+lech_ngau_nhien = trung_thanh[ngau_nhien].mean() - trung_thanh[~ngau_nhien].mean()   # chênh lệch giữa 2 nhóm ngẫu nhiên
 
 print(f"Tự chọn: chênh lệch mức trung thành {lech_tu_chon:.1f}")
 print(f"Ngẫu nhiên: chênh lệch mức trung thành {lech_ngau_nhien:.1f}")`}
@@ -576,7 +576,7 @@ t = pd.read_csv("titanic.csv")
 theo_gioi = t.groupby("sex")["survived"].mean()
 
 # Câu hỏi 2: hạng vé
-theo_hang = ...              # tỷ lệ sống sót theo pclass
+theo_hang = t.groupby("pclass")["survived"].mean()   # tỷ lệ sống sót theo pclass
 
 # Câu hỏi 3: có phải hạng vé chỉ phản ánh giới tính? Tách cả hai chiều
 bang = t.pivot_table(index="pclass", columns="sex", values="survived", aggfunc="mean")

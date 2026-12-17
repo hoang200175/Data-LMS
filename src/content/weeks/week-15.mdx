@@ -260,7 +260,7 @@ margin_20 = df.loc[df["Discount"] == 0.2, "Profit"].sum() / df.loc[df["Discount"
 loi_nhuan_goc = df["Profit"].sum()
 
 # Kịch bản xấu: bỏ chiết khấu sâu, MẤT toàn bộ các dòng đó
-loi_nhuan_xau = ...          # chỉ còn lợi nhuận của các dòng nong
+loi_nhuan_xau = nong["Profit"].sum()   # chỉ còn lợi nhuận của các dòng nong
 
 # Kịch bản trung bình: giữ lại 60% doanh thu các dòng sâu, bán ở chiết khấu 20% (margin như nhóm 20%)
 giu_lai = 0.6
@@ -323,7 +323,7 @@ margin_20 = df.loc[df["Discount"] == 0.2, "Profit"].sum() / df.loc[df["Discount"
 loi_nhuan_goc = df["Profit"].sum()
 
 ty_le = np.linspace(0, 1, 11)
-loi_nhuan = ...              # mảng lợi nhuận theo từng tỷ lệ giữ lại: nong["Profit"].sum() + ty_le * sau["Sales"].sum() * margin_20
+loi_nhuan = nong["Profit"].sum() + ty_le * sau["Sales"].sum() * margin_20   # mảng lợi nhuận theo từng tỷ lệ giữ lại
 
 fig, ax = plt.subplots(figsize=(7, 3.4))
 ax.plot(ty_le * 100, loi_nhuan / 1000, marker="o")
@@ -544,7 +544,7 @@ ax.set_ylabel("Lợi nhuận 3 năm (nghìn)")
 for s in ["top", "right"]:
     ax.spines[s].set_visible(False)
 
-tieu_de = ...                # viết title là KẾT LUẬN, ví dụ "Chiết khấu từ 30% trở lên làm lỗ"
+tieu_de = "Chiết khấu từ 30% trở lên làm lỗ"   # title là KẾT LUẬN, không chỉ là tên biểu đồ
 ax.set_title(tieu_de, loc="left", fontweight="bold")`}
 tests={[
   { code: "assert isinstance(tieu_de, str) and len(tieu_de) >= 15, 'Hãy viết một title là câu kết luận'", message: "Có title dạng câu kết luận" },

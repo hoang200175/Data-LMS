@@ -372,15 +372,15 @@ Báo cáo marketing khoe "kênh TikTok tăng 400%". Bạn bổ sung: từ 5 lên
 <PythonCell client:visible id="w03-py-pp" title="Tự tính % và pp" code={`def thay_doi(cu, moi):
     """cu, moi là tỷ lệ dạng số thập phân (0.02 nghĩa là 2%).
     Trả về (chênh lệch theo pp, % thay đổi tương đối)."""
-    pp = ...          # chênh lệch tuyệt đối, đổi sang điểm phần trăm (nhân 100)
-    tuong_doi = ...   # (moi - cu) / cu
+    pp = (moi - cu) * 100           # chênh lệch tuyệt đối, đổi sang điểm phần trăm (nhân 100)
+    tuong_doi = (moi - cu) / cu     # % thay đổi so với mức cũ
     return pp, tuong_doi
 
 print(thay_doi(0.02, 0.03))   # kỳ vọng (1.0, 0.5)
 
 # Đóng góp vào tăng trưởng: A từ 10 lên 30, B từ 1000 lên 1100
-dong_gop_A = ...
-dong_gop_B = ...
+dong_gop_A = 30 - 10       # tăng thêm 20 đơn vị
+dong_gop_B = 1100 - 1000   # tăng thêm 100 đơn vị
 print(dong_gop_A, dong_gop_B)`}
 tests={[
   { code: "pp, td = thay_doi(0.02, 0.03); assert abs(pp - 1) < 1e-9, f'pp đang là {pp}, cần 1.0'", message: "2% → 3% là +1 pp" },
