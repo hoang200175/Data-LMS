@@ -1,7 +1,7 @@
 ---
 week: 3
 title: Number sense
-minutes: 195
+minutes: 210
 goals:
   - "Ước lượng nhanh một con số bằng phương pháp Fermi, ghi rõ chuỗi giả định."
   - "Phân biệt % thay đổi và điểm phần trăm (pp); không nhầm khi đọc báo cáo."
@@ -78,148 +78,209 @@ Cách học giống các tuần trước: xem video và lật **slide tóm tắt
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 4 bài lý thuyết (10 khối), tự tính lại ví dụ | 35 đến 45 phút |
+| Đọc 4 bài lý thuyết (10 khối), tự tính lại ví dụ | 50 đến 60 phút |
 | Câu hỏi nhanh | 10 phút |
 | Đọc phần nền JSON (2 khối) và làm 3 ô code (1 bài thêm dữ liệu ATM) | 40 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần và ôn cho Checkpoint 1 | 30 phút |
 | Podcast (không bắt buộc) | 6 phút |
-| **Tổng** | **khoảng 2 giờ 55 phút, cộng thời gian ôn checkpoint** |
+| **Tổng** | **khoảng 3 giờ 10 phút, cộng thời gian ôn checkpoint** |
 
 </div>
 
 ## Bài 3.1. Ước lượng Fermi <span class="badge lvl7">[7]</span>
 
-Người làm data giỏi hiếm khi để một con số đi qua mà không tự hỏi "nó nên vào khoảng bao nhiêu?". Kỹ thuật họ dùng mang tên nhà vật lý Enrico Fermi: chia một con số khó đoán thành vài con số dễ đoán. Bạn sẽ dùng nó cả khi chưa có dữ liệu lẫn khi cần soát nhanh một báo cáo.
+Chưa có báo cáo tháng, bạn có thể ước tính doanh thu cửa hàng không? Hãy thử trả lời ba câu hỏi nhỏ. Cửa hàng mở bao nhiêu ngày? Mỗi ngày bán được khoảng bao nhiêu đơn? Trung bình mỗi đơn thu được bao nhiêu tiền?
 
-<Concept id="c-fermi" title="Ước lượng Fermi" summary="Chia con số khó đoán thành tích của các con số dễ đoán, ghi rõ từng giả định, rồi nhân lại.">
+<Concept id="c-fermi" title="Ước lượng Fermi" summary="Chia một câu hỏi khó thành vài câu hỏi dễ trả lời hơn. Ghi rõ căn cứ cho từng con số rồi kết hợp chúng để ước tính kết quả.">
 
 #### Khái niệm
 
-**Ước lượng Fermi** là cách ước tính một con số chưa biết bằng cách **tách nó thành tích (hoặc tổng) của các thành phần nhỏ hơn**, mỗi thành phần dễ đoán hoặc dễ tra, rồi nhân lại. Mục tiêu là có một con số **đúng bậc độ lớn** trong vài phút.
+**Ước lượng Fermi** là phương pháp chia một câu hỏi khó thành những câu hỏi nhỏ, dễ trả lời hơn. Bạn ước tính từng phần rồi kết hợp chúng bằng phép tính phù hợp. Phương pháp này mang tên nhà vật lý Enrico Fermi.
 
 #### Mô tả
 
-Cách chia thường đi theo **cấu trúc của nghiệp vụ**: doanh thu = số khách × số đơn mỗi khách × giá trị mỗi đơn; hoặc = số ngày × số đơn mỗi ngày × giá trị mỗi đơn. Chọn cách chia mà bạn có căn cứ tốt nhất cho từng thành phần.
+**Tìm hiểu ước lượng Fermi qua việc đặt cơm trưa cho văn phòng.**
+
+Để dự trù tiền cơm tháng tới, bạn xem lịch làm việc, hỏi giá mỗi suất và đếm số người thường đặt cơm.
+
+Giả sử văn phòng đặt cơm 20 ngày. Mỗi ngày có trung bình 30 người đặt, mỗi người một suất giá 40.000 đồng. Tiền cơm dự kiến là **20 × 30 × 40.000 = 24.000.000 đồng**.
+
+Bạn thử kiểm tra theo tuần. Mỗi tuần đặt 5 ngày thì chi phí là 5 × 30 × 40.000 = 6.000.000 đồng. Bốn tuần hết 24.000.000 đồng.
 
 #### Đặc điểm
 
-1. **Ghi rõ từng giả định**, để người khác thấy chỗ nào cần sửa. Một bảng giả định quan trọng hơn con số cuối.
-2. **Mục tiêu là đúng bậc độ lớn** (hàng chục nghìn hay hàng trăm nghìn), không phải đúng từng đồng.
-3. **Sai số của các thành phần thường bù trừ nhau một phần**: đoán thừa chỗ này, thiếu chỗ kia, nên kết quả hay tốt hơn bạn nghĩ.
-4. **Làm tròn số cho dễ nhân:** 28 ngày thành 30, 2,4 dòng thành 2,5. Độ chính xác giả tạo không giúp gì.
-5. **Thử hai cách chia khác nhau.** Nếu hai cách cho kết quả cùng bậc, bạn yên tâm hơn nhiều.
+1. **Ghi rõ giả định.** Giả định là điều bạn tạm coi là đúng để tính, chẳng hạn trung bình mỗi ngày có 30 người đặt cơm.
+2. **Ước tính quy mô.** Bạn cần biết nên chuẩn bị vài triệu hay vài chục triệu đồng. Ở bước này, chưa cần tính chính xác đến từng đồng.
+3. **Chú ý sai số.** Sai số là phần chênh lệch giữa ước tính và thực tế. Nếu bạn đoán cả số người lẫn giá mỗi suất đều cao hơn thực tế, hai sai số sẽ cùng đẩy tổng tiền lên.
+4. **Làm tròn khi cần.** Bạn có thể làm tròn số người dự kiến. Hãy giữ nguyên số ngày làm việc nếu đã biết chính xác.
+5. **Dùng thêm một nguồn để kiểm tra.** Tính theo tuần giúp soát phép nhân. Để kiểm tra giả định, hãy xem hoá đơn của tháng có lịch làm việc tương tự.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: doanh thu tháng của một cửa hàng khi chưa có báo cáo.
+Bạn cần ước tính doanh thu tháng của một cửa hàng đồ gia dụng bằng đô la Mỹ (USD).
 
-| Yếu tố | Giả định | Căn cứ |
+**Bước 1. Lập bảng giả định.** Nhập bảng sau vào Excel từ ô A1. Cột B chỉ nhập số.
+
+| Yếu tố | Giá trị | Căn cứ trong ví dụ |
 | --- | --- | --- |
-| Số ngày mở cửa | 30 | Mở cả tuần |
-| Số đơn mỗi ngày | 80 | Quan sát quầy thu ngân giờ cao điểm, nhân lên |
-| Số dòng sản phẩm mỗi đơn | 2,5 | Kinh nghiệm ngành |
-| Doanh thu trung bình mỗi dòng | 40 USD | Giá bán phổ biến |
-| **Doanh thu tháng** | 30 × 80 × 2,5 × 40 = **240.000 USD** | |
+| Số ngày mở cửa trong tháng | 30 | Lịch mở cửa |
+| Số đơn trung bình mỗi ngày | 80 | Đếm đơn trọn ngày vào cả ngày thường và cuối tuần |
+| Số dòng hàng trung bình mỗi đơn | 2,5 | Chọn 10 đơn để xem thử, đếm được 25 dòng hàng |
+| Doanh thu trung bình mỗi dòng (USD) | 40 | 25 dòng hàng có tổng doanh thu 1.000 USD |
+
+Mỗi dòng hàng ghi một mặt hàng trong đơn. Trung bình mỗi đơn có 25 / 10 = 2,5 dòng. Trung bình mỗi dòng mang lại 1.000 / 25 = 40 USD.
+
+**Bước 2. Ước tính số đơn và số dòng hàng.** Cả tháng có khoảng 30 × 80 = 2.400 đơn. Số dòng hàng ước tính là 2.400 × 2,5 = 6.000 dòng.
+
+**Bước 3. Ước tính doanh thu.** Nhập `=B2*B3*B4*B5` vào B6. Dấu `*` là phép nhân trong Excel. Kết quả là **6.000 × 40 = 240.000 USD**.
+
+**Bước 4. Kiểm tra lại theo đơn.** Mười đơn được chọn có tổng doanh thu 1.000 USD. Trung bình mỗi đơn là 1.000 / 10 = 100 USD. Nhân với 2.400 đơn, bạn cũng được 240.000 USD.
+
+Hai cách tính dùng chung 10 đơn. Bạn vẫn cần xem những đơn này có phản ánh mức mua thường ngày hay không.
 
 #### Ví dụ nghiệp vụ
 
-Sếp hỏi trong cuộc họp: "Thị trường văn phòng phẩm cho doanh nghiệp ở thành phố mình khoảng bao nhiêu?". Không có số liệu, bạn chia: số doanh nghiệp (khoảng 50.000) × số nhân viên văn phòng trung bình (10) × chi văn phòng phẩm mỗi người mỗi năm (khoảng 1 triệu đồng) = khoảng **500 tỷ đồng mỗi năm**. Con số này đủ để quyết định có nên nghiên cứu kỹ hơn không.
+Giả sử một thành phố có 50.000 doanh nghiệp. Mỗi nơi có trung bình 10 nhân viên văn phòng. Chi phí văn phòng phẩm bình quân là 1 triệu đồng mỗi người mỗi năm.
+
+Ước tính có 50.000 × 10 = 500.000 nhân viên văn phòng. Tổng chi tiêu khoảng **500.000 × 1.000.000 = 500 tỷ đồng mỗi năm**. Để kiểm tra lại, bạn có thể tính theo từng doanh nghiệp. Mỗi nơi chi trung bình 10 triệu đồng một năm. Nhân với 50.000 doanh nghiệp cũng được 500 tỷ đồng.
 
 </Concept>
 
-<Concept id="c-magnitude" title="Bậc độ lớn và dùng Fermi để soát báo cáo" summary="So con số trong báo cáo với ước lượng Fermi. Lệch gấp 10 lần trở lên gần như chắc chắn có lỗi: cộng trùng, sai đơn vị, sai grain.">
+<Concept id="c-magnitude" title="Bậc độ lớn và cách dùng Fermi để soát báo cáo" summary="Khi báo cáo khác xa ước lượng, hãy kiểm tra đơn vị, thời gian, phạm vi và cách đếm. Cả báo cáo lẫn ước lượng đều có thể sai.">
 
 #### Khái niệm
 
-**Bậc độ lớn** (order of magnitude) là "cỡ" của một con số tính theo lũy thừa của 10: hàng chục, hàng trăm, hàng nghìn, hàng triệu. Hai con số **cùng bậc** khi chúng chênh nhau dưới khoảng 3 lần; chênh **10 lần** là lệch **một bậc**.
+**Bậc độ lớn** (order of magnitude) mô tả quy mô của một con số theo các mốc 10, 100, 1.000, 10.000… Mỗi mốc gấp 10 lần mốc trước. Hai số dương hơn kém nhau đúng 10 lần thì cách nhau một bậc độ lớn.
 
 #### Mô tả
 
-Ứng dụng quan trọng nhất của Fermi trong công việc không phải là đoán số mới, mà là **soát số cũ**. Nếu báo cáo ghi doanh thu tháng của cửa hàng là 2,4 triệu USD mà Fermi ra 240 nghìn, lệch đúng 10 lần, chắc chắn có chỗ sai.
+**Tìm hiểu bậc độ lớn qua hoá đơn ăn sáng ở quán phở.**
 
-Những lỗi hay làm con số lệch cả bậc:
+Bạn gọi một bát phở giá 45.000 đồng. Máy tính tiền hiện 450.000 đồng. Số tiền trên màn hình gấp 450.000 / 45.000 = 10 lần giá một bát.
 
-| Lỗi | Hệ quả thường gặp |
-| --- | --- |
-| Sai đơn vị (nghìn đồng và đồng, triệu và tỷ) | Lệch 1.000 lần |
-| Cộng trùng do sai grain hoặc fan-out (Tuần 2) | Lệch 2 đến 10 lần |
-| Thiếu hoặc thừa một số 0 khi nhập tay | Lệch 10 lần |
-| Gộp nhầm kỳ (năm thay vì tháng) | Lệch 12 lần |
-| Nhầm phần trăm và số thập phân (15 và 0,15) | Lệch 100 lần |
+Hãy xem lại hoá đơn. Nhân viên có thể đã nhập 10 bát hoặc mở nhầm hoá đơn của bàn khác.
+
+Tương tự, nếu báo cáo cửa hàng đồ gia dụng ghi 2.400.000 USD, con số này gấp 10 lần mức ước tính 240.000 USD. Hãy kiểm tra xem báo cáo có gộp nhiều cửa hàng hay bạn đã ước tính thiếu số đơn.
 
 #### Đặc điểm
 
-- **Nhanh:** soát bằng Fermi mất vài phút, rẻ hơn rất nhiều so với một báo cáo sai bị phát hiện trong cuộc họp.
-- **Không chứng minh con số đúng:** Fermi chỉ bắt được lỗi lớn. Báo cáo lệch 15% so với Fermi vẫn có thể đúng hoặc sai.
-- **Có ngưỡng hành động rõ ràng:** lệch dưới 2 đến 3 lần thì chấp nhận được; lệch từ 10 lần trở lên thì dừng lại kiểm tra.
-- **Thói quen tốt:** trước khi gửi bất kỳ con số nào, hỏi một câu "con số này có hợp lý với quy mô công ty mình không?".
+- **So sánh cùng phạm vi.** Kiểm tra hai con số có cùng đơn vị, cùng kỳ và cùng nhóm đối tượng hay không.
+- **Kiểm tra cả giả định.** Nếu bạn chỉ quan sát lúc đông khách rồi nhân lên cho cả ngày, số đơn ước tính có thể quá cao.
+- **Không có ngưỡng chung để kết luận đúng hay sai.** Chênh lệch nhỏ vẫn đáng kiểm tra nếu bạn cần đối chiếu từng khoản thanh toán.
+
+| Điều cần kiểm tra | Dấu hiệu có thể gặp |
+| --- | --- |
+| Nhầm đồng với nghìn đồng | Hai số hơn kém nhau 1.000 lần |
+| Thêm một số 0 vào cuối số nguyên dương | Số mới gấp 10 lần số cũ |
+| Nhập 15 thay cho 15%, tức 0,15 | Giá trị lớn gấp 100 lần |
+| Lấy tổng năm thay cho trung bình tháng | Tổng của 12 tháng gấp 12 lần trung bình của 12 tháng đó |
+| Ghép bảng làm lặp dòng bán hàng | Mức chênh lệch tuỳ số lần lặp và giá trị từng dòng |
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo ghi "chi phí điện thoại bình quân mỗi nhân viên: 45 triệu đồng/tháng". Fermi: gói cước doanh nghiệp vài trăm nghìn đồng mỗi tháng. Lệch hơn 100 lần. Kiểm tra lại thì người làm báo cáo đã cộng chi phí cả năm của cả phòng rồi chia cho số tháng, quên chia số người.
+Báo cáo ghi chi phí điện thoại bình quân là 45 triệu đồng mỗi nhân viên mỗi tháng.
+
+**Bước 1. Ước tính nhanh.** Giả sử gói cước thông thường của công ty là 300.000 đồng mỗi người mỗi tháng. Số trong báo cáo gấp 45.000.000 / 300.000 = 150 lần mức này.
+
+**Bước 2. Tìm phép chia còn thiếu.** Hoá đơn cả năm của phòng là 540 triệu đồng. Phòng có 150 nhân viên trong cả 12 tháng. Người lập báo cáo lấy 540 / 12 = 45 triệu đồng. Đây là chi phí bình quân mỗi tháng của cả phòng.
+
+**Bước 3. Tính lại cho một người.** Chia tiếp cho số nhân viên, bạn được 45.000.000 / 150 = **300.000 đồng mỗi người mỗi tháng**.
+
+**Bước 4. Kiểm tra lại.** Nhân 300.000 × 150 × 12 = 540.000.000 đồng, khớp với hoá đơn cả năm.
 
 </Concept>
 
 ## Bài 3.2. % và điểm phần trăm (pp) <span class="badge lvl7">[7]</span>
 
-Tỷ lệ chuyển đổi tăng từ **2% lên 3%**. Tăng bao nhiêu? Có hai câu trả lời đều đúng, nhưng nghe khác nhau rất xa. Nhầm hai cách nói này là lỗi diễn đạt rất hay gặp trong slide báo cáo, và bạn sửa được nó ngay từ hôm nay.
+Trong ví dụ này, **tỷ lệ chuyển đổi** là tỷ lệ người mua hàng trong tổng số người vào cửa hàng. Tháng trước, cứ 100 người vào thì có 2 người mua. Tháng này, cứ 100 người vào thì có 3 người mua.
 
-<Concept id="c-pct-change" title="Phần trăm thay đổi (% thay đổi tương đối)" summary="(Mới − Cũ) / Cũ. Cho biết thay đổi lớn cỡ nào so với mức cũ. Dùng được cho mọi đại lượng ratio.">
+Tỷ lệ chuyển đổi tăng từ **2% lên 3%**. Vì sao báo cáo có thể ghi cả “tăng 1 điểm phần trăm” và “tăng 50%”?
+
+<Concept id="c-pct-change" title="Phần trăm thay đổi (thay đổi tương đối)" summary="Lấy phần chênh lệch chia cho giá trị cũ để biết mức thay đổi lớn đến đâu so với lúc đầu.">
 
 #### Khái niệm
 
-**Phần trăm thay đổi** (thay đổi tương đối) đo mức thay đổi **so với giá trị cũ**:
+**Phần trăm thay đổi** cho biết mức tăng hoặc giảm so với giá trị ban đầu. Đây là cách biểu diễn **thay đổi tương đối** bằng phần trăm.
 
-> % thay đổi = (Mới − Cũ) / Cũ × 100%
+> Mức thay đổi tương đối = (Giá trị mới − Giá trị cũ) / Giá trị cũ
+
+Giá trị cũ là **mẫu số**, tức là số dùng để chia. Nếu kết quả là 0,25, bạn viết thành 25%.
 
 #### Mô tả
 
-Vì **mẫu số luôn là giá trị cũ**, cùng một khoảng tuyệt đối cho hai tỷ lệ khác nhau khi tăng và khi giảm. Hệ quả hay gây bất ngờ: giảm 50% rồi tăng 50% **không** về chỗ cũ. 100 giảm 50% còn 50; 50 tăng 50% thành 75. Muốn từ 50 về lại 100 phải tăng 100%.
+**Tìm hiểu phần trăm thay đổi qua hai lần đổi giá một chiếc áo.**
+
+Chiếc áo giá 100.000 đồng. Cửa hàng giảm 50%, tức giảm 50.000 đồng. Giá còn 50.000 đồng.
+
+Sau đó, cửa hàng tăng giá 50%. Lần này, 50% của 50.000 đồng chỉ là 25.000 đồng. Giá mới là **75.000 đồng**.
+
+Để đưa giá từ 50.000 đồng về 100.000 đồng, mức tăng cần thiết là **50.000 / 50.000 = 100%**.
 
 #### Đặc điểm
 
-- **Chỉ dùng cho đại lượng ratio** (Tuần 1): doanh thu, số khách, chi phí. Không dùng cho nhiệt độ °C hay ngày tháng.
-- **Không xác định khi giá trị cũ bằng 0** (chia cho 0), và **gây hiểu lầm khi giá trị cũ rất nhỏ** (xem base effect ở Bài 3.3) hoặc khi đổi dấu (từ lỗ sang lãi).
-- **Tăng có thể vượt 100%, giảm thì không quá 100%** (giảm 100% là về 0).
-- **Thay đổi nhiều kỳ không cộng được:** tăng 10% rồi tăng 10% là tăng 21%, không phải 20%, vì kỳ hai tính trên nền đã tăng.
+- **Chọn đại lượng phù hợp.** Bạn có thể tính phần trăm thay đổi của giá bán, doanh thu hoặc số khách. Không dùng cách này cho ngày trên lịch hay nhiệt độ theo độ C.
+- **Kiểm tra mức cũ.** Khi mức cũ bằng 0, phép chia không xác định. Nếu lợi nhuận kỳ trước âm hoặc chuyển từ lãi sang lỗ, hãy nêu số tiền lãi hoặc lỗ từng kỳ và chênh lệch bằng tiền.
+- **Chú ý mức cũ rất nhỏ.** Từ 1 đơn lên 3 đơn là tăng 200% dù chỉ thêm 2 đơn. Tác động của mức ban đầu đến tỷ lệ thay đổi gọi là **hiệu ứng nền** (base effect). Bạn sẽ gặp lại ở Bài 3.3.
+- **Mức giảm tối đa phụ thuộc vào đại lượng.** Nếu số cũ dương và số mới không thể âm, mức giảm lớn nhất là 100%. Mức tăng có thể vượt 100%.
+- **Không cộng trực tiếp các tỷ lệ tăng liên tiếp.** Giá 100.000 đồng tăng 10% thành 110.000 đồng. Tăng tiếp 10% thành 121.000 đồng. So với ban đầu, giá tăng 21.000 / 100.000 = 21%.
 
 #### Ví dụ minh hoạ
 
-Doanh thu từ 200 lên 250 triệu: (250 − 200) / 200 = **+25%**. Từ 250 về 200: (200 − 250) / 250 = **−20%**. Chú ý: tăng rồi giảm cùng một khoảng tuyệt đối (50 triệu) cho hai tỷ lệ khác nhau, vì **mẫu số là giá trị cũ**, và giá trị cũ ở hai lần khác nhau.
+Doanh thu ba tháng liên tiếp của một cửa hàng là 200 triệu, 250 triệu và 200 triệu đồng.
+
+**Bước 1. Nhập số liệu.** Trong Excel, nhập lần lượt `200`, `250` và `200` vào B2, B3 và B4. Đơn vị là triệu đồng.
+
+**Bước 2. Tính mức tăng.** Nhập `=(B3-B2)/B2` vào C3 rồi chọn định dạng phần trăm (`%`). Kết quả là **(250 − 200) / 200 = +25%**.
+
+**Bước 3. Tính mức giảm.** Sao chép công thức từ C3 xuống C4. Công thức đổi thành `=(B4-B3)/B3`. Kết quả là **(200 − 250) / 250 = −20%**.
+
+**Bước 4. Kiểm tra lại.** Bạn có 200 × (1 + 25%) = 250 và 250 × (1 − 20%) = 200. Cùng chênh 50 triệu đồng, lần đầu bạn chia cho 200, lần sau chia cho 250.
 
 #### Ví dụ nghiệp vụ
 
-Giá nhập một mặt hàng tăng 25% (từ 80 lên 100 nghìn). Nhà cung cấp sau đó "giảm 25%" để giữ khách: giá còn 75 nghìn, **thấp hơn** giá ban đầu. Muốn về đúng 80 nghìn, chỉ cần giảm 20%. Hiểu mẫu số giúp bạn đàm phán chính xác.
+Nhà cung cấp tăng giá nhập từ 80.000 lên 100.000 đồng, tức tăng 25%. Sau đó, họ đề nghị giảm 25% trên giá mới.
+
+Giá sau giảm là 100.000 × (1 − 25%) = **75.000 đồng**, thấp hơn ban đầu 5.000 đồng. Để về đúng 80.000 đồng, chỉ cần giảm (100.000 − 80.000) / 100.000 = 20%.
 
 </Concept>
 
-<Concept id="c-pp" title="Điểm phần trăm (pp)" summary="Hiệu số giữa hai tỷ lệ: 3% − 2% = +1 pp. Khác hẳn % thay đổi (+50%). Khi so hai tỷ lệ, luôn ghi rõ pp hay %.">
+<Concept id="c-pp" title="Điểm phần trăm (pp)" summary="Từ 2% lên 3% là tăng 1 điểm phần trăm. So với mức 2% ban đầu, tỷ lệ này tăng 50%.">
 
 #### Khái niệm
 
-**Điểm phần trăm** (percentage point, viết tắt **pp**, đôi khi gọi là "điểm %") là **hiệu số trực tiếp giữa hai tỷ lệ phần trăm**:
+**Điểm phần trăm** (percentage point, viết tắt là **pp**) là đơn vị dùng để biểu thị chênh lệch giữa hai tỷ lệ phần trăm.
 
-> Thay đổi (pp) = Tỷ lệ mới − Tỷ lệ cũ
+> Để tính chênh lệch theo pp, lấy số đứng trước dấu % của tỷ lệ mới trừ số đứng trước dấu % của tỷ lệ cũ.
 
 #### Mô tả
 
-Khi so hai tỷ lệ luôn có hai cách đọc: **chênh lệch pp** (trừ thẳng hai tỷ lệ) và **% thay đổi** (chia cho mức cũ). Cả hai đều đúng, nhưng "tăng 50%" nghe ấn tượng hơn "tăng 1 pp" rất nhiều. Câu "tỷ lệ chuyển đổi tăng 1%" thì **mơ hồ**: người đọc không biết là lên 3% hay lên 2,02%.
+**Tìm hiểu điểm phần trăm qua phiếu giảm giá của siêu thị.**
+
+Một hộp bánh có giá 100.000 đồng trước khi giảm. Tuần trước, siêu thị giảm 10%, tức 10.000 đồng. Tuần này, siêu thị giảm 15%, tức 15.000 đồng.
+
+- Mức giảm giá tăng **15 − 10 = 5 pp**.
+- Bạn được giảm thêm 5.000 đồng. So với khoản giảm cũ, mức tăng là **5.000 / 10.000 = 50%**.
 
 #### Đặc điểm
 
-- **pp chỉ dùng cho tỷ lệ** (thứ vốn đã là phần trăm): tỷ lệ chuyển đổi, tỷ suất lợi nhuận, thị phần, lãi suất, tỷ lệ thất nghiệp. Không nói "doanh thu tăng 5 pp".
-- **Cùng +1 pp nhưng ý nghĩa khác nhau tuỳ mức nền:** từ 2% lên 3% là thay đổi lớn, từ 50% lên 51% là nhỏ.
-- **Quy tắc viết báo cáo:** khi so hai tỷ lệ, **luôn ghi rõ pp hay %**, và nên báo cả hai: "tăng 1 pp (từ 2% lên 3%, tức +50%)".
-- Lãi suất ngân hàng thường dùng thêm **điểm cơ bản** (basis point): 1 pp = 100 điểm cơ bản.
+- Dùng **pp** khi so sánh hai tỷ lệ đã biểu diễn bằng phần trăm. Nếu doanh thu tăng từ 100 lên 105 triệu đồng, bạn nói doanh thu tăng 5 triệu đồng hoặc 5%.
+- Cùng tăng 1 pp, từ 2% lên 3% là tăng 50% so với mức cũ. Từ 50% lên 51% chỉ tăng 2% so với mức cũ.
+- Nếu tỷ lệ cũ bằng 0%, bạn vẫn tính được chênh lệch theo pp. Phần trăm thay đổi không xác định vì mẫu số bằng 0.
+- Khi nói về thay đổi lãi suất, người ta còn dùng **điểm cơ bản** (basis point). Một điểm cơ bản bằng 0,01 pp. Một pp bằng 100 điểm cơ bản.
 
 #### Ví dụ minh hoạ
 
-Tỷ lệ chuyển đổi từ 2% lên 3%:
+Quay lại tỷ lệ chuyển đổi từ 2% lên 3% ở đầu bài.
 
-- Theo **pp**: 3% − 2% = **+1 pp**. Đây là chênh lệch tuyệt đối giữa hai tỷ lệ.
-- Theo **% thay đổi**: (3 − 2) / 2 = **+50%**. Đây là thay đổi tương đối so với mức cũ.
+**Bước 1. Nhập hai tỷ lệ.** Trong Excel, nhập `2%` vào A2 và `3%` vào B2. Excel lưu hai giá trị này dưới dạng 0,02 và 0,03.
+
+**Bước 2. Tính số điểm phần trăm.** Nhập `=(B2-A2)*100` vào C2. Đặt tên cột là Thay đổi (pp). Chọn định dạng Number (Số) để ô hiển thị 1 thay vì 100%. Kết quả là **(0,03 − 0,02) × 100 = 1 pp**.
+
+**Bước 3. Tính phần trăm thay đổi.** Nhập `=(B2-A2)/A2` vào D2 rồi chọn định dạng phần trăm. Kết quả là **(0,03 − 0,02) / 0,02 = 50%**.
+
+**Bước 4. Kiểm tra lại.** Từ 2% tăng thêm 1 pp thì được 3%. Tính theo cách thứ hai, 2% × (1 + 50%) cũng bằng 3%.
 
 | Tỷ lệ cũ → mới | Thay đổi (pp) | % thay đổi |
 | --- | --- | --- |
@@ -230,84 +291,116 @@ Tỷ lệ chuyển đổi từ 2% lên 3%:
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo quý: "Tỷ suất lợi nhuận gộp giảm 2%". Giám đốc tài chính hỏi lại ngay: "Từ 30% xuống 28%, hay từ 30% xuống 29,4%?". Hai cách hiểu chênh nhau hàng tỷ đồng lợi nhuận. Viết "giảm 2 pp, từ 30% xuống 28%" thì không ai phải hỏi lại.
+**Tỷ suất lợi nhuận gộp** cho biết cứ 100 đồng doanh thu thuần thì còn lại bao nhiêu đồng sau khi trừ giá vốn. Doanh thu thuần là doanh thu sau các khoản giảm trừ như giảm giá và hàng trả lại. Giá vốn là chi phí của số hàng đã bán.
+
+Giả sử tỷ suất kỳ trước là 30%. Nếu giảm **2 pp**, tỷ suất mới là 28%. Nếu giảm **2% so với mức cũ**, kết quả là 30% × (1 − 2%) = 29,4%.
 
 </Concept>
 
-<Concept id="c-pct-read" title="Đọc và viết thay đổi tỷ lệ cho đúng" summary="Bốn thói quen: nêu mức cũ và mức mới, ghi rõ pp hay %, kèm số tuyệt đối, và cẩn thận với 'phần trăm của phần trăm'.">
+<Concept id="c-pct-read" title="Đọc và viết thay đổi tỷ lệ cho đúng" summary="Nêu mức cũ, mức mới và đơn vị thay đổi. Muốn quy đổi ra số khách hoặc số đơn, hãy kiểm tra tổng số dùng để tính tỷ lệ ở từng kỳ.">
 
 #### Khái niệm
 
-Đây là bộ **quy tắc trình bày** giúp một con số tỷ lệ không bị hiểu sai, dù người đọc lướt nhanh. Nó gom kiến thức của hai khối trước thành thói quen viết báo cáo.
+Một câu báo cáo tỷ lệ cần cho người đọc biết **đang đếm gì, chia cho tổng nào và so sánh hai kỳ nào**.
 
 #### Mô tả
 
-Bốn thói quen:
+**Tìm hiểu cách đọc và viết tỷ lệ qua số đơn cơm bị huỷ.**
 
-1. **Nêu mức cũ và mức mới.** "Từ 2% lên 3%" luôn rõ hơn bất kỳ con số thay đổi nào.
-2. **Ghi rõ đơn vị thay đổi:** pp cho chênh lệch tỷ lệ, % cho thay đổi tương đối.
-3. **Kèm số tuyệt đối khi có thể.** "Tỷ lệ chuyển đổi tăng 1 pp, tương ứng thêm 1.200 đơn mỗi tháng" giúp người đọc thấy tầm quan trọng.
-4. **Cẩn thận với "phần trăm của phần trăm".** "Tỷ lệ huỷ giảm 20%" có thể là từ 10% xuống 8% (−2 pp). Người đọc dễ hiểu nhầm thành từ 10% xuống −10%, hoặc xuống 8%, hoặc xuống 2%.
+Tháng trước, quán nhận 100 đơn và có 10 đơn bị huỷ. Tháng này, quán nhận 200 đơn và có 16 đơn bị huỷ.
+
+1. **Nêu mức cũ và mức mới.** Tỷ lệ huỷ giảm từ 10 / 100 = 10% xuống 16 / 200 = 8%.
+2. **Ghi rõ đơn vị.** Tỷ lệ huỷ giảm 2 pp, tương ứng giảm (10 − 8) / 10 = 20% so với tháng trước.
+3. **Kèm số đơn thực tế.** Số đơn bị huỷ vẫn tăng từ 10 lên 16 vì tổng số đơn đã tăng gấp đôi.
+4. **Kiểm tra lại.** Lấy 200 × 8% = 16 đơn, đúng với số đơn bị huỷ tháng này.
 
 #### Đặc điểm
 
-- Câu càng ngắn càng dễ mơ hồ. "Tăng 1%" là câu ngắn nhất và mơ hồ nhất.
-- **Biểu đồ cũng cần rõ:** trục tỷ lệ bắt đầu từ bao nhiêu, nhãn ghi % hay pp (Tuần 4 sẽ học kỹ).
-- Khi **đọc** báo cáo của người khác, hãy tự quy đổi về "mức cũ, mức mới" trước khi kết luận. Nếu không quy đổi được, hỏi lại.
-- Thông cáo, quảng cáo hay chọn cách nói nghe ấn tượng hơn ("tăng 50%" thay vì "tăng 1 pp"). Biết điều này giúp bạn đọc tin tức tỉnh táo hơn.
+- Khi đọc “tăng 1%”, hãy kiểm tra mốc ban đầu. Từ mức 2%, tăng 1% so với mức cũ sẽ thành 2% × 1,01 = 2,02%. Tăng 1 pp mới thành 3%.
+- Khi tổng số thay đổi, hãy tính số lượng riêng cho từng kỳ rồi lấy số mới trừ số cũ.
+- Giả sử mỗi tháng có 120.000 người truy cập trang bán hàng. Mỗi người mua chỉ đặt một đơn. Tỷ lệ mua tăng từ 2% lên 3% tương ứng với số đơn tăng từ 2.400 lên 3.600, tức thêm 1.200 đơn.
+- Khi vẽ biểu đồ ở Tuần 4, hãy ghi rõ mốc bắt đầu của trục và đơn vị % hay pp.
 
 #### Ví dụ nghiệp vụ
 
-Viết lại câu "Tỷ lệ khách quay lại giảm 10%" thành: "Tỷ lệ khách quay lại giảm từ 40% xuống 30% (−10 pp, tức giảm 25% so với trước), tương ứng khoảng 500 khách mỗi tháng không quay lại." Một câu, đủ thông tin, không thể hiểu sai.
+Cửa hàng tính **tỷ lệ khách quay lại** bằng cách lấy số khách mua trong cả hai tháng liên tiếp chia cho tổng số khách mua tháng trước.
+
+**Bước 1. Xác định nhóm khách.** Tháng 1 và tháng 2 mỗi tháng có 5.000 khách mua hàng. Mỗi khách chỉ được đếm một lần trong một tháng, dù mua nhiều đơn.
+
+**Bước 2. Tính số khách quay lại.** Tháng 2, có 40% khách tháng 1 quay lại, tức 5.000 × 40% = 2.000 người. Tháng 3, có 30% khách tháng 2 quay lại, tức 5.000 × 30% = 1.500 người.
+
+**Bước 3. Tính và kiểm tra mức giảm.** Tỷ lệ giảm 40 − 30 = 10 pp. Mức giảm tương đối là 10 / 40 = 25%. Số khách quay lại giảm 2.000 − 1.500 = 500 người. Kiểm tra lại, 500 / 2.000 = 25%.
+
+**Bước 4. Viết kết luận.** “Tỷ lệ khách quay lại giảm từ 40% trong tháng 2 xuống 30% trong tháng 3. Mức giảm là 10 pp, tương đương 25% so với tháng 2. Tháng 3 có ít hơn 500 khách quay lại.”
 
 </Concept>
 
 ## Bài 3.3. Base effect <span class="badge lvl7">[7]</span>
 
-Mức tăng trưởng là con số được nhắc nhiều nhất trong mọi cuộc họp. Nhưng một mức tăng trưởng ấn tượng có thể chẳng nói lên điều gì tốt, nếu điểm xuất phát của nó bất thường. Bài này giúp bạn khen và chê đúng chỗ.
+Hôm nay, hai quán cơm cùng bán được 100 suất. Chủ quán thứ nhất nói “Số suất bán ra tăng 100%”. Chủ quán thứ hai lại nói “Số suất bán ra vẫn như hôm qua”. Vì sao cả hai đều nói đúng?
 
-<Concept id="c-base-effect" title="Base effect (hiệu ứng kỳ gốc)" summary="Mức tăng trưởng phụ thuộc vào kỳ gốc. Kỳ gốc thấp bất thường thì kỳ sau tăng mạnh mà không có gì tốt lên, và ngược lại.">
+<Concept id="c-base-effect" title="Base effect (hiệu ứng kỳ gốc)" summary="Muốn hiểu một tỷ lệ tăng trưởng, hãy xem cả mức hiện tại và mức dùng để so sánh. Kỳ gốc thấp bất thường có thể khiến mức tăng trông rất lớn.">
 
 #### Khái niệm
 
-**Base effect** (hiệu ứng kỳ gốc) là hiện tượng **mức tăng trưởng cao hay thấp bị chi phối bởi giá trị của kỳ dùng để so sánh** (kỳ gốc), chứ không chỉ bởi kết quả của kỳ hiện tại.
+**Kỳ gốc** là khoảng thời gian bạn chọn làm mốc so sánh. Khi so doanh thu tháng 2 với tháng 1, tháng 1 là kỳ gốc.
+
+**Hiệu ứng kỳ gốc** (base effect, còn gọi là hiệu ứng nền) là hiện tượng cùng một kết quả ở kỳ hiện tại có thể cho ra tỷ lệ tăng giảm rất khác nhau tuỳ mức ban đầu.
 
 #### Mô tả
 
-Câu hỏi cần đặt trước khi khen hay chê một mức tăng trưởng:
+**Tìm hiểu hiệu ứng kỳ gốc qua hai quán cơm gần văn phòng.**
 
-- Kỳ gốc có **thấp hoặc cao bất thường** không? (Tết, sự cố hệ thống, khuyến mãi lớn, ít ngày mở cửa, đơn hàng đột biến)
-- So với **cùng kỳ năm trước** thì sao?
-- Quy về **mỗi ngày**, **mỗi cửa hàng**, **mỗi nhân viên** thì còn tăng không?
+Hôm qua, quán thứ nhất nghỉ bán buổi chiều vì mất điện nên chỉ bán được 50 suất. Quán thứ hai bán được 100 suất. Hôm nay cả hai quán đều mở cả ngày.
+
+- Quán thứ nhất tăng từ 50 lên 100 suất. Mức tăng là (100 − 50) / 50 = **100%**.
+- Quán thứ hai vẫn bán 100 suất. Mức tăng là (100 − 100) / 100 = **0%**.
+
+Nếu ngày thường quán thứ nhất cũng bán 100 suất, hôm nay quán vừa trở lại mức quen thuộc.
 
 #### Đặc điểm
 
-- **Kỳ gốc càng nhỏ, % thay đổi càng "nhạy":** từ 10 lên 30 là +200%, nghe lớn hơn hẳn từ 1.000 lên 1.100 (+10%).
-- **Base effect hay xuất hiện ngay sau sự kiện bất thường:** năm sau dịch bệnh, tháng sau Tết, tuần sau sự cố hệ thống.
-- **Thường đi kèm mùa vụ:** so tháng 1 với tháng 12 (mùa mua sắm) gần như luôn "giảm". Vì thế người ta hay so **cùng kỳ năm trước** (YoY).
-- **Không làm con số sai,** chỉ làm **cách hiểu** sai. Phép tính 100% vẫn đúng; kết luận "bán hàng tốt gấp đôi" mới sai.
+- **Xem cả số tăng thêm.** Từ 10 lên 30 là tăng 200%, thêm 20. Từ 1.000 lên 1.100 là tăng 10%, thêm 100.
+- **Tìm sự kiện bất thường ở kỳ gốc.** Một đợt khuyến mãi lớn, dịch bệnh hoặc sự cố hệ thống có thể làm thay đổi số bán.
+- **Chú ý mùa vụ.** Mùa vụ là sự thay đổi có xu hướng lặp lại vào những thời điểm nhất định. Nếu khách thường mua nhiều vào tháng 12, doanh thu tháng 1 có thể giảm so với tháng 12. Hãy xem thêm tháng 1 năm trước.
 
 #### Ví dụ minh hoạ
 
-Doanh thu tháng 2 tăng 100% so với tháng 1. Nghe rất tốt. Nhưng nếu tháng 1 rơi vào Tết, cửa hàng đóng cửa 15 ngày, thì doanh thu mỗi ngày mở cửa không thay đổi gì. Mức tăng 100% chỉ phản ánh **kỳ gốc thấp bất thường**.
+Doanh thu tháng 2 tăng 100% so với tháng 1. Tháng 1 cửa hàng nghỉ Tết 15 ngày. Liệu chỉ riêng việc mở cửa thêm ngày đã đủ giải thích mức tăng này chưa?
 
-Chiều ngược lại cũng vậy: tháng 3 năm nay "giảm 30% so với cùng kỳ" có thể vì tháng 3 năm ngoái có một hợp đồng lớn bất thường. Kinh doanh năm nay không tệ đi.
+**Bước 1. Đếm ngày mở cửa.** Giả sử tháng 1 cửa hàng chỉ nghỉ 15 ngày đó. Cửa hàng mở 31 − 15 = 16 ngày. Giả sử tháng 2 có 28 ngày và cửa hàng mở đủ 28 ngày.
+
+**Bước 2. Thử giữ nguyên doanh thu bình quân mỗi ngày.** Khi đó, tỷ lệ tăng doanh thu bằng tỷ lệ tăng số ngày mở cửa, tức (28 − 16) / 16 = **75%**.
+
+**Bước 3. Tính mức bán bình quân.** Để minh hoạ mức tăng 100%, giả sử tháng 1 thu 160 triệu đồng và tháng 2 thu 320 triệu đồng. Tháng 1 bình quân thu 160 / 16 = 10 triệu đồng mỗi ngày mở cửa. Tháng 2 bình quân thu 320 / 28 ≈ 11,43 triệu đồng mỗi ngày.
+
+**Bước 4. Kiểm tra lại.** Nếu giữ mức 10 triệu đồng mỗi ngày, tháng 2 chỉ thu 28 × 10 = 280 triệu đồng. Để đạt 320 triệu đồng, doanh thu bình quân mỗi ngày phải tăng **(320 − 280) / 280 ≈ 14,3%**. Dấu ≈ nghĩa là xấp xỉ.
+
+Như vậy, phần lớn mức tăng 100% đến từ việc mở cửa nhiều ngày hơn. Phần còn lại là doanh thu mỗi ngày tăng khoảng 14,3%.
+
+Chiều ngược lại cũng vậy. Nếu doanh thu tháng 3 năm nay giảm 30% so với cùng kỳ, hãy xem tháng 3 năm ngoái có hợp đồng lớn bất thường hay không. Hãy so thêm doanh thu từ các đơn còn lại.
 
 #### Ví dụ nghiệp vụ
 
-Một chi nhánh mới mở tháng trước báo "doanh thu tăng 300% so với tháng trước". Tháng trước chi nhánh chỉ mở 7 ngày. Quy về doanh thu mỗi ngày, tháng này thực ra gần như bằng tháng trước. Đánh giá đúng là "chi nhánh đã ổn định", không phải "tăng trưởng đột phá".
+Một chi nhánh mới báo doanh thu tăng 300% so với tháng trước. Tăng 300% nghĩa là doanh thu mới bằng 4 lần doanh thu cũ.
+
+Tháng trước chi nhánh chỉ mở 7 ngày. Nếu tháng này mở 28 ngày, số ngày mở cửa cũng gấp 28 / 7 = 4 lần tháng trước. Trong trường hợp này, doanh thu bình quân mỗi ngày giữ nguyên. Cần theo dõi thêm vài kỳ để biết chi nhánh đã bán ổn định chưa.
 
 </Concept>
 
-<Concept id="c-normalize" title="Quy chuẩn để so sánh công bằng" summary="So cùng kỳ năm trước, quy về mỗi ngày hoặc mỗi đơn vị, loại sự kiện bất thường. Ba cách gỡ base effect.">
+<Concept id="c-normalize" title="Quy chuẩn để so sánh công bằng" summary="Chọn cùng kỳ, tính bình quân trên cùng một đơn vị hoặc xem riêng ảnh hưởng của sự kiện bất thường. Giữ cả số gốc để người đọc biết tổng thực tế.">
 
 #### Khái niệm
 
-**Quy chuẩn** (normalize) là việc **đưa hai con số về cùng một nền** trước khi so sánh, để chênh lệch phản ánh đúng hiệu quả kinh doanh chứ không phải khác biệt về điều kiện.
+**Quy chuẩn để so sánh** (normalize) là đưa các số liệu về cùng một cơ sở so sánh. Chẳng hạn, khi hai cửa hàng có số ngày bán khác nhau, bạn có thể tính doanh thu bình quân mỗi ngày mở cửa.
 
 #### Mô tả
 
-Ba cách quy chuẩn hay dùng nhất:
+**Tìm hiểu cách quy chuẩn qua hai quầy bán bánh mì.**
+
+Một quầy bán từ thứ Hai đến thứ Sáu. Quầy kia bán cả tuần. Muốn biết quầy nào thu nhiều tiền hơn trong tuần, bạn so tổng doanh thu. Muốn biết bình quân một ngày mỗi quầy thu bao nhiêu, bạn chia doanh thu từng quầy cho số ngày quầy đó mở cửa.
+
+Một cách khác là **so với cùng kỳ năm trước** (year-over-year, viết tắt là YoY). Ba cách dưới đây giúp giảm ảnh hưởng của những khác biệt giữa hai kỳ.
 
 | Cách | Làm gì | Gỡ được vấn đề gì |
 | --- | --- | --- |
@@ -317,41 +410,58 @@ Ba cách quy chuẩn hay dùng nhất:
 
 #### Đặc điểm
 
-- **Chọn nền phù hợp với câu hỏi:** muốn đánh giá hiệu quả bán hàng thì quy về mỗi ngày mở cửa; muốn đánh giá mở rộng mạng lưới thì để nguyên tổng.
-- **So cùng kỳ** không gỡ được mọi thứ: nếu Tết năm nay rơi vào tháng 1 mà năm ngoái rơi vào tháng 2, so tháng 2 cùng kỳ vẫn méo. Cần ghi chú.
-- **Nên báo cả số gốc và số đã quy chuẩn,** để người đọc thấy cả hai mặt.
-- Quy chuẩn là bước chuẩn bị cho phân rã tăng trưởng ở Tuần 11 (giá, sản lượng, cơ cấu).
+- **Kiểm tra lịch thực tế.** Nếu Tết năm nay rơi vào tháng 1 còn năm ngoái rơi vào tháng 2, so tháng 2 với tháng 2 vẫn chịu ảnh hưởng của lịch nghỉ.
+- **Giữ cả số gốc và số đã điều chỉnh.** Nếu tách một hợp đồng lớn để xem phần còn lại, hãy ghi rõ bạn đã tách khoản nào và vì sao.
+- **Nêu đúng điều bạn đo được.** Doanh thu mỗi ngày cho biết mức bán bình quân. Muốn đánh giá lợi nhuận, bạn cần biết thêm chi phí.
+
+Ở Tuần 11, bạn sẽ học cách tách mức tăng doanh thu thành các phần do thay đổi giá bán, số lượng bán và tỷ trọng từng mặt hàng.
 
 #### Ví dụ minh hoạ
 
-Ví dụ ở Tình huống 5: tháng 4/2025 mở 15 ngày, Sales 120.000 USD; tháng 4/2026 mở 30 ngày, Sales 240.000 USD. Tăng 100%. Quy về mỗi ngày: 8.000 USD/ngày ở cả hai năm. **Không có tăng trưởng hiệu quả**, chỉ có thêm ngày bán.
+Trong Tình huống 5, cột `Sales` ghi doanh thu bằng đô la Mỹ (USD).
+
+**Bước 1. Nhập số liệu vào Excel.** Đặt tên ba cột A, B, C lần lượt là Tháng, Số ngày mở cửa và Doanh thu.
+
+- Dòng 2 ghi tháng 4/2025, mở 15 ngày, doanh thu 120.000 USD.
+- Dòng 3 ghi tháng 4/2026, mở 30 ngày, doanh thu 240.000 USD.
+
+**Bước 2. So tổng doanh thu.** Chỉ nhập số vào cột B và C. Nhập `=(C3-C2)/C2` vào E3 rồi chọn định dạng phần trăm. Kết quả là **+100%**.
+
+**Bước 3. So doanh thu mỗi ngày mở cửa.** Nhập `=C2/B2` vào D2 rồi sao chép xuống D3. Cả hai tháng đều đạt **8.000 USD/ngày**.
+
+**Bước 4. Kiểm tra lại.** Bạn có 8.000 × 15 = 120.000 USD và 8.000 × 30 = 240.000 USD. Tổng doanh thu gấp đôi, còn mức tăng doanh thu bình quân mỗi ngày là 0%.
 
 #### Ví dụ nghiệp vụ
 
-Chuỗi mở thêm 5 cửa hàng, tổng doanh thu năm tăng 25%. Ban giám đốc cần biết: tăng do cửa hàng mới, hay cửa hàng cũ cũng bán tốt hơn? Bạn quy chuẩn bằng **doanh thu cùng cửa hàng** (chỉ tính các cửa hàng mở đủ cả hai năm): tăng 3%. Phần lớn mức tăng 25% đến từ mở rộng, không phải từ hiệu quả.
+Một chuỗi mở thêm 5 cửa hàng. Tổng doanh thu năm tăng 25%. **Doanh thu cùng cửa hàng** là doanh thu của cùng một nhóm cửa hàng được so sánh qua hai kỳ. Trong ví dụ này, nhóm mở đủ cả hai năm tăng 3%.
+
+Giả sử tất cả cửa hàng cũ đều mở đủ cả hai năm và chuỗi chỉ bổ sung 5 cửa hàng mới. Cứ 100 đồng doanh thu năm trước, năm nay cả chuỗi thu 125 đồng. Nhóm cũ thu 103 đồng. Nhóm mới đóng góp 125 − 103 = 22 đồng trong 25 đồng tăng thêm. Kiểm tra lại, nhóm cũ tăng 3 đồng và nhóm mới đóng góp 22 đồng, tổng cộng 25 đồng.
+
+Nếu có cửa hàng đóng cửa giữa năm, bạn cần xem riêng nhóm đó trước khi kết luận.
 
 </Concept>
 
-<Concept id="c-contribution" title="Đóng góp vào tăng trưởng: nhìn số tuyệt đối" summary="Nhóm tăng % cao chưa chắc đóng góp nhiều. Đóng góp = Mới − Cũ của từng nhóm; tổng các đóng góp bằng mức tăng chung.">
+<Concept id="c-contribution" title="Đóng góp vào tăng trưởng bằng số tiền hoặc số lượng" summary="Lấy số mới trừ số cũ của từng nhóm. Nhóm tăng nhanh nhất theo phần trăm có thể chỉ đóng góp một phần nhỏ vào mức tăng chung.">
 
 #### Khái niệm
 
-**Đóng góp vào tăng trưởng** của một nhóm (sản phẩm, vùng, kênh) là **mức thay đổi tuyệt đối** của nhóm đó: Mới − Cũ. Tổng đóng góp của mọi nhóm bằng mức thay đổi của tổng.
+**Đóng góp vào tăng trưởng** của một nhóm cho biết nhóm đó làm tổng thay đổi bao nhiêu đơn vị. Bạn tính bằng cách lấy **giá trị mới trừ giá trị cũ**. Giữ dấu âm nếu nhóm giảm.
 
 #### Mô tả
 
-Khi các nhóm có quy mô khác nhau, % thay đổi dễ đánh lừa: nhóm nhỏ tăng rất mạnh vẫn có thể đóng góp rất ít vào tổng. **% cho biết tốc độ, số tuyệt đối cho biết tầm quan trọng.**
+**Tìm hiểu mức đóng góp qua số bánh bán được ở một tiệm bánh.**
+
+Tiệm bán hai loại bánh A và B. Hôm nay, tiệm bán thêm 20 chiếc A và 100 chiếc B so với hôm qua. Tổng số bánh bán thêm là **20 + 100 = 120 chiếc**. Muốn biết loại nào đóng góp nhiều hơn, bạn so số chiếc bán thêm của từng loại.
 
 #### Đặc điểm
 
-- **Cộng được:** đóng góp tuyệt đối của các nhóm cộng lại bằng mức tăng chung (20 + 100 = 120). % thay đổi của các nhóm thì không cộng được.
-- **Tỷ trọng đóng góp** = đóng góp của nhóm / mức tăng chung. Dùng để trả lời "mức tăng đến từ đâu?".
-- **Nhóm nhỏ tăng nhanh** đáng theo dõi như tín hiệu sớm (có thể là sản phẩm tiềm năng), nhưng chưa phải động lực chính.
-- Khi tổng **giảm** mà một nhóm vẫn tăng, tỷ trọng đóng góp có thể âm hoặc lớn hơn 100%. Đọc cẩn thận, ưu tiên nhìn số tuyệt đối.
+- **Cộng đúng nhóm.** Bạn cần tính đủ các nhóm và chỉ tính mỗi chiếc bánh một lần. Khi đó, tổng đóng góp bằng mức thay đổi chung.
+- **Tỷ trọng đóng góp** là phần thay đổi của một nhóm chia cho mức thay đổi chung. Nếu tổng không đổi, bạn không thể tính tỷ trọng này vì mẫu số bằng 0.
+- **Giữ dấu của kết quả.** Khi một nhóm tăng còn nhóm khác giảm, tỷ trọng có thể âm hoặc vượt 100%. Hãy đọc kèm số tiền hoặc số lượng thay đổi.
 
 #### Ví dụ minh hoạ
 
-Sản phẩm A tăng 200%, sản phẩm B tăng 10%. Ai đóng góp nhiều hơn?
+Sản phẩm A tăng 200%, sản phẩm B tăng 10%. Sản phẩm nào đóng góp nhiều hơn vào số bánh bán thêm?
 
 | Sản phẩm | Cũ | Mới | % thay đổi | Đóng góp (Mới − Cũ) | Tỷ trọng đóng góp |
 | --- | --- | --- | --- | --- | --- |
@@ -359,15 +469,27 @@ Sản phẩm A tăng 200%, sản phẩm B tăng 10%. Ai đóng góp nhiều hơn
 | B | 1.000 | 1.100 | +10% | +100 | 83% |
 | **Tổng** | 1.010 | 1.130 | +11,9% | +120 | 100% |
 
-B đóng góp gấp 5 lần A, dù % tăng chỉ bằng 1/20.
+**Bước 1. Tính tốc độ tăng của từng loại.** A tăng (30 − 10) / 10 = 200%. B tăng (1.100 − 1.000) / 1.000 = 10%.
+
+**Bước 2. Tính số bánh bán thêm.** A tăng 30 − 10 = 20 chiếc. B tăng 1.100 − 1.000 = 100 chiếc.
+
+**Bước 3. Tính tỷ trọng đóng góp.** A chiếm 20 / 120 ≈ 17%. B chiếm 100 / 120 ≈ 83%. B đóng góp gấp 100 / 20 = 5 lần A. Tốc độ tăng của B chỉ bằng 10% / 200% = 1/20 tốc độ tăng của A.
+
+**Bước 4. Kiểm tra lại.** Tổng tăng 1.130 − 1.010 = 120 chiếc, khớp với 20 + 100. Tốc độ tăng chung là 120 / 1.010 ≈ **11,9%**. Bạn không cộng 200% với 10%.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo marketing khoe "kênh TikTok tăng 400%". Bạn bổ sung: từ 5 lên 25 triệu, đóng góp 20 triệu trong tổng mức tăng 300 triệu của công ty (7%). Kênh cửa hàng tăng 8% nhưng đóng góp 220 triệu (73%). Cả hai thông tin đều đúng và cần thiết để phân bổ ngân sách.
+Doanh thu công ty tăng 300 triệu đồng. Kênh TikTok tăng từ 5 lên 25 triệu đồng, tức tăng 400%. Kênh này đóng góp 20 triệu đồng, chiếm khoảng 7% mức tăng chung.
+
+Kênh cửa hàng tăng 8% và đóng góp 220 triệu đồng, chiếm khoảng 73%. Các kênh còn lại đóng góp 300 − 20 − 220 = 60 triệu đồng. Kiểm tra lại, 20 + 220 + 60 = 300 triệu đồng.
 
 </Concept>
 
 ### Tự tính % và pp
+
+Nhấn **Chạy** để tính lại ví dụ từ 2% lên 3%. Đoạn lệnh bên dưới viết bằng ngôn ngữ lập trình Python. Trong Python, `0.02` nghĩa là 2%. Ở dòng kết quả đầu, số thứ nhất là chênh lệch theo điểm phần trăm (pp). Số thứ hai là mức thay đổi tương đối, trong đó `0.5` nghĩa là 50%.
+
+Do cách máy tính lưu số thập phân, bạn có thể thấy số rất gần 1 và 0,5. Khi thử số khác, hãy chọn tỷ lệ cũ lớn hơn 0 để tránh chia cho 0.
 
 <PythonCell client:visible id="w03-py-pp" title="Tự tính % và pp" code={`def thay_doi(cu, moi):
     """cu, moi là tỷ lệ dạng số thập phân (0.02 nghĩa là 2%).
@@ -391,7 +513,11 @@ tests={[
 
 ### Bài thêm: base effect trên dữ liệu thật
 
-Một cây ATM ở Việt Nam (dữ liệu từ khoá Big Data của BKACAD, đơn vị triệu đồng mỗi ngày). Năm 2020 có dịch COVID nên lượng tiền rút giảm mạnh. Ô code tính mức tăng của năm 2021 theo hai kỳ gốc khác nhau. Bấm Chạy và so hai con số.
+Bài tập dùng dữ liệu rút tiền tại một máy rút tiền tự động (ATM) ở Việt Nam, lấy từ khoá Big Data của BKACAD. Tệp `atm_viet_nam.csv` ghi số tiền rút mỗi ngày bằng triệu đồng.
+
+**Bước 1.** Nhấn **Chạy**. Đoạn lệnh cộng tiền rút theo từng năm rồi chia cho 1.000 để đổi từ triệu đồng sang tỷ đồng.
+
+**Bước 2.** Đọc hai kết quả cuối. Cả hai cùng xét năm 2021. Điểm khác nhau là năm dùng làm mốc so sánh.
 
 <PythonCell client:visible id="w03-py-atm-base" title="ATM: năm 2021 tăng hay giảm?" code={`import pandas as pd
 atm = pd.read_csv("atm_viet_nam.csv", parse_dates=["ngay"])
@@ -409,54 +535,73 @@ tests={[
   { code: "assert so_voi_2019 < 0", message: "So với 2019: vẫn còn thấp hơn" },
 ]} />
 
-Cùng một năm 2021, chọn kỳ gốc 2020 thì "tăng mạnh hơn 30%", chọn kỳ gốc 2019 thì "vẫn giảm khoảng 6%". Khi kỳ gốc là một năm bất thường, hãy báo cả hai con số, hoặc so với năm bình thường gần nhất.
+**Bước 3. Kiểm tra cách diễn giải.** Tổng tiền rút năm 2021 là khoảng 209,6 tỷ đồng. So với năm 2020 (khoảng 157,4 tỷ đồng), năm 2021 tăng khoảng 33%. So với năm 2019 (khoảng 222,5 tỷ đồng), năm 2021 vẫn thấp hơn khoảng 6%. Cùng một năm 2021, đổi kỳ gốc là đổi hẳn câu chuyện.
+
+Năm 2020 có dịch COVID. Trước khi giải thích nguyên nhân tiền rút giảm, hãy kiểm tra xem dữ liệu có đủ các ngày và máy có hoạt động liên tục hay không.
 
 <Quiz client:visible id="w03-q-number" questions={[
   { q: "Tỷ lệ khách quay lại giảm từ 40% xuống 30%. Cách nói nào đúng?", options: ["Giảm 10%", "Giảm 10 pp, tương đương giảm 25%", "Giảm 25 pp"], answer: 1, explain: "40% − 30% = 10 pp; 10 / 40 = 25% giảm tương đối." },
   { q: "Doanh thu tháng 2 tăng 100% so với tháng 1. Việc đầu tiên nên làm là gì?", options: ["Báo cáo thành tích ngay", "Kiểm tra tháng 1 có thấp bất thường không và so với cùng kỳ năm trước", "Tính trung bình 2 tháng"], answer: 1, explain: "Đó là kiểm tra base effect trước khi kết luận." },
-  { q: "Báo cáo ghi doanh thu tháng của một cửa hàng nhỏ là 2,4 triệu USD; ước lượng Fermi của bạn ra khoảng 240 nghìn USD. Nên làm gì?", options: ["Tin báo cáo, vì Fermi chỉ là ước lượng", "Kiểm tra lại báo cáo: lệch 10 lần là dấu hiệu có lỗi", "Lấy trung bình hai con số"], answer: 1, explain: "Fermi nhằm đúng bậc độ lớn. Lệch cả một bậc (10 lần) thường do cộng trùng hoặc sai đơn vị." },
+  { q: "Báo cáo ghi doanh thu tháng của một cửa hàng nhỏ là 2,4 triệu USD; ước lượng Fermi của bạn ra khoảng 240 nghìn USD. Nên làm gì?", options: ["Tin báo cáo, vì Fermi chỉ là ước lượng", "Kiểm tra lại báo cáo: lệch 10 lần là dấu hiệu có lỗi", "Lấy trung bình hai con số"], answer: 1, explain: "Báo cáo cao gấp 10 lần ước lượng. Hãy kiểm tra đơn vị, phạm vi và các dòng có thể bị cộng trùng. Cũng cần xem lại giả định dùng để ước lượng." },
 ]} />
 
 ## Bài 3.4. Cross-sectional và time series <span class="badge">[6]</span>
 
-Cùng một bảng dữ liệu bán hàng có thể được "cắt" theo hai hướng: cắt ngang tại một thời điểm, hoặc theo dõi dọc theo thời gian. Mỗi hướng trả lời một loại câu hỏi khác nhau, và có một bẫy riêng.
+Bạn muốn biết vùng nào bán được nhiều nhất trong tháng 6 hay tổng doanh thu thay đổi thế nào từ tháng 1 đến tháng 6? Cùng một bảng bán hàng có thể giúp bạn trả lời cả hai câu hỏi.
 
-<Concept id="c-cross" title="Dữ liệu cross-sectional (cắt ngang)" summary="Nhiều đối tượng tại cùng một thời điểm hoặc cùng một kỳ. Trả lời câu 'ai tốt hơn ai?'.">
+<Concept id="c-cross" title="Dữ liệu cross-sectional (cắt ngang)" summary="So sánh nhiều đối tượng trong cùng một kỳ. Chẳng hạn, bạn có thể so doanh thu tháng 6 của các vùng.">
 
 #### Khái niệm
 
-**Dữ liệu cross-sectional** (dữ liệu chéo, cắt ngang) là dữ liệu về **nhiều đối tượng** (vùng, cửa hàng, khách hàng, sản phẩm) được quan sát **tại cùng một thời điểm hoặc trong cùng một kỳ**.
+**Dữ liệu cắt ngang** (cross-sectional data, còn gọi là dữ liệu chéo) ghi thông tin về nhiều đối tượng tại cùng một thời điểm hoặc trong cùng một kỳ.
 
 #### Mô tả
 
-Dữ liệu cross-sectional giống một bức ảnh chụp nhiều đối tượng tại một thời điểm. Câu hỏi nó trả lời: **ai lớn hơn ai, ai tốt hơn ai, phân bố ra sao, ai khác thường?** Biểu đồ hay dùng: cột ngang, cột đứng (Tuần 4).
+**Tìm hiểu dữ liệu cắt ngang qua bảng giá cơm trưa quanh văn phòng.**
+
+Trưa nay, bạn xem giá một suất cơm gà ở ba quán gần công ty. Bạn giữ nguyên ngày khảo sát và thay đổi quán cần xem. Bảng giá giúp bạn biết quán nào bán rẻ nhất hôm nay. Muốn biết quán đó có vừa tăng giá hay không, bạn cần thêm giá cũ.
 
 #### Đặc điểm
 
-- **Thời gian cố định**, đối tượng thay đổi.
-- **Bẫy chính:** so các đối tượng **ở các kỳ khác nhau** (vùng East tháng 6 với vùng West tháng 5), hoặc với **định nghĩa khác nhau** (vùng này dùng Order Date, vùng kia dùng Ship Date).
-- **Cần quy chuẩn theo quy mô** khi đối tượng khác nhau nhiều về kích thước: doanh thu mỗi cửa hàng, mỗi nhân viên, mỗi m² (gắn với khối quy chuẩn ở Bài 3.3).
-- Không cho biết **xu hướng**: East đứng đầu tháng này, nhưng có thể đang giảm dần.
+- **Chọn cùng kỳ.** Nếu muốn so các vùng trong tháng 6, đừng lấy vùng East tháng 6 so với vùng West tháng 5.
+- **Dùng cùng cách ghi nhận.** Nếu tính doanh thu theo `Order Date` (ngày đặt hàng), hãy dùng ngày này cho mọi vùng. Dùng `Ship Date` (ngày gửi hàng) có thể khiến một số đơn được tính sang tháng khác.
+- **Chọn cách so phù hợp.** Tổng doanh thu cho biết vùng nào bán nhiều hơn về giá trị. Doanh thu bình quân mỗi cửa hàng giúp bạn tính đến khác biệt về số cửa hàng.
+- **Chọn biểu đồ.** Biểu đồ cột ngang hoặc cột đứng giúp bạn so sánh các vùng. Bạn sẽ học cách vẽ ở Tuần 4.
 
 #### Ví dụ minh hoạ
 
-"Sales tháng 6/2026 theo vùng: East 140.000, West 120.000, Central 80.000, South 60.000 USD" là một lát cắt ngang: 4 đối tượng, 1 kỳ. Nó giống như chụp một bức ảnh tại một thời điểm.
+Trong Tình huống 6, bạn cần so doanh thu tháng 6/2026 của 4 vùng.
+
+**Bước 1. Xác định phạm vi.** Bạn so 4 đối tượng trong 1 kỳ. Đơn vị là USD.
+
+**Bước 2. Nhập số liệu vào Excel.** Ghi tên vùng ở cột A và doanh thu ở cột B. Bắt đầu từ dòng 2. Cột B chỉ nhập số, chẳng hạn `140000` cho 140.000 USD.
+
+- East ghi 140.000 USD.
+- West ghi 120.000 USD.
+- Central ghi 80.000 USD.
+- South ghi 60.000 USD.
+
+**Bước 3. Tìm vùng đứng đầu.** Tại C2, nhập `=MAX(B2:B5)`. Hàm `MAX` tìm số lớn nhất. Kết quả là 140.000 USD, ứng với East.
+
+**Bước 4. Kiểm tra tổng.** Nhập `=SUM(B2:B5)` vào B6. Hàm `SUM` cộng các số trong vùng đã chọn. Tính lại bằng tay, bạn có 140.000 + 120.000 + 80.000 + 60.000 = **400.000 USD**.
 
 #### Ví dụ nghiệp vụ
 
-Bảng xếp hạng năng suất nhân viên bán hàng quý 2 là dữ liệu cross-sectional. Để công bằng, phải dùng cùng một quý cho mọi người, và quy về mỗi ngày làm việc nếu có người nghỉ phép dài.
+Bảng xếp hạng nhân viên bán hàng quý 2 là dữ liệu cắt ngang. Nếu muốn so doanh thu bình quân mỗi ngày làm việc, hãy chia doanh thu quý 2 của từng người cho số ngày họ thực sự làm việc trong quý. Cách này giúp bạn tính đến trường hợp có người nghỉ phép dài ngày.
 
 </Concept>
 
-<Concept id="c-timeseries" title="Dữ liệu time series (chuỗi thời gian)" summary="Một chỉ tiêu quan sát qua nhiều thời điểm liên tiếp. Trả lời câu 'đang tăng hay giảm, có mùa vụ không?'.">
+<Concept id="c-timeseries" title="Dữ liệu time series (chuỗi thời gian)" summary="Theo dõi cùng một chỉ tiêu qua nhiều thời điểm. Bạn có thể xem mức tăng, mức giảm và những biến động lặp lại theo thời gian.">
 
 #### Khái niệm
 
-**Dữ liệu time series** (chuỗi thời gian) là các giá trị của **một chỉ tiêu** (cho một đối tượng hoặc cho tổng) được ghi lại **qua nhiều thời điểm liên tiếp**, thường cách đều nhau: ngày, tuần, tháng, quý.
+**Chuỗi thời gian** (time series) là dãy giá trị được ghi theo thứ tự thời gian. Trong bài này, bạn theo dõi một **chỉ tiêu**, tức là một đại lượng cần quan sát, chẳng hạn tổng doanh thu mỗi tháng.
 
 #### Mô tả
 
-Time series giống một đoạn phim của một chỉ tiêu qua nhiều kỳ. Câu hỏi nó trả lời: **đang tăng hay giảm, nhanh hay chậm, có mùa vụ không, có điểm gãy bất thường không?** Biểu đồ hay dùng: đường (line chart).
+**Tìm hiểu chuỗi thời gian qua tiền điện hằng tháng của gia đình.**
+
+Mỗi tháng, bạn ghi số tiền trên hoá đơn điện của cùng một căn hộ. Bạn có thể vẽ biểu đồ đường, tức là nối các điểm biểu thị số tiền theo thứ tự các tháng. Nếu muốn biết tiền điện có thường tăng vào mùa hè hay không, bạn cần xem dữ liệu qua nhiều năm.
 
 | | Cross-sectional | Time series |
 | --- | --- | --- |
@@ -465,21 +610,32 @@ Time series giống một đoạn phim của một chỉ tiêu qua nhiều kỳ.
 | Trả lời câu hỏi | Ai tốt hơn ai? | Đang tăng hay giảm? Có mùa vụ không? |
 | Bẫy | So các đối tượng ở **các kỳ khác nhau** | Bỏ qua mùa vụ khi so tháng này với tháng trước |
 
+Muốn trả lời “Ai tốt hơn ai?”, bạn cần nói rõ đang so tổng doanh thu, doanh thu mỗi ngày hay một chỉ tiêu khác.
+
 #### Đặc điểm
 
-- **Đối tượng cố định**, thời gian thay đổi. Thứ tự các kỳ là quan trọng, không được xáo trộn.
-- **Bẫy chính:** so tháng này với tháng trước mà bỏ qua **mùa vụ** và **base effect** (Bài 3.3).
-- **Các kỳ phải cùng độ dài và cùng định nghĩa.** Tháng 2 ít ngày hơn tháng 3; đổi cách tính doanh thu giữa chừng làm chuỗi bị "gãy" (nhớ lại data-generating process ở Tuần 1).
-- Kết hợp hai loại (nhiều đối tượng qua nhiều kỳ) gọi là **dữ liệu bảng** (panel). Bảng Superstore khi roll-up theo vùng và tháng là một ví dụ.
-- Phase 5 (Tuần 14) sẽ dùng time series để dự báo.
+- **Giữ đúng thứ tự thời gian.** Nếu thiếu một tháng, hãy đánh dấu tháng bị thiếu. Chỉ ghi 0 khi bạn biết giá trị thực sự bằng 0.
+- **Kiểm tra độ dài từng kỳ.** Tháng 2 ít ngày hơn tháng 3. Bạn vẫn có thể so tổng tháng và tính thêm mức bình quân mỗi ngày mở cửa.
+- **Kiểm tra cách tạo dữ liệu.** Nếu cửa hàng đổi cách ghi nhận doanh thu, số liệu có thể thay đổi đột ngột dù hoạt động bán hàng vẫn như cũ. Đây là điều bạn đã học ở Tuần 1.
+- **Dữ liệu bảng** (panel data) theo dõi cùng một tập hợp đối tượng qua nhiều kỳ. Ví dụ, bạn cộng doanh thu trong Superstore theo từng vùng và từng tháng.
+
+Ở Tuần 14, bạn sẽ dùng chuỗi thời gian để dự báo.
 
 #### Ví dụ minh hoạ
 
-"Tổng Sales từ tháng 1 đến tháng 6/2026: 250.000, 290.000, 310.000, 330.000, 370.000, 400.000 USD" là một chuỗi thời gian: 1 chỉ tiêu, 6 kỳ. Nó giống như một đoạn phim thay vì một bức ảnh.
+Tình huống 6 theo dõi 1 chỉ tiêu là tổng doanh thu qua 6 kỳ, từ tháng 1 đến tháng 6/2026.
+
+**Bước 1. Xếp số liệu theo tháng.** Trên một trang tính mới, nhập tháng 1 đến tháng 6 vào A2:A7. Nhập doanh thu tương ứng vào B2:B7 theo thứ tự 250.000, 290.000, 310.000, 330.000, 370.000, 400.000 USD.
+
+**Bước 2. So từng tháng với tháng trước.** Nhập `=B3-B2` vào C3 rồi sao chép xuống C7. Các mức tăng lần lượt là 40.000, 20.000, 20.000, 40.000 và 30.000 USD.
+
+**Bước 3. Kiểm tra lại.** Nhập `=SUM(C3:C7)` vào C8. Tổng các mức tăng là 150.000 USD, khớp với 400.000 − 250.000. Doanh thu tăng qua cả 5 lần so sánh. Chỉ 6 tháng này chưa đủ để kết luận mức tăng sẽ lặp lại hằng năm.
 
 #### Ví dụ nghiệp vụ
 
-Tình huống 6 cho thấy hai báo cáo bổ sung nhau: báo cáo theo vùng tháng 6 (cross-sectional) và báo cáo tổng theo tháng (time series). Khi tổng của lát cắt ngang (400.000) khớp với điểm cuối của chuỗi thời gian (tháng 6 = 400.000), bạn biết hai báo cáo dùng cùng định nghĩa.
+Trong Tình huống 6, tổng doanh thu của 4 vùng là 400.000 USD. Điểm cuối chuỗi thời gian cũng là 400.000 USD trong tháng 6.
+
+Hai báo cáo khớp về tổng tháng 6. Để xác nhận chúng dùng cùng cách tính, bạn cần đối chiếu thêm ngày dùng để chọn đơn, các đơn được đưa vào báo cáo và cách xử lý hàng trả lại.
 
 </Concept>
 
