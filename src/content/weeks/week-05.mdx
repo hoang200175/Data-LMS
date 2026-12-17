@@ -1,7 +1,7 @@
 ---
 week: 5
 title: Data quality, join và bẫy trung bình
-minutes: 210
+minutes: 225
 goals:
   - "Kiểm tra dữ liệu theo 5 chiều chất lượng: đủ, đúng, nhất quán, kịp thời, duy nhất."
   - "Nhận ra và chặn lỗi nhân dòng (fan-out) khi merge."
@@ -76,7 +76,7 @@ import Concept from '../../components/Concept.astro';
 
 ## Cách học tuần này
 
-Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo. Đây là tuần nặng nhất của Phase 2, với 6 ô code đan xen trong bài: đọc khối lý thuyết của bài nào thì làm ô code của bài đó luôn. Bắt đầu bằng video và **slide tóm tắt 80/20** ngay dưới video; trong mỗi khối, phần Mô tả giải thích cơ chế, còn hai khung Ví dụ cho thấy nó xảy ra thế nào. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
+Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không bị dữ liệu lừa**: dữ liệu bẩn, join sai, và trung bình tính sai cách là ba nguồn gây ra con số sai phổ biến nhất trong báo cáo. Đây là tuần nặng nhất của Phase 2, với 8 ô code đan xen trong bài: đọc khối lý thuyết của bài nào thì làm ô code của bài đó luôn. Bắt đầu bằng video và **slide tóm tắt 80/20** ngay dưới video; trong mỗi khối, phần Mô tả giải thích cơ chế, còn hai khung Ví dụ cho thấy nó xảy ra thế nào. Cuối tuần làm **Review**: tóm tắt và bài test 10 câu.
 
 <div class="timebox">
 
@@ -85,12 +85,12 @@ Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không b�
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
 | Đọc 6 phần lý thuyết (16 khối) | 40 đến 50 phút |
 | Câu hỏi nhanh | 5 phút |
-| Đọc phần nền Python (2 khối) và làm 6 ô code | 60 đến 70 phút |
+| Đọc phần nền Python (2 khối) và làm 8 ô code (2 bài thêm dùng dữ liệu hãng bay) | 80 đến 95 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 7 phút |
-| **Tổng** | **khoảng 3 giờ 20 phút** |
+| **Tổng** | **khoảng 3 giờ 45 phút** |
 
 </div>
 
@@ -307,6 +307,53 @@ tests={[
 ]} />
 
 Bộ kiểm tra tìm ra 2 lỗi thật: **1 dòng trùng** (Row ID 11) và **1 Product ID có 2 tên**. Lỗi thứ hai sẽ gây ra fan-out ở bài tiếp theo.
+
+### Bài thêm: làm sạch dữ liệu khảo sát hành khách
+
+Superstore chỉ có 2 lỗi. Dữ liệu thật thường bẩn hơn nhiều. File `khao_sat_hanh_khach.csv` là 2.000 phiếu khảo sát hành khách của một hãng bay (lấy từ khoá Phân tích dữ liệu lớn của BKACAD, Bách Khoa), giữ nguyên các lỗi thật: **giới tính ghi lẫn `Male` và `M`**, **mức hài lòng lúc viết thường lúc viết HOA**, **dòng trùng**, **ô trống**, **tuổi vô lý** và **số phút trễ chuyến bị âm**.
+
+Ô code dưới đây chạy bộ kiểm tra 5 chiều rồi làm sạch. Bấm Chạy, đọc kết quả từng bước, rồi trả lời hai câu hỏi ở cuối.
+
+<PythonCell client:visible id="w05-py-khaosat" title="Khảo sát hành khách: kiểm tra 5 chiều rồi làm sạch" code={`import pandas as pd
+ks = pd.read_csv("khao_sat_hanh_khach.csv")
+print("Số dòng ban đầu:", len(ks))
+
+# Chiều "Đủ": ô trống theo từng cột
+thieu = ks.isna().sum()
+print(thieu[thieu > 0])
+
+# Chiều "Duy nhất": dòng trùng hoàn toàn
+so_trung = ks.duplicated().sum()
+
+# Chiều "Nhất quán": cùng một ý nghĩa nhưng ghi khác nhau
+print(ks["Gender"].value_counts())
+print(ks["satisfaction"].value_counts())
+
+# Chiều "Đúng": giá trị không thể xảy ra
+tuoi_vo_ly = ks[(ks["Age"] < 0) | (ks["Age"] > 100)]
+tre_am = ks[ks["Departure Delay in Minutes"] < 0]
+print("Dòng trùng:", so_trung, "| Tuổi vô lý:", len(tuoi_vo_ly), "| Trễ chuyến âm:", len(tre_am))
+
+# Làm sạch, mỗi bước một việc
+sach = ks.drop_duplicates().copy()                                     # bỏ dòng trùng
+sach["Gender"] = sach["Gender"].replace({"M": "Male", "F": "Female"})  # thống nhất cách ghi
+sach["satisfaction"] = sach["satisfaction"].str.lower()                # thống nhất chữ thường
+sach = sach.dropna(subset=["satisfaction"])                            # phiếu bỏ trống câu hỏi chính
+sach = sach[(sach["Age"] <= 100) & ~(sach["Departure Delay in Minutes"] < 0)]  # bỏ giá trị vô lý
+so_bo = len(ks) - len(sach)
+print("Sau làm sạch:", len(sach), "dòng, đã bỏ", so_bo, "dòng")
+sach["satisfaction"].value_counts(normalize=True).round(3)`}
+tests={[
+  { code: "assert so_trung == 6", message: "Tìm ra 6 dòng trùng" },
+  { code: "assert set(sach['Gender']) == {'Male', 'Female'}", message: "Giới tính chỉ còn 2 cách ghi" },
+  { code: "assert set(sach['satisfaction']) == {'satisfied', 'neutral or dissatisfied'}", message: "Mức hài lòng chỉ còn 2 giá trị" },
+  { code: "assert so_bo == len(ks) - len(sach) and so_bo < 0.01 * len(ks)", message: "Số dòng bị bỏ dưới 1%, đối soát được" },
+]} />
+
+**Hai câu hỏi tự trả lời:**
+
+1. Cột `Arrival Delay in Minutes` vẫn còn vài ô trống sau khi làm sạch. Có nên điền 0 không? Gợi ý: ô trống ở đây có thể là chuyến bị huỷ hoặc chuyển hướng, khác hẳn với "đến đúng giờ". Hỏi "vì sao thiếu?" trước (Bài 5.5).
+2. Nếu không sửa `SATISFIED` thành chữ thường mà đếm luôn, tỷ lệ hài lòng sai bao nhiêu? Lỗi nhất quán nhỏ thế này thường không làm sai nhiều, nhưng lỗi `M`/`Male` trong một báo cáo theo giới tính sẽ tạo ra 4 nhóm thay vì 2.
 
 ## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7">[7]</span>
 
@@ -845,6 +892,47 @@ tests={[
   { code: "assert abs(gop['Sales'].sum() - sach['Sales'].sum()) < 1e-6", message: "Sau groupby: tổng khớp" },
   { code: "assert abs(tong_pivot - sach['Sales'].sum()) < 1e-6, 'tong_pivot = bang.sum().sum()'", message: "Sau pivot: tổng khớp" },
 ]} />
+
+### Bài thêm: ghép dữ liệu từ hai phòng ban
+
+Tình huống rất hay gặp: dữ liệu bạn cần nằm ở hai nơi. Phòng Marketing giữ **phiếu đánh giá theo từng tháng** (mỗi tháng một file). Trung tâm khai thác giữ **thông tin hành khách** (hạng vé, tuổi, mục đích chuyến đi). Muốn biết hạng vé nào hài lòng nhất, bạn phải gộp 3 file tháng thành một, rồi ghép với thông tin hành khách theo mã khách `Code`. Ví dụ này lấy từ khoá Big Data của BKACAD.
+
+Hai bẫy đã được cài sẵn: **một mã khách bị nhập 2 lần** trong bảng thông tin (gây fan-out), và **4 phiếu đánh giá không tìm thấy thông tin hành khách** (dòng mồ côi).
+
+<PythonCell client:visible id="w05-py-ghep" title="Gộp 3 tháng, ghép thông tin hành khách, đối soát" code={`import pandas as pd
+
+# Bước 1: gộp 3 file tháng thành một bảng (nối dọc bằng pd.concat)
+t1 = pd.read_csv("hk_danh_gia_t1.csv")
+t2 = pd.read_csv("hk_danh_gia_t2.csv")
+t3 = pd.read_csv("hk_danh_gia_t3.csv")
+danh_gia = pd.concat([t1, t2, t3], ignore_index=True)
+assert len(danh_gia) == len(t1) + len(t2) + len(t3), "Gộp xong phải đủ dòng của 3 tháng"
+
+# Bước 2: thử ghép thẳng, chưa kiểm tra khoá
+hk = pd.read_csv("hk_thong_tin.csv")
+thu = danh_gia.merge(hk, on="Code", how="left")
+print("Phiếu đánh giá:", len(danh_gia), "| Sau khi ghép thẳng:", len(thu))   # thừa 1 dòng: fan-out
+
+# Bước 3: tìm nguyên nhân và sửa
+so_ma_trung = hk["Code"].duplicated().sum()
+print("Mã khách bị trùng trong bảng thông tin:", so_ma_trung)
+hk_sach = hk.drop_duplicates(subset="Code")
+ghep = danh_gia.merge(hk_sach, on="Code", how="left", validate="many_to_one", indicator=True)
+assert len(ghep) == len(danh_gia), "Số dòng sau merge phải bằng số phiếu đánh giá"
+
+# Bước 4: phiếu nào không tìm thấy thông tin hành khách?
+mo_coi = ghep[ghep["_merge"] == "left_only"]
+print("Phiếu không có thông tin hành khách:", len(mo_coi))
+
+# Bước 5: trả lời câu hỏi nghiệp vụ
+pd.crosstab(ghep["Class"], ghep["satisfaction"], normalize="index").round(2)`}
+tests={[
+  { code: "assert len(thu) == len(danh_gia) + 1", message: "Thấy được fan-out: ghép thẳng thừa 1 dòng" },
+  { code: "assert so_ma_trung == 1 and hk_sach['Code'].is_unique", message: "Tìm và bỏ được mã khách trùng" },
+  { code: "assert len(ghep) == len(danh_gia) and len(mo_coi) == 4", message: "Ghép đúng số dòng, tìm ra 4 phiếu mồ côi" },
+]} />
+
+Đọc kết quả: khách hạng Business hài lòng khoảng 72%, hạng Eco chỉ khoảng 19%. Trước khi báo cáo, ghi rõ trong nhật ký dữ liệu: đã bỏ 1 mã khách trùng, và 4 phiếu không ghép được nên không có trong bảng theo hạng vé.
 
 ## Luyện tập tình huống
 

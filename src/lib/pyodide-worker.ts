@@ -2,8 +2,9 @@
 // Chạy Python (Pyodide) trong Web Worker để trang không bị treo.
 // Pyodide và các gói (pandas, numpy, matplotlib, scikit-learn...) tải từ CDN, trình duyệt cache lại sau lần đầu.
 
-type RunMsg = { id: number; type: 'run'; code: string; tests?: { code: string; message: string; hidden?: boolean }[] };
-type InitMsg = { id: number; type: 'init'; indexURL: string; files: { name: string; url: string }[] };
+type FileSpec = { name: string; url: string };
+type RunMsg = { id: number; type: 'run'; code: string; tests?: { code: string; message: string; hidden?: boolean }[]; files?: FileSpec[] };
+type InitMsg = { id: number; type: 'init'; indexURL: string; files: FileSpec[] };
 
 let pyodide: any = null;
 let out: string[] = [];
@@ -34,9 +35,17 @@ async function init(msg: InitMsg) {
   pyodide = await loadPyodide({ indexURL: msg.indexURL });
   pyodide.setStdout({ batched: (s: string) => out.push(s) });
   pyodide.setStderr({ batched: (s: string) => out.push(s) });
-  for (const f of msg.files) {
+  await loadFiles(msg.files);
+}
+
+const loaded = new Set<string>();
+async function loadFiles(files: FileSpec[] = []) {
+  for (const f of files) {
+    if (loaded.has(f.name)) continue;
     const res = await fetch(f.url);
+    if (!res.ok) throw new Error(`Không tải được file ${f.name}`);
     pyodide.FS.writeFile(f.name, new Uint8Array(await res.arrayBuffer()));
+    loaded.add(f.name);
   }
 }
 
@@ -49,6 +58,7 @@ function cleanError(e: any): string {
 
 async function run(msg: RunMsg) {
   out = [];
+  await loadFiles(msg.files);
   const all = msg.code + '\n' + (msg.tests ?? []).map((t) => t.code).join('\n');
   await pyodide.loadPackagesFromImports(all, { messageCallback: () => {} });
   await pyodide.runPythonAsync(PRELUDE);
