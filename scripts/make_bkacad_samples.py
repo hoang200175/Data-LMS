@@ -43,4 +43,16 @@ for k, v in thang.items():
 b = pd.read_csv(SRC / "Module3/Project2_BankMarketing_Analysis/Data/Data_Bank_Marketing.csv")
 b = b.drop(columns=["id", "marital", "education"]).sample(8000, random_state=SEED)
 b.to_csv(OUT / "bank_marketing.csv", index=False)
-print("Xong")
+
+
+# 4) Tuần 8: Telco Churn (Capstone, case 2). Giữ nguyên 7.043 khách, bỏ mã khách.
+c = pd.read_excel(SRC / "Captone_Project/Case_Study_2/Data/Data_Customer.xlsx")
+c.drop(columns=["CustomerID"]).to_csv(OUT / "telco_churn.csv", index=False)
+
+# 5) Tuần 11, 14: giao dịch một cây ATM ở Việt Nam theo ngày, 2015–2025 (Module 8).
+a = pd.read_csv(SRC / "Module8/Project1_TimeSeriesData/Data/ATM_Vietnam_2015_2025_VND.csv")
+a.columns = ["ngay", "so_lan_rut", "tien_the_noi_mang", "tien_the_lien_ngan_hang", "tong_tien"]
+for col in ["tien_the_noi_mang", "tien_the_lien_ngan_hang", "tong_tien"]:
+    a[col] = (a[col] / 1e6).round(2)          # đổi sang triệu đồng cho dễ đọc
+a.to_csv(OUT / "atm_viet_nam.csv", index=False)
+print("Xong đợt 2")

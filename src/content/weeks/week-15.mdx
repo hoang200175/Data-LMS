@@ -1,7 +1,7 @@
 ---
 week: 15
 title: Từ phân tích tới đề xuất
-minutes: 195
+minutes: 215
 goals:
   - "Đi đủ vòng câu hỏi → giả thuyết → phân tích → so-what."
   - "Xây kịch bản what-if có số, nêu rõ giả định của từng kịch bản."
@@ -66,19 +66,48 @@ Mẹo học: chọn **một báo cáo hoặc slide gần đây của chính bạ
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (10 khối), áp vào một báo cáo của bạn | 50 đến 60 phút |
+| Đọc 4 bài lý thuyết (11 khối), áp vào một báo cáo của bạn | 55 đến 65 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
-| 2 tình huống (viết so-what, góp ý slide) | 35 phút |
+| 3 tình huống (viết so-what, góp ý slide, sửa đề xuất marketing) | 50 phút |
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 50 phút đến 3 giờ 10 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
 ## Bài 15.1. Câu hỏi → giả thuyết → phân tích → so-what <span class="badge lvl7">[7]</span>
 
 Bốn bước này là khung chung cho mọi phân tích trong khoá học. Bài này đi qua từng bước với ví dụ chiết khấu.
+
+<Concept id="c-four-analytics" title="Bốn loại phân tích: bản đồ của cả khoá" summary="Mô tả: chuyện gì đã xảy ra. Chẩn đoán: vì sao. Dự báo: sắp tới thế nào. Đề xuất: nên làm gì. Mỗi loại dựa trên loại trước, và đề xuất là đích đến.">
+
+#### Khái niệm
+
+Mọi bài phân tích dữ liệu thuộc một trong bốn loại, xếp theo độ khó và giá trị tăng dần:
+
+| Loại | Trả lời câu hỏi | Học ở |
+| --- | --- | --- |
+| **Mô tả** (descriptive) | Chuyện gì đã xảy ra? | Phase 2, Tuần 4–6 |
+| **Chẩn đoán** (diagnostic) | Vì sao nó xảy ra? | Phase 4, Tuần 9–11 |
+| **Dự báo** (predictive) | Sắp tới sẽ thế nào? | Phase 5, Tuần 12–14 |
+| **Đề xuất** (prescriptive) | Nên làm gì? | Phase 6, Tuần 15–16 |
+
+#### Mô tả
+
+Bốn loại nối tiếp nhau: không mô tả đúng thì chẩn đoán sai; không hiểu vì sao thì dự báo chỉ là kéo dài đường cũ; không có dự báo kèm khoảng thì đề xuất không có số. Ví dụ với một cây ATM: **mô tả** "năm 2025 rút ít hơn 2023 khoảng 48%"; **chẩn đoán** "giảm đều mọi tháng, không do một sự kiện, phù hợp với việc chuyển sang thanh toán QR"; **dự báo** "8 tuần tới mỗi ngày khoảng 315 triệu, sai số trung bình khoảng 50 triệu"; **đề xuất** "giảm mức nạp mỗi lần, giữ lịch nạp trước thứ Sáu, dự phòng 50 triệu mỗi ngày".
+
+#### Đặc điểm
+
+- **Phần lớn báo cáo dừng ở mô tả.** Giá trị tăng mạnh khi đi tiếp tới chẩn đoán và đề xuất.
+- **Đề xuất kế thừa mọi lỗi của các bước trước:** một con số mô tả sai (fan-out, average of averages) làm sai cả đề xuất.
+- **Không phải câu hỏi nào cũng cần đủ bốn bước.** Câu hỏi "tháng trước bán bao nhiêu" chỉ cần mô tả; câu hỏi "có nên mở thêm cửa hàng" cần cả bốn.
+
+#### Ví dụ nghiệp vụ
+
+Một báo cáo chiến dịch marketing ghi: "tỷ lệ đăng ký tháng 12 là 42%, tháng 5 là 5%" (mô tả), rồi nhảy thẳng tới "chỉ chạy chiến dịch vào tháng 12" (đề xuất), bỏ qua bước chẩn đoán vì sao tháng 12 cao. Tình huống cuối tuần cho bạn sửa lại báo cáo này.
+
+</Concept>
 
 <Concept id="c-question" title="Câu hỏi business gắn với một quyết định" summary="Câu hỏi tốt chỉ ra quyết định nào sẽ được đưa ra và ai đưa ra. 'Có nên giới hạn chiết khấu tối đa không?' tốt hơn 'Phân tích chiết khấu'.">
 
@@ -580,6 +609,18 @@ tests={[
 - **Bỏ 3D và bảng 96 ô**, đưa bảng chi tiết vào phụ lục.
 - **Làm nổi bật** kênh điện thoại South bằng màu, các phần khác màu xám.
 - Thêm so-what ở đầu slide và tác động ước tính nếu đóng kênh.
+
+</Situation>
+
+<Situation client:visible id="w15-th-bank" title="Tình huống: sửa lại đề xuất của chiến dịch gọi điện" context="Báo cáo chiến dịch mời mở sổ tiết kiệm (Tuần 9) kết thúc bằng 5 đề xuất: chỉ chạy vào tháng 2–4 và 9–12; tập trung khách dưới 35 và từ 60 tuổi; ưu tiên 6 nhóm nghề có tỷ lệ đăng ký cao; chỉ gọi khách có số dư từ 500 euro và không có khoản vay; gọi tối đa 3 lần. Tất cả dựa trên tỷ lệ đăng ký theo từng nhóm trong dữ liệu của năm vừa qua. Trưởng phòng hỏi: năm sau làm theo cả 5 đề xuất thì được thêm bao nhiêu khách?" question="Viết lại phần kết thúc của báo cáo theo so-what 3 dòng, có tính đến những gì bạn đã học ở Tuần 9.">
+
+**Đáp án mẫu**
+
+1. **Kết luận:** tỷ lệ đăng ký khác nhau rõ theo tháng, nhóm tuổi, nghề, số dư và số lần gọi, nhưng đây là dữ liệu quan sát: tháng có tỷ lệ cao có rất ít cuộc gọi, và số lần gọi nhiều là hệ quả của khách khó (nhân quả đảo chiều). Chưa đủ căn cứ để biết làm theo thì được thêm bao nhiêu khách.
+2. **Đề xuất:** năm sau thử nghiệm có nhóm control trước khi áp dụng toàn bộ: chia ngẫu nhiên danh sách khách thành nhóm gọi theo cách cũ và nhóm gọi theo cách mới (ưu tiên số dư từ 500 euro, tối đa 3 lần gọi), chạy 2 tháng.
+3. **Tác động:** đo số người đăng ký trên mỗi 1.000 cuộc gọi và trên mỗi đồng chi phí của hai nhóm; nếu nhóm mới hơn rõ rệt thì mở rộng. Đồng thời ghi rõ rủi ro: cắt hẳn các tháng 5–8 sẽ mất khoảng một nửa số người đăng ký của năm, vì đó là các tháng gọi nhiều nhất.
+
+**Lỗi hay gặp:** cộng dồn tác động của 5 đề xuất như thể chúng độc lập; chỉ nhìn tỷ lệ mà bỏ qua số lượng; đưa ra con số tác động mà không có kịch bản hay khoảng.
 
 </Situation>
 
