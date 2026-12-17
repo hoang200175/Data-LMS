@@ -406,17 +406,22 @@ tests={[
 
 ## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7">[7]</span>
 
-Tuần 2 bạn đã biết dữ liệu được tách thành bảng fact và bảng dimension, nối với nhau qua khoá. Bài này nói về việc **ghép chúng lại** (join, merge) và lỗi nguy hiểm nhất khi ghép.
+Bạn có bảng bán hàng ghi mã sản phẩm và bảng danh mục ghi tên sản phẩm. Bạn muốn thêm tên vào từng dòng bán hàng. Thao tác ghép hai bảng này gọi là **join**. Nếu một mã khớp với nhiều dòng trong danh mục, doanh thu có thể bị cộng lặp.
 
-<Concept id="c-join" title="Join (merge): ghép hai bảng qua khoá" summary="Mỗi dòng bảng trái tìm dòng khớp khoá ở bảng phải rồi ghép cột. Left join giữ mọi dòng bên trái; inner join chỉ giữ dòng khớp.">
+<Concept id="c-join" title="Join (merge) là ghép hai bảng theo khoá" summary="Dùng mã chung để tìm các dòng khớp nhau. Kiểu ghép quyết định bạn giữ những dòng nào khi không tìm thấy mã.">
 
 #### Khái niệm
 
-**Join** (trong pandas gọi là **merge**) là thao tác **ghép hai bảng thành một** bằng cách khớp giá trị của **cột khoá** chung. Mỗi dòng bảng trái được nối với dòng có cùng khoá ở bảng phải, và nhận thêm các cột của bảng phải.
+**Khoá ghép** là cột hoặc nhóm cột dùng để tìm các dòng tương ứng giữa hai bảng. Bảng ban đầu gọi là **bảng trái**. Bảng ghép thêm gọi là **bảng phải**. Trong pandas, bộ công cụ xử lý bảng của Python, bạn dùng lệnh **merge** để ghép.
 
 #### Mô tả
 
-Fact (mỗi dòng một sản phẩm trong đơn) có Product ID; DimProduct (mỗi mã một dòng) có Product ID, Product Name, Category. Join hai bảng theo Product ID: mỗi dòng fact nhận thêm tên và Category. Ý tưởng giống hệt VLOOKUP trong Excel (Tuần 2), nhưng lấy được nhiều cột một lúc.
+**Tìm hiểu cách ghép bảng qua phiếu bán hàng của một cửa hàng nội thất.**
+
+- Bảng trái là **bảng giao dịch** (fact). Mỗi dòng ghi một sản phẩm trong đơn, có mã sản phẩm (Product ID).
+- Bảng phải là **bảng danh mục** (dimension), ở đây gọi là DimProduct. Mỗi mã có một dòng ghi tên sản phẩm (Product Name) và nhóm hàng (Category).
+
+Ghép theo Product ID giúp bạn thêm tên và nhóm hàng vào từng dòng bán hàng. Ba cách ghép dưới đây khác nhau khi có mã chỉ xuất hiện ở một bảng.
 
 | Kiểu join | Giữ dòng nào | Khi nào dùng |
 | --- | --- | --- |
@@ -426,72 +431,81 @@ Fact (mỗi dòng một sản phẩm trong đơn) có Product ID; DimProduct (m�
 
 #### Đặc điểm
 
-- **Từ fact sang dimension nên dùng left join**, để giao dịch có mã "mồ côi" (không có trong danh mục) vẫn được giữ, chỉ trống cột mô tả.
-- **Inner join có thể âm thầm làm mất dòng** khi danh mục thiếu mã. Tổng doanh thu giảm mà không có cảnh báo.
-- **Quan hệ khoá quyết định số dòng sau join:** nhiều – một (fact sang dimension) thì số dòng giữ nguyên; nếu bên phải có khoá trùng thì số dòng **tăng** (khối tiếp theo).
-- Tên cột khoá ở hai bảng có thể khác nhau; pandas cho chỉ định `left_on`, `right_on`.
+- Dùng **left join** khi cần giữ mọi giao dịch. Nếu thiếu mã trong danh mục, bạn vẫn thấy giao dịch và có thể bổ sung tên sau.
+- Khi nhiều dòng bán hàng cùng khớp với một dòng danh mục, bạn có quan hệ **nhiều với một**. Nếu mỗi dòng bên trái khớp tối đa một dòng bên phải, left join giữ nguyên số dòng.
+- Nếu hai cột khoá khác tên, dùng `left_on` để chỉ cột bên trái và `right_on` để chỉ cột bên phải.
 
 #### Ví dụ nghiệp vụ
 
-Ghép bảng doanh số với danh mục nhân viên để lấy tên trưởng nhóm. Dùng inner join, 3 nhân viên mới chưa có trong danh mục bị loại, mất 4% doanh số. Đổi sang left join, 3 nhân viên này vẫn còn với ô "trưởng nhóm" trống, và bạn biết cần cập nhật danh mục.
+**Bước 1.** Bạn ghép bảng doanh số với danh mục nhân viên theo mã nhân viên để lấy tên trưởng nhóm. Giả sử tổng doanh số là 100 triệu đồng. Chỉ có 3 nhân viên mới chưa có mã trong danh mục. Họ bán được tổng cộng 4 triệu đồng.
+
+**Bước 2.** Dùng inner join, bạn chỉ còn 100 − 4 = 96 triệu đồng. Báo cáo thiếu 4 ÷ 100 = **4% doanh số**.
+
+**Bước 3. Kiểm tra lại.** Ghép lại bằng left join với danh mục có mã duy nhất. Tổng phải là 100 triệu đồng. Lọc các ô trưởng nhóm còn trống để tìm 3 nhân viên mới.
 
 </Concept>
 
-<Concept id="c-fanout" title="Fan-out: nhân dòng do khoá bị trùng" summary="Bảng dimension có một mã xuất hiện hai dòng → mỗi dòng fact khớp mã đó bị nhân đôi → tổng bị phóng đại, không có lỗi nào được báo.">
+<Concept id="c-fanout" title="Fan-out khi một dòng khớp với nhiều dòng" summary="Một dòng bán hàng xuất hiện nhiều lần sau khi ghép. Nếu cộng lại doanh thu của các dòng này, bạn sẽ tính cùng một khoản nhiều lần.">
 
 #### Khái niệm
 
-**Fan-out** (nhân dòng) xảy ra khi **bảng được ghép vào có khoá không duy nhất**: một giá trị khoá xuất hiện ở nhiều dòng. Mỗi dòng bên kia khớp với khoá đó sẽ được **nhân lên** theo số dòng trùng, làm số dòng tăng và mọi tổng bị phóng đại.
+**Fan-out** (nhân dòng) xảy ra khi một dòng bên trái khớp với nhiều dòng bên phải. Kết quả ghép có một dòng cho mỗi cặp khớp.
 
 #### Mô tả
 
-Cơ chế rất đơn giản: join ghép mỗi dòng bên trái với **mọi** dòng bên phải có cùng khoá. Khoá xuất hiện 2 lần ở bảng dimension thì mỗi dòng fact mang khoá đó thành 2 dòng, và mọi phép cộng trên cột của fact bị nhân theo.
+**Tìm hiểu hiện tượng nhân dòng qua hai tên gọi của cùng một mẫu ghế.**
 
-Điều nguy hiểm: pandas, Excel hay SQL **không báo lỗi gì**. Join vẫn "thành công", con số trông vẫn hợp lý.
+Cửa hàng giữ cả tên cũ và tên mới của chiếc ghế dưới cùng một mã. Khi ghép theo mã, một dòng bán ghế khớp với cả 2 tên. Bạn thấy 2 dòng có cùng số tiền dù cửa hàng chỉ bán một lần.
+
+Khi bạn dùng left join rồi cộng các khoản doanh thu dương bị lặp, tổng sẽ cao hơn thực tế.
 
 <div class="callout">**Ý chính bắt buộc:** join với bảng có khóa trùng → nhân dòng → tổng bị phóng đại.</div>
 
 #### Đặc điểm
 
-- **Nguyên nhân gốc luôn là khoá không duy nhất** ở bảng được ghép: dữ liệu bất nhất, danh mục có lịch sử (một mã nhiều phiên bản), hoặc join sai cột.
-- **Mức phóng đại phụ thuộc số dòng trùng** và độ "nặng" của các dòng bị nhân. Có khi chỉ +0,5%, có khi gấp đôi.
-- **Họ hàng của lỗi trộn grain** (Tuần 2): cả hai đều do một dòng bị tính nhiều lần.
-- **Join nhiều – nhiều** (cả hai bên đều trùng khoá) là trường hợp cực đoan, số dòng có thể bùng nổ.
+- Chỉ những dòng bên trái khớp với mã lặp bên phải mới bị nhân lên. Nếu cả hai bảng đều có nhiều dòng cùng mã, đây là quan hệ **nhiều với nhiều**.
+- Mức tăng phụ thuộc vào số lần khớp và doanh thu bị cộng lặp. Tổng có thể chỉ tăng 0,5% hoặc tăng gấp đôi.
+- Trong Excel, khi bạn dò chính xác bằng hàm `VLOOKUP`, hàm chỉ trả về kết quả khớp đầu tiên. Bạn có thể lấy nhầm tên mà vẫn thấy số dòng không đổi.
 
 #### Ví dụ minh hoạ
 
-DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, lỗi nhất quán ở Bài 5.1). Fact có 150 dòng bán mã này. Sau left join, 150 dòng đó trở thành **300 dòng**, mỗi dòng gốc xuất hiện hai lần với hai tên khác nhau. Sales của sản phẩm này bị **nhân đôi**, và tổng Sales công ty tăng theo.
+**Bước 1.** Giả sử mã FUR-CH-001 (ví dụ ở bảng nhất quán của Bài 5.1) có 2 dòng trong DimProduct và bảng giao dịch có 150 dòng bán mã này. Đây là số giả định để dễ tính; trong tệp mẫu, mã có 2 tên thật là OFF-BI-005.
+
+**Bước 2.** Ghép bằng left join theo mã sản phẩm. Mỗi dòng bán hàng khớp 2 lần. Kết quả có 150 × 2 = **300 dòng** cho mã này.
+
+**Bước 3. Kiểm tra lại.** Lọc riêng mã đó. Có 300 − 150 = 150 dòng phát sinh thêm. Tổng Sales (doanh thu) của riêng mã này tăng gấp đôi. Mức tăng của cả cửa hàng còn phụ thuộc vào doanh thu các mã khác.
 
 #### Ví dụ nghiệp vụ
 
-Bảng giá sản phẩm lưu lịch sử thay đổi giá (mỗi lần đổi giá thêm một dòng). Ai đó join bảng bán hàng với bảng giá chỉ theo mã sản phẩm, không theo ngày hiệu lực. Sản phẩm đổi giá 4 lần thì mỗi giao dịch bị nhân 4. Doanh thu "tăng" gần gấp ba trong báo cáo.
+Một sản phẩm đổi giá 4 lần. Nếu giữ cả giá ban đầu, bảng giá có 5 phiên bản. Giả sử tệp bạn nhận chỉ chứa 4 dòng giá mới. Ghép theo mã sẽ nhân mỗi giao dịch của sản phẩm này lên 4 lần.
+
+Giả sử sản phẩm này bán được 60 triệu đồng. Các mã khác bán được 40 triệu đồng và không bị lặp. Doanh thu thực là 100 triệu đồng. Báo cáo lại ghi 40 + 60 × 4 = **280 triệu đồng**, gần gấp ba thực tế. Bạn cần ghép đúng mức giá có hiệu lực vào ngày bán.
 
 </Concept>
 
-<Concept id="c-fanout-guard" title="Chặn fan-out: kiểm tra khoá, validate, assert số dòng" summary="Trước merge: khoá bên phải phải duy nhất. Khi merge: validate='many_to_one'. Sau merge: số dòng và tổng không đổi.">
+<Concept id="c-fanout-guard" title="Cách phát hiện và ngăn lỗi nhân dòng" summary="Kiểm tra mã trong danh mục trước khi ghép. Khi ghép, yêu cầu mỗi mã chỉ khớp một dòng danh mục. Sau đó so lại số dòng và doanh thu.">
 
 #### Khái niệm
 
-**Chặn fan-out** là bộ ba thói quen kiểm tra **trước, trong và sau** mỗi lần join, để lỗi nhân dòng không bao giờ lọt vào báo cáo.
+Để **ngăn lỗi nhân dòng**, bạn cần xác định một dòng sau khi ghép phải đại diện cho việc gì. Ở đây, mỗi dòng bán hàng ban đầu cần xuất hiện đúng một lần.
 
 #### Mô tả
 
-1. **Trước:** kiểm tra khoá bảng phải là duy nhất. `dim["Product ID"].is_unique` phải là `True`. Nếu không, tìm và xử lý mã trùng trước.
-2. **Trong:** `pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")`. pandas sẽ **báo lỗi ngay** nếu bảng phải có khoá trùng.
-3. **Sau:** `assert len(sau) == len(truoc)` và tổng measure không đổi: `assert abs(sau["Sales"].sum() - truoc["Sales"].sum()) < 1e-6`.
+**Tìm hiểu cách ngăn lỗi nhân dòng qua danh mục hàng của một cửa hàng nội thất.**
 
-Xử lý mã trùng là **quyết định nghiệp vụ**: giữ tên mới nhất, tên trong hệ thống gốc, hay hỏi bộ phận quản lý danh mục. Quan trọng là phát hiện được và ghi lại.
+1. **Trước khi ghép**, kiểm tra mã trống và mã lặp trong danh mục `dim`. Lệnh `dim["Product ID"].is_unique` phải trả về `True`, tức không có mã lặp.
+2. **Khi ghép**, dùng `pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")`. Tham số `validate` yêu cầu pandas kiểm tra quan hệ giữa hai bảng. Nếu mã bên phải bị lặp, lệnh này báo lỗi.
+3. **Sau khi ghép**, so sánh bảng gốc `truoc` với bảng kết quả `sau`. Dùng `assert len(sau) == len(truoc)` để kiểm tra số dòng. Dùng `assert abs(sau["Sales"].sum() - truoc["Sales"].sum()) < 1e-6` để kiểm tra tổng doanh thu.
 
 #### Đặc điểm
 
-- **Rẻ:** ba dòng code, chạy trong tích tắc.
-- **`validate` có các mức:** `"one_to_one"`, `"one_to_many"`, `"many_to_one"`, `"many_to_many"`. Fact sang dimension là `"many_to_one"`.
-- **Assert là "chốt chặn":** nếu điều kiện sai, code dừng lại và báo lỗi, thay vì âm thầm tính tiếp.
-- **Trong Excel:** sau VLOOKUP, kiểm tra danh mục có mã trùng bằng COUNTIF trước khi tin kết quả.
+- `assert` dừng chương trình khi điều kiện kiểm tra sai. `len` đếm số dòng. `abs` lấy độ lớn của chênh lệch. `1e-6` là 0,000001, mức sai số nhỏ cho phép trong phép tính này.
+- `"one_to_one"` yêu cầu khoá duy nhất ở cả hai bảng. `"one_to_many"` yêu cầu bên trái duy nhất. `"many_to_one"` yêu cầu bên phải duy nhất. `"many_to_many"` không kiểm tra tính duy nhất.
+- Trong Excel, nếu A2 chứa mã cần dò và cột F chứa mã danh mục, nhập `=COUNTIF(F:F,A2)` để đếm số lần mã xuất hiện. Nếu Excel dùng dấu chấm phẩy, nhập `=COUNTIF(F:F;A2)`. Kết quả 0 là thiếu mã, 1 là khớp một dòng, lớn hơn 1 là có mã lặp.
 
 #### Ví dụ nghiệp vụ
 
-Một nhóm phân tích quy định: mọi notebook có merge phải có dòng `validate=` và assert số dòng ngay sau đó. Sau 6 tháng, quy định này bắt được 4 lần danh mục bị lỗi trùng do hệ thống nguồn, cả 4 lần đều trước khi báo cáo được gửi đi.
+Một nhóm phân tích dùng `validate=` khi ghép rồi kiểm tra số dòng và tổng doanh thu. Trong 6 tháng, nhóm phát hiện 4 lần danh mục bị trùng mã. Cả 4 lần nhóm đều phát hiện trước khi gửi báo cáo.
 
 </Concept>
 
@@ -518,80 +532,103 @@ tests={[
   { code: "assert len(dung) == len(fact) and abs(dung['Sales'].sum() - fact['Sales'].sum()) < 1e-6", message: "Sau khi sửa: số dòng và tổng Sales khớp" },
 ]} />
 
-Trong thực tế, chọn tên nào cho mã bị trùng là quyết định nghiệp vụ (tên mới nhất, tên trong hệ thống gốc). Quan trọng là phát hiện được và ghi lại.
+Bấm **Chạy** rồi so sánh số dòng và tổng Sales trước và sau khi ghép. Lệnh `drop_duplicates()` bỏ dòng trùng hoàn toàn. Khi chỉ định cột Product ID, lệnh giữ dòng đầu tiên của mỗi mã. Khi làm báo cáo thật, hãy xác minh tên cần dùng và ghi lại lý do chọn.
 
 ## Bài 5.3. Weighted average và average of averages <span class="badge lvl7">[7]</span>
 
-Tỷ lệ (margin, tỷ lệ chuyển đổi, tỷ lệ huỷ) là loại measure "không cộng được" (Tuần 2). Khi gộp tỷ lệ của nhiều nhóm thành một con số chung, có một cách đúng và một cách sai rất phổ biến.
+Cứ 100 đồng doanh thu, cửa hàng A lãi 20 đồng còn cửa hàng B hoà vốn. Liệu cả công ty có lãi 10 đồng trên 100 đồng doanh thu không? Bạn cần biết thêm doanh thu của từng cửa hàng.
 
-<Concept id="c-weighted" title="Weighted average (trung bình có trọng số)" summary="Mỗi giá trị được tính nặng nhẹ theo quy mô của nó. Với tỷ lệ: cộng tử số, cộng mẫu số, rồi mới chia.">
+<Concept id="c-weighted" title="Weighted average (trung bình có trọng số)" summary="Trọng số cho biết phần đóng góp của mỗi giá trị vào kết quả chung. Khi tính tỷ suất lợi nhuận của công ty, hãy lấy tổng lợi nhuận chia cho tổng doanh thu.">
 
 #### Khái niệm
 
-**Trung bình có trọng số** (weighted average) là trung bình mà **mỗi giá trị được nhân với một trọng số** thể hiện mức quan trọng (thường là quy mô) của nó:
+**Trung bình có trọng số** là cách tính trung bình có xét đến phần đóng góp của từng giá trị. Số dùng để nhân với mỗi giá trị gọi là **trọng số**.
 
-> Weighted average = Σ (giá trị × trọng số) / Σ trọng số
+> Trung bình có trọng số = Σ (giá trị × trọng số) ÷ Σ trọng số
 
-Với tỷ lệ, công thức này tương đương với cách đơn giản hơn: **tỷ lệ tổng = tổng tử số / tổng mẫu số**.
+Ký hiệu **Σ** nghĩa là cộng các số lại.
 
 #### Mô tả
 
-Hãy hình dung trọng số như **số phiếu bầu**: nhóm càng lớn càng có nhiều phiếu trong con số chung. Với một tỷ lệ như margin, trọng số tự nhiên chính là **mẫu số** của nó (doanh thu). Vì vậy không cần nhân rồi chia rắc rối: cộng tử số của các nhóm, cộng mẫu số của các nhóm, rồi chia một lần. Con số thu được là tỷ lệ thật của tổng thể, luôn nằm giữa tỷ lệ của các nhóm và nghiêng về nhóm lớn.
+**Tìm hiểu trọng số qua hai cửa hàng bán đồ gia dụng.**
+
+**Tỷ suất lợi nhuận** (profit margin, gọi tắt là margin) cho biết cứ 100 đồng doanh thu thì lãi bao nhiêu đồng.
+
+> Margin = Lợi nhuận ÷ Doanh thu
+
+Trong phép chia này, lợi nhuận là **tử số** (số bị chia). Doanh thu là **mẫu số** (số chia). Khi tính margin chung, bạn dùng doanh thu làm trọng số. Cửa hàng có doanh thu lớn hơn sẽ ảnh hưởng nhiều hơn tới kết quả.
 
 #### Đặc điểm
 
-- **Trọng số phải đúng với mẫu số của tỷ lệ:** margin = lợi nhuận / doanh thu, nên trọng số là doanh thu (không phải số đơn, số cửa hàng).
-- **Kết quả luôn nằm giữa** giá trị nhỏ nhất và lớn nhất, và **gần nhóm lớn hơn**.
-- **Cách an toàn nhất:** giữ tử số và mẫu số ở dạng số tuyệt đối khi tổng hợp (roll-up), chỉ chia ở bước cuối cùng.
-- Giá trung bình mỗi sản phẩm, lương trung bình theo phòng, điểm trung bình học kỳ (theo số tín chỉ) đều là weighted average.
+- Khi các nhóm không trùng nhau và dùng cùng định nghĩa, bạn tính **tỷ lệ chung = tổng tử số ÷ tổng mẫu số**. Tổng mẫu số phải khác 0.
+- Với trọng số không âm và tổng trọng số lớn hơn 0, kết quả nằm từ giá trị nhỏ nhất đến giá trị lớn nhất.
+- Trọng số phụ thuộc vào câu hỏi. Để tính lương trung bình của nhân viên từ lương trung bình từng phòng, bạn dùng số nhân viên mỗi phòng. Để tính điểm trung bình học kỳ theo tín chỉ, bạn dùng số tín chỉ từng môn.
 
 #### Ví dụ minh hoạ
 
-Hai cửa hàng:
+**Bước 1.** Nhập bảng sau vào Excel từ ô A1. Doanh thu và lợi nhuận cùng tính bằng triệu đồng. Với số 1.000, bạn gõ `1000`.
 
 | Cửa hàng | Doanh thu | Lợi nhuận | Margin |
 | --- | --- | --- | --- |
 | A | 1.000 | 200 | 20% |
 | B | 100 | 0 | 0% |
 
-**Tỷ lệ tổng:** (200 + 0) / (1.000 + 100) = **18,2%**. Hoặc tính theo trọng số doanh thu: (20% × 1.000 + 0% × 100) / 1.100 = 18,2%. Hai cách ra cùng một kết quả.
+**Bước 2.** Tính margin từng cửa hàng. A có 200 ÷ 1.000 = 20%. B có 0 ÷ 100 = 0%. Trong Excel, nhập `=C2/B2` ở D2, sao chép xuống D3 và chọn định dạng phần trăm.
 
-Đây là margin thật của cả công ty: cứ 100 đồng doanh thu thì lãi 18,2 đồng.
+**Bước 3.** Cả công ty có lợi nhuận 200 + 0 = 200 và doanh thu 1.000 + 100 = 1.100. Nhập `=SUM(C2:C3)/SUM(B2:B3)`. Kết quả là 200 ÷ 1.100 ≈ **18,2%**.
+
+**Bước 4. Kiểm tra lại.** Nhập `=(D2*B2+D3*B3)/SUM(B2:B3)` để tính theo trọng số doanh thu. Bạn cũng được (20% × 1.000 + 0% × 100) ÷ 1.100 ≈ **18,2%**. Cứ 100 đồng doanh thu, công ty lãi khoảng 18,2 đồng. Kết quả gần 20% vì A có doanh thu gấp 10 lần B.
 
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ chuyển đổi của chuỗi 3 cửa hàng: A có 10.000 khách vào, 300 mua (3%); B 1.000 vào, 60 mua (6%); C 500 vào, 40 mua (8%). Tỷ lệ chung = 400 / 11.500 = **3,5%**, không phải (3 + 6 + 8) / 3 = 5,7%.
+**Tỷ lệ chuyển đổi** ở đây là số lượt khách có mua hàng chia cho tổng lượt khách vào cửa hàng.
+
+- A có 10.000 lượt vào, 300 lượt mua, đạt 3%.
+- B có 1.000 lượt vào, 60 lượt mua, đạt 6%.
+- C có 500 lượt vào, 40 lượt mua, đạt 8%.
+
+Cả chuỗi 3 cửa hàng có 400 lượt mua trên 11.500 lượt vào. Tỷ lệ chung là 400 ÷ 11.500 ≈ **3,5%**. Nếu cho mỗi cửa hàng trọng số bằng nhau, bạn được (3% + 6% + 8%) ÷ 3 ≈ **5,7%**.
 
 </Concept>
 
-<Concept id="c-avg-avg" title="Average of averages: bẫy trung bình của các tỷ lệ" summary="Lấy trung bình cộng các tỷ lệ của từng nhóm coi nhóm nhỏ nặng ngang nhóm lớn. Chỉ đúng khi các nhóm cùng quy mô.">
+<Concept id="c-avg-avg" title="Average of averages (trung bình của các số trung bình)" summary="Khi lấy trung bình cộng các tỷ lệ, mỗi nhóm có phần đóng góp bằng nhau. Hãy kiểm tra bạn muốn tính cho từng nhóm hay cho toàn bộ giao dịch.">
 
 #### Khái niệm
 
-**Average of averages** (trung bình của các trung bình, hay của các tỷ lệ) là việc **lấy trung bình cộng đơn giản** các tỷ lệ của từng nhóm, **bỏ qua quy mô** của nhóm.
+**Trung bình của các số trung bình** là tính trung bình cộng các mức trung bình của từng nhóm. Khi áp dụng cho các tỷ lệ, bạn cho mỗi nhóm trọng số bằng nhau.
 
 #### Mô tả
 
-Lấy trung bình cộng các tỷ lệ là ngầm cho mỗi nhóm **một phiếu ngang nhau**, bất kể nhóm đó lớn hay nhỏ. Khi các nhóm chênh nhau về quy mô, nhóm nhỏ được "nói" to hơn sức nặng thật của nó, và con số thu được không phải tỷ lệ của ai cả.
+**Tìm hiểu cách tính trung bình các tỷ lệ qua báo cáo của chuỗi cửa hàng đồ gia dụng.**
+
+Nếu bạn muốn biết các cửa hàng đạt margin trung bình bao nhiêu, mỗi cửa hàng được tính một lần. Nếu bạn muốn biết cả công ty lãi bao nhiêu trên 100 đồng doanh thu, mỗi đồng doanh thu được tính như nhau.
 
 <div class="callout">**Ý chính bắt buộc:** trung bình của các tỷ lệ ≠ tỷ lệ tổng, khi các nhóm có quy mô khác nhau. Muốn tỷ lệ tổng: cộng tử số, cộng mẫu số, rồi mới chia.</div>
 
-Bẫy này hay xuất hiện ở hai chỗ: (1) tính trung bình cột "margin" hay "tỷ lệ" trong Excel bằng AVERAGE; (2) tính tỷ lệ cho **từng dòng** rồi lấy mean theo nhóm, như "Cách 1" ở ô code dưới đây.
+Dấu ≠ ở đây nhắc bạn rằng hai cách tính thường cho kết quả khác nhau. Chúng vẫn có thể trùng kết quả, chẳng hạn khi các cửa hàng có cùng margin.
 
 #### Đặc điểm
 
-- **Chỉ đúng khi mọi nhóm có cùng quy mô** (cùng mẫu số).
-- **Lệch về phía các nhóm nhỏ.** Nhóm nhỏ thường có tỷ lệ cực đoan hơn (cao bất thường hoặc thấp bất thường), nên kết quả hay bị méo.
-- **Có lúc vẫn hữu ích,** khi câu hỏi là về "nhóm điển hình": "một cửa hàng điển hình có margin bao nhiêu?" (dù khi đó median thường tốt hơn). Nhưng không bao giờ dùng nó làm tỷ lệ của tổng thể.
-- **Dấu hiệu nhận biết trong báo cáo:** một cột tỷ lệ có dòng "Trung bình" ở cuối, tính bằng AVERAGE.
+- Nếu mọi nhóm có cùng mẫu số dương, trung bình cộng các tỷ lệ bằng tỷ lệ chung.
+- Khi mẫu số khác nhau, trung bình cộng có thể cao hơn hoặc thấp hơn tỷ lệ chung.
+- Trong Excel, hàm `AVERAGE` tính trung bình cộng. Khi thấy hàm này ở cuối cột tỷ lệ, hãy kiểm tra xem mỗi dòng đại diện cho một cửa hàng hay một giao dịch.
 
 #### Ví dụ minh hoạ
 
-Với hai cửa hàng ở khối trước: (20% + 0%) / 2 = **10%**. Con số này coi cửa hàng B (doanh thu 100) **nặng ngang** cửa hàng A (doanh thu 1.000). Kết quả 10% không phải margin của ai cả: không phải của A, không phải của B, không phải của công ty.
+**Bước 1.** Dùng lại bảng hai cửa hàng. Nhập `=AVERAGE(D2:D3)`. Margin trung bình của hai cửa hàng là (20% + 0%) ÷ 2 = **10%**.
+
+**Bước 2.** A có doanh thu 1.000, B có doanh thu 100. Khi tính margin cho cả công ty, bạn dùng hai mức doanh thu này làm trọng số và được **18,2%** sau khi làm tròn.
+
+**Bước 3. Kiểm tra lại.** Nếu margin công ty là 10%, lợi nhuận phải là 1.100 × 10% = 110. Bảng ghi lợi nhuận 200. Bạn cần dùng công thức chia tổng lợi nhuận cho tổng doanh thu.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo "tỷ lệ hoàn thành KPI trung bình của các phòng là 92%" lấy trung bình 8 phòng. Nhưng phòng lớn nhất (60% nhân sự) chỉ đạt 78%. Tính theo tổng chỉ tiêu và tổng thực hiện, công ty đạt 83%. Hai con số dẫn tới hai quyết định thưởng rất khác nhau.
+**KPI** là chỉ số đánh giá kết quả công việc. Giả sử 8 phòng cùng có chỉ tiêu số hợp đồng. Phòng lớn nhất chiếm 60% nhân sự và đạt 78% chỉ tiêu. Mỗi phòng trong 7 phòng còn lại đạt 94%.
+
+- Trung bình theo phòng là (78% + 7 × 94%) ÷ 8 = **92%**.
+- Phòng lớn nhất ký được 858 trên 1.100 hợp đồng được giao. Các phòng còn lại ký được 470 trên 500 hợp đồng. Công ty đạt (858 + 470) ÷ (1.100 + 500) = **83%**.
+
+Trọng số ở đây là số hợp đồng được giao cho từng phòng. Tỷ lệ nhân sự 60% chưa cho biết phòng đó nhận bao nhiêu phần trăm chỉ tiêu.
 
 </Concept>
 
@@ -612,7 +649,7 @@ tests={[
   { code: "assert (abs(cach_1 - cach_2) > 0.01).all(), 'Hai cách phải ra kết quả khác nhau'", message: "Hai cách cho kết quả khác nhau ở mọi vùng" },
 ]} />
 
-Cách 2 là margin thật của mỗi vùng. Cách 1 thấp hơn vì các dòng nhỏ (giá trị thấp, chiết khấu sâu, margin âm) được tính nặng ngang các dòng lớn.
+Trong Superstore, **Profit** là lợi nhuận và **Region** là vùng bán hàng. Cách 1 cho mỗi dòng trọng số bằng nhau. Cách 2 tính margin của cả vùng theo doanh thu. Trong tệp này, các dòng có doanh thu lớn thường có margin cao hơn. Cách 2 cho kết quả cao hơn ở cả 4 vùng. Với dữ liệu khác, kết quả có thể ngược lại.
 
 ## Bài 5.4. Simpson's paradox <span class="badge lvl7">[7]</span>
 
