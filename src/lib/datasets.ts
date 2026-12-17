@@ -31,6 +31,12 @@ export const DATASETS: Dataset[] = [
   { file: 'bank_marketing.csv', name: 'Bank Marketing', weeks: 'Tuần 9',
     about: 'Mẫu ngẫu nhiên 8.000 khách trong chiến dịch gọi điện mời mở sổ tiết kiệm của một ngân hàng: tuổi, nghề, số dư, khoản vay, kênh liên lạc, tháng gọi, số lần gọi và kết quả.',
     grain: 'Một dòng là một khách hàng được gọi trong chiến dịch.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py. Gốc: bộ Bank Marketing của UCI (Moro và cộng sự, 2014).' },
+  { file: 'telco_churn.csv', name: 'Telco Churn', weeks: 'Tuần 8',
+    about: '7.043 khách của một công ty viễn thông: giới tính, nhóm tuổi, số tháng gắn bó, dịch vụ điện thoại và Internet, loại hợp đồng, cách thanh toán, cước tháng, và đã rời bỏ hay chưa (Churn).',
+    grain: 'Một dòng là một khách hàng.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py. Gốc: bộ Telco Customer Churn mẫu của IBM.' },
+  { file: 'atm_viet_nam.csv', name: 'ATM Việt Nam theo ngày', weeks: 'Tuần 11, 14',
+    about: 'Giao dịch rút tiền của một cây ATM ở Việt Nam mỗi ngày, 2015–2025: số lần rút, tiền rút bằng thẻ nội mạng, thẻ liên ngân hàng và tổng tiền (triệu đồng).',
+    grain: 'Một dòng là một ngày.', source: 'Khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, Bách Khoa, 2026; cắt nhỏ bằng scripts/make_bkacad_samples.py.' },
 ];
 
 function parseLine(line: string): string[] {

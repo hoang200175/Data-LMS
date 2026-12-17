@@ -1,7 +1,7 @@
 ---
 week: 11
 title: Phân rã driver
-minutes: 210
+minutes: 225
 goals:
   - "Phân rã một chỉ tiêu thành driver tree và tính đóng góp của từng driver."
   - "Tách thay đổi doanh thu thành price, volume và mix."
@@ -77,14 +77,14 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
 | Đọc 5 bài lý thuyết (9 khối), tự tính lại ví dụ | 50 đến 60 phút |
-| Đọc phần nền Python (2 khối) và làm 3 ô code | 50 đến 60 phút |
+| Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm dữ liệu ATM) | 65 đến 75 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 4 (Sổ tay Phase 4) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 25 phút đến 3 giờ 45 phút** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -461,6 +461,46 @@ tests={[
   { code: "assert abs(so_cung_ky - (doanh_so['2025-12-01'] / doanh_so['2024-12-01'] - 1)) < 1e-9", message: "Tính đúng mức tăng so với cùng kỳ" },
   { code: "assert so_thang_truoc > so_cung_ky + 0.05", message: "So với tháng trước phóng đại tăng trưởng nhiều so với so cùng kỳ" },
 ]} />
+
+### Bài thêm: một cây ATM qua 11 năm
+
+Ô trên dùng dữ liệu mô phỏng. Ô này dùng dữ liệu theo ngày của **một cây ATM ở Việt Nam, 2015–2025** (từ khoá Big Data của BKACAD): số lần rút và số tiền rút mỗi ngày, đơn vị **triệu đồng**. Cùng một chuỗi có đủ cả ba thành phần: trend nhiều năm, mùa vụ theo tuần và theo năm, và những biến động chỉ có ở một năm.
+
+<PythonCell client:visible id="w11-py-atm" title="ATM Việt Nam: trend, mùa vụ tuần và mùa vụ năm" code={`import pandas as pd
+import matplotlib.pyplot as plt
+atm = pd.read_csv("atm_viet_nam.csv", parse_dates=["ngay"], index_col="ngay")
+tien = atm["tong_tien"]                      # triệu đồng mỗi ngày
+
+# Trend: tổng tiền rút theo năm (tỷ đồng)
+theo_nam = (tien.groupby(tien.index.year).sum() / 1000).round(1)
+print(theo_nam)
+
+# Mùa vụ tuần: trung bình mỗi thứ trong tuần (0 = thứ Hai, 6 = Chủ nhật)
+theo_thu = tien.groupby(tien.index.dayofweek).mean().round(0)
+print(theo_thu)
+
+# Mùa vụ năm: tổng mỗi tháng, rồi lấy trung bình cùng tháng qua các năm
+theo_thang = tien.resample("MS").sum()
+tb_thang_trong_nam = theo_thang.groupby(theo_thang.index.month).mean()
+thang_cao_nhat = tb_thang_trong_nam.nlargest(2).index.tolist()
+
+# MoM và YoY cho tháng 12/2025
+mom = theo_thang["2025-12-01"] / theo_thang["2025-11-01"] - 1
+yoy = theo_thang["2025-12-01"] / theo_thang["2024-12-01"] - 1
+print(f"Tháng cao nhất: {thang_cao_nhat} | Tháng 12/2025 so với tháng trước: {mom:+.0%} | so cùng kỳ: {yoy:+.0%}")
+(theo_thang / 1000).plot(figsize=(9, 3.2), title="Tổng tiền rút mỗi tháng (tỷ đồng)")`}
+tests={[
+  { code: "assert theo_thu.idxmax() == 5 and theo_thu.idxmin() == 6", message: "Thứ Bảy rút nhiều nhất, Chủ nhật ít nhất" },
+  { code: "assert set(thang_cao_nhat) == {1, 12}", message: "Hai tháng cao nhất là tháng 12 và tháng 1 (cuối năm, Tết)" },
+  { code: "assert theo_nam[2020] < theo_nam[2019] and theo_nam[2025] < theo_nam[2024] < theo_nam[2023]", message: "Thấy được năm 2020 giảm và trend giảm từ 2024" },
+  { code: "assert mom > 0 > yoy", message: "Tháng 12/2025: MoM tăng nhưng YoY giảm" },
+]} />
+
+Đọc kết quả theo ba thành phần:
+
+- **Trend:** tăng đều 2015–2019, giảm mạnh năm 2020 (dịch COVID, một sự kiện chỉ có ở một năm), hồi lại 2021–2023, rồi giảm liên tục 2024–2025. Lần giảm sau kéo dài nhiều năm, phù hợp với việc người dân chuyển sang chuyển khoản và quét mã QR. Trend đã **đổi hướng**, nên trend của 2015–2019 không còn dùng để dự báo được.
+- **Mùa vụ tuần:** thứ Sáu và thứ Bảy cao nhất, Chủ nhật thấp nhất. Ngân hàng cần nạp tiền cho cây trước cuối tuần.
+- **Mùa vụ năm:** tháng 12 và tháng 1 cao nhất (cuối năm, chuẩn bị Tết). Tháng 12/2025 **tăng** khoảng 18% so với tháng 11 (MoM), nhưng **giảm** khoảng 25% so với tháng 12/2024 (YoY). Báo cáo chỉ ghi "tháng 12 tăng 18%" sẽ che mất xu hướng giảm thật.
 
 ## Bài 11.5. Feedback loop <span class="badge">[5]</span>
 
