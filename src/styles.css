@@ -335,7 +335,7 @@ body.app { background: var(--bg); }
 .app-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr) 312px; gap: 28px; min-height: 100vh; padding-right: 24px; }
 .app-shell svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-.app-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 18px; padding: 22px 16px; background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; }
+.app-side { position: sticky; top: 0; z-index: 30; height: 100vh; display: flex; flex-direction: column; gap: 18px; padding: 22px 16px; background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto; }
 .app-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; text-decoration: none; color: var(--text); }
 .app-brand .brand-mark { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; }
 .app-brand strong { display: block; font-size: 1.25rem; line-height: 1.1; }
