@@ -94,7 +94,7 @@ Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không b�
 
 </div>
 
-## Bài 5.1. Năm chiều chất lượng dữ liệu <span class="badge lvl7">[7]</span>
+## Bài 5.1. Năm chiều chất lượng dữ liệu <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Excel có thể cộng đúng từng ô mà báo cáo tháng 6 vẫn sai. Chẳng hạn, cửa hàng chưa gửi đủ dữ liệu. Trước khi báo cáo, bạn hãy kiểm tra 5 mặt của dữ liệu, còn gọi là **5 chiều**.
 
@@ -404,7 +404,7 @@ tests={[
 1. Cột `Arrival Delay in Minutes` (số phút trễ khi đến) vẫn còn ô trống. Có nên điền 0 không? Hãy tìm hiểu vì sao thiếu trước khi quyết định. Có thể chuyến bay bị huỷ, chuyển hướng hoặc chưa có thông tin giờ đến.
 2. Trên cùng các phiếu được giữ lại, nếu chỉ đếm `satisfied` (hài lòng) mà bỏ sót `SATISFIED`, tỷ lệ hài lòng thấp hơn bao nhiêu điểm phần trăm? Lấy hai tỷ lệ phần trăm trừ nhau để kiểm tra. Hãy giải thích thêm vì sao cột giới tính có 4 cách ghi cho 2 nhóm khi chưa gộp `M` với `Male` và `F` với `Female`.
 
-## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7">[7]</span>
+## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Bạn có bảng bán hàng ghi mã sản phẩm và bảng danh mục ghi tên sản phẩm. Bạn muốn thêm tên vào từng dòng bán hàng. Thao tác ghép hai bảng này gọi là **join**. Nếu một mã khớp với nhiều dòng trong danh mục, doanh thu có thể bị cộng lặp.
 
@@ -534,7 +534,7 @@ tests={[
 
 Bấm **Chạy** rồi so sánh số dòng và tổng Sales trước và sau khi ghép. Lệnh `drop_duplicates()` bỏ dòng trùng hoàn toàn. Khi chỉ định cột Product ID, lệnh giữ dòng đầu tiên của mỗi mã. Khi làm báo cáo thật, hãy xác minh tên cần dùng và ghi lại lý do chọn.
 
-## Bài 5.3. Weighted average và average of averages <span class="badge lvl7">[7]</span>
+## Bài 5.3. Weighted average và average of averages <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Cứ 100 đồng doanh thu, cửa hàng A lãi 20 đồng còn cửa hàng B hoà vốn. Liệu cả công ty có lãi 10 đồng trên 100 đồng doanh thu không? Bạn cần biết thêm doanh thu của từng cửa hàng.
 
@@ -651,7 +651,7 @@ tests={[
 
 Trong Superstore, **Profit** là lợi nhuận và **Region** là vùng bán hàng. Cách 1 cho mỗi dòng trọng số bằng nhau. Cách 2 tính margin của cả vùng theo doanh thu. Trong tệp này, các dòng có doanh thu lớn thường có margin cao hơn. Cách 2 cho kết quả cao hơn ở cả 4 vùng. Với dữ liệu khác, kết quả có thể ngược lại.
 
-## Bài 5.4. Simpson's paradox <span class="badge lvl7">[7]</span>
+## Bài 5.4. Simpson's paradox <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Quán cơm A có tỷ lệ giao đúng giờ cao hơn quán B ở cả nhóm giao gần lẫn nhóm giao xa. Vì sao khi tính chung, quán B lại dẫn đầu?
 
@@ -778,7 +778,7 @@ tests={[
 
 **Kiểm tra cơ cấu hồ sơ.** Hơn 90% hồ sơ của nữ tập trung ở C, D, E, F (1.702 ÷ 1.835 ≈ 92,8%). Tỷ lệ đỗ chung của các khoa này dao động từ khoảng 6% đến 35%. Hơn một nửa hồ sơ của nam tập trung ở A và B (1.385 ÷ 2.691 ≈ 51,5%). Cả hai khoa đều có tỷ lệ đỗ trên 60%.
 
-## Bài 5.5. Missing values: hỏi "vì sao thiếu?" trước <span class="badge">[6]</span>
+## Bài 5.5. Missing values: hỏi "vì sao thiếu?" trước <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Khách bỏ trống câu hỏi về thu nhập. Nếu bạn điền 0, bảng sẽ ghi nhận người đó không có thu nhập. Nếu xoá cả phiếu, bạn mất luôn câu trả lời ở các mục khác.
 
@@ -894,7 +894,7 @@ tests={[
   { code: "assert tb_dropna < tb_that, 'Thiếu không ngẫu nhiên phải kéo trung bình xuống'", message: "dropna làm trung bình thấp hơn thực tế" },
 ]} />
 
-## Thực hành: pipeline có đối soát <span class="badge lvl7">[7]</span>
+## Thực hành: pipeline có đối soát <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Phần cuối gom mọi bài học của tuần vào một quy trình. Đọc 3 khối dưới đây, rồi làm ô code pipeline.
 

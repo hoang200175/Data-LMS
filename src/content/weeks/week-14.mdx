@@ -81,7 +81,7 @@ Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và 
 
 </div>
 
-## Bài 14.1. Train bằng quá khứ, test bằng tương lai <span class="badge lvl7">[7]</span>
+## Bài 14.1. Train bằng quá khứ, test bằng tương lai <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
 Tuần 12 đã nói ngắn về chia theo thời gian. Với dự báo, đây là quy tắc số một, nên bài này đi kỹ hơn.
 
@@ -143,7 +143,7 @@ Hãng bay dự báo số khách cho mùa hè từ tháng 1 để lên kế hoạ
 
 </Concept>
 
-## Bài 14.2. Ba baseline cho chuỗi thời gian <span class="badge">[6]</span>
+## Bài 14.2. Ba baseline cho chuỗi thời gian <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Ba cách đoán ngây thơ dưới đây đơn giản đến mức bạn làm được bằng Excel. Model phức tạp nào cũng phải thắng được ba cách này mới đáng dùng.
 
@@ -311,7 +311,7 @@ Bài học: **seasonal naive chép lại cả nhiễu** của tuần gần nhấ
 
 Seasonal naive vẫn đoán thấp vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước.
 
-## Bài 14.3. Exponential smoothing <span class="badge">[5]</span>
+## Bài 14.3. Exponential smoothing <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
 Bài này giới thiệu một model dự báo thật sự, nhưng ý tưởng của nó rất gần với các baseline vừa học. Bạn chỉ cần chạy code mẫu và đọc MAE.
 
@@ -405,7 +405,7 @@ tests={[
   { code: "assert mae_es < mae_snaive, 'Holt-Winters phải thắng seasonal naive'", message: "Holt-Winters thắng seasonal naive" },
 ]} />
 
-## Bài 14.4. Dự báo luôn có sai số <span class="badge">[6]</span>
+## Bài 14.4. Dự báo luôn có sai số <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
 Phần quan trọng nhất của một dự báo không phải con số, mà là **khoảng** quanh con số đó.
 
@@ -642,7 +642,7 @@ tests={[
 - Exponential smoothing (Holt-Winters) tách mức, trend, mùa vụ.
 - Dự báo luôn kèm khoảng; khoảng lấy từ sai số backtest. Người dùng chọn mức theo chi phí thiếu và thừa.
 
-<div class="callout">**Checkpoint 5** (cuối tuần này): phần A giải thích closed-book overfitting, baseline, chi phí FP/FN, train quá khứ test tương lai [7], data leakage, dự báo kèm khoảng [6]; phần B: Iris, precision/recall, Wine Quality, AirPassengers, đã có ở các ô code tuần 12–14; phần C 5 tình huống (gian lận 99%, churn 98%, chia ngẫu nhiên, bệnh và spam, 1.000 đơn). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 5.</div>
+<div class="callout">**Checkpoint 5** (cuối tuần này): phần A giải thích closed-book overfitting, baseline, chi phí FP/FN, train quá khứ test tương lai (trọng tâm), data leakage, dự báo kèm khoảng (nên biết); phần B: Iris, precision/recall, Wine Quality, AirPassengers, đã có ở các ô code tuần 12–14; phần C 5 tình huống (gian lận 99%, churn 98%, chia ngẫu nhiên, bệnh và spam, 1.000 đơn). Đạt khi đủ ý chính, 100% assert pass, và đúng ≥ 4/5 tình huống. Xem Sổ tay Phase 5.</div>
 
 
 ### Bài test review
