@@ -1,7 +1,7 @@
 ---
 week: 7
 title: Phân phối và expected value
-minutes: 175
+minutes: 185
 goals:
   - "Nhận ra dữ liệu long tail và biết vì sao không được báo mỗi con số trung bình."
   - "Mô tả phân phối normal và dùng quy tắc 68–95–99,7."
@@ -83,7 +83,7 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 5 bài lý thuyết (11 khối), tự tính lại ví dụ | 35 đến 45 phút |
+| Đọc 5 bài lý thuyết (11 khối), tự tính lại ví dụ | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code | 50 đến 60 phút |
 | 3 tình huống | 35 phút |
@@ -91,7 +91,7 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 5 phút đến 3 giờ 20 phút** |
+| **Tổng** | **khoảng 3 giờ 15 phút đến 3 giờ 30 phút** |
 
 </div>
 
@@ -423,66 +423,74 @@ tests={[
 
 ## Bài 7.3. Expected value <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Khi phải chọn giữa các phương án có kết quả không chắc chắn, ta cần một cách so sánh. Expected value là công cụ cơ bản nhất, và cũng hay bị dùng sai nhất nếu quên những gì nó không nói.
+Một xưởng in lịch Tết có thể nhận in thuê để chắc chắn có lãi. Nếu tự in để bán, xưởng có thể lãi nhiều hơn hoặc bị lỗ. Bạn so sánh hai phương án bằng cách nào?
 
-<Concept id="c-ev" title="Expected value (giá trị kỳ vọng)" summary="Trung bình các kết quả có trọng số theo xác suất. Là kết quả trung bình mỗi lần nếu lặp lại quyết định rất nhiều lần.">
+<Concept id="c-ev" title="Expected value (giá trị kỳ vọng)" summary="Nhân từng kết quả với xác suất xảy ra rồi cộng lại. EV có thể khác mọi kết quả bạn nhận được trong một lần thực hiện.">
 
 #### Khái niệm
 
-**Expected value** (EV, giá trị kỳ vọng) là **trung bình các kết quả có thể xảy ra, có trọng số theo xác suất** của chúng:
+**Expected value** (giá trị kỳ vọng, viết tắt là **EV**) là **trung bình có trọng số** của các kết quả có thể xảy ra. Trọng số là số bạn nhân với từng kết quả trước khi cộng lại. Ở đây, trọng số chính là xác suất.
 
 > EV = xác suất 1 × kết quả 1 + xác suất 2 × kết quả 2 + …
 
-Nếu lặp lại cùng một quyết định **rất nhiều lần**, EV là **kết quả trung bình mỗi lần**.
-
 #### Mô tả
 
-EV trả lời câu hỏi: nếu lặp lại quyết định này rất nhiều lần, trung bình mỗi lần được bao nhiêu? Nó chính là **weighted average** (Tuần 5), với trọng số là xác suất. Vì vậy EV hợp nhất khi bạn gặp cùng một loại quyết định nhiều lần, để may rủi của từng lần bù trừ nhau.
+**Tìm hiểu giá trị kỳ vọng qua hai phương án kinh doanh lịch Tết.**
+
+Giả sử xưởng in đã tính đủ chi phí. Đơn vị trong ví dụ là triệu đồng.
+
+- **A. Nhận in thuê.** Nhà sách đã đặt hàng. Xưởng chắc chắn lãi 100.
+- **B. Tự in để bán.** Xưởng có 50% khả năng lãi 300 và 50% khả năng lỗ 50.
+
+Hãy hình dung xưởng có hàng trăm cơ hội giống B. Giả sử kết quả của lần này không ảnh hưởng đến lần khác. Khi số lần thực hiện tăng, mức lãi trung bình mỗi lần thường tiến gần EV.
 
 #### Đặc điểm
 
-- **Không phải kết quả sẽ xảy ra:** với B, kết quả thực tế chỉ là 300 hoặc −50, không bao giờ là 125.
-- **Cộng được:** EV của tổng nhiều quyết định bằng tổng EV từng quyết định.
-- **Cần liệt kê đủ kết quả** và xác suất phải cộng lại bằng 1. Quên một kết quả xấu là EV bị thổi phồng.
-- **Ứng dụng rộng:** định giá bảo hiểm, đánh giá dự án, chính sách bảo hành, quyết định có nên chạy khuyến mãi.
+- Liệt kê đủ các kết quả. Mỗi lần thực hiện chỉ thuộc một trường hợp. Tổng xác suất phải bằng 1, tức 100%.
+- Ghi số dương cho khoản lãi và số âm cho khoản lỗ.
+- **EV có thể cộng được.** Lợi nhuận kỳ vọng của nhiều đơn hàng bằng tổng lợi nhuận kỳ vọng của từng đơn, kể cả khi các đơn phụ thuộc lẫn nhau.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: phương án A chắc chắn lãi 100. Phương án B có 50% lãi 300 và 50% lỗ 50.
+**Bước 1. Tính EV của A.** Xưởng chắc chắn có lãi nên xác suất là 1. EV(A) = 1 × 100 = **100 triệu đồng**.
 
-- EV(A) = 1 × 100 = **100**.
-- EV(B) = 0,5 × 300 + 0,5 × (−50) = 150 − 25 = **125**.
+**Bước 2. Tính EV của B.** Khoản lỗ 50 được ghi là −50. EV(B) = 0,5 × 300 + 0,5 × (−50) = 150 − 25 = **125 triệu đồng**.
 
-Theo EV, B tốt hơn A 25. Nếu công ty có hàng trăm cơ hội kiểu B mỗi năm, chọn B đều đặn sẽ mang lại trung bình 125 mỗi lần.
+**Bước 3. So sánh.** Chênh lệch EV là 125 − 100 = **25 triệu đồng**, nghiêng về B. Trong một mùa Tết, B chỉ có hai kết quả là lãi 300 hoặc lỗ 50. Cả hai đều khác mức lãi kỳ vọng 125 triệu.
+
+**Bước 4. Kiểm tra lại trong Excel.** Điền 50% vào A2 và A3. Điền 300 vào B2 và `-50` vào B3. Tại C2, nhập `=SUMPRODUCT(A2:A3,B2:B3)`. Hàm này nhân từng cặp số cùng hàng rồi cộng lại. Kết quả là 125. Nếu Excel báo lỗi ở dấu phẩy, hãy đổi sang dấu chấm phẩy.
 
 #### Ví dụ nghiệp vụ
 
-Bán bảo hành mở rộng 300 nghìn đồng cho một chiếc máy. Xác suất máy hỏng trong thời gian bảo hành là 8%, chi phí sửa trung bình 2 triệu. Chi phí kỳ vọng của công ty = 0,08 × 2.000 = 160 nghìn. EV lợi nhuận mỗi hợp đồng = 300 − 160 = 140 nghìn. Đây là cách các công ty bảo hiểm và bảo hành tính giá.
+Cửa hàng bán gói bảo hành mở rộng giá 300 nghìn đồng mỗi máy. Giả sử mỗi máy có xác suất cần sửa trong thời hạn bảo hành là 8%. Với những máy này, tổng chi phí sửa trung bình là 2 triệu đồng mỗi máy.
+
+Chi phí sửa kỳ vọng mỗi hợp đồng là 0,08 × 2.000 = **160 nghìn đồng**. Cửa hàng kỳ vọng còn 300 − 160 = **140 nghìn đồng** trước khi trừ các chi phí khác.
 
 </Concept>
 
-<Concept id="c-ev-limits" title="EV chưa đủ để quyết định: rủi ro và độ tin cậy của xác suất" summary="EV bỏ qua mức độ rủi ro (có chịu được khoản lỗ không?) và chất lượng của các xác suất (ai ước lượng, dựa trên gì?).">
+<Concept id="c-ev-limits" title="EV chưa đủ để quyết định: rủi ro và độ tin cậy của xác suất" summary="Hãy xem doanh nghiệp chịu được mức lỗ nào và xác suất được ước lượng từ đâu.">
 
 #### Khái niệm
 
-EV là điểm khởi đầu tốt, nhưng **quyết định đúng** còn cần xét hai điều EV không chứa: **rủi ro** của từng phương án và **độ tin cậy** của các xác suất đã dùng.
+Hai phương án có cùng EV vẫn có thể khác nhau về **rủi ro**, tức khả năng gặp kết quả bất lợi và mức thiệt hại. Bạn cũng cần xem **độ tin cậy của xác suất**, tức con số ước lượng có căn cứ vững chắc đến đâu.
 
 #### Mô tả
 
-**Rủi ro:** hai phương án cùng EV có thể có mức rủi ro rất khác nhau. Câu hỏi đúng: **trường hợp xấu nhất là gì, và chịu được không?**
+**Tìm hiểu giới hạn của EV qua khoản tiền xưởng in phải dành để trả lương trước Tết.**
 
-**Độ tin cậy của xác suất:** "50% khả năng thành công" do ai ước lượng? Dựa trên dữ liệu 200 dự án tương tự, hay cảm giác của người đề xuất? Đổi 50% thành 35% có thể lật ngược kết luận.
+Nếu tự in lịch và lỗ 50 triệu đồng, xưởng còn đủ tiền trả lương không? Xưởng dựa vào đâu để ước tính khả năng có lãi là 50%? Con số này đến từ 200 dự án tương tự hay từ nhận định của người đề xuất?
 
 <div class="callout">**Ý chính:** EV là trung bình có trọng số theo xác suất, dùng để so sánh các phương án. Nhưng EV chưa phải tất cả: còn phải xét **rủi ro** (chịu được khoản lỗ không?), và **độ tin cậy của các xác suất** (ai ước lượng 50%, dựa trên gì?).</div>
 
 #### Đặc điểm
 
-- **EV hợp nhất khi quyết định lặp lại nhiều lần** và mỗi lần nhỏ so với quy mô công ty. Với quyết định lớn, một lần, rủi ro quan trọng hơn.
-- **Phân tích độ nhạy:** thử thay xác suất và kết quả trong một khoảng hợp lý, xem kết luận có đổi không.
-- **Người đề xuất thường lạc quan** về xác suất thành công; hỏi căn cứ.
-- Tình huống "chắc chắn lãi 100 hay đánh cược?" cuối tuần luyện đúng kỹ năng này.
+- **Phân tích độ nhạy** là thử thay đổi giả định để xem kết luận có đổi theo không.
+- Thử giảm xác suất lãi của B từ 50% xuống 35%. Xác suất lỗ tăng lên 65%. EV(B) = 0,35 × 300 + 0,65 × (−50) = **72,5 triệu đồng**. Lúc này A có EV cao hơn.
+- Bạn sẽ luyện cách cân nhắc này trong tình huống "Chắc chắn lãi 100 hay đánh cược?" cuối tuần.
 
 #### Ví dụ minh hoạ
+
+**Bước 1. Đọc bảng.** So sánh A với hai phương án mới là C và D. Đơn vị là triệu đồng.
 
 | | Kết quả | EV | Khả năng lỗ |
 | --- | --- | --- | --- |
@@ -490,11 +498,18 @@ EV là điểm khởi đầu tốt, nhưng **quyết định đúng** còn cần
 | C | 1% được +10.100, 99% được 0 | 101 | 0%, nhưng 99% không được gì |
 | D | 50% +1.200, 50% −1.000 | 100 | 50% lỗ 1.000 |
 
-Nếu một khoản lỗ 1.000 làm công ty không trả được lương, phương án D không chấp nhận được, dù EV ngang A. Câu hỏi đúng: **trường hợp xấu nhất là gì, và chịu được không?**
+**Bước 2. Tính EV.** A chắc chắn lãi 100. EV(C) = 0,01 × 10.100 + 0,99 × 0 = **101**. EV(D) = 0,5 × 1.200 + 0,5 × (−1.000) = **100**.
+
+**Bước 3. Kiểm tra lại.** Hai kết quả của D có xác suất bằng nhau. Lấy (1.200 − 1.000) / 2, bạn cũng được 100.
+
+**Bước 4. Xem trường hợp xấu nhất.** Trong ba phương án trên, C có EV cao nhất nhưng có tới 99% khả năng không được gì. D có EV bằng A nhưng có thể lỗ 1.000. Nếu khoản lỗ này khiến xưởng không trả được lương, bạn nên loại D.
 
 #### Ví dụ nghiệp vụ
 
-Hai phương án khuyến mãi ở ô code dưới đây: B có EV cao hơn A, nhưng 60% khả năng lỗ 100 triệu. Một công ty đang thiếu tiền mặt có thể chọn A dù EV thấp hơn; một công ty lớn chạy hàng chục chương trình mỗi năm có thể chọn B.
+Ô Python dưới đây dùng lại tên A và B cho **hai chương trình khuyến mãi**. Mỗi kết quả là phần lợi nhuận tăng hoặc giảm so với khi không khuyến mãi.
+
+- **A giảm giá 10%.** EV = 0,7 × 200 + 0,3 × (−50) = **125 triệu đồng**.
+- **B tặng quà cho đơn lớn.** EV = 0,4 × 500 + 0,6 × (−100) = **140 triệu đồng**.
 
 </Concept>
 
@@ -521,68 +536,92 @@ tests={[
   { code: "assert abs(mo_phong_B.mean() - ev_B) < 3", message: "Mô phỏng khớp EV (luật số lớn)" },
 ]} />
 
-B có EV cao hơn, nhưng 60% khả năng bị lỗ. Nếu công ty không chịu được một quý lỗ 100 triệu, A có thể là lựa chọn tốt hơn.
+**Mô phỏng** là dùng máy tính tạo kết quả ngẫu nhiên theo xác suất đã cho. Sau 100.000 lần mô phỏng B, mức lãi trung bình khoảng 139,1 triệu đồng, gần EV là 140 triệu. Tuy nhiên, B có 60% khả năng làm lợi nhuận giảm 100 triệu. Nếu công ty chỉ chịu được mức giảm tối đa 50 triệu, A có thể phù hợp hơn.
 
 ## Bài 7.4. Binomial: đọc hiểu một xác suất <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Mức **đọc hiểu** nghĩa là bạn chỉ cần **đọc hiểu**, không cần tự tính bằng tay. Mục tiêu của bài là biết khi nào một kết quả "trông có vẻ đặc biệt" thật sự bất thường.
+Trước đây, 50% khách ghé quầy mua hàng. Hôm nay, nhân viên thử cách tư vấn mới và có 8 trong 10 khách mua. Nếu cách tư vấn không tạo ra khác biệt, kết quả này hiếm đến đâu?
 
-<Concept id="c-binomial" title="Phân phối binomial" summary="Số lần 'thành công' trong n lần thử độc lập, mỗi lần cùng xác suất p. Ví dụ: số khách mua trong 10 khách, mỗi khách mua với xác suất 0,5.">
+<Concept id="c-binomial" title="Phân phối binomial" summary="Bạn có thể ước tính khả năng bán được hàng cho 8 khách trở lên trong 10 khách ghé quầy.">
 
 #### Khái niệm
 
-**Phân phối binomial** (nhị thức) mô tả **số lần "thành công"** trong **n lần thử độc lập**, khi mỗi lần thử chỉ có hai kết quả (thành công/thất bại) với **cùng xác suất thành công p**.
+**Phân phối binomial** (phân phối nhị thức) mô tả số lần thành công trong **n** lần thử độc lập. Mỗi lần thử chỉ có hai kết quả và có cùng xác suất thành công **p**. Bạn có thể dùng phân phối này để tính xác suất có đúng 8 người mua trong 10 khách.
+
+"Thành công" là sự kiện bạn muốn đếm. Khi theo dõi hàng trả lại, mỗi đơn bị trả được tính là một lần "thành công".
 
 #### Mô tả
 
-Binomial đếm số lần "thành công" trong n lần thử độc lập, mỗi lần có cùng xác suất p. Kết quả hay rơi quanh **mean = n × p** (cũng chính là EV), và càng xa mean thì càng hiếm.
+**Tìm hiểu phân phối nhị thức qua 10 khách ghé quầy bánh mì vào buổi sáng.**
 
-Các ví dụ business: số đơn bị trả lại trong 100 đơn, số email được mở trong 1.000 email gửi đi, số hồ sơ vay được duyệt trong 50 hồ sơ.
+Bạn cần kiểm tra 4 điều kiện.
+
+1. **Số lần thử cố định.** Bạn chọn theo dõi 10 khách đầu tiên, tức n = 10.
+2. **Mỗi lần có hai kết quả.** Khách mua hoặc không mua. Người mua 3 ổ vẫn chỉ được tính là 1 khách mua.
+3. **Cùng xác suất.** Giả sử mỗi khách có xác suất mua p = 0,5, tức 50%.
+4. **Độc lập.** Biết khách này mua không làm thay đổi xác suất mua của khách khác. Điều này có thể không đúng khi khách đi theo nhóm và đặt chung.
 
 #### Đặc điểm
 
-- **Cần bốn điều kiện:** số lần thử cố định, hai kết quả, cùng xác suất mỗi lần, các lần độc lập.
-- **n càng lớn, phân phối càng giống hình chuông** (gần normal) quanh n × p.
-- **Tỷ lệ quan sát được** (số thành công / n) dao động quanh p; n càng lớn dao động càng ít. Đây là nền của luật số lớn (Tuần 8) và A/B test (Tuần 10).
-- **Trong thực tế điều kiện độc lập hay bị vi phạm** (khách đi theo nhóm cùng mua hoặc cùng không mua), làm dao động lớn hơn lý thuyết.
+- **Số lần thành công kỳ vọng** là n × p. Ở quầy bánh mì, bạn kỳ vọng 10 × 0,5 = **5 khách mua**.
+- Khi số người dự kiến mua và số người dự kiến không mua đều đủ lớn, phân phối số khách mua thường gần hình chuông của phân phối chuẩn.
+- **Tỷ lệ quan sát được** bằng số lần thành công chia cho n. Khi n tăng, tỷ lệ này thường ít dao động quanh p hơn (Tuần 8).
 
 #### Ví dụ minh hoạ
 
-10 khách vào cửa hàng, mỗi khách có 50% khả năng mua, độc lập với nhau. Số khách mua là một biến binomial với n = 10, p = 0,5. Nó có thể từ 0 đến 10, nhưng hay rơi vào quanh 5:
+**Bước 1. Xem phạm vi của bảng.** Số khách mua có thể từ 0 đến 10. Bảng chỉ liệt kê từ 3 người mua trở lên.
 
 | Số khách mua | 3 | 4 | 5 | 6 | 7 | 8 trở lên |
 | --- | --- | --- | --- | --- | --- | --- |
 | Xác suất (xấp xỉ) | 12% | 21% | 25% | 21% | 12% | 5,5% |
 
+**Bước 2. Đọc từng cột.** Xác suất đúng 5 khách mua là khoảng 25%. Cột cuối gộp 3 trường hợp có 8, 9 hoặc 10 khách mua.
+
+**Bước 3. So sánh.** Xác suất **đúng 8 khách mua** là khoảng 4,39%. Xác suất **ít nhất 8 khách mua** là khoảng 5,47%, làm tròn thành **5,5%**.
+
+**Bước 4. Kiểm tra lại trong Excel.** Hàm `BINOM.DIST` tính xác suất nhị thức. Chọn định dạng **%** và hiển thị hai chữ số sau dấu phẩy.
+
+- `=BINOM.DIST(8,10,50%,FALSE)` cho xác suất đúng 8 người mua.
+- `=1-BINOM.DIST(7,10,50%,TRUE)` lấy 1 trừ xác suất có từ 0 đến 7 người mua. Kết quả là xác suất có ít nhất 8 người mua.
+
+Bảng không cộng thành 100% vì đã lược bỏ các trường hợp 0, 1, 2 người mua. Các tỷ lệ cũng đã được làm tròn riêng.
+
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ trả hàng bình thường là 5%. Một lô 200 đơn có trung bình n × p = 10 đơn trả lại. Lô tuần này có 12 đơn trả lại: nằm trong dao động bình thường. Lô có 25 đơn trả lại thì rất khó xảy ra nếu tỷ lệ vẫn là 5%, cần điều tra.
+Bạn có thể đếm số thư được mở trong 1.000 email, số hồ sơ được duyệt trong 50 hồ sơ vay hoặc số đơn bị trả trong 100 đơn hàng.
+
+Giả sử các đơn độc lập và mỗi đơn có xác suất bị trả là 5%. Với lô 200 đơn, số đơn trả lại kỳ vọng là 200 × 5% = **10 đơn**.
+
+- Xác suất có **ít nhất 12 đơn** bị trả là khoảng 30%. Mức này chưa đủ để kết luận tỷ lệ trả hàng đã tăng.
+- Xác suất có **ít nhất 25 đơn** bị trả chỉ khoảng 0,0026%. Nếu gặp lô như vậy, bạn nên kiểm tra sản phẩm và quy trình giao hàng.
 
 </Concept>
 
-<Concept id="c-rare" title="Đọc xác suất như 'bao lâu mới gặp một lần'" summary="Xác suất 5,5% nghĩa là khoảng 1 trong 18 lần. Hiếm nhưng không phải không thể. Một lần chưa đủ kết luận; lặp lại nhiều lần mới đáng chú ý.">
+<Concept id="c-rare" title="Đọc xác suất như 'bao lâu mới gặp một lần'" summary="Xác suất 5,5% tương ứng trung bình khoảng 1 trong 18 lần quan sát. Khoảng cách giữa hai lần gặp có thể thay đổi.">
 
 #### Khái niệm
 
-Một cách đọc xác suất rất trực quan: **đổi xác suất thành tần suất "1 trong bao nhiêu lần"**. Xác suất p tương ứng khoảng **1 lần trong 1/p lần**.
+Giả sử các lần thử độc lập và xác suất xảy ra sự kiện luôn bằng nhau, lớn hơn 0. Bạn lấy **1 chia cho xác suất của sự kiện** để tính số lần thử trung bình cần chờ đến khi gặp sự kiện lần đầu.
 
 #### Mô tả
 
-"Xác suất có ít nhất 8/10 khách mua khi p = 0,5 là khoảng 5,5%" nghĩa là: nếu khả năng mua thật sự chỉ 50%, thì cứ khoảng **18 ngày** (1 / 0,055) mới có 1 ngày đạt 8/10.
+**Tìm hiểu cách đọc xác suất qua những buổi sáng đông khách mua bánh mì.**
 
-- Hiếm, nhưng **không phải không thể xảy ra**: trong một tháng làm việc, gặp một ngày như vậy là bình thường.
-- **Một ngày 8/10 chưa đủ** để kết luận khả năng mua đã tăng.
-- **Nhiều ngày liên tiếp** như vậy mới đáng chú ý: hai ngày liền là khoảng 1 trong 330 (0,055 × 0,055), ba ngày liền là khoảng 1 trong 6.000.
+**Bước 1. Chọn đúng xác suất.** Mỗi sáng, bạn theo dõi 10 khách đầu tiên. Xác suất một khách mua là 50%. Xác suất có ít nhất 8 khách mua là khoảng 5,5%.
+
+**Bước 2. Đổi ra số ngày.** Tính 1 / 0,055 ≈ **18 ngày**. Đây là mức trung bình dài hạn. Bạn có thể gặp hai ngày như vậy liên tiếp hoặc cả tháng không gặp.
+
+**Bước 3. Kiểm tra lại.** Trong 1.000 ngày, bạn kỳ vọng khoảng 1.000 × 5,5% = 55 ngày đạt mức này. Chia 1.000 cho 55, bạn cũng được khoảng 18 ngày.
 
 #### Đặc điểm
 
-- **Sự kiện hiếm vẫn xảy ra thường xuyên nếu có nhiều cơ hội:** 100 cửa hàng, mỗi cửa hàng 5,5% khả năng có ngày "đặc biệt", thì mỗi ngày trung bình có khoảng 5 cửa hàng "đặc biệt".
-- **Câu hỏi đúng không phải "kết quả này có hiếm không?"** mà là "nếu không có gì thay đổi, kết quả như thế này hay ít nhất như thế này xảy ra thường xuyên cỡ nào?". Đây là ý tưởng của p-value ở Tuần 10.
-- **Cẩn thận khi chọn kết quả sau khi đã thấy dữ liệu:** tìm trong 100 cửa hàng rồi chỉ báo cửa hàng "đặc biệt nhất" thì gần như luôn tìm thấy điều bất thường.
+- **Xét các ngày liên tiếp đã chọn trước.** Giả sử các ngày độc lập. Dùng xác suất đã làm tròn, bạn được 0,055 × 0,055 ≈ 0,30% cho 2 ngày đều đạt ít nhất 8/10. Điều này tương ứng khoảng **1 trong 330** cặp ngày. Với 3 ngày liên tiếp, con số này là khoảng **1 trong 6.000**.
+- **Xét nhiều cửa hàng.** Với 100 cửa hàng như trên, trung bình mỗi ngày có khoảng 5 cửa hàng đạt ít nhất 8/10. Nếu chỉ báo cáo nơi bán tốt nhất, bạn dễ đánh giá quá cao kết quả.
+- Nếu đã chọn kiểm tra theo hướng tăng, bạn hỏi "Giả sử tỷ lệ mua vẫn là 50%, xác suất có ít nhất 8 trong 10 khách mua là bao nhiêu?" Câu trả lời 5,47% chính là **p-value** (giá trị p) trong ví dụ này. Bạn sẽ học kỹ hơn ở Tuần 10.
 
 #### Ví dụ nghiệp vụ
 
-Một nhân viên bán hàng chốt 8/10 khách trong ngày đầu dùng kịch bản mới. Trưởng nhóm muốn áp kịch bản cho cả đội. Bạn chỉ ra: với tỷ lệ chốt cũ 50%, chuyện này xảy ra khoảng 1 lần mỗi 18 ngày. Đề xuất: thử thêm 2 tuần với vài người trước khi kết luận.
+Một ngày bán được hàng cho 8/10 khách chưa đủ để kết luận cách tư vấn mới tốt hơn. Bạn có thể đề xuất **thử nghiệm A/B** trong 2 tuần với vài nhân viên. Chia ngẫu nhiên khách thành hai nhóm. Một nhóm được tư vấn theo cách cũ, nhóm kia theo cách mới. Xác định trước số khách cần có ở mỗi nhóm để so sánh tỷ lệ mua.
 
 </Concept>
 
@@ -604,10 +643,12 @@ tests={[
   { code: "assert abs(mo_phong - p_it_nhat_8) < 0.005", message: "Mô phỏng khớp công thức" },
 ]} />
 
+**Đối chiếu kết quả.** Ô Python tính xác suất có ít nhất 8 khách mua bằng cách cộng xác suất có đúng 8, 9 và 10 khách mua. Công thức cho khoảng **5,47%**. Trong 100.000 ngày mô phỏng, có 5.442 ngày đạt mức này, tương ứng **5,442%**.
+
 <Quiz client:visible id="w07-q-dist" questions={[
-  { q: "Chi tiêu trung bình mỗi khách là 2 triệu, median là 400 nghìn. Câu nào đúng?", options: ["Phần lớn khách chi khoảng 2 triệu", "Phần lớn khách chi ít, một số ít khách chi rất nhiều", "Dữ liệu có lỗi"], answer: 1, explain: "Mean gấp 5 lần median là dấu hiệu long tail." },
+  { q: "Chi tiêu trung bình mỗi khách là 2 triệu, median là 400 nghìn. Câu nào đúng?", options: ["Phần lớn khách chi khoảng 2 triệu", "Phần lớn khách chi ít, một số ít khách chi rất nhiều", "Dữ liệu có lỗi"], answer: 1, explain: "Trung bình gấp 5 lần trung vị gợi ý một số khách chi rất nhiều. Đây là lựa chọn hợp lý nhất trong ba phương án. Cần xem phân phối thực tế để biết quy mô nhóm này." },
   { q: "Thời gian xử lý đơn có dạng gần normal, mean 30 phút, sd 5 phút. Khoảng 95% đơn xử lý trong bao lâu?", options: ["25–35 phút", "20–40 phút", "15–45 phút"], answer: 1, explain: "Mean ± 2 sd = 30 ± 10 phút." },
-  { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV chỉ là trung bình dài hạn. Rủi ro và độ tin cậy của xác suất cũng là một phần của quyết định." },
+  { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV là trung bình có trọng số theo xác suất. Bạn còn cần xem mức lỗ có thể xảy ra, khả năng chịu lỗ và căn cứ dùng để ước lượng xác suất." },
 ]} />
 
 ## Thực hành Python: mô phỏng với numpy.random <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
