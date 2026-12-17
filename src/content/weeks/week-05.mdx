@@ -1,7 +1,7 @@
 ---
 week: 5
 title: Data quality, join và bẫy trung bình
-minutes: 225
+minutes: 235
 goals:
   - "Kiểm tra dữ liệu theo 5 chiều chất lượng: đủ, đúng, nhất quán, kịp thời, duy nhất."
   - "Nhận ra và chặn lỗi nhân dòng (fan-out) khi merge."
@@ -83,28 +83,34 @@ Tuần 4 dạy cách tóm tắt dữ liệu. Tuần này dạy cách **không b�
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 6 phần lý thuyết (16 khối) | 40 đến 50 phút |
+| Đọc 6 phần lý thuyết (16 khối) | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 8 ô code (2 bài thêm dùng dữ liệu hãng bay) | 80 đến 95 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (không bắt buộc) | 7 phút |
-| **Tổng** | **khoảng 3 giờ 45 phút** |
+| **Tổng** | **khoảng 3 giờ 55 phút** |
 
 </div>
 
 ## Bài 5.1. Năm chiều chất lượng dữ liệu <span class="badge lvl7">[7]</span>
 
-Mọi phân tích đều đứng trên giả định "dữ liệu đúng". Bài này biến giả định đó thành một danh sách kiểm tra cụ thể gồm 5 chiều, chạy được trong vài phút mỗi khi nhận dữ liệu mới.
+Excel có thể cộng đúng từng ô mà báo cáo tháng 6 vẫn sai. Chẳng hạn, cửa hàng chưa gửi đủ dữ liệu. Trước khi báo cáo, bạn hãy kiểm tra 5 mặt của dữ liệu, còn gọi là **5 chiều**.
 
-<Concept id="c-dq" title="Chất lượng dữ liệu và bộ kiểm tra 5 chiều" summary="Đủ, đúng, nhất quán, kịp thời, duy nhất. Chạy bộ kiểm tra mỗi khi nhận dữ liệu mới, trước khi tính bất cứ con số nào.">
+<Concept id="c-dq" title="Chất lượng dữ liệu và 5 câu hỏi cần kiểm tra" summary="Dữ liệu đã đủ, đúng, nhất quán, kịp thời và không bị ghi trùng chưa?">
 
 #### Khái niệm
 
-**Chất lượng dữ liệu** (data quality) là mức độ dữ liệu **phù hợp để dùng** cho mục đích phân tích. Thay vì cảm tính "dữ liệu có vẻ ổn", ta đánh giá theo **5 chiều**, mỗi chiều một câu hỏi kiểm tra được.
+**Chất lượng dữ liệu** là mức độ dữ liệu đáp ứng mục đích sử dụng. Bảng có đủ giao dịch từ ngày 1/6 đến 20/6 dùng được cho báo cáo 20 ngày đầu tháng. Bạn chưa thể dùng bảng đó để kết luận về cả tháng 6.
 
 #### Mô tả
+
+**Tìm hiểu 5 chiều chất lượng dữ liệu qua bảng bán hàng của một chuỗi cửa hàng.**
+
+Trong bảng dưới, **Region** là vùng bán hàng. **Sales** là doanh thu, **Quantity** là số lượng. **Product ID** là mã sản phẩm, **Order Date** là ngày đặt hàng.
+
+Cột cuối dùng **pandas**, bộ công cụ xử lý bảng dữ liệu trong ngôn ngữ lập trình Python. `df` là tên bảng trong đoạn mã. Nếu mới học, bạn cứ đọc 3 cột đầu trước.
 
 | Chiều | Câu hỏi kiểm tra | Ví dụ lỗi | Check bằng pandas |
 | --- | --- | --- | --- |
@@ -114,88 +120,99 @@ Mọi phân tích đều đứng trên giả định "dữ liệu đúng". Bài 
 | **Kịp thời** (timeliness) | Dữ liệu có cập nhật đến kỳ cần không? | Báo cáo tháng 6 nhưng dữ liệu chỉ đến 20/6 | `df["Order Date"].max()` |
 | **Duy nhất** (uniqueness) | Có dòng trùng không? | Một dòng bị nhập 2 lần | `df.duplicated().sum()` |
 
-Thói quen: **chạy bộ kiểm tra này mỗi khi nhận dữ liệu mới**, trước khi tính bất cứ con số nào. Ghi lại lỗi tìm được và cách xử lý vào một "nhật ký dữ liệu" (data log).
-
 #### Đặc điểm
 
-- **Lỗi dữ liệu hiếm khi báo đỏ.** Python và Excel vẫn tính ra con số; chỉ bộ kiểm tra mới phát hiện được.
-- **Lỗi càng phát hiện sớm càng rẻ.** Phát hiện trước khi làm báo cáo mất 5 phút; phát hiện sau khi sếp đã trình lên ban giám đốc thì mất uy tín.
-- **Không phải mọi lỗi đều phải sửa ngay,** nhưng mọi lỗi đều phải **biết** và **ghi lại**, kèm đánh giá ảnh hưởng tới con số.
-- 5 khối tiếp theo đi sâu từng chiều.
+- Các ví dụ lỗi trong bảng là dấu hiệu cần kiểm tra. Doanh thu âm có thể do khách trả hàng.
+- Đếm ô trống không giúp bạn phát hiện một ngày bị thiếu toàn bộ giao dịch.
+- Hãy dành 5 phút kiểm tra tệp mới. Lập **nhật ký dữ liệu** để ghi từng vấn đề, mức ảnh hưởng và cách xử lý.
 
 #### Ví dụ nghiệp vụ
 
-Bạn nhận file doanh thu tháng từ ba chi nhánh. Chạy bộ kiểm tra: chi nhánh A thiếu 2 ngày cuối tháng (kịp thời), chi nhánh B có 15 dòng trùng do xuất file hai lần (duy nhất), chi nhánh C ghi đơn vị nghìn đồng thay vì đồng (nhất quán). Ba lỗi, ba email trong 10 phút, trước khi một con số sai nào được gửi đi.
+**Bước 1.** Bạn nhận báo cáo tháng từ 3 chi nhánh. Chi nhánh A chưa gửi 2 ngày cuối tháng. Chi nhánh B gộp nhầm hai lần xuất tệp nên có 15 dòng trùng. Chi nhánh C ghi nghìn đồng trong khi các nơi khác ghi đồng.
+
+**Bước 2.** Trong 10 phút, bạn gửi 3 email. Bạn đề nghị A bổ sung dữ liệu, B xác nhận dòng trùng và C xác nhận đơn vị tiền.
+
+**Bước 3. Kiểm tra lại.** Khi đã đủ ngày, hết dòng trùng và cùng đơn vị tiền, hãy đối chiếu tổng với từng chi nhánh.
 
 </Concept>
 
-<Concept id="c-dq-complete" title="Chiều 'Đủ' (completeness)" summary="Có thiếu dòng, thiếu cột, thiếu giá trị không? Đếm ô trống theo cột và so số dòng với kỳ vọng.">
+<Concept id="c-dq-complete" title="Chiều 'Đủ' (completeness)" summary="Kiểm tra đủ cột, đủ dòng và đủ giá trị cần dùng. Muốn tìm dòng bị thiếu, hãy đối chiếu với danh sách dự kiến.">
 
 #### Khái niệm
 
-**Tính đầy đủ** đánh giá dữ liệu **có thiếu gì so với kỳ vọng không**: thiếu giá trị trong ô (missing values), thiếu dòng (cả một ngày, một chi nhánh không có), hoặc thiếu cột cần cho phân tích.
+**Tính đầy đủ** cho biết bảng có đủ cột, dòng và giá trị cần cho báo cáo hay chưa.
 
 #### Mô tả
 
-Hai loại thiếu cần kiểm tra:
+**Tìm hiểu tính đầy đủ qua bảng chấm công của một cửa hàng.**
 
-- **Thiếu giá trị:** ô trống trong một cột. Đếm bằng `df.isna().sum()` cho từng cột. Cột Region trống 3% nghĩa là 3% doanh thu sẽ "biến mất" khỏi báo cáo theo vùng.
-- **Thiếu dòng:** khó phát hiện hơn, vì không có gì để đếm. Cách kiểm tra là **so với kỳ vọng**: mỗi ngày phải có dữ liệu, mỗi chi nhánh phải có mặt, tổng doanh thu phải gần với số kế toán.
+- **Thiếu cột.** Bảng không có cột giờ vào làm.
+- **Thiếu dòng.** Một nhân viên có tên trong lịch trực nhưng không có dòng chấm công.
+- **Thiếu giá trị.** Nhân viên có dòng chấm công nhưng ô giờ vào làm bị bỏ trống.
+
+Trong Excel, `=COUNTBLANK(B2:B101)` đếm ô trống từ B2 đến B101. Trong pandas, `df.isna().sum()` đếm giá trị thiếu theo từng cột.
 
 #### Đặc điểm
 
-- **Thiếu dòng nguy hiểm hơn thiếu ô,** vì không để lại dấu vết trong file.
-- **Kiểm tra thiếu dòng bằng nghiệp vụ:** đếm số ngày có dữ liệu trong tháng, đếm số chi nhánh, so tổng với nguồn khác.
-- **Ô trống không phải lúc nào cũng là lỗi:** cột "Ngày huỷ" trống với đơn không huỷ là đúng. Phải hiểu ý nghĩa trước khi xử lý (Bài 5.5).
-- Ghi rõ tỷ lệ thiếu theo từng cột vào nhật ký dữ liệu.
+- Giả sử 3 trong 100 dòng thiếu Region, tức **3% số dòng**. Nếu 3 dòng đó có doanh thu 2 triệu trên tổng 10 triệu đồng, phần doanh thu chưa biết vùng là 2 ÷ 10 = **20%**.
+- Đối chiếu với lịch hoạt động. Ngày không có giao dịch có thể là ngày nghỉ hoặc ngày cửa hàng không bán được hàng.
+- Ô "Ngày huỷ" để trống là hợp lý nếu đơn chưa bị huỷ. Bài 5.5 sẽ giúp bạn phân biệt các nguyên nhân thiếu dữ liệu.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo doanh thu tuần đột nhiên giảm 14%. Kiểm tra số ngày có dữ liệu theo từng cửa hàng: một cửa hàng không có dữ liệu ngày thứ Bảy vì máy POS mất kết nối, dữ liệu chưa đồng bộ lên. Doanh thu thật không giảm.
+**Bước 1.** Tuần trước cửa hàng thu 100 triệu đồng. Báo cáo tuần này ghi 86 triệu đồng, giảm 14%. Bạn phát hiện thiếu dữ liệu thứ Bảy.
+
+**Bước 2.** Cửa hàng xác nhận máy bán hàng (POS) mất kết nối. Các giao dịch vẫn lưu trên máy nhưng chưa chuyển về hệ thống chung.
+
+**Bước 3. Kiểm tra lại.** Sổ bán hàng ghi thứ Bảy thu 14 triệu đồng. Sau khi cập nhật, doanh thu tuần này là 86 + 14 = **100 triệu đồng**, bằng tuần trước.
 
 </Concept>
 
-<Concept id="c-dq-valid" title="Chiều 'Đúng' (validity, accuracy)" summary="Giá trị có hợp lệ và hợp lý không? Kiểm tra miền giá trị, quan hệ logic giữa các cột, và so với nguồn đối chiếu.">
+<Concept id="c-dq-valid" title="Chiều 'Đúng' gồm hợp lệ và chính xác" summary="Hợp lệ nghĩa là đúng quy tắc. Chính xác nghĩa là khớp với sự việc thực tế.">
 
 #### Khái niệm
 
-**Tính đúng** gồm hai mức:
+Trong bài này, **tính đúng** gồm hai mặt.
 
-- **Hợp lệ** (validity): giá trị nằm trong **miền cho phép** theo quy tắc. Quantity phải là số nguyên dương; Discount từ 0 đến 1; ngày giao không trước ngày đặt.
-- **Chính xác** (accuracy): giá trị **khớp với thực tế**. Đơn ghi 2 cái ghế thì khách thật sự mua 2 cái.
+- **Hợp lệ** (validity) nghĩa là giá trị nằm trong phạm vi cho phép và phù hợp với các cột liên quan.
+- **Chính xác** (accuracy) nghĩa là giá trị được ghi khớp với thực tế.
 
 #### Mô tả
 
-Hợp lệ kiểm tra được bằng quy tắc:
+**Tìm hiểu sự khác nhau giữa hợp lệ và chính xác qua đơn mua ghế cho văn phòng.**
 
-- **Miền giá trị:** `(df["Sales"] <= 0).sum()`, `df["Discount"].between(0, 1).all()`.
-- **Quan hệ giữa các cột:** `(df["Ship Date"] < df["Order Date"]).sum()` phải bằng 0.
-- **Min, max từ `describe()`** (Tuần 4): tuổi 250, giá âm là lỗi rõ ràng.
-
-Chính xác thì khó hơn: cần **đối chiếu với nguồn khác** (tổng doanh thu so với sổ kế toán, tồn kho so với kiểm kê) hoặc kiểm tra mẫu ngẫu nhiên vài dòng với chứng từ gốc.
+Công ty mua 2 chiếc ghế. Nhân viên nhập Quantity là 20. Nếu ô này chỉ yêu cầu số nguyên dương thì cả 2 và 20 đều hợp lệ. Đối chiếu phiếu giao hàng, bạn mới biết 20 là sai.
 
 #### Đặc điểm
 
-- **Hợp lệ chưa chắc chính xác:** "Quantity = 20" hợp lệ nhưng có thể là nhập nhầm từ 2.
-- **Quy tắc hợp lệ đến từ nghiệp vụ,** nên cần hỏi người vận hành: chiết khấu tối đa là bao nhiêu? giá có bao giờ bằng 0 không (hàng tặng)?
-- **Outlier ở Tuần 4** là một công cụ phát hiện giá trị nghi sai chính xác.
-- Ghi rõ số dòng vi phạm từng quy tắc, và quyết định xử lý.
+- **Doanh thu.** `(df["Sales"] <= 0).sum()` đếm các dòng có doanh thu bằng 0 hoặc âm. Hãy kiểm tra xem có hàng tặng hoặc hàng trả lại không.
+- **Chiết khấu.** Discount là tỷ lệ giảm giá. Lệnh `df["Discount"].between(0, 1).all()` kiểm tra mọi tỷ lệ có nằm từ 0 đến 1 (0% đến 100%) hay không.
+- **Ngày tháng.** Ship Date là ngày gửi hàng. Sau khi chuyển hai cột sang kiểu ngày, dùng `(df["Ship Date"] < df["Order Date"]).sum()` để đếm dòng gửi trước ngày đặt. Kết quả mong đợi là 0.
+- **Giá trị bất thường.** Lệnh `describe()` cho biết cả giá trị nhỏ nhất và lớn nhất. Nếu thấy tuổi khách là 250, hãy kiểm tra phiếu gốc.
 
 #### Ví dụ nghiệp vụ
 
-Kiểm tra bảng lương: 3 nhân viên có ngày nghỉ việc trước ngày vào làm. Không phải gian lận, mà người nhập đã gõ nhầm năm (2025 thành 2052 ở ngày vào làm). Một quy tắc đơn giản về quan hệ giữa hai cột đã bắt được lỗi.
+**Bước 1.** Trong bảng lương, cột B ghi ngày vào làm, cột C ghi ngày nghỉ việc.
+
+**Bước 2.** Nhập `=C2<B2` vào D2 rồi sao chép xuống. Chỉ xét những dòng có đủ hai ngày. Có 3 dòng trả về `TRUE`, nghĩa là ngày nghỉ sớm hơn ngày vào làm.
+
+**Bước 3. Kiểm tra lại.** Hồ sơ nhân sự cho thấy năm vào làm 2025 bị gõ thành 2052. Sau khi sửa, cả 3 dòng trả về `FALSE`. Ngày nghỉ không còn sớm hơn ngày vào làm.
 
 </Concept>
 
-<Concept id="c-dq-consistent" title="Chiều 'Nhất quán' (consistency)" summary="Cùng một thứ có được ghi giống nhau ở mọi nơi không? Một mã hai tên, nhiều cách viết, đơn vị lẫn lộn đều phá vỡ tổng hợp.">
+<Concept id="c-dq-consistent" title="Chiều 'Nhất quán' (consistency)" summary="Kiểm tra cách viết, mã, đơn vị và định nghĩa trước khi gộp dữ liệu từ nhiều nơi.">
 
 #### Khái niệm
 
-**Tính nhất quán** đánh giá **cùng một thực thể hoặc cùng một khái niệm có được ghi giống nhau** trong bảng và giữa các bảng không.
+**Tính nhất quán** cho biết các nơi có dùng cùng quy ước để ghi cùng một thông tin hay không.
 
 #### Mô tả
 
-Các dạng bất nhất hay gặp:
+**Tìm hiểu tính nhất quán qua địa chỉ giao hàng ở Hà Nội.**
+
+Khách ghi "HN", nhân viên ghi "Ha Noi", phần mềm ghi "Hà Nội". Excel có thể đếm thành 3 nhóm.
+
+**Merge** là ghép hai bảng theo cột chung. **Fan-out** xảy ra khi một dòng ở bảng đầu khớp với nhiều dòng ở bảng kia nên xuất hiện nhiều lần sau khi ghép.
 
 | Dạng | Ví dụ | Hậu quả |
 | --- | --- | --- |
@@ -204,75 +221,98 @@ Các dạng bất nhất hay gặp:
 | Đơn vị lẫn lộn | Có dòng ghi đồng, có dòng nghìn đồng | Tổng sai cả bậc độ lớn |
 | Định nghĩa khác nhau giữa nguồn | Doanh thu trước và sau thuế | Hai báo cáo không khớp |
 
-Kiểm tra "một mã một tên": `df.groupby("Product ID")["Product Name"].nunique()` rồi xem mã nào lớn hơn 1. Kiểm tra nhãn: `df["City"].value_counts()` và đọc lướt danh sách.
+Ở dòng đầu của bảng, số dòng chỉ tăng nếu một dòng bán hàng khớp với cả 2 tên. Nhầm đồng với nghìn đồng khiến một khoản tiền sai 1.000 lần.
 
 #### Đặc điểm
 
-- **Bất nhất là hệ quả của dữ liệu lặp** (denormalization, Tuần 2): thông tin chép ở nhiều nơi thì có nơi sửa, có nơi quên.
-- **Chuẩn hoá nhãn trước khi tổng hợp:** viết hoa/thường, bỏ khoảng trắng thừa, quy về một bảng mã chuẩn.
-- **Bất nhất giữa nguồn** thường không phải lỗi dữ liệu mà là khác **định nghĩa** (Tuần 1). Hỏi định nghĩa trước khi "sửa".
+- Dùng `df.groupby("Product ID")["Product Name"].nunique()` để đếm số tên sản phẩm (Product Name) khác nhau theo từng mã. Với mã có hơn 1 tên, hãy kiểm tra lịch sử đổi tên.
+- Dùng `df["City"].value_counts()` để đếm số lần xuất hiện của từng tên thành phố (City). Bỏ khoảng trắng thừa và quy các cách viết về tên thống nhất.
+- Trước khi cộng tiền, kiểm tra đơn vị và cách tính thuế của từng nguồn.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo khách hàng theo tỉnh có 71 tỉnh, trong khi cả nước chỉ có 34 tỉnh thành sau sáp nhập. Lý do: dữ liệu cũ dùng tên tỉnh trước sáp nhập, cộng thêm các cách viết khác nhau. Cần một bảng quy đổi chuẩn trước khi làm báo cáo.
+**Bước 1.** Bảng khách hàng có 71 cách ghi địa phương. Bạn cần báo cáo theo danh mục 34 tỉnh, thành phố sau sáp nhập.
+
+**Bước 2.** Giữ cột tên gốc. Dùng bảng quy đổi để gắn mã mới cho từng tên cũ và từng cách viết đã xác minh.
+
+**Bước 3. Kiểm tra lại.** Tìm tên chưa có mã. Tổng số khách phải giữ nguyên. Báo cáo có thể có ít hơn 34 nhóm nếu một số tỉnh chưa có khách.
 
 </Concept>
 
-<Concept id="c-dq-timely" title="Chiều 'Kịp thời' (timeliness)" summary="Dữ liệu đã cập nhật đến kỳ cần phân tích chưa? Kiểm tra ngày lớn nhất, và độ trễ của từng nguồn.">
+<Concept id="c-dq-timely" title="Chiều 'Kịp thời' (timeliness)" summary="Kiểm tra dữ liệu đã cập nhật đến ngày nào và có sẵn đúng lúc bạn cần dùng chưa.">
 
 #### Khái niệm
 
-**Tính kịp thời** đánh giá dữ liệu **đã được cập nhật đến thời điểm cần dùng chưa**, và **độ trễ** giữa lúc sự việc xảy ra và lúc dữ liệu có mặt.
+**Tính kịp thời** cho biết dữ liệu có sẵn đúng lúc bạn cần dùng hay không. **Độ trễ** là khoảng thời gian từ khi sự việc xảy ra đến khi bạn nhận được dữ liệu.
 
 #### Mô tả
 
-Việc đầu tiên khi nhận file là xem khoảng ngày nó thực sự phủ, bằng ngày nhỏ nhất và ngày lớn nhất. Việc thứ hai là hiểu độ trễ, vì độ trễ khác nhau theo loại dữ liệu: đơn hàng có ngay trong ngày, nhưng **hàng trả lại** có thể về sau 2 tuần, và **lợi nhuận** chỉ chốt sau khi kế toán phân bổ chi phí cuối tháng. Báo cáo lợi nhuận tháng làm vào ngày 2 tháng sau sẽ khác báo cáo làm vào ngày 15.
+**Tìm hiểu tính kịp thời qua báo cáo bán quần áo trên mạng.**
+
+Cửa hàng ghi nhận đơn ngay khi khách đặt. Khách có thể trả hàng sau 2 tuần. Kế toán cần thêm thời gian để tính chi phí. Báo cáo lợi nhuận lập ngày 2 tháng sau có thể khác bản cập nhật ngày 15.
 
 #### Đặc điểm
 
-- **Kỳ cuối cùng thường chưa đầy đủ.** Đừng so tháng hiện tại (chưa hết) với tháng trước (đã đủ) mà không quy về mỗi ngày.
-- **Mỗi nguồn có lịch cập nhật riêng.** Ghép hai nguồn có độ trễ khác nhau dễ ra con số "lệch kỳ".
-- **Ghi rõ "dữ liệu tính đến ngày…"** trên mọi báo cáo.
-- Liên quan tới **base effect** (Tuần 3): kỳ chưa đủ dữ liệu là một kỳ gốc bất thường.
+- Ghi rõ "Dữ liệu tính đến ngày..." và cho biết số liệu đã chốt hay còn tạm tính.
+- Ngày mới nhất trong tệp không cho biết từng cửa hàng đã gửi đủ dữ liệu hay chưa.
+- So sánh hai kỳ có cùng phạm vi. Nếu mới có 20 ngày đầu tháng này, hãy so với 20 ngày đầu tháng trước.
 
 #### Ví dụ minh hoạ
 
-Báo cáo tháng 6 nhưng ngày lớn nhất trong file là 20/6: 10 ngày cuối tháng bị thiếu, doanh thu tháng 6 trông như giảm 30%. Kiểm tra nhanh: `df["Order Date"].max()` và `df["Order Date"].min()`.
+**Bước 1.** Bạn cần doanh thu cả tháng 6. Trong Excel, cột B chứa ngày đặt hàng ở dạng ngày. Nhập `=MIN(B:B)` và `=MAX(B:B)` ở cột khác để tìm ngày đầu và ngày cuối.
+
+**Bước 2.** Trong pandas, hai lệnh tương ứng là `df["Order Date"].min()` và `df["Order Date"].max()`. Ngày cuối trong tệp là 20/6.
+
+**Bước 3. Kiểm tra lại.** Từ ngày 21/6 đến 30/6 còn 30 − 20 = **10 ngày**. Đó là một phần ba số ngày trong tháng. Báo cáo có thể ghi doanh thu giảm 30% so với cả tháng trước. Bạn chưa biết doanh thu của 10 ngày còn lại nên chưa thể kết luận cho cả tháng 6.
 
 #### Ví dụ nghiệp vụ
 
-Dashboard sáng thứ Hai cho thấy tỷ lệ hoàn hàng tháng này chỉ 2%, thấp kỷ lục. Thực ra hàng hoàn thường về sau 10 đến 14 ngày, nên các đơn của tháng này chưa kịp hoàn. Báo cáo đúng cần ghi chú độ trễ hoặc chỉ tính tỷ lệ hoàn cho các đơn đã qua 14 ngày.
+Sáng thứ Hai, bảng theo dõi cho thấy tỷ lệ hoàn hàng tháng này chỉ 2%. Hàng trả thường về sau 10 đến 14 ngày. Khi so các tháng, chỉ xét những đơn đã giao ít nhất 14 ngày. Lấy số đơn được hoàn trong 14 ngày đầu sau khi giao chia cho tổng số đơn đủ điều kiện.
 
 </Concept>
 
-<Concept id="c-dq-unique" title="Chiều 'Duy nhất' (uniqueness)" summary="Có dòng nào bị ghi hai lần không? Dòng trùng làm tổng phóng đại. Kiểm tra trùng toàn dòng và trùng theo khoá.">
+<Concept id="c-dq-unique" title="Chiều 'Duy nhất' (uniqueness)" summary="Xác định một dòng đại diện cho việc gì. Sau đó kiểm tra dòng giống hệt nhau và mã bị lặp.">
 
 #### Khái niệm
 
-**Tính duy nhất** đánh giá **mỗi thực thể hoặc sự kiện chỉ được ghi đúng một lần**. Dòng trùng (duplicate) làm phóng đại mọi phép đếm và phép cộng.
+**Tính duy nhất** nghĩa là mỗi đối tượng hoặc sự kiện chỉ được ghi một lần ở mức chi tiết đã chọn. Trong bảng bán hàng, một đơn có nhiều sản phẩm nên mã đơn có thể xuất hiện nhiều lần.
 
 #### Mô tả
 
-Hai mức kiểm tra:
+**Tìm hiểu tính duy nhất qua danh sách đăng ký hội nghị.**
 
-- **Trùng toàn dòng:** mọi cột giống hệt nhau. `df.duplicated().sum()` đếm số dòng trùng (không tính bản đầu tiên). Thường do xuất file hai lần, nhập hai lần, ghép file bị lặp.
-- **Trùng theo khoá:** cùng khoá chính (Row ID, Order ID + Product ID) nhưng các cột khác có thể khác. `df["Row ID"].duplicated().sum()`. Đây là dấu hiệu grain không như bạn nghĩ (Tuần 2), hoặc có bản ghi được sửa mà bản cũ không bị xoá.
+Một người đăng ký trên mạng rồi ghi tên vào danh sách giấy. Khi gộp hai danh sách, bạn kiểm tra theo hai cách.
+
+- **Trùng toàn dòng** nghĩa là mọi cột đều giống nhau. `df.duplicated().sum()` đếm các bản lặp sau bản đầu tiên.
+- **Trùng theo khoá** nghĩa là các dòng có cùng giá trị ở cột hoặc nhóm cột dùng để nhận diện một bản ghi. Ví dụ, `df["Row ID"].duplicated().sum()` đếm số lần mã dòng (Row ID) lặp lại sau lần đầu.
 
 #### Đặc điểm
 
-- **Trùng toàn dòng** thường xoá an toàn bằng `drop_duplicates()`, **sau khi** xác nhận không phải hai sự kiện thật giống hệt nhau (khách mua cùng món hai lần trong cùng đơn có thể ghi thành hai dòng giống nhau nếu thiếu Row ID).
-- **Trùng theo khoá** cần hiểu nguyên nhân trước: giữ bản mới nhất? gộp? hỏi nguồn?
-- **Ghi lại số dòng đã xoá** và mức chênh lệch tổng (khối đối soát cuối tuần).
+- Cặp mã đơn (Order ID) và mã sản phẩm (Product ID) vẫn có thể lặp nếu một đơn có nhiều dòng cùng sản phẩm.
+- Chỉ dùng `drop_duplicates()` để bỏ bản lặp sau khi xác minh. Nếu cùng mã nhưng khác nội dung, hãy kiểm tra xem có bản cập nhật hay không.
+- Ghi lại số dòng đã bỏ và mức thay đổi của tổng doanh thu.
 
 #### Ví dụ minh hoạ
 
-Superstore có **1 dòng trùng hoàn toàn** (Row ID 11), bạn đã gặp ở Tuần 2.
+**Bước 1.** Trong Excel, chọn **Data (Dữ liệu) → Filter (Lọc)**. Lọc cột Row ID của Superstore theo mã **11**.
+
+**Bước 2.** Nếu mã dòng ở cột A, nhập `=COUNTIF(A:A,11)` ở cột khác. Hàm này đếm số ô mang mã 11. Excel trả về 2. Nếu máy dùng dấu chấm phẩy, nhập `=COUNTIF(A:A;11)`.
+
+**Bước 3.** So sánh tất cả các cột của 2 dòng tìm được. Hai dòng giống hệt nhau.
+
+**Bước 4. Kiểm tra lại.** Giữ bản đầu tiên. Có 2 − 1 = **1 dòng trùng hoàn toàn**, đúng với kết quả bạn đã gặp ở Tuần 2.
 
 #### Ví dụ nghiệp vụ
 
-Danh sách khách tham dự hội nghị gộp từ form online và danh sách giấy: 840 dòng, nhưng 95 người đăng ký cả hai kênh. Báo cáo "840 khách tham dự" phóng đại 13%. Kiểm tra trùng theo số điện thoại cho con số đúng: 745.
+**Bước 1.** Hai danh sách có tổng cộng 840 dòng. Đối chiếu số điện thoại và họ tên, bạn xác nhận 95 người đăng ký ở cả hai kênh. Mỗi người này thừa 1 dòng.
+
+**Bước 2.** Nếu không còn trường hợp trùng nào khác, số người đăng ký là 840 − 95 = **745**.
+
+**Bước 3. Kiểm tra lại.** Cộng 745 + 95 = 840. Nếu báo 840 người, bạn đã đếm thừa 95 ÷ 745 ≈ **13%**. Muốn biết số người thực sự tham dự, bạn cần danh sách điểm danh.
 
 </Concept>
+
+Trong ô Python dưới đây, `pd.read_csv` đọc tệp CSV (bảng dữ liệu lưu dưới dạng văn bản). `pd.to_datetime` chuyển ngày viết dưới dạng chữ thành giá trị ngày để so sánh. Bấm **Chạy** rồi đối chiếu kết quả với 5 chiều vừa học.
 
 <PythonCell client:visible id="w05-py-dq" title="Bộ kiểm tra chất lượng cho Superstore" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv")
@@ -306,13 +346,20 @@ tests={[
   { code: "assert so_dong_trung + ma_nhieu_ten >= 1, 'Dataset có ít nhất 1 lỗi thật, hãy tìm lại'", message: "Phát hiện được ít nhất 1 lỗi thật" },
 ]} />
 
-Bộ kiểm tra tìm ra 2 lỗi thật: **1 dòng trùng** (Row ID 11) và **1 Product ID có 2 tên**. Lỗi thứ hai sẽ gây ra fan-out ở bài tiếp theo.
+Trong kết quả, "Giao trước đặt" đếm những dòng có ngày gửi hàng trước ngày đặt. Bạn cần chú ý đến 2 trường hợp sau.
+
+- **1 dòng trùng hoàn toàn** có Row ID 11.
+- **1 Product ID có 2 tên**. Nếu ghép theo mã với bảng sản phẩm có đủ 2 dòng này, mỗi dòng bán hàng mang mã ấy sẽ khớp 2 lần. Bạn sẽ kiểm tra ở Bài 5.2.
 
 ### Bài thêm: làm sạch dữ liệu khảo sát hành khách
 
-Superstore chỉ có 2 lỗi. Dữ liệu thật thường bẩn hơn nhiều. File `khao_sat_hanh_khach.csv` là 2.000 phiếu khảo sát hành khách của một hãng bay (lấy từ khoá Phân tích dữ liệu lớn của BKACAD, Bách Khoa), giữ nguyên các lỗi thật: **giới tính ghi lẫn `Male` và `M`**, **mức hài lòng lúc viết thường lúc viết HOA**, **dòng trùng**, **ô trống**, **tuổi vô lý** và **số phút trễ chuyến bị âm**.
+Tệp `khao_sat_hanh_khach.csv` có 2.000 dòng khảo sát hành khách, lấy từ khoá Phân tích dữ liệu lớn của BKACAD, Bách Khoa. Vì có dòng trùng, bạn chưa thể kết luận có 2.000 người trả lời.
 
-Ô code dưới đây chạy bộ kiểm tra 5 chiều rồi làm sạch. Bấm Chạy, đọc kết quả từng bước, rồi trả lời hai câu hỏi ở cuối.
+**Bước 1.** Bấm **Chạy**. Trong 5 chiều, ô này kiểm tra được 4 chiều. Tệp thiếu ngày khảo sát để đánh giá tính kịp thời.
+
+**Bước 2.** Xem cột giới tính (Gender) và mức hài lòng (satisfaction). `Male` và `M` cùng chỉ giới tính nam.
+
+**Bước 3.** Chương trình bỏ dòng trùng, thống nhất cách viết và loại phiếu thiếu mức hài lòng. Bài tập cũng loại phiếu có tuổi trên 100 hoặc số phút trễ khởi hành âm. Ở nguồn khác, số phút âm có thể chỉ chuyến bay khởi hành sớm.
 
 <PythonCell client:visible id="w05-py-khaosat" title="Khảo sát hành khách: kiểm tra 5 chiều rồi làm sạch" code={`import pandas as pd
 ks = pd.read_csv("khao_sat_hanh_khach.csv")
@@ -350,24 +397,31 @@ tests={[
   { code: "assert so_bo == len(ks) - len(sach) and so_bo < 0.01 * len(ks)", message: "Số dòng bị bỏ dưới 1%, đối soát được" },
 ]} />
 
-**Hai câu hỏi tự trả lời:**
+**Bước 4. Kiểm tra lại.** Cộng 1.989 dòng còn lại với 11 dòng đã bỏ. Kết quả phải bằng 2.000 dòng ban đầu. Dòng lệnh cuối tính tỷ lệ từng nhóm và làm tròn đến 3 chữ số thập phân.
 
-1. Cột `Arrival Delay in Minutes` vẫn còn vài ô trống sau khi làm sạch. Có nên điền 0 không? Gợi ý: ô trống ở đây có thể là chuyến bị huỷ hoặc chuyển hướng, khác hẳn với "đến đúng giờ". Hỏi "vì sao thiếu?" trước (Bài 5.5).
-2. Nếu không sửa `SATISFIED` thành chữ thường mà đếm luôn, tỷ lệ hài lòng sai bao nhiêu? Lỗi nhất quán nhỏ thế này thường không làm sai nhiều, nhưng lỗi `M`/`Male` trong một báo cáo theo giới tính sẽ tạo ra 4 nhóm thay vì 2.
+**Hai câu hỏi tự trả lời**
+
+1. Cột `Arrival Delay in Minutes` (số phút trễ khi đến) vẫn còn ô trống. Có nên điền 0 không? Hãy tìm hiểu vì sao thiếu trước khi quyết định. Có thể chuyến bay bị huỷ, chuyển hướng hoặc chưa có thông tin giờ đến.
+2. Trên cùng các phiếu được giữ lại, nếu chỉ đếm `satisfied` (hài lòng) mà bỏ sót `SATISFIED`, tỷ lệ hài lòng thấp hơn bao nhiêu điểm phần trăm? Lấy hai tỷ lệ phần trăm trừ nhau để kiểm tra. Hãy giải thích thêm vì sao cột giới tính có 4 cách ghi cho 2 nhóm khi chưa gộp `M` với `Male` và `F` với `Female`.
 
 ## Bài 5.2. Fan-out: lỗi nhân dòng khi join <span class="badge lvl7">[7]</span>
 
-Tuần 2 bạn đã biết dữ liệu được tách thành bảng fact và bảng dimension, nối với nhau qua khoá. Bài này nói về việc **ghép chúng lại** (join, merge) và lỗi nguy hiểm nhất khi ghép.
+Bạn có bảng bán hàng ghi mã sản phẩm và bảng danh mục ghi tên sản phẩm. Bạn muốn thêm tên vào từng dòng bán hàng. Thao tác ghép hai bảng này gọi là **join**. Nếu một mã khớp với nhiều dòng trong danh mục, doanh thu có thể bị cộng lặp.
 
-<Concept id="c-join" title="Join (merge): ghép hai bảng qua khoá" summary="Mỗi dòng bảng trái tìm dòng khớp khoá ở bảng phải rồi ghép cột. Left join giữ mọi dòng bên trái; inner join chỉ giữ dòng khớp.">
+<Concept id="c-join" title="Join (merge) là ghép hai bảng theo khoá" summary="Dùng mã chung để tìm các dòng khớp nhau. Kiểu ghép quyết định bạn giữ những dòng nào khi không tìm thấy mã.">
 
 #### Khái niệm
 
-**Join** (trong pandas gọi là **merge**) là thao tác **ghép hai bảng thành một** bằng cách khớp giá trị của **cột khoá** chung. Mỗi dòng bảng trái được nối với dòng có cùng khoá ở bảng phải, và nhận thêm các cột của bảng phải.
+**Khoá ghép** là cột hoặc nhóm cột dùng để tìm các dòng tương ứng giữa hai bảng. Bảng ban đầu gọi là **bảng trái**. Bảng ghép thêm gọi là **bảng phải**. Trong pandas, bộ công cụ xử lý bảng của Python, bạn dùng lệnh **merge** để ghép.
 
 #### Mô tả
 
-Fact (mỗi dòng một sản phẩm trong đơn) có Product ID; DimProduct (mỗi mã một dòng) có Product ID, Product Name, Category. Join hai bảng theo Product ID: mỗi dòng fact nhận thêm tên và Category. Ý tưởng giống hệt VLOOKUP trong Excel (Tuần 2), nhưng lấy được nhiều cột một lúc.
+**Tìm hiểu cách ghép bảng qua phiếu bán hàng của một cửa hàng nội thất.**
+
+- Bảng trái là **bảng giao dịch** (fact). Mỗi dòng ghi một sản phẩm trong đơn, có mã sản phẩm (Product ID).
+- Bảng phải là **bảng danh mục** (dimension), ở đây gọi là DimProduct. Mỗi mã có một dòng ghi tên sản phẩm (Product Name) và nhóm hàng (Category).
+
+Ghép theo Product ID giúp bạn thêm tên và nhóm hàng vào từng dòng bán hàng. Ba cách ghép dưới đây khác nhau khi có mã chỉ xuất hiện ở một bảng.
 
 | Kiểu join | Giữ dòng nào | Khi nào dùng |
 | --- | --- | --- |
@@ -377,72 +431,81 @@ Fact (mỗi dòng một sản phẩm trong đơn) có Product ID; DimProduct (m�
 
 #### Đặc điểm
 
-- **Từ fact sang dimension nên dùng left join**, để giao dịch có mã "mồ côi" (không có trong danh mục) vẫn được giữ, chỉ trống cột mô tả.
-- **Inner join có thể âm thầm làm mất dòng** khi danh mục thiếu mã. Tổng doanh thu giảm mà không có cảnh báo.
-- **Quan hệ khoá quyết định số dòng sau join:** nhiều – một (fact sang dimension) thì số dòng giữ nguyên; nếu bên phải có khoá trùng thì số dòng **tăng** (khối tiếp theo).
-- Tên cột khoá ở hai bảng có thể khác nhau; pandas cho chỉ định `left_on`, `right_on`.
+- Dùng **left join** khi cần giữ mọi giao dịch. Nếu thiếu mã trong danh mục, bạn vẫn thấy giao dịch và có thể bổ sung tên sau.
+- Khi nhiều dòng bán hàng cùng khớp với một dòng danh mục, bạn có quan hệ **nhiều với một**. Nếu mỗi dòng bên trái khớp tối đa một dòng bên phải, left join giữ nguyên số dòng.
+- Nếu hai cột khoá khác tên, dùng `left_on` để chỉ cột bên trái và `right_on` để chỉ cột bên phải.
 
 #### Ví dụ nghiệp vụ
 
-Ghép bảng doanh số với danh mục nhân viên để lấy tên trưởng nhóm. Dùng inner join, 3 nhân viên mới chưa có trong danh mục bị loại, mất 4% doanh số. Đổi sang left join, 3 nhân viên này vẫn còn với ô "trưởng nhóm" trống, và bạn biết cần cập nhật danh mục.
+**Bước 1.** Bạn ghép bảng doanh số với danh mục nhân viên theo mã nhân viên để lấy tên trưởng nhóm. Giả sử tổng doanh số là 100 triệu đồng. Chỉ có 3 nhân viên mới chưa có mã trong danh mục. Họ bán được tổng cộng 4 triệu đồng.
+
+**Bước 2.** Dùng inner join, bạn chỉ còn 100 − 4 = 96 triệu đồng. Báo cáo thiếu 4 ÷ 100 = **4% doanh số**.
+
+**Bước 3. Kiểm tra lại.** Ghép lại bằng left join với danh mục có mã duy nhất. Tổng phải là 100 triệu đồng. Lọc các ô trưởng nhóm còn trống để tìm 3 nhân viên mới.
 
 </Concept>
 
-<Concept id="c-fanout" title="Fan-out: nhân dòng do khoá bị trùng" summary="Bảng dimension có một mã xuất hiện hai dòng → mỗi dòng fact khớp mã đó bị nhân đôi → tổng bị phóng đại, không có lỗi nào được báo.">
+<Concept id="c-fanout" title="Fan-out khi một dòng khớp với nhiều dòng" summary="Một dòng bán hàng xuất hiện nhiều lần sau khi ghép. Nếu cộng lại doanh thu của các dòng này, bạn sẽ tính cùng một khoản nhiều lần.">
 
 #### Khái niệm
 
-**Fan-out** (nhân dòng) xảy ra khi **bảng được ghép vào có khoá không duy nhất**: một giá trị khoá xuất hiện ở nhiều dòng. Mỗi dòng bên kia khớp với khoá đó sẽ được **nhân lên** theo số dòng trùng, làm số dòng tăng và mọi tổng bị phóng đại.
+**Fan-out** (nhân dòng) xảy ra khi một dòng bên trái khớp với nhiều dòng bên phải. Kết quả ghép có một dòng cho mỗi cặp khớp.
 
 #### Mô tả
 
-Cơ chế rất đơn giản: join ghép mỗi dòng bên trái với **mọi** dòng bên phải có cùng khoá. Khoá xuất hiện 2 lần ở bảng dimension thì mỗi dòng fact mang khoá đó thành 2 dòng, và mọi phép cộng trên cột của fact bị nhân theo.
+**Tìm hiểu hiện tượng nhân dòng qua hai tên gọi của cùng một mẫu ghế.**
 
-Điều nguy hiểm: pandas, Excel hay SQL **không báo lỗi gì**. Join vẫn "thành công", con số trông vẫn hợp lý.
+Cửa hàng giữ cả tên cũ và tên mới của chiếc ghế dưới cùng một mã. Khi ghép theo mã, một dòng bán ghế khớp với cả 2 tên. Bạn thấy 2 dòng có cùng số tiền dù cửa hàng chỉ bán một lần.
+
+Khi bạn dùng left join rồi cộng các khoản doanh thu dương bị lặp, tổng sẽ cao hơn thực tế.
 
 <div class="callout">**Ý chính bắt buộc:** join với bảng có khóa trùng → nhân dòng → tổng bị phóng đại.</div>
 
 #### Đặc điểm
 
-- **Nguyên nhân gốc luôn là khoá không duy nhất** ở bảng được ghép: dữ liệu bất nhất, danh mục có lịch sử (một mã nhiều phiên bản), hoặc join sai cột.
-- **Mức phóng đại phụ thuộc số dòng trùng** và độ "nặng" của các dòng bị nhân. Có khi chỉ +0,5%, có khi gấp đôi.
-- **Họ hàng của lỗi trộn grain** (Tuần 2): cả hai đều do một dòng bị tính nhiều lần.
-- **Join nhiều – nhiều** (cả hai bên đều trùng khoá) là trường hợp cực đoan, số dòng có thể bùng nổ.
+- Chỉ những dòng bên trái khớp với mã lặp bên phải mới bị nhân lên. Nếu cả hai bảng đều có nhiều dòng cùng mã, đây là quan hệ **nhiều với nhiều**.
+- Mức tăng phụ thuộc vào số lần khớp và doanh thu bị cộng lặp. Tổng có thể chỉ tăng 0,5% hoặc tăng gấp đôi.
+- Trong Excel, khi bạn dò chính xác bằng hàm `VLOOKUP`, hàm chỉ trả về kết quả khớp đầu tiên. Bạn có thể lấy nhầm tên mà vẫn thấy số dòng không đổi.
 
 #### Ví dụ minh hoạ
 
-DimProduct có Product ID "FUR-CH-001" ở **2 dòng** (hai tên khác nhau, lỗi nhất quán ở Bài 5.1). Fact có 150 dòng bán mã này. Sau left join, 150 dòng đó trở thành **300 dòng**, mỗi dòng gốc xuất hiện hai lần với hai tên khác nhau. Sales của sản phẩm này bị **nhân đôi**, và tổng Sales công ty tăng theo.
+**Bước 1.** Giả sử mã FUR-CH-001 (ví dụ ở bảng nhất quán của Bài 5.1) có 2 dòng trong DimProduct và bảng giao dịch có 150 dòng bán mã này. Đây là số giả định để dễ tính; trong tệp mẫu, mã có 2 tên thật là OFF-BI-005.
+
+**Bước 2.** Ghép bằng left join theo mã sản phẩm. Mỗi dòng bán hàng khớp 2 lần. Kết quả có 150 × 2 = **300 dòng** cho mã này.
+
+**Bước 3. Kiểm tra lại.** Lọc riêng mã đó. Có 300 − 150 = 150 dòng phát sinh thêm. Tổng Sales (doanh thu) của riêng mã này tăng gấp đôi. Mức tăng của cả cửa hàng còn phụ thuộc vào doanh thu các mã khác.
 
 #### Ví dụ nghiệp vụ
 
-Bảng giá sản phẩm lưu lịch sử thay đổi giá (mỗi lần đổi giá thêm một dòng). Ai đó join bảng bán hàng với bảng giá chỉ theo mã sản phẩm, không theo ngày hiệu lực. Sản phẩm đổi giá 4 lần thì mỗi giao dịch bị nhân 4. Doanh thu "tăng" gần gấp ba trong báo cáo.
+Một sản phẩm đổi giá 4 lần. Nếu giữ cả giá ban đầu, bảng giá có 5 phiên bản. Giả sử tệp bạn nhận chỉ chứa 4 dòng giá mới. Ghép theo mã sẽ nhân mỗi giao dịch của sản phẩm này lên 4 lần.
+
+Giả sử sản phẩm này bán được 60 triệu đồng. Các mã khác bán được 40 triệu đồng và không bị lặp. Doanh thu thực là 100 triệu đồng. Báo cáo lại ghi 40 + 60 × 4 = **280 triệu đồng**, gần gấp ba thực tế. Bạn cần ghép đúng mức giá có hiệu lực vào ngày bán.
 
 </Concept>
 
-<Concept id="c-fanout-guard" title="Chặn fan-out: kiểm tra khoá, validate, assert số dòng" summary="Trước merge: khoá bên phải phải duy nhất. Khi merge: validate='many_to_one'. Sau merge: số dòng và tổng không đổi.">
+<Concept id="c-fanout-guard" title="Cách phát hiện và ngăn lỗi nhân dòng" summary="Kiểm tra mã trong danh mục trước khi ghép. Khi ghép, yêu cầu mỗi mã chỉ khớp một dòng danh mục. Sau đó so lại số dòng và doanh thu.">
 
 #### Khái niệm
 
-**Chặn fan-out** là bộ ba thói quen kiểm tra **trước, trong và sau** mỗi lần join, để lỗi nhân dòng không bao giờ lọt vào báo cáo.
+Để **ngăn lỗi nhân dòng**, bạn cần xác định một dòng sau khi ghép phải đại diện cho việc gì. Ở đây, mỗi dòng bán hàng ban đầu cần xuất hiện đúng một lần.
 
 #### Mô tả
 
-1. **Trước:** kiểm tra khoá bảng phải là duy nhất. `dim["Product ID"].is_unique` phải là `True`. Nếu không, tìm và xử lý mã trùng trước.
-2. **Trong:** `pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")`. pandas sẽ **báo lỗi ngay** nếu bảng phải có khoá trùng.
-3. **Sau:** `assert len(sau) == len(truoc)` và tổng measure không đổi: `assert abs(sau["Sales"].sum() - truoc["Sales"].sum()) < 1e-6`.
+**Tìm hiểu cách ngăn lỗi nhân dòng qua danh mục hàng của một cửa hàng nội thất.**
 
-Xử lý mã trùng là **quyết định nghiệp vụ**: giữ tên mới nhất, tên trong hệ thống gốc, hay hỏi bộ phận quản lý danh mục. Quan trọng là phát hiện được và ghi lại.
+1. **Trước khi ghép**, kiểm tra mã trống và mã lặp trong danh mục `dim`. Lệnh `dim["Product ID"].is_unique` phải trả về `True`, tức không có mã lặp.
+2. **Khi ghép**, dùng `pd.merge(fact, dim, on="Product ID", how="left", validate="many_to_one")`. Tham số `validate` yêu cầu pandas kiểm tra quan hệ giữa hai bảng. Nếu mã bên phải bị lặp, lệnh này báo lỗi.
+3. **Sau khi ghép**, so sánh bảng gốc `truoc` với bảng kết quả `sau`. Dùng `assert len(sau) == len(truoc)` để kiểm tra số dòng. Dùng `assert abs(sau["Sales"].sum() - truoc["Sales"].sum()) < 1e-6` để kiểm tra tổng doanh thu.
 
 #### Đặc điểm
 
-- **Rẻ:** ba dòng code, chạy trong tích tắc.
-- **`validate` có các mức:** `"one_to_one"`, `"one_to_many"`, `"many_to_one"`, `"many_to_many"`. Fact sang dimension là `"many_to_one"`.
-- **Assert là "chốt chặn":** nếu điều kiện sai, code dừng lại và báo lỗi, thay vì âm thầm tính tiếp.
-- **Trong Excel:** sau VLOOKUP, kiểm tra danh mục có mã trùng bằng COUNTIF trước khi tin kết quả.
+- `assert` dừng chương trình khi điều kiện kiểm tra sai. `len` đếm số dòng. `abs` lấy độ lớn của chênh lệch. `1e-6` là 0,000001, mức sai số nhỏ cho phép trong phép tính này.
+- `"one_to_one"` yêu cầu khoá duy nhất ở cả hai bảng. `"one_to_many"` yêu cầu bên trái duy nhất. `"many_to_one"` yêu cầu bên phải duy nhất. `"many_to_many"` không kiểm tra tính duy nhất.
+- Trong Excel, nếu A2 chứa mã cần dò và cột F chứa mã danh mục, nhập `=COUNTIF(F:F,A2)` để đếm số lần mã xuất hiện. Nếu Excel dùng dấu chấm phẩy, nhập `=COUNTIF(F:F;A2)`. Kết quả 0 là thiếu mã, 1 là khớp một dòng, lớn hơn 1 là có mã lặp.
 
 #### Ví dụ nghiệp vụ
 
-Một nhóm phân tích quy định: mọi notebook có merge phải có dòng `validate=` và assert số dòng ngay sau đó. Sau 6 tháng, quy định này bắt được 4 lần danh mục bị lỗi trùng do hệ thống nguồn, cả 4 lần đều trước khi báo cáo được gửi đi.
+Một nhóm phân tích dùng `validate=` khi ghép rồi kiểm tra số dòng và tổng doanh thu. Trong 6 tháng, nhóm phát hiện 4 lần danh mục bị trùng mã. Cả 4 lần nhóm đều phát hiện trước khi gửi báo cáo.
 
 </Concept>
 
@@ -469,80 +532,103 @@ tests={[
   { code: "assert len(dung) == len(fact) and abs(dung['Sales'].sum() - fact['Sales'].sum()) < 1e-6", message: "Sau khi sửa: số dòng và tổng Sales khớp" },
 ]} />
 
-Trong thực tế, chọn tên nào cho mã bị trùng là quyết định nghiệp vụ (tên mới nhất, tên trong hệ thống gốc). Quan trọng là phát hiện được và ghi lại.
+Bấm **Chạy** rồi so sánh số dòng và tổng Sales trước và sau khi ghép. Lệnh `drop_duplicates()` bỏ dòng trùng hoàn toàn. Khi chỉ định cột Product ID, lệnh giữ dòng đầu tiên của mỗi mã. Khi làm báo cáo thật, hãy xác minh tên cần dùng và ghi lại lý do chọn.
 
 ## Bài 5.3. Weighted average và average of averages <span class="badge lvl7">[7]</span>
 
-Tỷ lệ (margin, tỷ lệ chuyển đổi, tỷ lệ huỷ) là loại measure "không cộng được" (Tuần 2). Khi gộp tỷ lệ của nhiều nhóm thành một con số chung, có một cách đúng và một cách sai rất phổ biến.
+Cứ 100 đồng doanh thu, cửa hàng A lãi 20 đồng còn cửa hàng B hoà vốn. Liệu cả công ty có lãi 10 đồng trên 100 đồng doanh thu không? Bạn cần biết thêm doanh thu của từng cửa hàng.
 
-<Concept id="c-weighted" title="Weighted average (trung bình có trọng số)" summary="Mỗi giá trị được tính nặng nhẹ theo quy mô của nó. Với tỷ lệ: cộng tử số, cộng mẫu số, rồi mới chia.">
+<Concept id="c-weighted" title="Weighted average (trung bình có trọng số)" summary="Trọng số cho biết phần đóng góp của mỗi giá trị vào kết quả chung. Khi tính tỷ suất lợi nhuận của công ty, hãy lấy tổng lợi nhuận chia cho tổng doanh thu.">
 
 #### Khái niệm
 
-**Trung bình có trọng số** (weighted average) là trung bình mà **mỗi giá trị được nhân với một trọng số** thể hiện mức quan trọng (thường là quy mô) của nó:
+**Trung bình có trọng số** là cách tính trung bình có xét đến phần đóng góp của từng giá trị. Số dùng để nhân với mỗi giá trị gọi là **trọng số**.
 
-> Weighted average = Σ (giá trị × trọng số) / Σ trọng số
+> Trung bình có trọng số = Σ (giá trị × trọng số) ÷ Σ trọng số
 
-Với tỷ lệ, công thức này tương đương với cách đơn giản hơn: **tỷ lệ tổng = tổng tử số / tổng mẫu số**.
+Ký hiệu **Σ** nghĩa là cộng các số lại.
 
 #### Mô tả
 
-Hãy hình dung trọng số như **số phiếu bầu**: nhóm càng lớn càng có nhiều phiếu trong con số chung. Với một tỷ lệ như margin, trọng số tự nhiên chính là **mẫu số** của nó (doanh thu). Vì vậy không cần nhân rồi chia rắc rối: cộng tử số của các nhóm, cộng mẫu số của các nhóm, rồi chia một lần. Con số thu được là tỷ lệ thật của tổng thể, luôn nằm giữa tỷ lệ của các nhóm và nghiêng về nhóm lớn.
+**Tìm hiểu trọng số qua hai cửa hàng bán đồ gia dụng.**
+
+**Tỷ suất lợi nhuận** (profit margin, gọi tắt là margin) cho biết cứ 100 đồng doanh thu thì lãi bao nhiêu đồng.
+
+> Margin = Lợi nhuận ÷ Doanh thu
+
+Trong phép chia này, lợi nhuận là **tử số** (số bị chia). Doanh thu là **mẫu số** (số chia). Khi tính margin chung, bạn dùng doanh thu làm trọng số. Cửa hàng có doanh thu lớn hơn sẽ ảnh hưởng nhiều hơn tới kết quả.
 
 #### Đặc điểm
 
-- **Trọng số phải đúng với mẫu số của tỷ lệ:** margin = lợi nhuận / doanh thu, nên trọng số là doanh thu (không phải số đơn, số cửa hàng).
-- **Kết quả luôn nằm giữa** giá trị nhỏ nhất và lớn nhất, và **gần nhóm lớn hơn**.
-- **Cách an toàn nhất:** giữ tử số và mẫu số ở dạng số tuyệt đối khi tổng hợp (roll-up), chỉ chia ở bước cuối cùng.
-- Giá trung bình mỗi sản phẩm, lương trung bình theo phòng, điểm trung bình học kỳ (theo số tín chỉ) đều là weighted average.
+- Khi các nhóm không trùng nhau và dùng cùng định nghĩa, bạn tính **tỷ lệ chung = tổng tử số ÷ tổng mẫu số**. Tổng mẫu số phải khác 0.
+- Với trọng số không âm và tổng trọng số lớn hơn 0, kết quả nằm từ giá trị nhỏ nhất đến giá trị lớn nhất.
+- Trọng số phụ thuộc vào câu hỏi. Để tính lương trung bình của nhân viên từ lương trung bình từng phòng, bạn dùng số nhân viên mỗi phòng. Để tính điểm trung bình học kỳ theo tín chỉ, bạn dùng số tín chỉ từng môn.
 
 #### Ví dụ minh hoạ
 
-Hai cửa hàng:
+**Bước 1.** Nhập bảng sau vào Excel từ ô A1. Doanh thu và lợi nhuận cùng tính bằng triệu đồng. Với số 1.000, bạn gõ `1000`.
 
 | Cửa hàng | Doanh thu | Lợi nhuận | Margin |
 | --- | --- | --- | --- |
 | A | 1.000 | 200 | 20% |
 | B | 100 | 0 | 0% |
 
-**Tỷ lệ tổng:** (200 + 0) / (1.000 + 100) = **18,2%**. Hoặc tính theo trọng số doanh thu: (20% × 1.000 + 0% × 100) / 1.100 = 18,2%. Hai cách ra cùng một kết quả.
+**Bước 2.** Tính margin từng cửa hàng. A có 200 ÷ 1.000 = 20%. B có 0 ÷ 100 = 0%. Trong Excel, nhập `=C2/B2` ở D2, sao chép xuống D3 và chọn định dạng phần trăm.
 
-Đây là margin thật của cả công ty: cứ 100 đồng doanh thu thì lãi 18,2 đồng.
+**Bước 3.** Cả công ty có lợi nhuận 200 + 0 = 200 và doanh thu 1.000 + 100 = 1.100. Nhập `=SUM(C2:C3)/SUM(B2:B3)`. Kết quả là 200 ÷ 1.100 ≈ **18,2%**.
+
+**Bước 4. Kiểm tra lại.** Nhập `=(D2*B2+D3*B3)/SUM(B2:B3)` để tính theo trọng số doanh thu. Bạn cũng được (20% × 1.000 + 0% × 100) ÷ 1.100 ≈ **18,2%**. Cứ 100 đồng doanh thu, công ty lãi khoảng 18,2 đồng. Kết quả gần 20% vì A có doanh thu gấp 10 lần B.
 
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ chuyển đổi của chuỗi 3 cửa hàng: A có 10.000 khách vào, 300 mua (3%); B 1.000 vào, 60 mua (6%); C 500 vào, 40 mua (8%). Tỷ lệ chung = 400 / 11.500 = **3,5%**, không phải (3 + 6 + 8) / 3 = 5,7%.
+**Tỷ lệ chuyển đổi** ở đây là số lượt khách có mua hàng chia cho tổng lượt khách vào cửa hàng.
+
+- A có 10.000 lượt vào, 300 lượt mua, đạt 3%.
+- B có 1.000 lượt vào, 60 lượt mua, đạt 6%.
+- C có 500 lượt vào, 40 lượt mua, đạt 8%.
+
+Cả chuỗi 3 cửa hàng có 400 lượt mua trên 11.500 lượt vào. Tỷ lệ chung là 400 ÷ 11.500 ≈ **3,5%**. Nếu cho mỗi cửa hàng trọng số bằng nhau, bạn được (3% + 6% + 8%) ÷ 3 ≈ **5,7%**.
 
 </Concept>
 
-<Concept id="c-avg-avg" title="Average of averages: bẫy trung bình của các tỷ lệ" summary="Lấy trung bình cộng các tỷ lệ của từng nhóm coi nhóm nhỏ nặng ngang nhóm lớn. Chỉ đúng khi các nhóm cùng quy mô.">
+<Concept id="c-avg-avg" title="Average of averages (trung bình của các số trung bình)" summary="Khi lấy trung bình cộng các tỷ lệ, mỗi nhóm có phần đóng góp bằng nhau. Hãy kiểm tra bạn muốn tính cho từng nhóm hay cho toàn bộ giao dịch.">
 
 #### Khái niệm
 
-**Average of averages** (trung bình của các trung bình, hay của các tỷ lệ) là việc **lấy trung bình cộng đơn giản** các tỷ lệ của từng nhóm, **bỏ qua quy mô** của nhóm.
+**Trung bình của các số trung bình** là tính trung bình cộng các mức trung bình của từng nhóm. Khi áp dụng cho các tỷ lệ, bạn cho mỗi nhóm trọng số bằng nhau.
 
 #### Mô tả
 
-Lấy trung bình cộng các tỷ lệ là ngầm cho mỗi nhóm **một phiếu ngang nhau**, bất kể nhóm đó lớn hay nhỏ. Khi các nhóm chênh nhau về quy mô, nhóm nhỏ được "nói" to hơn sức nặng thật của nó, và con số thu được không phải tỷ lệ của ai cả.
+**Tìm hiểu cách tính trung bình các tỷ lệ qua báo cáo của chuỗi cửa hàng đồ gia dụng.**
+
+Nếu bạn muốn biết các cửa hàng đạt margin trung bình bao nhiêu, mỗi cửa hàng được tính một lần. Nếu bạn muốn biết cả công ty lãi bao nhiêu trên 100 đồng doanh thu, mỗi đồng doanh thu được tính như nhau.
 
 <div class="callout">**Ý chính bắt buộc:** trung bình của các tỷ lệ ≠ tỷ lệ tổng, khi các nhóm có quy mô khác nhau. Muốn tỷ lệ tổng: cộng tử số, cộng mẫu số, rồi mới chia.</div>
 
-Bẫy này hay xuất hiện ở hai chỗ: (1) tính trung bình cột "margin" hay "tỷ lệ" trong Excel bằng AVERAGE; (2) tính tỷ lệ cho **từng dòng** rồi lấy mean theo nhóm, như "Cách 1" ở ô code dưới đây.
+Dấu ≠ ở đây nhắc bạn rằng hai cách tính thường cho kết quả khác nhau. Chúng vẫn có thể trùng kết quả, chẳng hạn khi các cửa hàng có cùng margin.
 
 #### Đặc điểm
 
-- **Chỉ đúng khi mọi nhóm có cùng quy mô** (cùng mẫu số).
-- **Lệch về phía các nhóm nhỏ.** Nhóm nhỏ thường có tỷ lệ cực đoan hơn (cao bất thường hoặc thấp bất thường), nên kết quả hay bị méo.
-- **Có lúc vẫn hữu ích,** khi câu hỏi là về "nhóm điển hình": "một cửa hàng điển hình có margin bao nhiêu?" (dù khi đó median thường tốt hơn). Nhưng không bao giờ dùng nó làm tỷ lệ của tổng thể.
-- **Dấu hiệu nhận biết trong báo cáo:** một cột tỷ lệ có dòng "Trung bình" ở cuối, tính bằng AVERAGE.
+- Nếu mọi nhóm có cùng mẫu số dương, trung bình cộng các tỷ lệ bằng tỷ lệ chung.
+- Khi mẫu số khác nhau, trung bình cộng có thể cao hơn hoặc thấp hơn tỷ lệ chung.
+- Trong Excel, hàm `AVERAGE` tính trung bình cộng. Khi thấy hàm này ở cuối cột tỷ lệ, hãy kiểm tra xem mỗi dòng đại diện cho một cửa hàng hay một giao dịch.
 
 #### Ví dụ minh hoạ
 
-Với hai cửa hàng ở khối trước: (20% + 0%) / 2 = **10%**. Con số này coi cửa hàng B (doanh thu 100) **nặng ngang** cửa hàng A (doanh thu 1.000). Kết quả 10% không phải margin của ai cả: không phải của A, không phải của B, không phải của công ty.
+**Bước 1.** Dùng lại bảng hai cửa hàng. Nhập `=AVERAGE(D2:D3)`. Margin trung bình của hai cửa hàng là (20% + 0%) ÷ 2 = **10%**.
+
+**Bước 2.** A có doanh thu 1.000, B có doanh thu 100. Khi tính margin cho cả công ty, bạn dùng hai mức doanh thu này làm trọng số và được **18,2%** sau khi làm tròn.
+
+**Bước 3. Kiểm tra lại.** Nếu margin công ty là 10%, lợi nhuận phải là 1.100 × 10% = 110. Bảng ghi lợi nhuận 200. Bạn cần dùng công thức chia tổng lợi nhuận cho tổng doanh thu.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo "tỷ lệ hoàn thành KPI trung bình của các phòng là 92%" lấy trung bình 8 phòng. Nhưng phòng lớn nhất (60% nhân sự) chỉ đạt 78%. Tính theo tổng chỉ tiêu và tổng thực hiện, công ty đạt 83%. Hai con số dẫn tới hai quyết định thưởng rất khác nhau.
+**KPI** là chỉ số đánh giá kết quả công việc. Giả sử 8 phòng cùng có chỉ tiêu số hợp đồng. Phòng lớn nhất chiếm 60% nhân sự và đạt 78% chỉ tiêu. Mỗi phòng trong 7 phòng còn lại đạt 94%.
+
+- Trung bình theo phòng là (78% + 7 × 94%) ÷ 8 = **92%**.
+- Phòng lớn nhất ký được 858 trên 1.100 hợp đồng được giao. Các phòng còn lại ký được 470 trên 500 hợp đồng. Công ty đạt (858 + 470) ÷ (1.100 + 500) = **83%**.
+
+Trọng số ở đây là số hợp đồng được giao cho từng phòng. Tỷ lệ nhân sự 60% chưa cho biết phòng đó nhận bao nhiêu phần trăm chỉ tiêu.
 
 </Concept>
 
@@ -563,65 +649,76 @@ tests={[
   { code: "assert (abs(cach_1 - cach_2) > 0.01).all(), 'Hai cách phải ra kết quả khác nhau'", message: "Hai cách cho kết quả khác nhau ở mọi vùng" },
 ]} />
 
-Cách 2 là margin thật của mỗi vùng. Cách 1 thấp hơn vì các dòng nhỏ (giá trị thấp, chiết khấu sâu, margin âm) được tính nặng ngang các dòng lớn.
+Trong Superstore, **Profit** là lợi nhuận và **Region** là vùng bán hàng. Cách 1 cho mỗi dòng trọng số bằng nhau. Cách 2 tính margin của cả vùng theo doanh thu. Trong tệp này, các dòng có doanh thu lớn thường có margin cao hơn. Cách 2 cho kết quả cao hơn ở cả 4 vùng. Với dữ liệu khác, kết quả có thể ngược lại.
 
 ## Bài 5.4. Simpson's paradox <span class="badge lvl7">[7]</span>
 
-Bài trước cho thấy trung bình có thể bị méo bởi quy mô các nhóm. Bài này đi thêm một bước: quy mô và cơ cấu các nhóm có thể làm **đảo ngược hoàn toàn** kết luận.
+Quán cơm A có tỷ lệ giao đúng giờ cao hơn quán B ở cả nhóm giao gần lẫn nhóm giao xa. Vì sao khi tính chung, quán B lại dẫn đầu?
 
-<Concept id="c-simpson" title="Simpson's paradox (nghịch lý Simpson)" summary="Một xu hướng đúng trong từng nhóm lại đảo ngược khi gộp các nhóm lại, do tỷ trọng (mix) giữa các nhóm khác nhau.">
+<Concept id="c-simpson" title="Simpson's paradox (nghịch lý Simpson)" summary="Khi gộp các nhóm, kết quả so sánh có thể đảo chiều vì tỷ trọng từng nhóm ở hai bên khác nhau.">
 
 #### Khái niệm
 
-**Simpson's paradox** (nghịch lý Simpson) là hiện tượng **một xu hướng đúng trong từng nhóm** lại **biến mất hoặc đảo ngược khi gộp** các nhóm lại.
+**Nghịch lý Simpson** xảy ra khi xu hướng trong từng nhóm biến mất hoặc đảo chiều sau khi gộp. Điều này có thể xảy ra dù bạn tính đúng từng tỷ lệ.
 
 #### Mô tả
 
-Nghịch lý này không phải lỗi tính toán. Con số gộp là trung bình có trọng số của các nhóm, nên nó chịu tác động của hai thứ cùng lúc: kết quả **trong** từng nhóm, và **tỷ trọng (mix)** của mỗi bên **giữa** các nhóm. Khi hai bên so sánh phân bố rất khác nhau vào những nhóm có mức nền chênh lệch, tác động của mix có thể lấn át và lật ngược kết quả trong từng nhóm.
+**Tìm hiểu nghịch lý Simpson qua 100 đơn giao cơm của mỗi quán.**
+
+- **Giao gần.** A đúng giờ 9 trong 10 đơn (90%). B đúng giờ 72 trong 90 đơn (80%).
+- **Giao xa.** A đúng giờ 54 trong 90 đơn (60%). B đúng giờ 5 trong 10 đơn (50%).
+- **Gộp lại.** A đúng giờ 9 + 54 = 63 đơn, đạt **63%**. B đúng giờ 72 + 5 = 77 đơn, đạt **77%**.
+
+**Tỷ trọng** là phần mỗi nhóm chiếm trong tổng số đơn. Các tỷ trọng tạo nên **cơ cấu** (mix). Trong ví dụ này, đơn giao xa khó đúng giờ hơn. Nhóm này chiếm 90% số đơn của A nhưng chỉ 10% số đơn của B.
 
 <div class="callout">**Ý chính bắt buộc:** xu hướng trong từng nhóm đảo ngược khi gộp, do tỷ trọng (mix) giữa các nhóm khác nhau.</div>
 
 #### Đặc điểm
 
-- **Cần đủ hai điều kiện:** (1) các nhóm con có mức nền rất khác nhau (khoa dễ và khoa khó); (2) hai bên so sánh phân bố **khác nhau** vào các nhóm con.
-- **Không có con số nào "sai"**: tỷ lệ chung đúng, tỷ lệ từng nhóm cũng đúng. Câu hỏi là **con số nào trả lời đúng câu hỏi của bạn**. "Trường có chấm khắt với nữ không?" cần so trong từng khoa.
-- **Không phải cứ tách nhóm là đúng hơn.** Tách theo biến nào phải dựa vào hiểu biết nghiệp vụ (học kỹ ở Tuần 9 với khái niệm confounder).
-- Là trường hợp cực đoan của bẫy weighted average ở Bài 5.3.
+- Theo cách tính ở Bài 5.3, nhóm chiếm tỷ trọng lớn hơn ảnh hưởng nhiều hơn tới kết quả chung. Nếu mỗi quán có một nửa số đơn giao gần và một nửa giao xa, A sẽ đạt 75%, B đạt 65%.
+- Muốn đánh giá toàn bộ đơn đã giao, bạn xem tỷ lệ chung. Nếu nhà bạn gần cả hai quán, hãy so riêng nhóm giao gần.
+- Chia nhóm theo yếu tố có thể ảnh hưởng đến kết quả. Tuần 9 sẽ giải thích kỹ hơn.
 
 #### Ví dụ minh hoạ
 
-Ví dụ nổi tiếng là tuyển sinh sau đại học UC Berkeley năm 1973. Tính chung, tỷ lệ đỗ của nam là 44,5%, của nữ là 30,4%. Nhìn vào thì có vẻ trường phân biệt giới tính. Nhưng khi tách theo khoa, ở phần lớn các khoa tỷ lệ đỗ của nữ **bằng hoặc cao hơn** nam.
+**Bước 1.** Xem dữ liệu tuyển sinh sau đại học năm 1973 của 6 khoa lớn nhất tại UC Berkeley (Mỹ). Tỷ lệ đỗ bằng số hồ sơ được nhận chia cho số hồ sơ đã nộp.
 
-Lý do là **mix**: nữ nộp đơn nhiều hơn vào các khoa khó đỗ (tỷ lệ đỗ chung thấp), còn nam nộp nhiều vào các khoa dễ đỗ. Tỷ lệ chung của nữ bị kéo xuống bởi **chỗ họ nộp đơn**, không phải bởi việc họ bị chấm khắt hơn.
+**Bước 2.** Gộp 6 khoa. Tỷ lệ đỗ của nam là 1.198 ÷ 2.691 ≈ **44,5%**. Tỷ lệ đỗ của nữ là 557 ÷ 1.835 ≈ **30,4%**.
+
+**Bước 3.** Xem riêng khoa A. Tỷ lệ đỗ của nữ là 89 ÷ 108 ≈ 82,4%. Tỷ lệ đỗ của nam là 512 ÷ 825 ≈ 62,1%.
+
+**Bước 4. Kiểm tra lại.** Chạy ô Python về UC Berkeley. Nữ có tỷ lệ đỗ cao hơn ở 4 trong 6 khoa (A, B, D, F). Nam có tỷ lệ cao hơn ở C và E. Các tỷ lệ này chưa đủ để kết luận có hay không có phân biệt giới tính.
 
 #### Ví dụ nghiệp vụ
 
-Bệnh viện A có tỷ lệ tử vong chung cao hơn bệnh viện B. Nhưng tách theo mức độ bệnh, A có tỷ lệ thấp hơn B ở **cả** ca nhẹ lẫn ca nặng. Lý do: A là bệnh viện tuyến cuối, nhận phần lớn ca nặng. Kết luận "B tốt hơn" từ con số chung là sai hoàn toàn.
+Giả sử bệnh viện tuyến cuối A có tỷ trọng ca nặng cao hơn bệnh viện B. Tỷ lệ tử vong của A thấp hơn B ở cả ca nhẹ lẫn ca nặng. Tỷ lệ chung của A vẫn có thể cao hơn. Hãy xét mức độ bệnh khi nhập viện trước khi đánh giá chất lượng điều trị.
 
 </Concept>
 
-<Concept id="c-mix" title="Mix: đọc con số gộp bằng cách tách theo nhóm" summary="Con số gộp thay đổi vì hai lý do: giá trị trong từng nhóm đổi, hoặc tỷ trọng các nhóm đổi. Tách ra để biết lý do nào.">
+<Concept id="c-mix" title="Mix (cơ cấu) và cách đọc số liệu gộp" summary="Khi số trung bình thay đổi, hãy kiểm tra cả giá trị của từng nhóm và tỷ trọng của nhóm đó trong tổng.">
 
 #### Khái niệm
 
-**Mix** (cơ cấu, tỷ trọng) là **phần trăm mà mỗi nhóm chiếm trong tổng thể**. Mọi con số gộp (trung bình, tỷ lệ chung) đều chịu tác động của **hai yếu tố**: giá trị bên trong từng nhóm, và mix giữa các nhóm.
+**Hiệu ứng cơ cấu** là tác động của việc thay đổi tỷ trọng các nhóm lên kết quả chung. Với giá trị trung bình mỗi đơn, bạn dùng tỷ trọng **số đơn**.
 
 #### Mô tả
 
-"Giá trung bình mỗi đơn giảm từ khoảng 500 xuống khoảng 400 nghìn". Hai khả năng hoàn toàn khác nhau:
+**Tìm hiểu hiệu ứng cơ cấu qua đơn hàng của một cửa hàng văn phòng phẩm.**
 
-1. **Giá trong từng phân khúc giảm** (tín hiệu xấu về giá bán).
-2. **Giá mọi phân khúc vẫn tăng, nhưng tỷ trọng khách mua hàng rẻ tăng lên** (ví dụ chiến dịch thu hút sinh viên). Đây là **hiệu ứng mix**, và có thể là tín hiệu tốt.
+Doanh nghiệp thường mua cả thùng giấy. Khách cá nhân thường mua vài quyển vở. Giá trị trung bình mỗi đơn giảm từ khoảng 500 nghìn xuống khoảng 400 nghìn đồng. Hai thay đổi cùng diễn ra.
 
-Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **giá trị từng nhóm** và **tỷ trọng từng nhóm** qua hai kỳ.
+1. Giá trị trung bình mỗi đơn tăng trong từng **phân khúc** (nhóm khách hàng).
+2. Tỷ trọng đơn của khách cá nhân tăng, kéo mức trung bình chung xuống.
 
 #### Đặc điểm
 
-- **Trước khi kết luận từ một con số gộp, hãy tách theo các nhóm chính.** Đây là phản xạ quan trọng nhất của Bài 5.3 và 5.4.
-- **Mix thay đổi là bình thường** trong kinh doanh: mùa vụ, chiến dịch, mở thị trường mới đều làm đổi cơ cấu.
-- **Tuần 11 sẽ học cách phân rã chính xác** một thay đổi thành phần do giá, do sản lượng và do mix (PVM).
+- So sánh cả giá trị đơn và tỷ trọng số đơn của mỗi nhóm qua hai kỳ.
+- Giá trị đơn hàng có thể tăng do khách mua nhiều món hơn, ngay cả khi giá từng món giữ nguyên.
+- Tuần 11 sẽ tách riêng ảnh hưởng của giá bán, số lượng bán và cơ cấu hàng bán. Cách phân tích này gọi tắt là **PVM** (Price, Volume, Mix).
 
 #### Ví dụ minh hoạ
+
+**Bước 1.** Nhập bảng vào Excel từ A1. Hai cột "Giá" ghi giá trị trung bình mỗi đơn, tính bằng nghìn đồng. Gõ `1000` và `1050` cho 1.000 và 1.050.
 
 | Phân khúc | Giá kỳ trước | Giá kỳ này | Tỷ trọng đơn kỳ trước | Tỷ trọng đơn kỳ này |
 | --- | --- | --- | --- | --- |
@@ -629,17 +726,25 @@ Cách phân biệt: tách theo nhóm chính (phân khúc, kênh, vùng), xem **g
 | Cá nhân | 170 | 180 | 60% | 75% |
 | **Chung** | **502** | **398** | | |
 
-Cả hai phân khúc tăng giá khoảng 5%, nhưng giá chung giảm 21% vì đơn cá nhân chiếm nhiều hơn.
+**Bước 2.** Tính kỳ trước. Nhập `=B2*D2+B3*D3` vào B4. Kết quả là 1.000 × 40% + 170 × 60% = **502**.
+
+**Bước 3.** Tính kỳ này. Nhập `=C2*E2+C3*E3` vào C4. Kết quả là 1.050 × 25% + 180 × 75% = **397,5**. Làm tròn đến nghìn đồng được **398**.
+
+**Bước 4. Kiểm tra lại.** Tỷ trọng mỗi kỳ cộng lại phải bằng 100%. Nhóm doanh nghiệp tăng 5%, nhóm cá nhân tăng khoảng 5,9%. Nhập `=(C4-B4)/B4` và chọn định dạng phần trăm. Kết quả là (397,5 − 502) ÷ 502 ≈ **−20,8%**, tức giảm khoảng **21%**.
+
+**Bước 5.** Thử giữ cơ cấu kỳ trước bằng `=C2*D2+C3*D3`. Bạn được 1.050 × 40% + 180 × 60% = **528**. Nếu cơ cấu giữ nguyên, mức chung sẽ tăng từ 502 lên 528. Tỷ trọng đơn cá nhân tăng từ 60% lên 75% đã đảo ngược kết quả.
 
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ nợ xấu toàn ngân hàng tăng 0,3 pp. Tách theo sản phẩm: tỷ lệ nợ xấu của từng sản phẩm đều ổn định hoặc giảm. Nguyên nhân: tỷ trọng cho vay tiêu dùng (vốn có nợ xấu cao hơn thế chấp) tăng từ 20% lên 30%. Vấn đề nằm ở chiến lược cơ cấu, không phải ở chất lượng thẩm định.
+**Dư nợ** là số tiền khách còn nợ ngân hàng. **Tỷ lệ nợ xấu** là phần dư nợ được xếp vào nhóm nợ xấu chia cho tổng dư nợ. Giả sử ngân hàng chia khoản vay thành hai nhóm riêng biệt. Tỷ lệ nợ xấu giữ ở 4% với vay tiêu dùng và 1% với vay thế chấp.
+
+Khi tỷ trọng dư nợ vay tiêu dùng tăng từ 20% lên 30%, tỷ lệ nợ xấu chung tăng từ 1,6% lên 1,9%. Mức tăng là **0,3 điểm phần trăm (pp)**, tính bằng cách lấy hai tỷ lệ trừ nhau.
 
 </Concept>
 
 <Quiz client:visible id="w05-q-traps" questions={[
-  { q: "Merge bảng đơn hàng (5.000 dòng) với bảng khách hàng, kết quả có 5.240 dòng. Khả năng cao nhất là gì?", options: ["Bảng khách hàng có Customer ID bị trùng", "Bảng đơn hàng có dòng trùng", "Merge đúng, không có vấn đề"], answer: 0, explain: "Left join từ fact sang dimension không được làm tăng số dòng. Tăng nghĩa là khóa bên dimension bị trùng: fan-out." },
-  { q: "3 chi nhánh có tỷ lệ chuyển đổi 10%, 20%, 30%. Tỷ lệ chuyển đổi toàn công ty là bao nhiêu?", options: ["20%", "Không đủ thông tin: cần số khách của từng chi nhánh", "60%"], answer: 1, explain: "20% chỉ đúng khi 3 chi nhánh có quy mô bằng nhau. Tỷ lệ tổng = tổng chuyển đổi / tổng khách." },
+  { q: "Merge bảng đơn hàng (5.000 dòng) với bảng khách hàng, kết quả có 5.240 dòng. Khả năng cao nhất là gì?", options: ["Bảng khách hàng có Customer ID bị trùng", "Bảng đơn hàng có dòng trùng", "Merge đúng, không có vấn đề"], answer: 0, explain: "Nếu ghép bằng left join theo Customer ID (mã khách hàng), 240 dòng tăng thêm cho thấy có đơn khớp với nhiều dòng cùng mã trong bảng khách hàng." },
+  { q: "3 chi nhánh có tỷ lệ chuyển đổi 10%, 20%, 30%. Tỷ lệ chuyển đổi toàn công ty là bao nhiêu?", options: ["20%", "Không đủ thông tin: cần số khách của từng chi nhánh", "60%"], answer: 1, explain: "Lấy tổng số khách mua hàng chia cho tổng số khách. Nếu số khách ở 3 nơi bằng nhau, kết quả là 20%. Chỉ biết các tỷ lệ thì chưa đủ." },
   { q: "Giá trị trung bình mỗi đơn giảm 5%, nhưng ở cả 3 phân khúc khách hàng đều tăng. Điều gì đã xảy ra?", options: ["Số liệu sai", "Tỷ trọng đơn từ phân khúc giá trị thấp tăng lên (mix)", "Lạm phát"], answer: 1, explain: "Đây là Simpson's paradox: mix thay đổi làm con số gộp đi ngược xu hướng trong từng nhóm." },
 ]} />
 
@@ -671,17 +776,19 @@ tests={[
   { code: "assert sorted(khoa_nu_cao_hon) == ['A', 'B', 'D', 'F'], f'Đang ra {khoa_nu_cao_hon}'", message: "Nữ đỗ cao hơn ở 4/6 khoa: A, B, D, F" },
 ]} />
 
-Thêm một bước: tính tỷ lệ đỗ chung của từng khoa và tỷ trọng đơn của nữ vào từng khoa. Bạn sẽ thấy hơn 90% đơn của nữ nộp vào C, D, E, F, nơi tỷ lệ đỗ chung chỉ 6–35%, trong khi một nửa đơn của nam nộp vào A, B (tỷ lệ đỗ trên 60%).
+**Kiểm tra cơ cấu hồ sơ.** Hơn 90% hồ sơ của nữ tập trung ở C, D, E, F (1.702 ÷ 1.835 ≈ 92,8%). Tỷ lệ đỗ chung của các khoa này dao động từ khoảng 6% đến 35%. Hơn một nửa hồ sơ của nam tập trung ở A và B (1.385 ÷ 2.691 ≈ 51,5%). Cả hai khoa đều có tỷ lệ đỗ trên 60%.
 
 ## Bài 5.5. Missing values: hỏi "vì sao thiếu?" trước <span class="badge">[6]</span>
 
-Ô trống có mặt trong gần như mọi bộ dữ liệu thật. Phản xạ phổ biến là xoá đi hoặc điền đại một con số. Bài này cho thấy vì sao phản xạ đó có thể làm sai lệch toàn bộ kết luận.
+Khách bỏ trống câu hỏi về thu nhập. Nếu bạn điền 0, bảng sẽ ghi nhận người đó không có thu nhập. Nếu xoá cả phiếu, bạn mất luôn câu trả lời ở các mục khác.
 
-<Concept id="c-missing-types" title="Ba kiểu dữ liệu thiếu" summary="Thiếu hoàn toàn ngẫu nhiên, thiếu theo một biến đã biết, và thiếu do chính giá trị bị thiếu. Kiểu thứ ba làm lệch nặng khi xoá.">
+<Concept id="c-missing-types" title="Ba kiểu dữ liệu thiếu" summary="Ai hay bỏ trống câu hỏi? Việc bỏ trống có phụ thuộc vào chính câu trả lời còn thiếu không?">
 
 #### Khái niệm
 
-Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra việc thiếu**:
+**Giá trị thiếu** (missing value) là thông tin bạn cần nhưng chưa có trong bảng. **Cơ chế thiếu** mô tả điều gì khiến thông tin đó bị thiếu.
+
+**Mẫu** là nhóm người được khảo sát. **Cỡ mẫu** là số người trong nhóm. Mỗi đặc điểm được ghi lại là một **biến**. Trong pandas, `dropna()` loại dòng có giá trị thiếu.
 
 | Kiểu thiếu | Ý nghĩa | Ví dụ | Xoá (dropna) có sao không? |
 | --- | --- | --- | --- |
@@ -691,34 +798,47 @@ Dữ liệu thiếu được chia thành ba kiểu theo **cơ chế gây ra vi�
 
 #### Mô tả
 
-Câu hỏi then chốt không phải là thiếu **bao nhiêu**, mà là **ai** bị thiếu. Nếu việc thiếu không liên quan đến gì, xoá đi chỉ làm mất cỡ mẫu. Nếu việc thiếu tập trung ở một nhóm (khách online, người thu nhập cao), xoá đi là âm thầm loại nhóm đó khỏi phân tích, và phần còn lại không còn đại diện cho tổng thể. Kiểu thứ ba nguy hiểm nhất, vì chính giá trị bạn cần để phát hiện lệch lại là giá trị bị thiếu.
+**Tìm hiểu ba kiểu dữ liệu thiếu qua phiếu khảo sát thu nhập của khách hàng tại siêu thị.**
+
+- **MCAR.** Máy quét làm mất ngẫu nhiên vài câu trả lời. Khả năng bị mất không phụ thuộc vào thu nhập hay thông tin khác trên phiếu.
+- **MAR.** Bạn biết ai mua trực tuyến và ai mua tại quầy. Khách trực tuyến hay bỏ trống hơn. Giả sử trong cùng một kênh mua hàng, khả năng bỏ trống không phụ thuộc vào thu nhập.
+- **MNAR.** Ngay cả khi so những người có cùng các đặc điểm đã ghi, người thu nhập cao vẫn hay bỏ trống hơn. Việc thiếu còn phụ thuộc vào chính mức thu nhập chưa khai.
 
 #### Đặc điểm
 
-- **Không có phép thử nào chắc chắn** cho biết dữ liệu thuộc kiểu nào. Phải dựa vào **hiểu biết về quy trình** tạo dữ liệu (DGP, Tuần 1).
-- **Kiểm tra gợi ý:** so sánh các biến khác giữa nhóm "thiếu" và nhóm "không thiếu". Nếu khác nhau rõ, việc thiếu không ngẫu nhiên hoàn toàn.
-- **Tỷ lệ thiếu thấp chưa chắc an toàn:** 5% thiếu nhưng toàn là khách lớn nhất vẫn làm lệch tổng nhiều.
-- Gắn liền với câu hỏi "dữ liệu đại diện cho ai?" ở Tuần 1.
+- Hãy so tỷ lệ bỏ trống giữa các nhóm và hỏi người thu thập dữ liệu. Chỉ dựa vào dữ liệu quan sát được, bạn không thể phân biệt chắc chắn MAR với MNAR.
+- Cột cuối của bảng nêu rủi ro có thể gặp. Với MCAR, ít câu trả lời hơn thường làm số trung bình kém ổn định. Với MAR hoặc MNAR, xoá dòng có thể gây lệch. Mức lệch tuỳ câu hỏi.
+- Dù chỉ thiếu 5% số dòng, tổng doanh thu vẫn có thể lệch nhiều nếu đó là các đơn lớn nhất.
 
 #### Ví dụ minh hoạ
 
-Khảo sát thu nhập: người thu nhập cao hay bỏ trống câu hỏi thu nhập (kiểu thứ ba). Xoá các dòng trống, những người còn lại nghiêng về thu nhập thấp, và **trung bình bị kéo xuống**. Kết luận "thu nhập trung bình của khách hàng là X" sẽ thấp hơn thực tế, dù phép tính không có lỗi. Ô code mô phỏng dưới đây cho bạn thấy mức lệch cụ thể.
+**Bước 1.** Giả sử 4 người có thu nhập lần lượt là 10, 12, 14 và 24 triệu đồng mỗi tháng.
 
-Với kiểu thứ hai: nếu khách online hay bỏ trống số điện thoại, phân tích "khách có để lại số điện thoại" sẽ nghiêng về khách tại cửa hàng. Tách theo kênh sẽ giảm lệch.
+**Bước 2.** Tính trung bình của cả 4 người. Bạn được (10 + 12 + 14 + 24) ÷ 4 = **15 triệu đồng**.
+
+**Bước 3.** Người nhận 24 triệu đồng ngại khai thu nhập cao nên bỏ trống. Trung bình của 3 người trả lời là (10 + 12 + 14) ÷ 3 = **12 triệu đồng**.
+
+**Bước 4. Kiểm tra lại.** Trong Excel, nhập 4 số vào A2 đến A5. Nhập `=AVERAGE(A2:A5)` ở B2 rồi xoá số 24 trong bản nháp. Kết quả giảm từ 15 xuống 12 vì hàm bỏ qua ô trống.
 
 #### Ví dụ nghiệp vụ
 
-Khảo sát hài lòng sau dịch vụ có 35% không trả lời. Ai không trả lời? Thường là khách rất bận, hoặc khách quá thất vọng đã bỏ đi. Kết luận "92% hài lòng" từ những người trả lời có thể tô hồng thực tế đáng kể.
+Bạn gửi khảo sát cho 500 khách. Có 35% không trả lời, tức 175 người. Trong 325 người trả lời, có 299 người hài lòng. Bạn có thể báo cáo "**92% người trả lời hài lòng**". Bạn chưa biết 175 người còn lại đánh giá ra sao.
 
 </Concept>
 
-<Concept id="c-missing-handle" title="Các cách xử lý dữ liệu thiếu" summary="Xoá dòng, điền giá trị (median, theo nhóm, bằng 0 khi thiếu nghĩa là 'không có'), hoặc giữ và báo cáo riêng. Chọn sau khi biết vì sao thiếu.">
+<Concept id="c-missing-handle" title="Cách xử lý dữ liệu thiếu" summary="Xác minh ý nghĩa của ô trống. Sau đó quyết định giữ nguyên, loại khỏi phép tính hay điền giá trị có căn cứ.">
 
 #### Khái niệm
 
-**Xử lý dữ liệu thiếu** là quyết định làm gì với các ô trống trước khi phân tích. Không có cách đúng cho mọi trường hợp; cách đúng phụ thuộc vào **kiểu thiếu** và **câu hỏi phân tích**.
+**Xử lý dữ liệu thiếu** là chọn cách dùng các dòng chưa đủ thông tin. Một dòng thiếu ngày giao vẫn có thể dùng để tính doanh thu theo ngày đặt.
 
 #### Mô tả
+
+**Tìm hiểu cách xử lý ô trống qua cột giảm giá trên hoá đơn nhà sách.**
+
+Khách không được giảm giá hay nhân viên chưa nhập mức giảm? Hãy kiểm tra quy định của nhà sách trước khi điền 0.
+
+**Mean** là trung bình cộng. **Median** là trung vị, tức mức ở giữa dãy đã sắp xếp. **Segment** là nhóm khách hàng. **Độ phân tán** cho biết các giá trị trải rộng đến đâu.
 
 | Cách | Lệnh pandas | Hợp khi | Rủi ro |
 | --- | --- | --- | --- |
@@ -728,20 +848,29 @@ Khảo sát hài lòng sau dịch vụ có 35% không trả lời. Ai không tr�
 | Điền 0 | `df["cột"].fillna(0)` | Thiếu **nghĩa là** "không có" (không có chiết khấu) | Sai nặng nếu thiếu là "không biết" |
 | Giữ và báo riêng | Nhóm "Không xác định" | Thiếu nhiều, không rõ nguyên nhân | Báo cáo phức tạp hơn |
 
-Hai câu hỏi bắt buộc trước khi xử lý: **vì sao thiếu? Xoá đi thì mẫu còn đại diện không?** Ghi câu trả lời ra trước, rồi mới viết code.
+Trong pandas, `fillna` điền vào ô thiếu. Dòng "Điền theo nhóm" trong bảng đã được viết gọn. Để lưu kết quả vào cột mới, dùng `df["đã_điền"] = df["cột"].fillna(df.groupby("Segment")["cột"].transform("median"))`. Thay `"cột"` bằng tên cột cần xử lý.
 
 #### Đặc điểm
 
-- **"Thiếu" khác "bằng 0".** Doanh thu trống vì chưa cập nhật khác với doanh thu bằng 0 vì không bán được gì.
-- **Mọi cách điền đều là giả định.** Ghi rõ giả định đó trong báo cáo.
-- **Kiểm tra độ nhạy:** tính kết quả theo hai cách xử lý khác nhau. Nếu kết luận đổi, phải báo cáo cả hai và nói rõ sự không chắc chắn.
-- `dropna()` không chỉ định `subset` sẽ xoá dòng thiếu **bất kỳ cột nào**, có thể mất nhiều dòng hơn bạn nghĩ.
+- Với một bảng, `dropna()` mặc định bỏ dòng có ít nhất một ô thiếu. Dùng `subset` để chỉ rõ những cột cần kiểm tra.
+- Giữ dữ liệu gốc và ghi rõ ô nào đã được điền. Điền cùng một số cho nhiều dòng có thể khiến dữ liệu trông đồng đều hơn thực tế.
+- **Kiểm tra độ nhạy** là thử các cách xử lý hợp lý rồi so kết quả. Nếu kết luận thay đổi, hãy báo cáo cả hai và nêu giả định của mỗi cách.
 
 #### Ví dụ nghiệp vụ
 
-Cột "Chiết khấu" trống ở 40% dòng. Hỏi phòng bán hàng: hệ thống chỉ ghi khi có chiết khấu. Vậy trống nghĩa là "không chiết khấu", điền 0 là đúng. Cùng tình huống nhưng cột "Ngày giao" trống thì không được điền gì: trống nghĩa là chưa giao, và đó là thông tin quan trọng.
+**Bước 1.** Trong 10 hoá đơn, 4 dòng bỏ trống cột chiết khấu (tỷ lệ giảm giá), tức 40%. Cả 6 dòng còn lại đều ghi 10%.
+
+**Bước 2.** Phòng bán hàng xác nhận hệ thống để trống khi không giảm giá. Bạn điền 0% vào 4 ô trống.
+
+**Bước 3. Kiểm tra lại.** Mức giảm trung bình theo hoá đơn là (6 × 10% + 4 × 0%) ÷ 10 = **6%**. Bỏ qua ô trống sẽ cho kết quả 10%, chỉ đúng với các hoá đơn được giảm giá.
+
+Với cột "Ngày giao", hãy kiểm tra trạng thái đơn. Nếu đơn chưa giao, bạn giữ trống ngày và ghi "Chưa giao" ở cột trạng thái.
 
 </Concept>
+
+Ô Python dưới đây **mô phỏng** thu nhập của 2.000 người bằng cách tạo đủ số liệu rồi che một số câu trả lời. Trong nhóm 40% có thu nhập cao nhất, mỗi người có 60% khả năng bỏ trống. Với nhóm còn lại, khả năng này là 10%.
+
+Bấm **Chạy** rồi so sánh hai số trung bình (TB). Trong mô phỏng này, người thu nhập cao hay bỏ trống nên số trung bình giảm. Nếu người thu nhập thấp hay bỏ trống hơn, kết quả có thể tăng.
 
 <PythonCell client:visible id="w05-py-missing" title="Mô phỏng: khi thiếu không ngẫu nhiên" code={`import numpy as np
 import pandas as pd
