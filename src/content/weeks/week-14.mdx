@@ -248,7 +248,7 @@ from sklearn.metrics import mean_absolute_error
 
 ap = pd.read_csv("airpassengers.csv", parse_dates=["Month"], index_col="Month")["Passengers"]
 train = ap[:"1958"]
-test = ...                   # từ 1959 đến hết: ap["1959":]
+test = ap["1959":]           # từ 1959 đến hết
 
 naive = np.full(len(test), train.iloc[-1])
 mot_nam = train.iloc[-12:].values
@@ -257,7 +257,7 @@ moving_avg = np.full(len(test), train.iloc[-12:].mean())
 
 mae = {
     "naive": mean_absolute_error(test, naive),
-    "seasonal naive": ...,   # MAE của seasonal_naive
+    "seasonal naive": mean_absolute_error(test, seasonal_naive),
     "moving average": mean_absolute_error(test, moving_avg),
 }
 
@@ -355,7 +355,7 @@ train, test = ap[:"1958"], ap["1959":]
 
 model = ExponentialSmoothing(train, trend="add", seasonal="mul", seasonal_periods=12).fit()
 du_bao = model.forecast(len(test))
-mae_es = ...                 # MAE của du_bao trên test
+mae_es = mean_absolute_error(test, du_bao)   # MAE của du_bao trên test
 
 mot_nam = train.iloc[-12:].values
 mae_snaive = mean_absolute_error(test, np.concatenate([mot_nam, mot_nam]))
@@ -549,7 +549,7 @@ sai_so_pct = (test_bt.values - du_bao_bt.values) / du_bao_bt.values   # sai số
 # Dự báo thật: đứng ở cuối 1960, dự báo 12 tháng 1961
 du_bao = ExponentialSmoothing(ap, trend="add", seasonal="mul", seasonal_periods=12).fit().forecast(12)
 thap = du_bao * (1 + np.quantile(sai_so_pct, 0.1))
-cao = ...                    # du_bao * (1 + phân vị 0.9 của sai_so_pct)
+cao = du_bao * (1 + np.quantile(sai_so_pct, 0.9))   # cận trên: phân vị 0.9 của sai số
 
 bang = pd.DataFrame({"Dự báo": du_bao.round(), "Thấp (P10)": thap.round(), "Cao (P90)": cao.round()})
 ax = ap["1958":].plot(figsize=(9, 3.4), color="black", label="Thực tế")

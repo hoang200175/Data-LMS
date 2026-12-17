@@ -52,6 +52,7 @@ code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; fo
 .cell { border: 1px solid var(--border); border-radius: 10px; background: var(--surface); margin: 20px 0; overflow: hidden; }
 .cell-head { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 .cell-title { font-weight: 600; }
+.cell-note { margin: 0; padding: 6px 12px; font-size: 0.85rem; color: var(--muted); border-bottom: 1px solid var(--border); }
 .cell-editor .cm-editor { font-size: 14px; background: var(--code-bg); }
 .cell-editor .cm-gutters { background: var(--code-bg); border-right: 1px solid var(--border); }
 .cell-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--border); }

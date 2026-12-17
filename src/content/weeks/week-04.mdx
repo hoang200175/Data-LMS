@@ -706,9 +706,9 @@ Bảng tóm tắt thời gian giao hàng theo Ship Mode với count, median, P90
 <PythonCell client:visible id="w04-py-describe" title="Tóm tắt Sales" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 
-trung_binh = ...     # mean của Sales
-trung_vi = ...       # median của Sales
-p90 = ...            # percentile 90: df["Sales"].quantile(0.9)
+trung_binh = df["Sales"].mean()        # mean của Sales
+trung_vi = df["Sales"].median()        # median của Sales
+p90 = df["Sales"].quantile(0.9)        # percentile 90
 
 print("Mean:", round(trung_binh, 2), "| Median:", round(trung_vi, 2), "| P90:", round(p90, 2))
 df["Sales"].describe()`}
@@ -726,8 +726,8 @@ df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 
 q1 = df["Sales"].quantile(0.25)
 q3 = df["Sales"].quantile(0.75)
-iqr = ...
-can_tren = ...       # q3 + 1.5 * iqr
+iqr = q3 - q1                # khoảng tứ phân vị
+can_tren = q3 + 1.5 * iqr    # quy tắc 1.5 × IQR
 
 outlier = df[df["Sales"] > can_tren]
 print("Cận trên:", round(can_tren, 2), "| Số dòng outlier:", len(outlier))

@@ -237,8 +237,8 @@ import matplotlib.pyplot as plt
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
 
 theo_khach = df.groupby("Customer ID")["Sales"].sum()
-trung_binh = ...             # mean doanh thu mỗi khách
-trung_vi = ...               # median doanh thu mỗi khách
+trung_binh = theo_khach.mean()       # mean doanh thu mỗi khách
+trung_vi = theo_khach.median()       # median doanh thu mỗi khách
 
 # Mô phỏng: 10.000 giá trị lognormal, một dạng long tail hay gặp
 rng = np.random.default_rng(1)
@@ -359,8 +359,8 @@ Một công ty đặt "đơn bất thường" là đơn vượt mean + 3 sd, ngh
 rng = np.random.default_rng(42)
 x = rng.normal(loc=100, scale=15, size=10000)
 
-trong_1sd = ...              # tỷ lệ x nằm trong 85–115. Gợi ý: ((x >= 85) & (x <= 115)).mean()
-trong_2sd = ...              # tỷ lệ x nằm trong 70–130
+trong_1sd = ((x >= 85) & (x <= 115)).mean()   # tỷ lệ x nằm trong 85–115 (mean của True/False = tỷ lệ True)
+trong_2sd = ((x >= 70) & (x <= 130)).mean()   # tỷ lệ x nằm trong 70–130
 
 print(f"±1 sd: {trong_1sd:.1%} | ±2 sd: {trong_2sd:.1%}")`}
 tests={[
@@ -453,7 +453,7 @@ xs_A, kq_A = [0.7, 0.3], [200, -50]
 xs_B, kq_B = [0.4, 0.6], [500, -100]
 
 def ev(xac_suat, ket_qua):
-    ...                      # tổng của xác suất × kết quả
+    return sum(p * k for p, k in zip(xac_suat, ket_qua))   # tổng của xác suất × kết quả
 
 ev_A, ev_B = ev(xs_A, kq_A), ev(xs_B, kq_B)
 print("EV A:", ev_A, "| EV B:", ev_B)
@@ -538,7 +538,7 @@ from math import comb
 
 n, p = 10, 0.5
 # Công thức: P(X = k) = comb(n, k) * p**k * (1-p)**(n-k)
-p_it_nhat_8 = ...            # tổng P(X = k) với k = 8, 9, 10
+p_it_nhat_8 = sum(comb(n, k) * p**k * (1 - p)**(n - k) for k in [8, 9, 10])   # tổng P(X = k) với k = 8, 9, 10
 
 # Mô phỏng 100.000 "ngày", mỗi ngày 10 khách
 rng = np.random.default_rng(3)

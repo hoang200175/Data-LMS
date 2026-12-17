@@ -280,18 +280,18 @@ df["Order Date"] = pd.to_datetime(df["Order Date"])
 df["Ship Date"] = pd.to_datetime(df["Ship Date"])
 
 # Duy nhất: số dòng trùng hoàn toàn
-so_dong_trung = ...          # gợi ý: df.duplicated().sum()
+so_dong_trung = df.duplicated().sum()      # đếm dòng trùng hoàn toàn
 
 # Đủ: tổng số ô bị thiếu
-so_o_thieu = ...             # gợi ý: df.isna().sum().sum()
+so_o_thieu = df.isna().sum().sum()         # đếm theo cột rồi cộng lại
 
 # Đúng: giá trị bất thường
 sales_khong_duong = (df["Sales"] <= 0).sum()
-giao_truoc_dat = ...         # số dòng có Ship Date trước Order Date
+giao_truoc_dat = (df["Ship Date"] < df["Order Date"]).sum()   # số dòng có Ship Date trước Order Date
 
 # Nhất quán: số Product ID có nhiều hơn 1 tên sản phẩm
 ten_moi_ma = df.groupby("Product ID")["Product Name"].nunique()
-ma_nhieu_ten = ...           # đếm số mã có ten_moi_ma > 1
+ma_nhieu_ten = (ten_moi_ma > 1).sum()       # đếm số mã có hơn 1 tên
 
 # Kịp thời: dữ liệu đến ngày nào?
 print("Từ", df["Order Date"].min().date(), "đến", df["Order Date"].max().date())
@@ -412,7 +412,7 @@ print("Trước:", len(fact), "dòng, Sales", round(fact["Sales"].sum(), 2))
 print("Sau  :", len(sai), "dòng, Sales", round(sai["Sales"].sum(), 2))
 
 # Sửa: mỗi mã chỉ giữ 1 tên, rồi merge có validate
-dim_dung = ...               # gợi ý: dim_sp.drop_duplicates("Product ID")
+dim_dung = dim_sp.drop_duplicates("Product ID")   # mỗi mã chỉ giữ 1 dòng (tên đầu tiên)
 dung = fact.merge(dim_dung, on="Product ID", how="left", validate="many_to_one")
 assert len(dung) == len(fact)
 print("Sau khi sửa:", len(dung), "dòng")`}
@@ -508,7 +508,7 @@ cach_1 = df.groupby("Region")["margin_dong"].mean()
 
 # Cách 2: tổng Profit / tổng Sales của mỗi vùng
 tong = df.groupby("Region")[["Profit", "Sales"]].sum()
-cach_2 = ...
+cach_2 = tong["Profit"] / tong["Sales"]
 
 pd.DataFrame({"TB margin từng dòng": cach_1, "Tổng Profit / tổng Sales": cach_2}).round(4)`}
 tests={[
@@ -607,14 +607,14 @@ bk = pd.DataFrame({
 
 # Tỷ lệ đỗ tổng theo giới: cộng tử, cộng mẫu rồi mới chia
 tong = bk.groupby("gioi")[["do", "nop"]].sum()
-ty_le_tong = ...             # Series: tong["do"] / tong["nop"]
+ty_le_tong = tong["do"] / tong["nop"]       # Series: tỷ lệ đỗ tổng của Nam và Nữ
 
 # Tỷ lệ đỗ theo từng khoa
 bk["ty_le"] = bk["do"] / bk["nop"]
 theo_khoa = bk.pivot(index="khoa", columns="gioi", values="ty_le")
 
 # Khoa nào nữ đỗ cao hơn nam?
-khoa_nu_cao_hon = ...        # list các khoa có theo_khoa["Nữ"] > theo_khoa["Nam"]
+khoa_nu_cao_hon = list(theo_khoa.index[theo_khoa["Nữ"] > theo_khoa["Nam"]])   # list các khoa nữ đỗ cao hơn nam
 
 print(ty_le_tong.round(3))
 print("Khoa nữ cao hơn:", khoa_nu_cao_hon)
@@ -707,9 +707,9 @@ ks = pd.DataFrame({"thu_nhap": thu_nhap})
 p_bo_trong = np.where(ks["thu_nhap"] > ks["thu_nhap"].quantile(0.6), 0.6, 0.1)
 ks["tra_loi"] = ks["thu_nhap"].where(rng.random(2000) > p_bo_trong)
 
-ty_le_thieu = ...            # tỷ lệ ô thiếu của cột tra_loi
+ty_le_thieu = ks["tra_loi"].isna().mean()       # tỷ lệ ô thiếu của cột tra_loi
 tb_that = ks["thu_nhap"].mean()
-tb_dropna = ...              # mean của tra_loi sau khi dropna
+tb_dropna = ks["tra_loi"].dropna().mean()       # mean của tra_loi sau khi bỏ ô trống
 
 print(f"Thiếu {ty_le_thieu:.0%} | TB thật {tb_that:.1f} | TB sau dropna {tb_dropna:.1f}")`}
 tests={[
@@ -828,7 +828,7 @@ assert abs(tho["Sales"].sum() - tong_tho) < 1e-6
 # Bước 3: xoá dòng trùng. Tổng sẽ đổi: chênh lệch phải đúng bằng Sales của dòng trùng
 sach = tho.drop_duplicates()
 chenh = tong_tho - sach["Sales"].sum()
-sales_dong_trung = ...       # tổng Sales của các dòng tho.duplicated()
+sales_dong_trung = tho.loc[tho.duplicated(), "Sales"].sum()   # tổng Sales của các dòng trùng
 
 # Bước 4: tổng hợp theo tháng × Category
 tho_thang = sach.assign(thang=sach["Order Date"].dt.to_period("M"))
@@ -836,7 +836,7 @@ gop = tho_thang.groupby(["thang", "Category"])[["Sales", "Profit"]].sum().reset_
 
 # Bước 5: pivot
 bang = gop.pivot(index="thang", columns="Category", values="Sales")
-tong_pivot = ...             # tổng mọi ô của bang
+tong_pivot = bang.sum().sum()                # tổng mọi ô của bang
 
 print("Thô:", round(tong_tho, 2), "| Sau xoá trùng:", round(sach["Sales"].sum(), 2), "| Chênh:", round(chenh, 2))
 bang.tail().round(0)`}
