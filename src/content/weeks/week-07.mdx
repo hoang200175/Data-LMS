@@ -1,7 +1,7 @@
 ---
 week: 7
 title: Phân phối và expected value
-minutes: 175
+minutes: 185
 goals:
   - "Nhận ra dữ liệu long tail và biết vì sao không được báo mỗi con số trung bình."
   - "Mô tả phân phối normal và dùng quy tắc 68–95–99,7."
@@ -83,7 +83,7 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 5 bài lý thuyết (11 khối), tự tính lại ví dụ | 35 đến 45 phút |
+| Đọc 5 bài lý thuyết (11 khối), tự tính lại ví dụ | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code | 50 đến 60 phút |
 | 3 tình huống | 35 phút |
@@ -91,121 +91,151 @@ Tuần này có nhiều phép tính nhỏ với xác suất. Hãy tự tính l�
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 5 phút đến 3 giờ 20 phút** |
+| **Tổng** | **khoảng 3 giờ 15 phút đến 3 giờ 30 phút** |
 
 </div>
 
 ## Bài 7.0. Xác suất và phân phối xác suất <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Trước khi vào các phân phối cụ thể, hai khối dưới đây thống nhất cách hiểu "xác suất" và "phân phối" mà cả Phase 3 sẽ dùng.
+Một khách bước vào cửa hàng. Khả năng người đó mua hàng là bao nhiêu? Nếu có 3 khách bước vào, khả năng có đúng 1 người mua là bao nhiêu?
 
-<Concept id="c-prob" title="Xác suất: tần suất dài hạn" summary="Con số từ 0 đến 1 cho biết một sự kiện xảy ra thường xuyên cỡ nào nếu lặp lại rất nhiều lần. 0,2 nghĩa là khoảng 1 trong 5 lần.">
+<Concept id="c-prob" title="Xác suất: tần suất dài hạn" summary="Xác suất 0,2 tương ứng với khoảng 1 trong 5 lần khi bạn quan sát rất nhiều lần trong cùng điều kiện.">
 
 #### Khái niệm
 
-**Xác suất** của một sự kiện là con số từ **0 đến 1** (hoặc 0% đến 100%) cho biết sự kiện đó xảy ra **thường xuyên cỡ nào**. Cách hiểu dễ dùng nhất trong kinh doanh: nếu lặp lại tình huống **rất nhiều lần**, xác suất là **tỷ lệ số lần** sự kiện xảy ra.
+**Sự kiện** là điều bạn quan tâm, chẳng hạn "khách mua hàng". **Xác suất** là con số từ **0 đến 1** (0% đến 100%) cho biết khả năng sự kiện đó xảy ra. Ký hiệu **P(A)** nghĩa là xác suất xảy ra sự kiện A.
 
 #### Mô tả
 
-- "Xác suất một khách vào cửa hàng mua hàng là 0,2" nghĩa là trong rất nhiều khách vào, khoảng 20% (1 trong 5) mua.
-- "Xác suất mưa ngày mai 70%" nghĩa là trong những ngày có điều kiện thời tiết như vậy, khoảng 7 trong 10 ngày có mưa.
+**Tìm hiểu xác suất qua quyết định mua hàng của khách ở cửa hàng tiện lợi.**
 
-Ba quy tắc cơ bản đủ cho cả Phase 3:
+Giả sử mỗi khách có xác suất mua hàng là 0,2, tức 20%. Trong rất nhiều khách, trung bình cứ 5 người thì có 1 người mua. Riêng 5 khách tiếp theo có thể không ai mua.
 
-1. **Bù:** P(không A) = 1 − P(A). Mua 20% thì không mua 80%.
-2. **Hoặc** (các sự kiện không thể cùng xảy ra): P(A hoặc B) = P(A) + P(B). Khách chọn giao Standard 60% hoặc First Class 15% → 75%.
-3. **Và** (các sự kiện độc lập): P(A và B) = P(A) × P(B). Hai khách độc lập cùng mua: 0,2 × 0,2 = 0,04.
+Bạn có thể dùng 3 quy tắc sau.
+
+1. **Quy tắc bù** xét trường hợp A không xảy ra. P(không A) = 1 − P(A). Xác suất không mua là 100% − 20% = **80%**.
+2. **Quy tắc "hoặc".** Nếu A và B không thể cùng xảy ra, P(A hoặc B) = P(A) + P(B). Giả sử mỗi đơn chỉ chọn một cách giao. Giao thường (Standard) chiếm 60%, giao nhanh (First Class) chiếm 15%. Hai cách cộng lại chiếm **75%**.
+3. **Quy tắc "và".** Hai sự kiện **độc lập** khi biết sự kiện này xảy ra không làm thay đổi xác suất của sự kiện kia. Khi đó, P(A và B) = P(A) × P(B). Với hai khách quyết định độc lập, xác suất cả hai mua là 0,2 × 0,2 = **0,04**, tức **4%**.
 
 #### Đặc điểm
 
-- **Xác suất nói về nhiều lần, không về một lần.** Một khách cụ thể hoặc mua hoặc không; 20% chỉ có nghĩa khi nhìn trên nhiều khách.
-- **Độc lập** nghĩa là kết quả lần này không ảnh hưởng lần khác. Nhiều sự kiện business **không** độc lập (khách cùng công ty hay mua cùng nhau), và khi đó quy tắc nhân không dùng được.
-- **Xác suất ước lượng từ dữ liệu quá khứ** là tỷ lệ quan sát được; mẫu càng lớn càng đáng tin (luật số lớn, Tuần 8).
-- **Xác suất chủ quan** ("tôi nghĩ 60% thương vụ này thành") cũng hữu ích, nhưng cần ghi rõ ai ước lượng và dựa trên gì.
+- Xác suất vẫn áp dụng cho một lần cụ thể. Giả sử dự báo mưa cho ngày mai là 70%. Nếu dự báo sát thực tế, trong nhiều ngày được dự báo ở mức 70%, khoảng 7 trong 10 ngày sẽ có mưa.
+- **Tần suất** là số lần sự kiện xảy ra chia cho tổng số lần quan sát. Với các lần thử độc lập có cùng xác suất, tần suất thường tiến gần xác suất khi số lần thử tăng (Tuần 8).
+- Nếu nhận định khả năng ký hợp đồng là 60%, hãy ghi rõ ai ước lượng và dựa vào đâu.
 
 #### Ví dụ nghiệp vụ
 
-Kho nhận hàng từ hai nhà cung cấp độc lập, mỗi bên có xác suất giao trễ 10%. Xác suất **cả hai** cùng trễ (dừng dây chuyền) là 0,1 × 0,1 = 1%. Xác suất **ít nhất một** bên trễ là 1 − 0,9 × 0,9 = 19%. Hai con số này phục vụ hai quyết định khác nhau: dự phòng tồn kho, và lịch nhận hàng.
+**Bước 1. Đặt giả định.** Hai nhà cung cấp đều có xác suất giao trễ 10%. Giả sử hai bên giao hàng độc lập. Nếu cả hai cùng đi qua một tuyến đường hay ngập, bạn cần xem lại giả định này.
+
+**Bước 2. Tính khả năng cả hai cùng trễ.** Đây là tình huống có thể làm dây chuyền phải dừng. Xác suất là 0,1 × 0,1 = **1%**.
+
+**Bước 3. Tính khả năng ít nhất một bên trễ.** Mỗi bên có xác suất đúng giờ là 100% − 10% = 90%. Xác suất cả hai đúng giờ là 0,9 × 0,9 = 81%. Lấy phần bù, bạn được 100% − 81% = **19%**.
+
+**Bước 4. Kiểm tra lại.** Xác suất chỉ bên thứ nhất trễ là 10% × 90% = 9%. Xác suất chỉ bên thứ hai trễ cũng là 9%. Cộng thêm 1% cả hai cùng trễ, bạn được **19%**.
 
 </Concept>
 
-<Concept id="c-distribution" title="Phân phối xác suất" summary="Danh sách mọi kết quả có thể xảy ra kèm xác suất của từng kết quả. Histogram của dữ liệu là hình ảnh gần đúng của phân phối.">
+<Concept id="c-distribution" title="Phân phối xác suất" summary="Xem từng kết quả hoặc từng khoảng giá trị có khả năng xảy ra đến đâu.">
 
 #### Khái niệm
 
-**Phân phối xác suất** của một đại lượng ngẫu nhiên là mô tả **mọi giá trị có thể xảy ra** và **xác suất (hoặc mật độ) của từng giá trị**. Tổng xác suất của mọi kết quả bằng 1.
+Trong 3 khách sắp vào quán, số người mua hàng là một **đại lượng ngẫu nhiên**. Đó là con số có thể thay đổi tuỳ quyết định của từng khách. **Phân phối xác suất** mô tả các kết quả có thể xảy ra và khả năng xảy ra của chúng.
 
 #### Mô tả
 
-Xác suất của mọi kết quả cộng lại luôn bằng 1. Khi các giá trị đếm được (0, 1, 2 khách…), ta có phân phối **rời rạc**, liệt kê được thành một bảng như ví dụ bên dưới. Với đại lượng **liên tục** như doanh thu, thời gian giao hàng, phân phối được vẽ thành một **đường cong mật độ**: vùng nào đường cao thì giá trị ở đó hay xảy ra.
+**Tìm hiểu phân phối xác suất qua số khách mua cà phê và thời gian chờ lấy đồ uống.**
 
-Histogram ở Tuần 4 chính là **hình ảnh gần đúng của phân phối** rút ra từ dữ liệu: càng nhiều dữ liệu, histogram càng giống phân phối thật.
+- **Rời rạc** nghĩa là có thể liệt kê từng giá trị. Trong 3 khách, số người mua chỉ có thể là 0, 1, 2 hoặc 3. Xác suất của các kết quả này cộng lại bằng 1.
+- **Liên tục** nghĩa là giá trị có thể nằm ở bất kỳ đâu trong một khoảng. Ví dụ, thời gian chờ có thể là 2,5 phút. Với **đường cong mật độ**, bạn đọc xác suất qua diện tích dưới đường cong. Xác suất chờ từ 2 đến 3 phút bằng diện tích giữa hai mốc này. Tổng diện tích dưới đường cong bằng 1.
 
 #### Đặc điểm
 
-- **Mỗi phân phối có hình dạng riêng:** đối xứng (normal), lệch phải (long tail), đếm số lần thành công (binomial). Ba bài tiếp theo đi qua từng loại.
-- **Phân phối được tóm tắt bằng mean và độ phân tán** như dữ liệu (Tuần 4). Mean của phân phối gọi là **giá trị kỳ vọng** (Bài 7.3).
-- **Biết phân phối giúp trả lời câu "có bất thường không?"**: một kết quả nằm ở vùng xác suất rất thấp thì đáng chú ý.
-- Không cần thuộc công thức của từng phân phối; cần nhận ra hình dạng và biết hệ quả.
+- **Histogram** là biểu đồ cho biết mỗi khoảng giá trị có bao nhiêu quan sát. Bạn dùng nó để hình dung phân phối từ dữ liệu thực tế. Cách chia khoảng cũng ảnh hưởng đến hình dạng biểu đồ.
+- **Giá trị kỳ vọng** là trung bình của phân phối khi tính đến xác suất của từng kết quả (Bài 7.3).
+- Biết phân phối giúp bạn đánh giá một kết quả hiếm đến mức nào.
 
 #### Ví dụ minh hoạ
 
-Số khách mua trong 3 khách vào cửa hàng, mỗi khách mua với xác suất 0,2 (độc lập):
+**Bước 1. Đặt giả định.** Ba khách quyết định mua độc lập. Mỗi người có xác suất mua 0,2 và không mua 0,8.
+
+**Bước 2. Tính hai trường hợp đơn giản.** Xác suất không ai mua là 0,8 × 0,8 × 0,8 = **0,512**. Xác suất cả 3 người mua là 0,2 × 0,2 × 0,2 = **0,008**.
+
+**Bước 3. Tính hai trường hợp còn lại.** Người duy nhất mua có thể là khách thứ nhất, thứ hai hoặc thứ ba. Tương tự, có 3 cách chọn người duy nhất không mua.
+
+- Đúng 1 người mua có xác suất 3 × 0,2 × 0,8 × 0,8 = **0,384**.
+- Đúng 2 người mua có xác suất 3 × 0,2 × 0,2 × 0,8 = **0,096**.
 
 | Số khách mua | 0 | 1 | 2 | 3 |
 | --- | --- | --- | --- | --- |
 | Xác suất | 0,512 | 0,384 | 0,096 | 0,008 |
 
+**Bước 4. Kiểm tra lại.** 0,512 + 0,384 + 0,096 + 0,008 = **1**. Xác suất đúng 1 khách mua là 0,384, tức **38,4%**.
+
+Đây là **phân phối nhị thức**. Bạn ấn định số lần thử rồi đếm số lần thành công. Các lần thử độc lập và có cùng xác suất thành công (Bài 7.4).
+
 #### Ví dụ nghiệp vụ
 
-Tổng đài nhận trung bình 120 cuộc gọi mỗi giờ. Nhưng để xếp ca, quản lý cần biết **phân phối**: giờ cao điểm có thể 200 cuộc không? xác suất bao nhiêu? Biết phân phối, họ đặt đủ nhân viên cho 95% số giờ, thay vì chỉ cho "giờ trung bình".
+Tổng đài nhận trung bình 120 cuộc gọi mỗi giờ. Để xếp ca, bạn cần biết bao nhiêu phần trăm số giờ có từ 200 cuộc gọi trở lên. Nếu muốn đủ người cho 95% số giờ, bạn cần xem cả lượng cuộc gọi và thời gian xử lý mỗi cuộc.
 
 </Concept>
 
 ## Bài 7.1. Long tail: phần lớn nhỏ, vài cái rất lớn <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Doanh thu theo khách hàng, chi tiêu theo đơn, lượt xem theo video, số ticket theo khách: phần lớn dữ liệu business có cùng một hình dạng. Nhận ra nó là phản xạ quan trọng nhất của tuần.
+Mỗi khách đặt trung bình 6 đơn đồ ăn trong tháng. Liệu đa số khách có đặt khoảng 6 đơn?
 
-<Concept id="c-longtail" title="Phân phối long tail (đuôi dài)" summary="Phần lớn giá trị nhỏ, một số ít rất lớn kéo đuôi dài về bên phải. Mean lớn hơn median, có khi gấp nhiều lần. Phần lớn dữ liệu business có dạng này.">
+<Concept id="c-longtail" title="Phân phối long tail (đuôi dài)" summary="Một vài giá trị rất lớn có thể kéo trung bình lên cao hơn nhiều so với trung vị.">
 
 #### Khái niệm
 
-**Phân phối long tail** (đuôi dài, lệch phải) là phân phối mà **phần lớn giá trị nhỏ**, còn **một số ít giá trị rất lớn** tạo thành một "đuôi" kéo dài về phía bên phải của histogram.
+Trong bài này, **long tail** (đuôi dài) mô tả dữ liệu có nhiều giá trị nhỏ và một số ít giá trị rất lớn. Trên histogram, các cột thấp trải dài sang phải tạo thành **đuôi bên phải**.
 
 #### Mô tả
 
-Tên gọi đến từ hình dạng histogram: một cột rất cao ở phía trái (phần lớn giá trị nhỏ) và một **đuôi mỏng kéo dài** sang phải (vài giá trị rất lớn). Hệ quả:
+**Tìm hiểu đuôi dài qua tiền ăn trưa của 5 người trong văn phòng.**
 
-- **Mean lớn hơn median**, có khi gấp nhiều lần.
-- **Mean bị chi phối bởi vài giá trị lớn nhất.** Thêm hay bớt một khách lớn là mean đổi hẳn (tình huống "tỷ phú gia nhập nhóm" cuối tuần).
-- **Một phần nhỏ đối tượng chiếm phần lớn tổng** (nhớ bài Pareto ở Tuần 6).
+Giả sử 5 người trả lần lượt 30, 35, 40, 45 và 350 nghìn đồng. Người cuối đặt thêm đồ ăn cho cuộc họp.
+
+- **Mean** (trung bình cộng) bằng tổng chia cho số người. Bạn được (30 + 35 + 40 + 45 + 350) / 5 = **100 nghìn đồng**.
+- **Median** (trung vị) là giá trị ở giữa sau khi sắp xếp. Ở đây là **40 nghìn đồng**. Nếu có hai giá trị ở giữa, bạn lấy trung bình của chúng.
+
+Khoản 350 nghìn kéo mean lên cao hơn mức chi của từng người trong 4 người còn lại. Đây cũng là ví dụ về mức độ tập trung ở bài Pareto (Tuần 6).
 
 <div class="callout">**Ý chính bắt buộc:** phần lớn giá trị nhỏ, ít giá trị rất lớn → mean lớn hơn median. Phần lớn dữ liệu business có dạng này → luôn nhìn phân phối trước khi dùng trung bình.</div>
 
 #### Đặc điểm
 
-- **Sinh ra tự nhiên** khi đại lượng không âm, có thể rất lớn, và "giàu thêm giàu": khách lớn mua nhiều sản phẩm hơn, video nhiều view được đề xuất nhiều hơn.
-- **Đuôi dài không phải lỗi dữ liệu;** các giá trị lớn thường là thật và quan trọng nhất.
-- **Trên trục log,** dữ liệu long tail thường trông gần đối xứng hơn, giúp nhìn rõ phần đông.
-- **Độ lệch chuẩn ít ý nghĩa** với dữ liệu này (Tuần 4); dùng percentile.
+- Đây là xu hướng thường gặp ở doanh thu theo khách và lượt xem video. Chỉ thấy mean lớn hơn median chưa đủ để kết luận có đuôi dài.
+- **Kiểm tra giá trị lớn trước khi loại.** Một đơn lớn có thể là đơn mua cho cả công ty.
+- **Trục log** đặt các mốc 10, 100, 1.000 cách đều nhau vì mỗi mốc gấp 10 lần mốc trước. Cách này giúp bạn nhìn rõ các giá trị nhỏ trong dãy số dương.
+- **Độ lệch chuẩn** đo mức phân tán quanh trung bình. Vài giá trị lớn có thể làm số này tăng mạnh.
 
 #### Ví dụ minh hoạ
 
-Doanh thu theo khách của Superstore (ô code dưới đây): hàng trăm khách mua vài trăm đến vài nghìn USD, một số ít khách mua hàng chục nghìn. Histogram có một cột rất cao ở phía trái và một đuôi mỏng kéo dài sang phải.
+**Bước 1. Tính theo khách.** Chạy ô Python bên dưới. Sau khi bỏ dòng trùng hoàn toàn, chương trình cộng doanh thu (`Sales`) theo từng mã khách (`Customer ID`).
+
+**Bước 2. Đọc hình bên trái.** Trong Superstore, doanh thu trung bình mỗi khách khoảng **8.403 USD**. Trung vị khoảng **7.450 USD**. Biểu đồ lệch phải. Có khách mua tới hàng chục nghìn USD.
+
+**Bước 3. Kiểm tra lại.** Tổng doanh thu 2.453.758,12 USD chia cho 292 khách được khoảng 8.403,28 USD. Python làm tròn khi in kết quả. Dấu phẩy trong `8,403` trên màn hình phân cách hàng nghìn.
+
+**Bước 4. So với hình bên phải.** Máy tạo 10.000 giá trị theo phân phối **lognormal**. Nếu vẽ các giá trị này trên trục log, histogram có dạng gần hình chuông. Hình bên phải dùng thang đo thông thường nên bạn thấy rõ đuôi dài. Mean khoảng 821, còn median khoảng 399.
 
 #### Ví dụ nghiệp vụ
 
-Một ứng dụng giao đồ ăn: 70% khách đặt dưới 3 lần mỗi tháng, nhưng 5% khách đặt trên 30 lần. "Số đơn trung bình mỗi khách: 6" mô tả đúng không ai: đa số đặt ít hơn nhiều, nhóm nhỏ đặt nhiều hơn rất nhiều. Hai nhóm cần hai chiến lược khác nhau.
+Giả sử trong 20 khách dùng ứng dụng giao đồ ăn, 14 người đặt 2 đơn, 5 người đặt 10 đơn và 1 người đặt 42 đơn trong tháng. Có 70% khách đặt dưới 3 lần và 5% đặt trên 30 lần. Trung bình là (14 × 2 + 5 × 10 + 42) / 20 = **6 đơn**. Trong ví dụ này, không ai đặt đúng 6 đơn.
 
 </Concept>
 
-<Concept id="c-longtail-report" title="Báo cáo dữ liệu long tail cho đúng" summary="Báo median kèm percentile, tách nhóm đầu ra riêng, đo mức tập trung, và chỉ dùng mean khi câu hỏi là về tổng.">
+<Concept id="c-longtail-report" title="Báo cáo dữ liệu long tail cho đúng" summary="Báo mức chi điển hình cùng tỷ trọng doanh thu của nhóm khách lớn.">
 
 #### Khái niệm
 
-Đây là bộ **quy tắc trình bày** để mô tả dữ liệu long tail mà không gây hiểu lầm, gom lại từ Tuần 4, 6 và bài này.
+**Phân vị** (percentile) là mốc chia dữ liệu đã sắp xếp theo tỷ lệ phần trăm. Chẳng hạn, khoảng 90% giá trị nhỏ hơn hoặc bằng mốc P90. P50 là trung vị.
 
 #### Mô tả
+
+**Tìm hiểu cách báo cáo dữ liệu đuôi dài qua sổ bán hàng của một cửa hàng văn phòng phẩm.**
+
+Cửa hàng bán lẻ cho học sinh và nhận đơn lớn từ doanh nghiệp. Trong bảng, **top 10** là 10 khách chi nhiều nhất. **Top 10%** là 10% số khách đứng đầu khi xếp mức chi từ cao xuống thấp.
 
 | Câu hỏi | Nên báo |
 | --- | --- |
@@ -217,17 +247,22 @@ Một ứng dụng giao đồ ăn: 70% khách đặt dưới 3 lần mỗi thán
 
 #### Đặc điểm
 
-- **Tách nhóm đầu** (khách lớn, đơn dự án) ra báo cáo riêng thường giúp cả hai nhóm dễ hiểu hơn.
-- **So sánh mean giữa hai kỳ rất bấp bênh:** một khách lớn đến hoặc đi đủ làm mean đổi 20%. Kèm median để phân biệt "cả nhóm thay đổi" với "vài khách lớn thay đổi".
-- **Mẫu nhỏ cộng với long tail** là tổ hợp nguy hiểm nhất: mean của 20 khách có thể nhảy rất mạnh giữa các tháng.
+- Báo cáo riêng nhóm mua sỉ giúp bạn thấy rõ hơn mức chi của khách lẻ.
+- Giả sử 20 khách chi tổng cộng 2 triệu đồng. Một khách mua thêm 400 nghìn đồng. Mean tăng từ 100 nghìn lên 120 nghìn đồng, tức **20%**, dù 19 người còn lại giữ nguyên mức chi.
 
 #### Ví dụ minh hoạ
 
-Câu báo cáo tốt: "Khách điển hình chi 1,2 triệu mỗi năm (median); 10% khách chi trên 15 triệu và đóng góp 55% doanh thu."
+**Bước 1. Xếp số tiền từ nhỏ đến lớn.** Giả sử mức chi cả năm của 10 khách, tính bằng nghìn đồng, lần lượt là 400, 600, 800, 1.000, 1.200, 1.200, 2.000, 4.000, 6.800 và 22.000. Nhập các số vào A2:A11 trong Excel.
+
+**Bước 2. Tìm mức chi điển hình.** Hai số giữa đều là 1.200. Công thức `=MEDIAN(A2:A11)` cho kết quả 1.200 nghìn đồng, tức **1,2 triệu đồng**.
+
+**Bước 3. Đo mức tập trung.** Có 1 trong 10 khách (10%) chi trên 15 triệu đồng. Khách này chi 22 triệu trong tổng số 40 triệu đồng, đóng góp 22 / 40 = **55% doanh thu**.
+
+**Bước 4. Kiểm tra lại.** Nhập `=A11/SUM(A2:A11)` rồi chọn định dạng **%**. Bạn sẽ thấy 55%. Hàm `SUM` cộng số tiền của cả 10 khách.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo tháng ghi "chi tiêu trung bình mỗi khách tăng 25%". Kiểm tra: median gần như không đổi; mức tăng đến từ 2 khách doanh nghiệp mới đặt đơn lớn. Báo cáo sửa lại: "Chi tiêu của khách điển hình ổn định; doanh thu tăng nhờ 2 khách doanh nghiệp mới (chi tiết ở phụ lục)."
+Chi tiêu trung bình mỗi khách tăng 25% trong tháng. Trung vị gần như không đổi. Bạn thấy 2 khách doanh nghiệp mới đặt đơn lớn. Hãy tính lại mức trung bình khi tách 2 khách này để kiểm tra họ đóng góp bao nhiêu vào mức tăng.
 
 </Concept>
 
@@ -257,39 +292,47 @@ tests={[
 
 ## Bài 7.2. Phân phối normal <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Phân phối normal là phân phối nổi tiếng nhất trong thống kê. Bạn sẽ gặp lại nó ở Tuần 8 (định lý giới hạn trung tâm) và Phase 4 (khoảng tin cậy). Điều quan trọng là biết **khi nào dùng được** và **khi nào không**.
+Một gói cà phê nhẹ hơn mức ghi trên bao bì. Mức chênh lệch đó có thường gặp trong quá trình đóng gói không?
 
-<Concept id="c-normal" title="Phân phối normal (phân phối chuẩn)" summary="Hình chuông đối xứng quanh mean; mean = median. Mô tả đủ bằng hai con số: mean và độ lệch chuẩn.">
+<Concept id="c-normal" title="Phân phối normal (phân phối chuẩn)" summary="Trung bình xác định tâm của hình chuông. Độ lệch chuẩn cho biết chuông rộng hay hẹp.">
 
 #### Khái niệm
 
-**Phân phối normal** (phân phối chuẩn, phân phối Gauss) là phân phối liên tục có **hình chuông**, **đối xứng** quanh mean, với **mean = median = mode**. Nó được mô tả đầy đủ chỉ bằng **hai con số**: mean (vị trí đỉnh chuông) và độ lệch chuẩn sd (độ rộng của chuông).
+**Phân phối normal** (phân phối chuẩn, còn gọi là phân phối Gauss) là phân phối liên tục có đường cong mật độ hình chuông đối xứng. Ở tâm chuông, **mean = median = mode**. Mode (mốt) là giá trị tại đỉnh đường cong.
+
+Hai con số xác định hoàn toàn phân phối chuẩn là trung bình (mean) và độ lệch chuẩn (viết tắt là **sd**).
 
 #### Mô tả
 
-- Đổi mean: chuông dịch sang trái hoặc phải.
-- Đổi sd: chuông hẹp và cao (sd nhỏ) hoặc thấp và bè (sd lớn).
+**Tìm hiểu phân phối chuẩn qua khối lượng các gói cà phê đóng bằng máy.**
 
-Phân phối normal xuất hiện khi một đại lượng là **tổng của rất nhiều yếu tố nhỏ, độc lập, cộng dồn**: chiều cao (nhiều gen và yếu tố dinh dưỡng), sai số đo lường (nhiều nguồn sai số nhỏ), điểm thi của một kỳ thi lớn, trọng lượng gói hàng đóng bằng máy.
+Giả sử khối lượng tập trung quanh 500 gram. Gói có khối lượng càng xa mức này càng hiếm gặp.
+
+- Nếu mean tăng và sd giữ nguyên, cả hình chuông dịch sang phải.
+- Nếu sd tăng và mean giữ nguyên, các gói chênh lệch nhau nhiều hơn. Chuông rộng hơn và thấp hơn.
 
 #### Đặc điểm
 
-- **Đối xứng:** xác suất cao hơn mean một khoảng bằng xác suất thấp hơn mean cùng khoảng đó.
-- **Đuôi mỏng:** giá trị rất xa mean (trên 3 sd) cực kỳ hiếm. Đây là điểm khác lớn nhất với long tail.
-- **Có thể âm về lý thuyết:** đường chuông kéo dài vô hạn hai phía, nên không hợp với đại lượng không thể âm và lệch mạnh như doanh thu.
-- **Là nền của nhiều công cụ thống kê** (khoảng tin cậy, kiểm định ở Tuần 10).
+- **Đối xứng.** Nếu mean là 500 gram, xác suất gặp gói dưới 488 gram bằng xác suất gặp gói trên 512 gram.
+- **Đuôi mỏng.** Giá trị cách mean hơn 3 sd rất hiếm.
+- Đường cong chuẩn kéo dài sang cả phía âm. Với ví dụ này, xác suất tính được cho khối lượng âm nhỏ đến mức có thể bỏ qua.
+- Nhiều sai số nhỏ, độc lập cộng lại có thể tạo ra phân phối gần chuẩn nếu không có sai số nào chi phối.
 
 #### Ví dụ nghiệp vụ
 
-Máy đóng gói cà phê được cài 500 gram, sai số máy có sd = 4 gram, phân phối gần normal. Quản lý chất lượng biết gần như mọi gói nằm trong 488 đến 512 gram (± 3 sd). Một lô có nhiều gói dưới 488 gram là dấu hiệu máy cần hiệu chỉnh.
+**Bước 1. Xem số đo thực tế.** Máy được cài ở 500 gram. Giả sử cân nhiều gói cho thấy mean cũng là 500 gram, sd = 4 gram và phân phối gần chuẩn.
+
+**Bước 2. Tính khoảng cách 3 sd.** Bạn có 3 × 4 = 12 gram. Khoảng từ 500 − 12 đến 500 + 12 là **488 đến 512 gram**.
+
+**Bước 3. Kiểm tra lại.** Hai đầu đều cách 500 gram đúng 12 gram. Nếu nhiều gói dưới 488 gram, hãy kiểm tra cả cân và máy đóng gói.
 
 </Concept>
 
-<Concept id="c-689597" title="Quy tắc 68–95–99,7" summary="Với phân phối normal: khoảng 68% giá trị nằm trong mean ± 1 sd, 95% trong ± 2 sd, 99,7% trong ± 3 sd.">
+<Concept id="c-689597" title="Quy tắc 68–95–99,7" summary="Với phân phối chuẩn, khoảng 68%, 95% và 99,7% giá trị nằm cách trung bình lần lượt không quá 1, 2 và 3 độ lệch chuẩn.">
 
 #### Khái niệm
 
-**Quy tắc 68–95–99,7** (quy tắc thực nghiệm) cho biết, **với phân phối normal**, tỷ lệ giá trị nằm trong các khoảng quanh mean:
+**Quy tắc 68%, 95% và 99,7%** giúp ước tính tỷ lệ giá trị quanh trung bình khi dữ liệu gần chuẩn. Với dấu **±**, bạn trừ để tìm đầu dưới của khoảng và cộng để tìm đầu trên.
 
 | Khoảng | Tỷ lệ giá trị nằm trong |
 | --- | --- |
@@ -299,36 +342,48 @@ Máy đóng gói cà phê được cài 500 gram, sai số máy có sd = 4 gram,
 
 #### Mô tả
 
-Quy tắc cũng giúp đọc **z-score**: số sd mà một giá trị cách mean. Điểm 130 có z = (130 − 100) / 15 = 2. Giá trị có |z| > 2 thuộc khoảng 5% ngoài cùng; |z| > 3 là rất bất thường.
+**Tìm hiểu quy tắc 68%, 95% và 99,7% qua điểm bài kiểm tra tuyển dụng.**
+
+**Z-score** (điểm chuẩn hoá, ký hiệu z) cho biết một giá trị cao hơn hoặc thấp hơn trung bình bao nhiêu độ lệch chuẩn. Bạn tính được z khi sd lớn hơn 0.
+
+> z = (Giá trị đang xét − mean) / sd
+
+Với mean = 100 và sd = 15, điểm 130 có z = (130 − 100) / 15 = **2**, tức cao hơn trung bình 2 sd. Điểm dưới trung bình có z âm.
 
 #### Đặc điểm
 
-- **Chỉ đúng với phân phối gần normal.** Với long tail, tỷ lệ thực tế khác hẳn.
-- **Tiện để ước lượng nhanh** không cần máy tính: "95% trong ± 2 sd" là con số đáng nhớ nhất.
-- **Dùng làm ngưỡng cảnh báo** trong kiểm soát chất lượng: vượt ± 3 sd là tín hiệu quy trình có vấn đề.
-- **Con số 95% và 2 sd** sẽ xuất hiện lại trong khoảng tin cậy 95% ở Tuần 10.
+- Với phân phối chuẩn, khoảng 5% giá trị cách mean hơn 2 sd, tính cả hai phía. Mốc 3 sd thường được dùng để nhắc bạn kiểm tra những trường hợp hiếm.
+- Khoảng chứa 95% giá trị riêng lẻ khác với **khoảng tin cậy 95%** ở Tuần 10, dùng để ước lượng một đại lượng như trung bình của cả nhóm.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: điểm một bài test có mean 100, sd 15.
+**Bước 1. Tính khoảng 1 sd.** Giả sử điểm thi có phân phối gần chuẩn. Khoảng 68% số điểm nằm trong 100 ± 15, tức **85 đến 115**.
 
-- Khoảng 68% người có điểm từ 85 đến 115.
-- Khoảng 95% người có điểm từ 70 đến 130.
-- Người được 145 điểm (trên 3 sd) là rất hiếm: chỉ khoảng 0,15% (một nửa của 0,3% nằm ngoài ± 3 sd).
+**Bước 2. Mở rộng đến 2 sd.** Khoảng 95% số điểm nằm trong 100 ± 30, tức **70 đến 130**.
+
+**Bước 3. Xét mốc 3 sd.** Khoảng 100 ± 45 kéo dài từ 55 đến 145. Điểm 145 cao hơn mean đúng 3 sd. Theo quy tắc trên, hai phía ngoài khoảng này chiếm 100% − 99,7% = 0,3%. Do đối xứng, phía trên 145 chiếm khoảng 0,3% / 2 = **0,15%**.
+
+**Bước 4. Kiểm tra lại.** (145 − 100) / 15 = 3. Trong Excel, `=1-NORM.S.DIST(3,TRUE)` tính xác suất z lớn hơn 3 theo phân phối chuẩn. Kết quả khoảng **0,135%**. Chênh lệch do quy tắc trên dùng số đã làm tròn. Nếu Excel báo lỗi ở dấu phẩy, hãy đổi sang dấu chấm phẩy.
 
 #### Ví dụ nghiệp vụ
 
-Thời gian xử lý một hồ sơ chuẩn có mean 20 phút, sd 3 phút, gần normal. Trưởng nhóm đặt cảnh báo cho hồ sơ quá 29 phút (+3 sd): bình thường chỉ khoảng 1 trong 700 hồ sơ chạm ngưỡng này, nên mỗi cảnh báo đều đáng xem.
+Giả sử thời gian xử lý hồ sơ có phân phối gần chuẩn, mean 20 phút và sd 3 phút. Ngưỡng cảnh báo là 20 + 3 × 3 = **29 phút**. Theo mô hình chuẩn, khoảng 1 trong 740 hồ sơ vượt ngưỡng này. Một cảnh báo là lý do để kiểm tra thêm.
 
 </Concept>
 
-<Concept id="c-normal-when" title="Khi nào dữ liệu gần normal, khi nào không" summary="Chiều cao, sai số đo, điểm thi gần normal. Doanh thu, thu nhập, thời gian chờ thì không. Kiểm tra bằng histogram và so mean với median.">
+<Concept id="c-normal-when" title="Khi nào dữ liệu gần normal, khi nào không" summary="Xem biểu đồ, so trung bình với trung vị và kiểm tra tỷ lệ giá trị gần trung bình.">
 
 #### Khái niệm
 
-Dùng các công cụ dựa trên normal (quy tắc 68–95–99,7, mean ± k sd) cho dữ liệu **không** normal là một lỗi phổ biến. Trước khi dùng, cần **kiểm tra** dữ liệu có gần normal không.
+Dữ liệu **gần chuẩn** có hình dạng gần giống đường chuông đối xứng. Nếu cần phát hiện đơn hàng rất lớn, hãy kiểm tra kỹ phần đuôi bên phải.
 
 #### Mô tả
+
+**Tìm hiểu cách nhận biết dữ liệu gần chuẩn qua thời gian chờ lấy cơm trưa.**
+
+Đa số khách chờ vài phút. Một số khách chờ rất lâu vì quán nhận đơn tập thể. Đuôi bên phải có thể dài hơn nhiều so với đường chuông chuẩn.
+
+Bảng sau gợi ý những trường hợp thường gặp. Bạn vẫn cần xem dữ liệu thực tế. Chẳng hạn, đề thi quá dễ có thể khiến điểm tập trung sát điểm tối đa.
 
 | Gần normal | Không normal |
 | --- | --- |
@@ -337,21 +392,19 @@ Dùng các công cụ dựa trên normal (quy tắc 68–95–99,7, mean ± k sd
 | Điểm thi của kỳ thi lớn | Thời gian chờ, thời gian xử lý sự cố (lệch phải) |
 | Trung bình của nhiều mẫu (Tuần 8) | Số lượt xem, số lượt tải (rất lệch) |
 
-Cách kiểm tra nhanh:
-
-1. Vẽ **histogram**: có hình chuông đối xứng không?
-2. So **mean với median**: xa nhau là lệch.
-3. Kiểm tra **tỷ lệ thực tế** trong mean ± 2 sd: xa 95% là không normal.
-
 #### Đặc điểm
 
-- **Dữ liệu business phần lớn không normal.** Đừng mặc định.
-- **Long tail bị đánh giá thấp rủi ro** nếu dùng quy tắc normal: sự kiện "trên 3 sd" xảy ra thường hơn nhiều so với 0,15%.
-- **Trung bình của nhiều mẫu lại gần normal** dù dữ liệu gốc lệch (định lý giới hạn trung tâm, Tuần 8). Đây là lý do normal vẫn quan trọng.
+1. **Vẽ histogram.** Trong Excel, chọn cột số liệu rồi vào **Insert → Statistic Chart → Histogram**. Xem biểu đồ có một đỉnh và hai phía gần đối xứng không.
+2. **So mean với median.** Hai số chênh xa là dấu hiệu cần xem lại. Hai số bằng nhau chưa đủ chứng minh phân phối chuẩn.
+3. **Đếm tỷ lệ trong mean ± 2 sd.** So kết quả với 95%. Đây chỉ là một bước kiểm tra sơ bộ.
+
+**Định lý giới hạn trung tâm** (Tuần 8) giải thích dòng cuối của bảng. Giả sử bạn lấy nhiều mẫu ngẫu nhiên cùng cỡ từ một nhóm có độ lệch chuẩn hữu hạn. Mỗi mẫu gồm các quan sát độc lập. Bạn tính một số trung bình cho mỗi mẫu. Khi mỗi mẫu đủ lớn, các **trung bình mẫu** này thường có phân phối gần chuẩn dù dữ liệu gốc lệch.
 
 #### Ví dụ nghiệp vụ
 
-Một công ty đặt "đơn bất thường" là đơn vượt mean + 3 sd, nghĩ rằng chỉ 0,15% đơn sẽ bị đánh dấu. Vì giá trị đơn là long tail, thực tế 2,5% đơn bị đánh dấu, quá nhiều để kiểm tra. Đổi sang ngưỡng P99 (dựa trên percentile thật) cho đúng 1% như mong muốn.
+Một công ty áp dụng quy tắc trên cho giá trị đơn hàng có đuôi dài. Họ dự đoán khoảng 0,15% đơn hàng vượt mean + 3 sd. Thực tế có 2,5% đơn vượt ngưỡng. Giả sử có 200 đơn, bạn phải kiểm tra 200 × 2,5% = **5 đơn**.
+
+Dùng P99 để chọn khoảng 1% đơn lớn nhất. Hãy đếm lại vì có thể có nhiều đơn bằng nhau ở ngưỡng. Nếu cần đúng 200 × 1% = **2 đơn**, hãy xếp hạng và thống nhất cách xử lý khi bằng nhau.
 
 </Concept>
 
@@ -370,66 +423,74 @@ tests={[
 
 ## Bài 7.3. Expected value <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Khi phải chọn giữa các phương án có kết quả không chắc chắn, ta cần một cách so sánh. Expected value là công cụ cơ bản nhất, và cũng hay bị dùng sai nhất nếu quên những gì nó không nói.
+Một xưởng in lịch Tết có thể nhận in thuê để chắc chắn có lãi. Nếu tự in để bán, xưởng có thể lãi nhiều hơn hoặc bị lỗ. Bạn so sánh hai phương án bằng cách nào?
 
-<Concept id="c-ev" title="Expected value (giá trị kỳ vọng)" summary="Trung bình các kết quả có trọng số theo xác suất. Là kết quả trung bình mỗi lần nếu lặp lại quyết định rất nhiều lần.">
+<Concept id="c-ev" title="Expected value (giá trị kỳ vọng)" summary="Nhân từng kết quả với xác suất xảy ra rồi cộng lại. EV có thể khác mọi kết quả bạn nhận được trong một lần thực hiện.">
 
 #### Khái niệm
 
-**Expected value** (EV, giá trị kỳ vọng) là **trung bình các kết quả có thể xảy ra, có trọng số theo xác suất** của chúng:
+**Expected value** (giá trị kỳ vọng, viết tắt là **EV**) là **trung bình có trọng số** của các kết quả có thể xảy ra. Trọng số là số bạn nhân với từng kết quả trước khi cộng lại. Ở đây, trọng số chính là xác suất.
 
 > EV = xác suất 1 × kết quả 1 + xác suất 2 × kết quả 2 + …
 
-Nếu lặp lại cùng một quyết định **rất nhiều lần**, EV là **kết quả trung bình mỗi lần**.
-
 #### Mô tả
 
-EV trả lời câu hỏi: nếu lặp lại quyết định này rất nhiều lần, trung bình mỗi lần được bao nhiêu? Nó chính là **weighted average** (Tuần 5), với trọng số là xác suất. Vì vậy EV hợp nhất khi bạn gặp cùng một loại quyết định nhiều lần, để may rủi của từng lần bù trừ nhau.
+**Tìm hiểu giá trị kỳ vọng qua hai phương án kinh doanh lịch Tết.**
+
+Giả sử xưởng in đã tính đủ chi phí. Đơn vị trong ví dụ là triệu đồng.
+
+- **A. Nhận in thuê.** Nhà sách đã đặt hàng. Xưởng chắc chắn lãi 100.
+- **B. Tự in để bán.** Xưởng có 50% khả năng lãi 300 và 50% khả năng lỗ 50.
+
+Hãy hình dung xưởng có hàng trăm cơ hội giống B. Giả sử kết quả của lần này không ảnh hưởng đến lần khác. Khi số lần thực hiện tăng, mức lãi trung bình mỗi lần thường tiến gần EV.
 
 #### Đặc điểm
 
-- **Không phải kết quả sẽ xảy ra:** với B, kết quả thực tế chỉ là 300 hoặc −50, không bao giờ là 125.
-- **Cộng được:** EV của tổng nhiều quyết định bằng tổng EV từng quyết định.
-- **Cần liệt kê đủ kết quả** và xác suất phải cộng lại bằng 1. Quên một kết quả xấu là EV bị thổi phồng.
-- **Ứng dụng rộng:** định giá bảo hiểm, đánh giá dự án, chính sách bảo hành, quyết định có nên chạy khuyến mãi.
+- Liệt kê đủ các kết quả. Mỗi lần thực hiện chỉ thuộc một trường hợp. Tổng xác suất phải bằng 1, tức 100%.
+- Ghi số dương cho khoản lãi và số âm cho khoản lỗ.
+- **EV có thể cộng được.** Lợi nhuận kỳ vọng của nhiều đơn hàng bằng tổng lợi nhuận kỳ vọng của từng đơn, kể cả khi các đơn phụ thuộc lẫn nhau.
 
 #### Ví dụ minh hoạ
 
-Ví dụ: phương án A chắc chắn lãi 100. Phương án B có 50% lãi 300 và 50% lỗ 50.
+**Bước 1. Tính EV của A.** Xưởng chắc chắn có lãi nên xác suất là 1. EV(A) = 1 × 100 = **100 triệu đồng**.
 
-- EV(A) = 1 × 100 = **100**.
-- EV(B) = 0,5 × 300 + 0,5 × (−50) = 150 − 25 = **125**.
+**Bước 2. Tính EV của B.** Khoản lỗ 50 được ghi là −50. EV(B) = 0,5 × 300 + 0,5 × (−50) = 150 − 25 = **125 triệu đồng**.
 
-Theo EV, B tốt hơn A 25. Nếu công ty có hàng trăm cơ hội kiểu B mỗi năm, chọn B đều đặn sẽ mang lại trung bình 125 mỗi lần.
+**Bước 3. So sánh.** Chênh lệch EV là 125 − 100 = **25 triệu đồng**, nghiêng về B. Trong một mùa Tết, B chỉ có hai kết quả là lãi 300 hoặc lỗ 50. Cả hai đều khác mức lãi kỳ vọng 125 triệu.
+
+**Bước 4. Kiểm tra lại trong Excel.** Điền 50% vào A2 và A3. Điền 300 vào B2 và `-50` vào B3. Tại C2, nhập `=SUMPRODUCT(A2:A3,B2:B3)`. Hàm này nhân từng cặp số cùng hàng rồi cộng lại. Kết quả là 125. Nếu Excel báo lỗi ở dấu phẩy, hãy đổi sang dấu chấm phẩy.
 
 #### Ví dụ nghiệp vụ
 
-Bán bảo hành mở rộng 300 nghìn đồng cho một chiếc máy. Xác suất máy hỏng trong thời gian bảo hành là 8%, chi phí sửa trung bình 2 triệu. Chi phí kỳ vọng của công ty = 0,08 × 2.000 = 160 nghìn. EV lợi nhuận mỗi hợp đồng = 300 − 160 = 140 nghìn. Đây là cách các công ty bảo hiểm và bảo hành tính giá.
+Cửa hàng bán gói bảo hành mở rộng giá 300 nghìn đồng mỗi máy. Giả sử mỗi máy có xác suất cần sửa trong thời hạn bảo hành là 8%. Với những máy này, tổng chi phí sửa trung bình là 2 triệu đồng mỗi máy.
+
+Chi phí sửa kỳ vọng mỗi hợp đồng là 0,08 × 2.000 = **160 nghìn đồng**. Cửa hàng kỳ vọng còn 300 − 160 = **140 nghìn đồng** trước khi trừ các chi phí khác.
 
 </Concept>
 
-<Concept id="c-ev-limits" title="EV chưa đủ để quyết định: rủi ro và độ tin cậy của xác suất" summary="EV bỏ qua mức độ rủi ro (có chịu được khoản lỗ không?) và chất lượng của các xác suất (ai ước lượng, dựa trên gì?).">
+<Concept id="c-ev-limits" title="EV chưa đủ để quyết định: rủi ro và độ tin cậy của xác suất" summary="Hãy xem doanh nghiệp chịu được mức lỗ nào và xác suất được ước lượng từ đâu.">
 
 #### Khái niệm
 
-EV là điểm khởi đầu tốt, nhưng **quyết định đúng** còn cần xét hai điều EV không chứa: **rủi ro** của từng phương án và **độ tin cậy** của các xác suất đã dùng.
+Hai phương án có cùng EV vẫn có thể khác nhau về **rủi ro**, tức khả năng gặp kết quả bất lợi và mức thiệt hại. Bạn cũng cần xem **độ tin cậy của xác suất**, tức con số ước lượng có căn cứ vững chắc đến đâu.
 
 #### Mô tả
 
-**Rủi ro:** hai phương án cùng EV có thể có mức rủi ro rất khác nhau. Câu hỏi đúng: **trường hợp xấu nhất là gì, và chịu được không?**
+**Tìm hiểu giới hạn của EV qua khoản tiền xưởng in phải dành để trả lương trước Tết.**
 
-**Độ tin cậy của xác suất:** "50% khả năng thành công" do ai ước lượng? Dựa trên dữ liệu 200 dự án tương tự, hay cảm giác của người đề xuất? Đổi 50% thành 35% có thể lật ngược kết luận.
+Nếu tự in lịch và lỗ 50 triệu đồng, xưởng còn đủ tiền trả lương không? Xưởng dựa vào đâu để ước tính khả năng có lãi là 50%? Con số này đến từ 200 dự án tương tự hay từ nhận định của người đề xuất?
 
 <div class="callout">**Ý chính:** EV là trung bình có trọng số theo xác suất, dùng để so sánh các phương án. Nhưng EV chưa phải tất cả: còn phải xét **rủi ro** (chịu được khoản lỗ không?), và **độ tin cậy của các xác suất** (ai ước lượng 50%, dựa trên gì?).</div>
 
 #### Đặc điểm
 
-- **EV hợp nhất khi quyết định lặp lại nhiều lần** và mỗi lần nhỏ so với quy mô công ty. Với quyết định lớn, một lần, rủi ro quan trọng hơn.
-- **Phân tích độ nhạy:** thử thay xác suất và kết quả trong một khoảng hợp lý, xem kết luận có đổi không.
-- **Người đề xuất thường lạc quan** về xác suất thành công; hỏi căn cứ.
-- Tình huống "chắc chắn lãi 100 hay đánh cược?" cuối tuần luyện đúng kỹ năng này.
+- **Phân tích độ nhạy** là thử thay đổi giả định để xem kết luận có đổi theo không.
+- Thử giảm xác suất lãi của B từ 50% xuống 35%. Xác suất lỗ tăng lên 65%. EV(B) = 0,35 × 300 + 0,65 × (−50) = **72,5 triệu đồng**. Lúc này A có EV cao hơn.
+- Bạn sẽ luyện cách cân nhắc này trong tình huống "Chắc chắn lãi 100 hay đánh cược?" cuối tuần.
 
 #### Ví dụ minh hoạ
+
+**Bước 1. Đọc bảng.** So sánh A với hai phương án mới là C và D. Đơn vị là triệu đồng.
 
 | | Kết quả | EV | Khả năng lỗ |
 | --- | --- | --- | --- |
@@ -437,11 +498,18 @@ EV là điểm khởi đầu tốt, nhưng **quyết định đúng** còn cần
 | C | 1% được +10.100, 99% được 0 | 101 | 0%, nhưng 99% không được gì |
 | D | 50% +1.200, 50% −1.000 | 100 | 50% lỗ 1.000 |
 
-Nếu một khoản lỗ 1.000 làm công ty không trả được lương, phương án D không chấp nhận được, dù EV ngang A. Câu hỏi đúng: **trường hợp xấu nhất là gì, và chịu được không?**
+**Bước 2. Tính EV.** A chắc chắn lãi 100. EV(C) = 0,01 × 10.100 + 0,99 × 0 = **101**. EV(D) = 0,5 × 1.200 + 0,5 × (−1.000) = **100**.
+
+**Bước 3. Kiểm tra lại.** Hai kết quả của D có xác suất bằng nhau. Lấy (1.200 − 1.000) / 2, bạn cũng được 100.
+
+**Bước 4. Xem trường hợp xấu nhất.** Trong ba phương án trên, C có EV cao nhất nhưng có tới 99% khả năng không được gì. D có EV bằng A nhưng có thể lỗ 1.000. Nếu khoản lỗ này khiến xưởng không trả được lương, bạn nên loại D.
 
 #### Ví dụ nghiệp vụ
 
-Hai phương án khuyến mãi ở ô code dưới đây: B có EV cao hơn A, nhưng 60% khả năng lỗ 100 triệu. Một công ty đang thiếu tiền mặt có thể chọn A dù EV thấp hơn; một công ty lớn chạy hàng chục chương trình mỗi năm có thể chọn B.
+Ô Python dưới đây dùng lại tên A và B cho **hai chương trình khuyến mãi**. Mỗi kết quả là phần lợi nhuận tăng hoặc giảm so với khi không khuyến mãi.
+
+- **A giảm giá 10%.** EV = 0,7 × 200 + 0,3 × (−50) = **125 triệu đồng**.
+- **B tặng quà cho đơn lớn.** EV = 0,4 × 500 + 0,6 × (−100) = **140 triệu đồng**.
 
 </Concept>
 
@@ -468,68 +536,92 @@ tests={[
   { code: "assert abs(mo_phong_B.mean() - ev_B) < 3", message: "Mô phỏng khớp EV (luật số lớn)" },
 ]} />
 
-B có EV cao hơn, nhưng 60% khả năng bị lỗ. Nếu công ty không chịu được một quý lỗ 100 triệu, A có thể là lựa chọn tốt hơn.
+**Mô phỏng** là dùng máy tính tạo kết quả ngẫu nhiên theo xác suất đã cho. Sau 100.000 lần mô phỏng B, mức lãi trung bình khoảng 139,1 triệu đồng, gần EV là 140 triệu. Tuy nhiên, B có 60% khả năng làm lợi nhuận giảm 100 triệu. Nếu công ty chỉ chịu được mức giảm tối đa 50 triệu, A có thể phù hợp hơn.
 
 ## Bài 7.4. Binomial: đọc hiểu một xác suất <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Mức **đọc hiểu** nghĩa là bạn chỉ cần **đọc hiểu**, không cần tự tính bằng tay. Mục tiêu của bài là biết khi nào một kết quả "trông có vẻ đặc biệt" thật sự bất thường.
+Trước đây, 50% khách ghé quầy mua hàng. Hôm nay, nhân viên thử cách tư vấn mới và có 8 trong 10 khách mua. Nếu cách tư vấn không tạo ra khác biệt, kết quả này hiếm đến đâu?
 
-<Concept id="c-binomial" title="Phân phối binomial" summary="Số lần 'thành công' trong n lần thử độc lập, mỗi lần cùng xác suất p. Ví dụ: số khách mua trong 10 khách, mỗi khách mua với xác suất 0,5.">
+<Concept id="c-binomial" title="Phân phối binomial" summary="Bạn có thể ước tính khả năng bán được hàng cho 8 khách trở lên trong 10 khách ghé quầy.">
 
 #### Khái niệm
 
-**Phân phối binomial** (nhị thức) mô tả **số lần "thành công"** trong **n lần thử độc lập**, khi mỗi lần thử chỉ có hai kết quả (thành công/thất bại) với **cùng xác suất thành công p**.
+**Phân phối binomial** (phân phối nhị thức) mô tả số lần thành công trong **n** lần thử độc lập. Mỗi lần thử chỉ có hai kết quả và có cùng xác suất thành công **p**. Bạn có thể dùng phân phối này để tính xác suất có đúng 8 người mua trong 10 khách.
+
+"Thành công" là sự kiện bạn muốn đếm. Khi theo dõi hàng trả lại, mỗi đơn bị trả được tính là một lần "thành công".
 
 #### Mô tả
 
-Binomial đếm số lần "thành công" trong n lần thử độc lập, mỗi lần có cùng xác suất p. Kết quả hay rơi quanh **mean = n × p** (cũng chính là EV), và càng xa mean thì càng hiếm.
+**Tìm hiểu phân phối nhị thức qua 10 khách ghé quầy bánh mì vào buổi sáng.**
 
-Các ví dụ business: số đơn bị trả lại trong 100 đơn, số email được mở trong 1.000 email gửi đi, số hồ sơ vay được duyệt trong 50 hồ sơ.
+Bạn cần kiểm tra 4 điều kiện.
+
+1. **Số lần thử cố định.** Bạn chọn theo dõi 10 khách đầu tiên, tức n = 10.
+2. **Mỗi lần có hai kết quả.** Khách mua hoặc không mua. Người mua 3 ổ vẫn chỉ được tính là 1 khách mua.
+3. **Cùng xác suất.** Giả sử mỗi khách có xác suất mua p = 0,5, tức 50%.
+4. **Độc lập.** Biết khách này mua không làm thay đổi xác suất mua của khách khác. Điều này có thể không đúng khi khách đi theo nhóm và đặt chung.
 
 #### Đặc điểm
 
-- **Cần bốn điều kiện:** số lần thử cố định, hai kết quả, cùng xác suất mỗi lần, các lần độc lập.
-- **n càng lớn, phân phối càng giống hình chuông** (gần normal) quanh n × p.
-- **Tỷ lệ quan sát được** (số thành công / n) dao động quanh p; n càng lớn dao động càng ít. Đây là nền của luật số lớn (Tuần 8) và A/B test (Tuần 10).
-- **Trong thực tế điều kiện độc lập hay bị vi phạm** (khách đi theo nhóm cùng mua hoặc cùng không mua), làm dao động lớn hơn lý thuyết.
+- **Số lần thành công kỳ vọng** là n × p. Ở quầy bánh mì, bạn kỳ vọng 10 × 0,5 = **5 khách mua**.
+- Khi số người dự kiến mua và số người dự kiến không mua đều đủ lớn, phân phối số khách mua thường gần hình chuông của phân phối chuẩn.
+- **Tỷ lệ quan sát được** bằng số lần thành công chia cho n. Khi n tăng, tỷ lệ này thường ít dao động quanh p hơn (Tuần 8).
 
 #### Ví dụ minh hoạ
 
-10 khách vào cửa hàng, mỗi khách có 50% khả năng mua, độc lập với nhau. Số khách mua là một biến binomial với n = 10, p = 0,5. Nó có thể từ 0 đến 10, nhưng hay rơi vào quanh 5:
+**Bước 1. Xem phạm vi của bảng.** Số khách mua có thể từ 0 đến 10. Bảng chỉ liệt kê từ 3 người mua trở lên.
 
 | Số khách mua | 3 | 4 | 5 | 6 | 7 | 8 trở lên |
 | --- | --- | --- | --- | --- | --- | --- |
 | Xác suất (xấp xỉ) | 12% | 21% | 25% | 21% | 12% | 5,5% |
 
+**Bước 2. Đọc từng cột.** Xác suất đúng 5 khách mua là khoảng 25%. Cột cuối gộp 3 trường hợp có 8, 9 hoặc 10 khách mua.
+
+**Bước 3. So sánh.** Xác suất **đúng 8 khách mua** là khoảng 4,39%. Xác suất **ít nhất 8 khách mua** là khoảng 5,47%, làm tròn thành **5,5%**.
+
+**Bước 4. Kiểm tra lại trong Excel.** Hàm `BINOM.DIST` tính xác suất nhị thức. Chọn định dạng **%** và hiển thị hai chữ số sau dấu phẩy.
+
+- `=BINOM.DIST(8,10,50%,FALSE)` cho xác suất đúng 8 người mua.
+- `=1-BINOM.DIST(7,10,50%,TRUE)` lấy 1 trừ xác suất có từ 0 đến 7 người mua. Kết quả là xác suất có ít nhất 8 người mua.
+
+Bảng không cộng thành 100% vì đã lược bỏ các trường hợp 0, 1, 2 người mua. Các tỷ lệ cũng đã được làm tròn riêng.
+
 #### Ví dụ nghiệp vụ
 
-Tỷ lệ trả hàng bình thường là 5%. Một lô 200 đơn có trung bình n × p = 10 đơn trả lại. Lô tuần này có 12 đơn trả lại: nằm trong dao động bình thường. Lô có 25 đơn trả lại thì rất khó xảy ra nếu tỷ lệ vẫn là 5%, cần điều tra.
+Bạn có thể đếm số thư được mở trong 1.000 email, số hồ sơ được duyệt trong 50 hồ sơ vay hoặc số đơn bị trả trong 100 đơn hàng.
+
+Giả sử các đơn độc lập và mỗi đơn có xác suất bị trả là 5%. Với lô 200 đơn, số đơn trả lại kỳ vọng là 200 × 5% = **10 đơn**.
+
+- Xác suất có **ít nhất 12 đơn** bị trả là khoảng 30%. Mức này chưa đủ để kết luận tỷ lệ trả hàng đã tăng.
+- Xác suất có **ít nhất 25 đơn** bị trả chỉ khoảng 0,0026%. Nếu gặp lô như vậy, bạn nên kiểm tra sản phẩm và quy trình giao hàng.
 
 </Concept>
 
-<Concept id="c-rare" title="Đọc xác suất như 'bao lâu mới gặp một lần'" summary="Xác suất 5,5% nghĩa là khoảng 1 trong 18 lần. Hiếm nhưng không phải không thể. Một lần chưa đủ kết luận; lặp lại nhiều lần mới đáng chú ý.">
+<Concept id="c-rare" title="Đọc xác suất như 'bao lâu mới gặp một lần'" summary="Xác suất 5,5% tương ứng trung bình khoảng 1 trong 18 lần quan sát. Khoảng cách giữa hai lần gặp có thể thay đổi.">
 
 #### Khái niệm
 
-Một cách đọc xác suất rất trực quan: **đổi xác suất thành tần suất "1 trong bao nhiêu lần"**. Xác suất p tương ứng khoảng **1 lần trong 1/p lần**.
+Giả sử các lần thử độc lập và xác suất xảy ra sự kiện luôn bằng nhau, lớn hơn 0. Bạn lấy **1 chia cho xác suất của sự kiện** để tính số lần thử trung bình cần chờ đến khi gặp sự kiện lần đầu.
 
 #### Mô tả
 
-"Xác suất có ít nhất 8/10 khách mua khi p = 0,5 là khoảng 5,5%" nghĩa là: nếu khả năng mua thật sự chỉ 50%, thì cứ khoảng **18 ngày** (1 / 0,055) mới có 1 ngày đạt 8/10.
+**Tìm hiểu cách đọc xác suất qua những buổi sáng đông khách mua bánh mì.**
 
-- Hiếm, nhưng **không phải không thể xảy ra**: trong một tháng làm việc, gặp một ngày như vậy là bình thường.
-- **Một ngày 8/10 chưa đủ** để kết luận khả năng mua đã tăng.
-- **Nhiều ngày liên tiếp** như vậy mới đáng chú ý: hai ngày liền là khoảng 1 trong 330 (0,055 × 0,055), ba ngày liền là khoảng 1 trong 6.000.
+**Bước 1. Chọn đúng xác suất.** Mỗi sáng, bạn theo dõi 10 khách đầu tiên. Xác suất một khách mua là 50%. Xác suất có ít nhất 8 khách mua là khoảng 5,5%.
+
+**Bước 2. Đổi ra số ngày.** Tính 1 / 0,055 ≈ **18 ngày**. Đây là mức trung bình dài hạn. Bạn có thể gặp hai ngày như vậy liên tiếp hoặc cả tháng không gặp.
+
+**Bước 3. Kiểm tra lại.** Trong 1.000 ngày, bạn kỳ vọng khoảng 1.000 × 5,5% = 55 ngày đạt mức này. Chia 1.000 cho 55, bạn cũng được khoảng 18 ngày.
 
 #### Đặc điểm
 
-- **Sự kiện hiếm vẫn xảy ra thường xuyên nếu có nhiều cơ hội:** 100 cửa hàng, mỗi cửa hàng 5,5% khả năng có ngày "đặc biệt", thì mỗi ngày trung bình có khoảng 5 cửa hàng "đặc biệt".
-- **Câu hỏi đúng không phải "kết quả này có hiếm không?"** mà là "nếu không có gì thay đổi, kết quả như thế này hay ít nhất như thế này xảy ra thường xuyên cỡ nào?". Đây là ý tưởng của p-value ở Tuần 10.
-- **Cẩn thận khi chọn kết quả sau khi đã thấy dữ liệu:** tìm trong 100 cửa hàng rồi chỉ báo cửa hàng "đặc biệt nhất" thì gần như luôn tìm thấy điều bất thường.
+- **Xét các ngày liên tiếp đã chọn trước.** Giả sử các ngày độc lập. Dùng xác suất đã làm tròn, bạn được 0,055 × 0,055 ≈ 0,30% cho 2 ngày đều đạt ít nhất 8/10. Điều này tương ứng khoảng **1 trong 330** cặp ngày. Với 3 ngày liên tiếp, con số này là khoảng **1 trong 6.000**.
+- **Xét nhiều cửa hàng.** Với 100 cửa hàng như trên, trung bình mỗi ngày có khoảng 5 cửa hàng đạt ít nhất 8/10. Nếu chỉ báo cáo nơi bán tốt nhất, bạn dễ đánh giá quá cao kết quả.
+- Nếu đã chọn kiểm tra theo hướng tăng, bạn hỏi "Giả sử tỷ lệ mua vẫn là 50%, xác suất có ít nhất 8 trong 10 khách mua là bao nhiêu?" Câu trả lời 5,47% chính là **p-value** (giá trị p) trong ví dụ này. Bạn sẽ học kỹ hơn ở Tuần 10.
 
 #### Ví dụ nghiệp vụ
 
-Một nhân viên bán hàng chốt 8/10 khách trong ngày đầu dùng kịch bản mới. Trưởng nhóm muốn áp kịch bản cho cả đội. Bạn chỉ ra: với tỷ lệ chốt cũ 50%, chuyện này xảy ra khoảng 1 lần mỗi 18 ngày. Đề xuất: thử thêm 2 tuần với vài người trước khi kết luận.
+Một ngày bán được hàng cho 8/10 khách chưa đủ để kết luận cách tư vấn mới tốt hơn. Bạn có thể đề xuất **thử nghiệm A/B** trong 2 tuần với vài nhân viên. Chia ngẫu nhiên khách thành hai nhóm. Một nhóm được tư vấn theo cách cũ, nhóm kia theo cách mới. Xác định trước số khách cần có ở mỗi nhóm để so sánh tỷ lệ mua.
 
 </Concept>
 
@@ -551,10 +643,12 @@ tests={[
   { code: "assert abs(mo_phong - p_it_nhat_8) < 0.005", message: "Mô phỏng khớp công thức" },
 ]} />
 
+**Đối chiếu kết quả.** Ô Python tính xác suất có ít nhất 8 khách mua bằng cách cộng xác suất có đúng 8, 9 và 10 khách mua. Công thức cho khoảng **5,47%**. Trong 100.000 ngày mô phỏng, có 5.442 ngày đạt mức này, tương ứng **5,442%**.
+
 <Quiz client:visible id="w07-q-dist" questions={[
-  { q: "Chi tiêu trung bình mỗi khách là 2 triệu, median là 400 nghìn. Câu nào đúng?", options: ["Phần lớn khách chi khoảng 2 triệu", "Phần lớn khách chi ít, một số ít khách chi rất nhiều", "Dữ liệu có lỗi"], answer: 1, explain: "Mean gấp 5 lần median là dấu hiệu long tail." },
+  { q: "Chi tiêu trung bình mỗi khách là 2 triệu, median là 400 nghìn. Câu nào đúng?", options: ["Phần lớn khách chi khoảng 2 triệu", "Phần lớn khách chi ít, một số ít khách chi rất nhiều", "Dữ liệu có lỗi"], answer: 1, explain: "Trung bình gấp 5 lần trung vị gợi ý một số khách chi rất nhiều. Đây là lựa chọn hợp lý nhất trong ba phương án. Cần xem phân phối thực tế để biết quy mô nhóm này." },
   { q: "Thời gian xử lý đơn có dạng gần normal, mean 30 phút, sd 5 phút. Khoảng 95% đơn xử lý trong bao lâu?", options: ["25–35 phút", "20–40 phút", "15–45 phút"], answer: 1, explain: "Mean ± 2 sd = 30 ± 10 phút." },
-  { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV chỉ là trung bình dài hạn. Rủi ro và độ tin cậy của xác suất cũng là một phần của quyết định." },
+  { q: "Phương án X có EV cao nhất. Vì sao vẫn có thể không chọn X?", options: ["Vì EV luôn sai", "Vì X có khả năng lỗ lớn mà công ty không chịu nổi, hoặc xác suất ước lượng không đáng tin", "Không có lý do, luôn chọn EV cao nhất"], answer: 1, explain: "EV là trung bình có trọng số theo xác suất. Bạn còn cần xem mức lỗ có thể xảy ra, khả năng chịu lỗ và căn cứ dùng để ước lượng xác suất." },
 ]} />
 
 ## Thực hành Python: mô phỏng với numpy.random <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
