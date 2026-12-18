@@ -90,52 +90,68 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 
 ## Bài 11.1. Driver tree <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Một con số tổng như doanh thu là kết quả của nhiều thứ nhỏ hơn. Driver tree vẽ ra những thứ nhỏ đó để biết nên nhìn vào đâu.
+Quán trà sữa nhận nhiều đơn hơn tháng trước nhưng doanh thu lại giảm. Bạn sẽ kiểm tra điều gì đầu tiên?
 
-<Concept id="c-driver-tree" title="Driver tree (cây động lực)" summary="Viết một chỉ tiêu thành tích hoặc tổng của các thành phần nhỏ hơn, mỗi thành phần có người chịu trách nhiệm và có thể tác động.">
+<Concept id="c-driver-tree" title="Driver tree (cây động lực)" summary="Tách doanh thu thành các yếu tố nhỏ hơn để biết cần kiểm tra ở đâu.">
 
 #### Khái niệm
 
-**Driver tree** (cây động lực) viết một chỉ tiêu thành **tích hoặc tổng** của các thành phần nhỏ hơn. Mỗi thành phần gọi là một **driver**. Driver tốt là thứ có người chịu trách nhiệm và có thể tác động.
+**Chỉ tiêu** là con số bạn muốn theo dõi, chẳng hạn doanh thu tháng. **Driver tree** (cây động lực) là sơ đồ tách chỉ tiêu thành các yếu tố nhỏ hơn bằng phép cộng, trừ hoặc nhân. Mỗi yếu tố gọi là một **driver**.
 
 #### Mô tả
+
+**Tìm hiểu cây động lực qua đơn đặt trà sữa trên mạng.**
+
+Khách đặt 2 cốc trà đào và 1 cốc trà sữa. Quán ghi mỗi loại trên một dòng. Đơn này có **2 dòng sản phẩm** và **3 cốc**.
+
+Giả sử mỗi lượt truy cập tạo tối đa một đơn. **Tỷ lệ chuyển đổi** là tỷ lệ lượt truy cập có đặt hàng.
 
 > Doanh thu = Số đơn × Số dòng mỗi đơn × Giá trị mỗi dòng
 >
 > Số đơn = Lượt truy cập × Tỷ lệ chuyển đổi
 
-Mỗi tầng có thể tách tiếp: lượt truy cập = tự nhiên + quảng cáo + email; giá trị mỗi dòng = giá × số lượng mỗi dòng. Cây dừng ở tầng mà mỗi nhánh có **một chủ** rõ ràng: marketing lo lượt truy cập, sản phẩm lo chuyển đổi, bán hàng lo giá trị đơn.
+Trong công thức, **số dòng mỗi đơn** là tổng số dòng chia cho số đơn. **Giá trị mỗi dòng** là tổng doanh thu chia cho số dòng. Cả hai đều là số trung bình.
+
+Bạn có thể tách tiếp giá trị mỗi dòng thành số cốc trung bình mỗi dòng × giá trung bình mỗi cốc. Giá trung bình mỗi cốc bằng tổng doanh thu chia cho tổng số cốc.
 
 #### Đặc điểm
 
-- **Phép tách phải đúng như một đẳng thức:** nhân các driver lại phải ra đúng chỉ tiêu. Số dòng mỗi đơn = số dòng / số đơn, nên số đơn × số dòng mỗi đơn = số dòng, đúng.
-- **Mỗi driver phải có định nghĩa tử số và mẫu số rõ** (Tuần 6).
-- **Không có driver tree duy nhất:** chọn cách tách khớp với cách tổ chức và các đòn bẩy hành động của công ty.
-- **Driver tree cũng dùng để lập kế hoạch:** muốn doanh thu +10%, cần mỗi driver thay đổi bao nhiêu.
+- **Kiểm tra công thức.** Ghép các nhánh phải ra đúng chỉ tiêu ban đầu. Khi cộng lượt truy cập từ tìm kiếm, quảng cáo, email và các nguồn khác, hãy tính mỗi lượt đúng một lần.
+- **Chọn cách tách phù hợp.** Trong bán lẻ, doanh thu cũng bằng số khách mua × số lần mua trung bình mỗi khách × giá trị trung bình mỗi lần mua.
+- **Xác định người phụ trách.** Nhóm tiếp thị có thể tìm cách tăng lượt truy cập. Nhóm vận hành có thể đơn giản hoá bước đặt hàng.
+- **Tính lợi nhuận.** Lấy doanh thu trừ chi phí biến đổi (tăng giảm theo số cốc bán ra, như tiền trà) và chi phí cố định (như tiền thuê quán theo tháng).
 
 #### Ví dụ minh hoạ
 
-Các driver tree hay gặp:
+**Bước 1. Tính số đơn.** Quán có 1.000 lượt truy cập trong tháng. Tỷ lệ chuyển đổi là 10%. Số đơn là 1.000 × 10% = **100 đơn**.
 
-- **Bán lẻ:** doanh thu = số khách × tần suất mua × giá trị mỗi lần mua.
-- **Hàng không:** doanh thu = số ghế × hệ số sử dụng ghế × giá vé trung bình.
-- **Lợi nhuận:** lợi nhuận = doanh thu − chi phí biến đổi − chi phí cố định (dạng tổng).
+**Bước 2. Tính doanh thu.** Có 200 dòng sản phẩm, trung bình 200 / 100 = 2 dòng mỗi đơn. Mỗi dòng thu trung bình 30.000 đồng. Doanh thu là 100 × 2 × 30.000 = **6 triệu đồng**.
+
+**Bước 3. Kiểm tra lại trong Excel.** Nhập `=200*30000`. Kết quả cũng là 6.000.000 đồng.
+
+**Bước 4. Lập kế hoạch.** Nếu hai số trung bình giữ nguyên, quán cần 110 đơn để tăng doanh thu 10%. Kiểm tra lại bằng phép tính 110 × 2 × 30.000 = **6,6 triệu đồng**.
 
 #### Ví dụ nghiệp vụ
 
-Một chuỗi cà phê: doanh thu cửa hàng = lượt khách × giá trị mỗi hoá đơn. Lượt khách = lượt qua cửa × tỷ lệ vào quán. Giá trị hoá đơn = số món × giá mỗi món. Khi doanh thu giảm, quản lý biết ngay phải hỏi: ít người qua hơn (vị trí, công trình), ít người vào hơn (biển hiệu, xếp hàng), hay mỗi người mua ít món hơn (thực đơn, nhân viên mời thêm)?
+Ở quán cà phê, có người vào quán nhưng không mua. Hai người cũng có thể trả chung một hoá đơn.
+
+Hãy tính doanh thu = số hoá đơn × giá trị trung bình mỗi hoá đơn. Nếu số hoá đơn giảm, hãy kiểm tra lượng người đi ngang, tỷ lệ vào quán và số hoá đơn trên mỗi lượt khách vào.
 
 </Concept>
 
-<Concept id="c-contribution" title="Tính đóng góp của từng driver" summary="Thay lần lượt từng driver từ kỳ cũ sang kỳ mới. Tổng các đóng góp đúng bằng tổng chênh lệch. Phân rã cho biết ở đâu, chưa cho biết vì sao.">
+<Concept id="c-contribution" title="Tính đóng góp của từng driver" summary="Thay từng yếu tố rồi kiểm tra tổng đóng góp có khớp với chênh lệch doanh thu không.">
 
 #### Khái niệm
 
-**Đóng góp** (contribution) của một driver: phần chênh lệch của chỉ tiêu do riêng driver đó thay đổi. Cách tính đơn giản: **thay lần lượt** từng driver từ kỳ cũ (0) sang kỳ mới (1), giữ các driver chưa thay ở kỳ cũ.
+**Phân rã** là tách một mức tăng hoặc giảm thành nhiều phần. **Đóng góp** (contribution) của một yếu tố là phần thay đổi được tính cho yếu tố đó theo thứ tự bạn chọn.
 
 #### Mô tả
 
-Với doanh thu = O × L × V (số đơn × số dòng mỗi đơn × giá trị mỗi dòng):
+**Tìm hiểu cách tính đóng góp qua doanh thu của một cửa hàng điện máy.**
+
+Doanh thu = O × L × V. O là số đơn, L là số dòng trung bình mỗi đơn và V là doanh thu trung bình mỗi dòng. Số nhỏ bên dưới cho biết kỳ cũ (0) hay kỳ mới (1).
+
+Thay O trước, tiếp đến L, cuối cùng là V. Giữ giá trị mới của yếu tố đã thay. Với yếu tố chưa thay, dùng giá trị cũ.
 
 | Bước | Đóng góp |
 | --- | --- |
@@ -143,29 +159,41 @@ Với doanh thu = O × L × V (số đơn × số dòng mỗi đơn × giá tr�
 | Số dòng mỗi đơn | O₁ × (L₁ − L₀) × V₀ |
 | Giá trị mỗi dòng | O₁ × L₁ × (V₁ − V₀) |
 
+Trong Python, `assert` kiểm tra một điều kiện. Nếu điều kiện sai, chương trình báo lỗi.
+
 <div class="callout">**Ý chính bắt buộc:** phân rã chỉ tiêu thành các driver, tính đóng góp của từng driver, và `assert` tổng các đóng góp bằng tổng chênh lệch. Phân rã cho biết **ở đâu** thay đổi, chưa cho biết **vì sao**.</div>
 
 #### Đặc điểm
 
-- **Tổng các đóng góp luôn đúng bằng tổng chênh lệch,** nhờ cách thay lần lượt. Đây là phép kiểm tra bắt buộc.
-- **Thứ tự thay ảnh hưởng con số:** thay giá trị mỗi dòng trước rồi mới đến số đơn sẽ cho con số hơi khác. Giữ một thứ tự cố định và ghi rõ trong báo cáo.
-- **Khi các driver thay đổi ít,** thứ tự gần như không quan trọng. Khi thay đổi lớn cùng lúc, chênh lệch do thứ tự có thể đáng kể.
-- **Bước tiếp theo** sau khi biết driver nào lớn nhất: đào sâu driver đó (theo nhóm sản phẩm, khu vực, kênh).
+- Đóng góp dương kéo doanh thu lên. Đóng góp âm kéo doanh thu xuống.
+- Đổi thứ tự thay có thể làm thay đổi phần tính cho từng yếu tố, nhất là khi nhiều yếu tố cùng biến động mạnh. Tổng vẫn giữ nguyên. Hãy ghi rõ thứ tự trong báo cáo.
+- Tìm yếu tố làm doanh thu thay đổi nhiều nhất rồi xem tiếp theo nhóm hàng, khu vực hoặc kênh bán.
 
 #### Ví dụ minh hoạ
 
-Kỳ 0 có 1.000 đơn × 2 dòng × 500 nghìn = 1 tỷ. Kỳ 1 có 1.100 đơn × 2 dòng × 400 nghìn = 880 triệu. Chênh lệch −120 triệu.
+**Bước 1. Tính doanh thu hai kỳ.** Kỳ 0 có 1.000 đơn × 2 dòng × 500 nghìn đồng = **1 tỷ đồng**. Kỳ 1 có 1.100 đơn × 2 dòng × 400 nghìn đồng = **880 triệu đồng**.
 
-- Số đơn: (1.100 − 1.000) × 2 × 500 nghìn = **+100 triệu**.
-- Số dòng mỗi đơn: 1.100 × 0 × 500 nghìn = **0**.
-- Giá trị mỗi dòng: 1.100 × 2 × (−100 nghìn) = **−220 triệu**.
-- Tổng: +100 + 0 − 220 = **−120 triệu**, đúng bằng chênh lệch.
+**Bước 2. Thay số đơn.** Đóng góp là (1.100 − 1.000) × 2 × 500 nghìn = **+100 triệu đồng**.
+
+**Bước 3. Thay số dòng mỗi đơn.** Cả hai kỳ đều có trung bình 2 dòng mỗi đơn. Đóng góp là 1.100 × 0 × 500 nghìn = **0 đồng**.
+
+**Bước 4. Thay giá trị mỗi dòng.** Mỗi dòng giảm 100 nghìn đồng. Đóng góp là 1.100 × 2 × (−100 nghìn) = **−220 triệu đồng**.
+
+**Bước 5. Kiểm tra lại.** Tính theo triệu đồng, 100 + 0 − 220 = **−120**. Kết quả khớp với 880 − 1.000 = **−120**.
+
+Nếu thay giá trị mỗi dòng trước, khoản này là 1.000 × 2 × (−100 nghìn) = −200 triệu đồng. Số đơn đóng góp 100 × 2 × 400 nghìn = +80 triệu đồng. Tổng vẫn là −120 triệu đồng.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay: doanh thu đường bay giảm 8% so với cùng kỳ. Phân rã: số ghế cung ứng +5% (đóng góp dương), hệ số sử dụng ghế −3 điểm (đóng góp âm nhỏ), giá vé trung bình −10% (đóng góp âm lớn nhất). Câu hỏi tiếp theo cần đào: giá vé giảm vì đối thủ, vì cơ cấu hạng vé, hay vì cơ cấu thị trường bán?
+Trên cùng một chặng bay, **hệ số sử dụng ghế** là số lượt khách trả tiền chia cho số ghế cung ứng. Doanh thu vé = số ghế cung ứng × hệ số sử dụng ghế × giá vé trung bình mỗi lượt khách.
+
+Giả sử số ghế tăng 5% so với cùng kỳ. Hệ số sử dụng ghế giảm từ 95% xuống 92%, tức giảm 3 điểm phần trăm. Giá vé trung bình giảm 10%.
+
+Trong Excel, nhập `=105%*(92%/95%)*90%-1`. Doanh thu vé giảm 8,48%, làm tròn đến hàng đơn vị là **giảm 8%**. Giá vé trung bình là yếu tố làm doanh thu giảm nhiều nhất. Có phải khách mua nhiều vé giá thấp hơn?
 
 </Concept>
+
+Trong tệp Superstore, `Order ID` là mã đơn, `Order Date` là ngày đặt hàng và `Sales` là doanh thu của dòng sản phẩm. Ô Python loại các dòng trùng hoàn toàn trước khi tính.
 
 <PythonCell client:visible id="w11-py-driver" title="Driver tree doanh thu 2023 → 2024" code={`import pandas as pd
 df = pd.read_csv("superstore_sample.csv").drop_duplicates()
@@ -189,36 +217,41 @@ tests={[
   { code: "assert abs(dg_gia_tri_dong) > abs(dg_dong_moi_don)", message: "Driver lớn nhất: giá trị mỗi dòng" },
 ]} />
 
-Đọc kết quả: số đơn không đổi (400 mỗi năm), nên doanh thu giảm gần như hoàn toàn vì **giá trị mỗi dòng** giảm. Câu hỏi tiếp theo: giá mỗi sản phẩm giảm, hay khách chuyển sang mua sản phẩm rẻ hơn? PVM trả lời câu này.
+Năm 2023 và 2024 đều có **400 đơn**. Số dòng mỗi đơn giảm nhẹ, từ 2,5625 xuống 2,5375. Giá trị trung bình mỗi dòng giảm từ 861,35 xuống 783,30. Phần này chiếm khoảng **90,2% mức giảm doanh thu**.
+
+Một dòng có thể gồm nhiều đơn vị cùng loại. Để tách giá và số lượng, hãy dùng thêm cột `Quantity` (số lượng).
 
 ## Bài 11.2. Price, volume, mix <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-"Giá trị trung bình giảm" có thể do hai thứ rất khác nhau: hàng rẻ đi, hoặc khách mua hàng rẻ nhiều hơn. PVM tách hai thứ đó ra. Bài này nối tiếp phần "mix" và Simpson's paradox ở Tuần 5.
+Một nhà sách bán được nhiều món hơn. Giá từng món giữ nguyên hoặc tăng. Vì sao doanh thu vẫn giảm?
 
-<Concept id="c-pvm" title="PVM: volume, mix, price" summary="Volume: bán nhiều hay ít đơn vị. Mix: cơ cấu dịch sang nhóm đắt hay rẻ. Price: giá từng nhóm thay đổi. Ba phần cộng lại bằng tổng chênh lệch doanh thu.">
+<Concept id="c-pvm" title="PVM: volume, mix, price" summary="Xem doanh thu thay đổi do tổng lượng bán, cơ cấu hàng bán và giá từng nhóm.">
 
 #### Khái niệm
 
-**PVM** (price, volume, mix) tách thay đổi doanh thu giữa hai kỳ thành ba phần:
+**PVM** là viết tắt của *price, volume, mix*. Bài này tính đóng góp của ba yếu tố theo thứ tự sau.
 
-- **Volume:** bán **nhiều hay ít** đơn vị hơn, giả sử cơ cấu và giá giữ nguyên.
-- **Mix:** **cơ cấu** sản phẩm thay đổi: chuyển sang nhóm đắt hay nhóm rẻ.
-- **Price:** **giá** của từng nhóm thay đổi.
+- **Volume (số lượng).** Tổng số đơn vị bán ra thay đổi bao nhiêu?
+- **Mix (cơ cấu).** Mỗi nhóm chiếm bao nhiêu phần trăm tổng số đơn vị bán ra? Tỷ lệ này gọi là **tỷ trọng**.
+- **Price (giá).** Giá bán trung bình mỗi đơn vị trong từng nhóm thay đổi bao nhiêu?
 
 #### Mô tả
 
-Doanh thu là tổng của **số lượng × giá** qua các nhóm hàng. Khi doanh thu đổi, PVM tách thay đổi đó thành ba phần trả lời ba câu hỏi khác nhau: **volume** (bán nhiều hơn hay ít đi?), **mix** (cơ cấu dịch sang nhóm đắt hay nhóm rẻ?) và **price** (giá từng nhóm đổi bao nhiêu?). Ba phần cộng lại phải đúng bằng tổng chênh lệch. Nhờ vậy, "doanh thu giảm" không còn bị đọc vội thành "bán kém".
+**Tìm hiểu PVM qua việc bán sổ tay và bút bi tại một nhà sách.**
+
+Một cuốn sổ đắt hơn một chiếc bút. Nếu nhà sách bán ít sổ hơn và nhiều bút hơn, giá trung bình chung có thể giảm dù từng mặt hàng giữ giá.
+
+Ở Tuần 5, bạn đã gặp **nghịch lý Simpson**, khi xu hướng chung đảo chiều so với từng nhóm. Cả hai tình huống đều nhắc bạn kiểm tra tỷ trọng.
 
 #### Đặc điểm
 
-- **Mix là thứ hay bị bỏ qua nhất,** và thường là câu trả lời cho "doanh thu giảm dù bán được nhiều hơn".
-- **Chọn cấp nhóm quan trọng:** tách theo Category cho một kết quả, theo Sub-Category cho kết quả khác (mix bên trong mỗi Category chuyển thành "price" nếu tách ở cấp thô).
-- **Price ở đây là giá trung bình mỗi đơn vị của nhóm,** nên nó cũng chứa mix bên trong nhóm và chiết khấu.
-- **Cùng ý tưởng dùng cho nhiều chỉ tiêu:** biên lợi nhuận, giá vé trung bình, chi phí trung bình.
+- **Tính giá bán trung bình** bằng doanh thu chia cho số đơn vị bán ra. Nếu doanh thu đã trừ chiết khấu (khoản giảm giá), giá tính được cũng đã trừ chiết khấu.
+- **Chọn mức chi tiết.** Trong Superstore, `Category` là nhóm hàng lớn, `Sub-Category` là nhóm nhỏ bên trong. Khách chuyển sang bút rẻ hơn có thể làm giá trung bình nhóm văn phòng phẩm giảm. Khi chỉ xét nhóm lớn, thay đổi cơ cấu bên trong nhóm được tính vào price.
+- **Chọn cùng đơn vị đếm.** Nếu một nơi ghi số hộp bút, nơi khác ghi số chiếc, hãy quy đổi trước khi cộng.
 
 #### Ví dụ minh hoạ
 
-Ví dụ nhỏ với hai nhóm hàng: A giá 100, B giá 10.
+A là sổ tay, B là bút bi. Đơn vị tiền trong bảng là **nghìn đồng**.
 
 | | Kỳ 0 | Kỳ 1 |
 | --- | --- | --- |
@@ -226,24 +259,36 @@ Ví dụ nhỏ với hai nhóm hàng: A giá 100, B giá 10.
 | B | 100 đơn vị × 10 | 200 đơn vị × 11 |
 | Doanh thu | 11.000 | 10.200 |
 
-Doanh thu giảm 800 dù tổng số đơn vị **tăng** từ 200 lên 280, và giá B còn **tăng**. PVM cho thấy:
+**Bước 1. Tính doanh thu.** Kỳ 0 thu 100 × 100 + 100 × 10 = 11.000. Kỳ 1 thu 80 × 100 + 200 × 11 = 10.200. Doanh thu giảm **800**.
 
-- **Volume +4.400:** bán thêm 80 đơn vị, tính ở giá trung bình kỳ 0 (55).
-- **Mix −5.400:** cơ cấu dịch mạnh sang B (từ 50% lên khoảng 71%), mà B rẻ hơn A rất nhiều.
-- **Price +200:** giá B tăng 1 trên 200 đơn vị.
-- **Tổng:** 4.400 − 5.400 + 200 = −800.
+**Bước 2. Tính volume.** Tổng lượng tăng từ 200 lên 280. Giá trung bình kỳ 0 là 11.000 / 200 = 55. Bán thêm 80 món theo cơ cấu và giá cũ đóng góp 80 × 55 = **+4.400**.
+
+**Bước 3. Tính mix.** Kỳ 0, mỗi loại chiếm 50%. Nếu giữ tỷ trọng này, 280 món sẽ gồm 140 sổ và 140 bút. So với mốc đó, nhà sách bán ít hơn 60 sổ và nhiều hơn 60 bút. Theo giá cũ, đóng góp là −60 × 100 + 60 × 10 = **−5.400**.
+
+**Bước 4. Tính price.** Giá sổ giữ nguyên. Giá bút tăng từ 10 lên 11. Với 200 bút bán ra, đóng góp là (11 − 10) × 200 = **+200**.
+
+**Bước 5. Kiểm tra lại.** 4.400 − 5.400 + 200 = **−800**, đúng bằng 10.200 − 11.000. Tỷ trọng bút tăng từ 50% lên 200 / 280 ≈ **71%**. Giá trung bình mỗi món giảm từ 55 xuống 10.200 / 280 ≈ 36,43 nghìn đồng.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay thấy giá vé trung bình giảm 6%, dù bảng giá từng hạng không đổi. PVM theo hạng đặt chỗ cho thấy: price ≈ 0, mix âm. Nguyên nhân là tỷ trọng vé hạng thấp tăng (do khuyến mãi sớm bán nhiều), không phải hãng giảm giá.
+Một hãng bay bán 100 vé mỗi kỳ. Giả sử giá bán thực tế của hai hạng đặt chỗ (nhóm vé) giữ nguyên ở mức 1 triệu và 2 triệu đồng mỗi vé.
+
+Kỳ đầu bán 50 vé mỗi hạng. Giá trung bình là 1,5 triệu đồng. Kỳ sau bán 59 vé giá thấp và 41 vé giá cao. Giá trung bình còn (59 × 1 + 41 × 2) / 100 = 1,41 triệu đồng.
+
+Giá vé trung bình giảm (1,5 − 1,41) / 1,5 = **6%**. Phần price bằng 0. Mức giảm đến từ mix. Muốn biết có phải do khuyến mãi đặt sớm hay không, bạn cần kiểm tra thêm.
 
 </Concept>
 
-<Concept id="c-pvm-calc" title="Công thức PVM và cách đọc" summary="Volume = chênh tổng lượng × giá TB kỳ gốc. Mix = chênh tỷ trọng × tổng lượng mới × giá từng nhóm kỳ gốc. Price = chênh giá × lượng mới.">
+<Concept id="c-pvm-calc" title="Công thức PVM và cách đọc" summary="Thay lần lượt tổng lượng, tỷ trọng và giá. Kiểm tra tổng ba phần trước khi làm tròn.">
 
 #### Khái niệm
 
-Với Pᵢ là giá trung bình mỗi đơn vị của nhóm i, Qᵢ là số lượng, P̄₀ là giá trung bình chung kỳ gốc:
+Kỳ 0 là kỳ gốc dùng để so sánh. Kỳ 1 là kỳ mới. Chữ i chỉ từng nhóm hàng, chẳng hạn A hoặc B.
+
+- **Qᵢ** là số lượng bán ra của nhóm i. Tỷ trọng nhóm i bằng Qᵢ chia cho tổng số lượng cùng kỳ.
+- **Pᵢ** là giá trung bình mỗi đơn vị của nhóm i. Ví dụ, P₀ᵢ là giá của nhóm i ở kỳ 0.
+- **P̄₀** là giá trung bình chung kỳ 0, bằng tổng doanh thu kỳ 0 chia cho tổng số lượng kỳ 0.
+- **Σ** có nghĩa là tính cho từng nhóm rồi cộng lại.
 
 | Thành phần | Công thức |
 | --- | --- |
@@ -251,30 +296,38 @@ Với Pᵢ là giá trung bình mỗi đơn vị của nhóm i, Qᵢ là số l�
 | Mix | Σ (tỷ trọng₁ᵢ − tỷ trọng₀ᵢ) × tổng Q₁ × P₀ᵢ |
 | Price | Σ (P₁ᵢ − P₀ᵢ) × Q₁ᵢ |
 
-Ba phần cộng lại đúng bằng tổng chênh lệch doanh thu.
-
 #### Mô tả
 
-Đọc từng công thức bằng lời:
+**Tìm hiểu công thức PVM qua cách kiểm tra lại sổ bán hàng của nhà sách.**
 
-- **Volume:** "nếu chỉ bán thêm đơn vị, cơ cấu và giá như cũ, doanh thu đổi bao nhiêu?"
-- **Mix:** "với lượng bán mới, nếu cơ cấu đổi nhưng giá từng nhóm như cũ, doanh thu đổi bao nhiêu?" Nhóm tăng tỷ trọng mà đắt → mix dương; nhóm rẻ tăng tỷ trọng → mix âm.
-- **Price:** "với lượng bán mới của từng nhóm, giá từng nhóm đổi làm doanh thu đổi bao nhiêu?"
+Hãy hình dung bạn sửa lần lượt ba thông tin trong báo cáo kỳ cũ.
+
+1. **Volume.** Đổi tổng số lượng bán ra. Giữ tỷ trọng và giá cũ.
+2. **Mix.** Dùng tổng số lượng mới. Thay tỷ trọng cũ bằng tỷ trọng mới. Vẫn giữ giá cũ từng nhóm.
+3. **Price.** Giữ số lượng mới của từng nhóm. Thay giá cũ bằng giá mới.
 
 #### Đặc điểm
 
-- **Dấu của từng phần** quan trọng hơn con số chính xác: phần nào âm, phần nào lớn nhất.
-- **Luôn kiểm tra** volume + mix + price = tổng chênh lệch bằng `assert`.
-- **Có nhiều biến thể công thức** (dùng giá kỳ mới, dùng trung bình hai kỳ). Các biến thể cho con số hơi khác; chọn một và giữ nhất quán giữa các báo cáo.
-- **Nhóm mới hoặc nhóm biến mất** (Q₀ = 0 hoặc Q₁ = 0) cần xử lý riêng vì không có giá kỳ gốc.
+- Đọc cả dấu và độ lớn của từng khoản. Kiểm tra tổng ba khoản bằng chênh lệch doanh thu trước khi làm tròn.
+- Có nhiều cách phân chia đóng góp. Dùng cùng công thức giữa các kỳ để so sánh được.
+- Nhóm mới chưa có giá kỳ 0. Nhóm ngừng bán thiếu giá kỳ 1. Hãy tách riêng doanh thu tăng thêm hoặc mất đi, tính PVM cho các nhóm còn lại rồi cộng đủ các phần.
 
 #### Ví dụ minh hoạ
 
-Kiểm tra với ví dụ khối trước: mix của A = (0,2857 − 0,5) × 280 × 100 = −6.000; mix của B = (0,7143 − 0,5) × 280 × 10 = +600; tổng mix = −5.400.
+**Bước 1. Tính tỷ trọng mới.** A chiếm 80 / 280 ≈ 0,2857. B chiếm 200 / 280 ≈ 0,7143. Kỳ cũ, mỗi nhóm chiếm 0,5.
+
+**Bước 2. Tính mix trong Excel.** Dùng phân số gốc để tránh làm tròn sớm. Đơn vị vẫn là nghìn đồng.
+
+- A đóng góp `=(80/280-50%)*280*100` = **−6.000**.
+- B đóng góp `=(200/280-50%)*280*10` = **+600**.
+
+**Bước 3. Kiểm tra lại.** Tổng mix là −6.000 + 600 = **−5.400**. Kết quả khớp với cách tính bằng 60 sổ và 60 bút ở ví dụ trước.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo quý cho ban giám đốc: "Doanh thu −10%: volume +3%, mix −11%, price −2%. Khách vẫn mua nhiều hơn; doanh thu giảm chủ yếu vì cơ cấu dịch sang hàng văn phòng phẩm giá thấp. Đề xuất: tìm hiểu vì sao nhóm Technology giảm tỷ trọng." Một câu như vậy chuyển cuộc họp từ "ai có lỗi" sang "nhìn vào đâu".
+Giả sử bạn viết báo cáo quý cho một nhà sách khác. Lấy từng khoản đóng góp chia cho doanh thu kỳ gốc. Bạn được volume +3%, mix −11% và price −2%. Tổng là 3% − 11% − 2% = **−10%**.
+
+Nhà sách bán nhiều món hơn. Doanh thu giảm chủ yếu do cơ cấu thay đổi. Bảng chi tiết cho thấy tỷ trọng văn phòng phẩm giá thấp tăng, còn nhóm công nghệ (Technology) giảm tỷ trọng. Hãy tìm hiểu vì sao.
 
 </Concept>
 
@@ -301,7 +354,11 @@ tests={[
   { code: "assert mix < 0 and abs(mix) > abs(price)", message: "Mix âm là phần lớn nhất: khách chuyển sang nhóm rẻ" },
 ]} />
 
-Đọc kết quả: tổng số lượng bán **tăng** (Office Supplies tăng mạnh), nhưng Office Supplies chỉ khoảng 13/đơn vị còn Technology hơn 300/đơn vị. Cơ cấu dịch về nhóm rẻ nên **mix** kéo doanh thu xuống mạnh. Nếu chỉ nhìn "doanh thu giảm", ta có thể kết luận sai là "bán kém đi".
+Trong Superstore, từ năm 2023 sang 2024, tổng số lượng bán **giảm nhẹ từ 4.589 xuống 4.552**. Riêng văn phòng phẩm (Office Supplies) tăng từ 1.575 lên 1.916 đơn vị, còn Technology giảm từ 1.516 xuống 1.233.
+
+Tính gộp hai năm, giá bán trung bình mỗi đơn vị của Office Supplies khoảng 13, còn Technology hơn 300. Tỷ trọng nhóm rẻ tăng, tỷ trọng nhóm đắt giảm. **Mix kéo doanh thu xuống mạnh nhất.**
+
+Ô Python làm tròn từng khoản khi in. Cộng ba khoản hiển thị, bạn được −87.835. Ô Python lại hiển thị tổng là −87.836, lệch 1 đơn vị tiền. Trước khi làm tròn, cả hai cách phân rã đều cho mức giảm **87.835,83**.
 
 ## Bài 11.3. Leading và lagging indicator <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
