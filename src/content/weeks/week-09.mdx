@@ -1,7 +1,7 @@
 ---
 week: 9
 title: Tương quan, nhân quả và bias
-minutes: 225
+minutes: 235
 goals:
   - "Phân biệt tương quan và nhân quả; tìm được confounder trong một kết luận."
   - "Nhận ra sampling bias và 4 loại bias hay gặp: selection, survivorship, confirmation, thiếu dữ liệu không ngẫu nhiên."
@@ -80,7 +80,7 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 5 phần lý thuyết (14 khối), tự nghĩ ví dụ của mình | 55 đến 65 phút |
+| Đọc 5 phần lý thuyết (14 khối), tự nghĩ ví dụ của mình | 65 đến 75 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm Bank Marketing) | 60 đến 70 phút |
 | 4 tình huống | 45 phút |
@@ -88,7 +88,7 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 40 phút đến 3 giờ 55 phút** |
+| **Tổng** | **khoảng 3 giờ 50 phút đến 4 giờ 5 phút** |
 
 </div>
 
@@ -443,38 +443,52 @@ Bạn biết các ca đang mở đã chờ bao lâu nhưng chưa biết khi nào
 
 ## Bài 9.3. Regression to the mean <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Đây là hiện tượng khiến nhiều chương trình "cải thiện nhóm yếu nhất" trông hiệu quả dù không làm được gì. Nó không cần ai sai, chỉ cần có may rủi trong dữ liệu.
+Bạn tổ chức đào tạo cho nhân viên ở 10 cửa hàng bán kém nhất. Tháng sau, doanh số tăng. Nếu không đào tạo, liệu doanh số có tăng không?
 
-<Concept id="c-rtm" title="Regression to the mean" summary="Chọn ra nhóm cực đoan là chọn trúng cả may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên nhóm đó tự quay về gần trung bình.">
+<Concept id="c-rtm" title="Regression to the mean" summary="Nhóm được chọn vì kết quả quá cao hoặc quá thấp thường có kết quả gần mức trung bình hơn ở lần đo sau.">
 
 #### Khái niệm
 
-**Regression to the mean** (hồi quy về trung bình): các đối tượng được chọn vì có kết quả **cực đoan** ở lần đo này thường có kết quả **gần trung bình hơn** ở lần đo sau, dù không có can thiệp nào.
+**Hồi quy về trung bình** (regression to the mean) thường xuất hiện khi bạn chọn một nhóm vì kết quả **cực đoan**, tức cao hoặc thấp khác thường. Ở lần đo sau, kết quả trung bình của nhóm có xu hướng gần mức trung bình chung hơn, dù bạn chưa làm gì.
 
 #### Mô tả
 
-Kết quả quan sát = **năng lực thật** + **may rủi**. Khi chọn ra các đối tượng cực đoan (tệ nhất hoặc tốt nhất), ta chọn trúng cả những đối tượng đang gặp may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên kết quả **tự quay về gần mức trung bình**.
+**Tìm hiểu hồi quy về trung bình qua doanh số của các quán cơm văn phòng.**
+
+Doanh số phản ánh cả sức bán thường ngày và những yếu tố tạm thời. Tháng này, nhiều khách quen của một quán cùng đi công tác. Một quán khác bất ngờ nhận đơn lớn cho hội nghị.
+
+Quán đầu có thể lọt vào nhóm bán ít nhất tháng này. Tháng sau, khách quen trở lại. Doanh số tăng dù chủ quán vẫn bán như cũ. Quán nhận đơn hội nghị có thể thấy doanh số giảm nếu không có đơn lớn tương tự.
 
 #### Đặc điểm
 
-- **Càng nhiều may rủi** trong chỉ số (mẫu nhỏ, giai đoạn ngắn), hiệu ứng càng mạnh.
-- **Xảy ra theo cả hai chiều:** nhóm tệ nhất tự tốt lên, nhóm tốt nhất tự kém đi.
-- **Không có nghĩa mọi thứ đều về trung bình:** phần năng lực thật vẫn giữ nguyên. Cửa hàng yếu thật sự vẫn yếu, chỉ bớt tệ hơn tháng xui.
-- **Dấu hiệu cảnh báo:** một chương trình được áp dụng **chỉ cho nhóm có kết quả cực đoan**, rồi đánh giá bằng so sánh trước/sau.
+- **Hiện tượng này xảy ra theo cả hai chiều.** Nhóm thấp nhất thường tăng, nhóm cao nhất thường giảm.
+- **Đây là xu hướng của nhóm.** Từng quán có thể đi ngược xu hướng. Quán vốn ít khách có thể tiếp tục bán dưới mức trung bình.
+- Khi bạn chỉ theo dõi vài ngày, một đơn hàng lớn dễ làm thay đổi thứ hạng.
+- Hãy thận trọng khi chỉ đào tạo nhóm yếu nhất rồi đánh giá bằng cách so sánh trước và sau.
 
 #### Ví dụ minh hoạ
 
-Chọn 10 cửa hàng có doanh số tệ nhất tháng này để đào tạo lại. Tháng sau cả 10 cửa hàng đều cải thiện. Đào tạo có hiệu quả không? **Chưa biết**: một phần (có khi toàn bộ) mức cải thiện là regression to the mean.
+**Bước 1. Chọn nhóm.** Giả sử công ty đào tạo nhân viên tại 10 cửa hàng có doanh số thấp nhất tháng. Tháng sau, cả 10 cửa hàng đều tăng doanh số.
 
-Chiều ngược lại cũng đúng: nhân viên xuất sắc nhất quý được khen thưởng, quý sau thường kém hơn một chút. Không phải khen thưởng làm họ tự mãn, mà quý trước họ có thêm may mắn.
+**Bước 2. Xem một cửa hàng.** Cửa hàng thường bán được 100 triệu đồng mỗi tháng. Tháng được chọn, doanh số chỉ đạt 80 triệu đồng. Sau đào tạo, doanh số đạt 100 triệu đồng.
+
+**Bước 3. Kiểm tra lại.** Doanh số tăng (100 − 80) / 80 = **25%**. Tính ngược, 80 × 1,25 = 100 triệu đồng. Cửa hàng vừa trở lại mức thường thấy. Chưa rõ đào tạo đóng góp bao nhiêu.
+
+Tương tự, nhân viên xuất sắc nhất quý có thể bán ít hơn vào quý sau. Chưa thể kết luận việc khen thưởng khiến họ tự mãn.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay đưa 5 đường bay có hệ số sử dụng ghế thấp nhất quý 1 vào chương trình khuyến mãi đặc biệt. Quý 2, cả 5 đường tăng trung bình 8 điểm. Trước khi kết luận, cần xem: 5 đường bay thấp nhất quý 1 **năm trước** có tự tăng ở quý 2 không? Có những đường bay thấp tương tự nhưng không khuyến mãi để so sánh không?
+Hãng mở khuyến mãi trên 5 đường bay có **hệ số sử dụng ghế** thấp nhất quý 1. Chỉ số này cho biết mức độ lấp đầy ghế, có tính đến quãng đường bay. Sang quý 2, hệ số trên cả 5 đường bay đều tăng. Mức tăng trung bình là **8 điểm phần trăm**.
+
+Hãy xem lại 5 đường bay có hệ số thấp nhất quý 1 năm trước. Sang quý 2 năm đó, hệ số có tăng không? Năm nay có đường bay nào thấp tương tự nhưng không khuyến mãi để so sánh không?
+
+**Can thiệp** là thay đổi bạn chủ động áp dụng, như đào tạo hay khuyến mãi. **Nhóm đối chứng** (control) là nhóm dùng để so sánh.
 
 </Concept>
 
 <div class="callout">**Ý chính bắt buộc:** giá trị cực đoan tự quay về mức trung bình → muốn kết luận một can thiệp có hiệu quả, cần **nhóm control**: các đối tượng cực đoan tương tự nhưng không được can thiệp.</div>
+
+**Thử với Python.** Máy tính mô phỏng 200 cửa hàng trong 2 tháng. Sức bán từng cửa hàng giữ nguyên. Yếu tố ngẫu nhiên của hai tháng độc lập với nhau. Không cửa hàng nào được đào tạo.
 
 <PythonCell client:visible id="w09-py-rtm" title="Mô phỏng: 10 cửa hàng tệ nhất tự cải thiện" code={`import numpy as np
 rng = np.random.default_rng(9)
@@ -498,71 +512,92 @@ tests={[
   { code: "assert thay_doi_tot < -10", message: "Nhóm tốt nhất tự giảm: regression to the mean theo cả hai chiều" },
 ]} />
 
-<Concept id="c-control" title="Nhóm control" summary="Nhóm control giống nhóm được can thiệp ở mọi mặt trừ can thiệp. Nó cho biết 'nếu không làm gì thì chuyện gì xảy ra'.">
+**Đọc kết quả.** Nhóm 10 cửa hàng có doanh số thấp nhất tháng 1 tăng trung bình **21,0 đơn vị doanh số**. Trong lần mô phỏng này, 9 cửa hàng tăng và 1 cửa hàng giảm. Nhóm 10 cửa hàng có doanh số cao nhất giảm trung bình **15,0 đơn vị**.
+
+<Concept id="c-control" title="Nhóm control" summary="Nhóm đối chứng giúp ước tính điều gì sẽ xảy ra nếu nhóm được can thiệp vẫn làm theo cách cũ.">
 
 #### Khái niệm
 
-**Nhóm control** (nhóm đối chứng): nhóm **không** nhận can thiệp, nhưng giống nhóm được can thiệp ở mọi mặt khác. Nhóm nhận can thiệp gọi là **treatment**.
+**Nhóm can thiệp** (treatment) nhận thay đổi đang được đánh giá. **Nhóm đối chứng** (control) tiếp tục theo cách cũ hoặc nhận phương án bạn chọn để so sánh.
 
 #### Mô tả
 
-Nhóm control trả lời câu hỏi mà so sánh trước/sau không trả lời được: **"Nếu không làm gì, chuyện gì sẽ xảy ra?"**
+**Tìm hiểu nhóm đối chứng qua chương trình đào tạo nhân viên bán hàng.**
+
+Bạn muốn biết doanh số sẽ thay đổi thế nào nếu cửa hàng chưa được đào tạo. Hãy bốc thăm để một nhóm học trước, một nhóm học sau.
+
+Trong lúc nhóm thứ hai chưa học, bạn có thể ước tính tác động như sau.
 
 > Tác động của can thiệp ≈ mức thay đổi của treatment − mức thay đổi của control
 
 #### Đặc điểm
 
-- **Control phải thực sự giống treatment.** Nếu control là "các cửa hàng còn lại" (gồm cả cửa hàng bình thường), nó không giống nhóm tệ nhất và không loại được regression to the mean.
-- **Control phải trải qua cùng giai đoạn:** cùng mùa vụ, cùng khuyến mãi, cùng thị trường. Nhờ vậy nó cũng loại được bẫy trước/sau.
-- **Cách chọn control tốt nhất** là chia ngẫu nhiên (bài tiếp theo).
-- **Giữ một nhóm control đôi khi bị phản đối** ("sao không đào tạo hết?"). Lý lẽ trả lời: không có control thì không biết đào tạo có đáng tiền không.
+- **Chọn cùng tiêu chí.** Nếu chỉ đào tạo nhóm yếu nhất, lấy toàn bộ cửa hàng còn lại làm đối chứng dễ khiến bạn đánh giá quá cao hiệu quả.
+- **Đo cùng thời gian, cùng cách.** Kiểm tra xem có nhóm nào được khuyến mãi thêm hoặc gặp biến động thị trường riêng không.
+- Công thức trên giả định hai nhóm sẽ có mức thay đổi trung bình tương tự nhau nếu chưa đào tạo.
 
 #### Ví dụ minh hoạ
 
-Trong ví dụ đào tạo cửa hàng: 10 cửa hàng được đào tạo tăng 18%, 10 cửa hàng tệ tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo: khoảng 4 điểm phần trăm, không phải 18%.
+**Bước 1. Chia nhóm.** Từ 20 cửa hàng có doanh số thấp tương tự, bốc thăm chọn 10 cửa hàng học trước. 10 cửa hàng còn lại học sau.
+
+**Bước 2. Tính mức tăng.** Giả sử doanh số bình quân ban đầu của mỗi nhóm là 100 triệu đồng mỗi cửa hàng. Nhóm học trước đạt 118 triệu, tăng 18%. Nhóm học sau đạt 114 triệu, tăng 14%.
+
+**Bước 3. Kiểm tra lại.** Mức tăng chênh nhau 18% − 14% = **4 điểm phần trăm**. Vì hai nhóm cùng xuất phát từ 100 triệu đồng, chênh lệch này tương ứng 118 − 114 = **4 triệu đồng mỗi cửa hàng**.
 
 #### Ví dụ nghiệp vụ
 
-Ngân hàng gửi tin nhắn nhắc nợ cho 1.000 khách trễ hạn, giữ 200 khách trễ hạn tương tự không nhắn. Sau 2 tuần, 60% nhóm được nhắn đã trả, nhóm không nhắn là 48% (nhiều khách tự trả). Tác động của tin nhắn khoảng 12 điểm, chứ không phải 60%.
+Ngân hàng nhắn tin nhắc nợ cho 1.000 khách trễ hạn. Nhóm đối chứng có 200 khách trễ hạn tương tự, không nhận tin. Sau 2 tuần, tỷ lệ đã trả nợ lần lượt là 60% và 48%.
+
+- Nhóm nhận tin có 1.000 × 60% = 600 khách đã trả.
+- Nhóm đối chứng có 200 × 48% = 96 khách đã trả.
+
+Hai nhóm khác quy mô nên hãy so tỷ lệ. Nếu hai nhóm có thể so sánh công bằng, mức tăng ước tính nhờ tin nhắn là 60% − 48% = **12 điểm phần trăm**.
 
 </Concept>
 
 ## Bài 9.4. Randomization: nhóm control và treatment <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Có nhóm control rồi, câu hỏi tiếp theo là: **ai** vào nhóm nào? Câu trả lời mạnh nhất là để may rủi quyết định.
+Nếu nhân viên chọn toàn khách quen vào nhóm nhận email, liệu so sánh với nhóm còn lại có công bằng không?
 
-<Concept id="c-randomization" title="Chia ngẫu nhiên (randomization)" summary="Tung đồng xu quyết định ai vào treatment, ai vào control. Nhờ đó mọi confounder, kể cả thứ không đo được, chia đều giữa hai nhóm.">
+<Concept id="c-randomization" title="Chia ngẫu nhiên (randomization)" summary="Bốc thăm giúp tránh thiên vị khi chia nhóm. Hai nhóm vẫn có thể khác nhau do tình cờ.">
 
 #### Khái niệm
 
-**Randomization** (chia ngẫu nhiên): mỗi đối tượng được **tung đồng xu** để vào nhóm treatment hoặc control. Không ai (kể cả người làm thí nghiệm, kể cả đối tượng) chọn nhóm.
-
-Thí nghiệm có chia ngẫu nhiên là cách mạnh nhất để chứng minh nhân quả.
+**Chia ngẫu nhiên** (randomization) nghĩa là để một quy trình như bốc thăm quyết định ai vào nhóm nào. Ví dụ, bạn tung đồng xu cân đối cho từng khách. Ngửa thì vào nhóm can thiệp, sấp thì vào nhóm đối chứng.
 
 #### Mô tả
 
-Cách mạnh nhất để chứng minh nhân quả là **thí nghiệm có chia ngẫu nhiên**:
+**Tìm hiểu cách chia ngẫu nhiên qua email gợi ý sản phẩm của siêu thị.**
 
-- **Treatment:** nhóm nhận can thiệp (được đào tạo, thấy giao diện mới).
-- **Control:** nhóm không nhận can thiệp, nhưng mọi thứ khác giống hệt.
-- **Chia ngẫu nhiên:** đồng xu quyết định nhóm.
+Siêu thị muốn biết gửi email có giúp khách mua lại trong 30 ngày tới không.
 
-Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp (cộng thêm một phần tình cờ, mà Tuần 10 sẽ học cách đo).
+- **Nhóm can thiệp** nhận email gợi ý sản phẩm.
+- **Nhóm đối chứng** không nhận email này.
+- Lòng trung thành có thể là **biến gây nhiễu** (confounder). Khách trung thành vừa dễ được nhân viên chọn gửi email, vừa hay mua lại.
+
+Bốc thăm giúp hạn chế thiên vị kể cả khi bạn chưa đo được lòng trung thành.
 
 <div class="callout">**Ý chính bắt buộc:** chia ngẫu nhiên làm các confounder phân bổ đều giữa 2 nhóm, nên khác biệt giữa treatment và control có thể quy cho can thiệp.</div>
 
 #### Đặc điểm
 
-- **Tự chọn không phải ngẫu nhiên:** khách tự cài app, cửa hàng tự đăng ký chương trình, nhân viên tự xin đi học. Người tự chọn thường khác người không chọn.
-- **Người quản lý chọn cũng không phải ngẫu nhiên:** họ thường chọn đối tượng "có triển vọng" hoặc "cần giúp nhất".
-- **Ngẫu nhiên phải đủ lớn** mới cân bằng: với 10 đối tượng, hai nhóm vẫn có thể lệch do tình cờ; với vài nghìn, lệch rất nhỏ (LLN Tuần 8).
-- **Trên máy tính:** `rng.random(n) < 0.5` cho mỗi đối tượng một lần tung đồng xu.
+- **"Phân bổ đều" là xu hướng qua nhiều lần chia.** Với 10 khách, hai nhóm có thể rất khác nhau do tình cờ. Với vài nghìn khách, tỷ lệ khách trung thành thường gần nhau hơn.
+- Khi khách tự chọn cài ứng dụng hoặc quản lý chọn người đi học, hai nhóm có thể đã khác nhau từ đầu.
+- Lệnh Python `rng.random(n) < 0.5` giống như tung đồng xu cho từng người trong số n người. Mỗi người có 50% cơ hội vào mỗi nhóm. Số người hai nhóm có thể khác nhau.
 
 #### Ví dụ nghiệp vụ
 
-Muốn biết email gợi ý sản phẩm có tăng mua lại không, công ty lấy 20.000 khách, chia ngẫu nhiên: 10.000 nhận email, 10.000 không. Sau 30 ngày, tỷ lệ mua lại 9,2% so với 8,0%. Vì hai nhóm được chia ngẫu nhiên, chênh lệch 1,2 điểm có thể quy cho email (sau khi kiểm tra tình cờ ở Tuần 10).
+**Bước 1. Chia đều trong Excel.** Lập danh sách 20.000 khách, mỗi khách một dòng. Thêm cột `=RAND()` để tạo số ngẫu nhiên. Sao chép cột đó rồi chọn **Paste Special, Values** để cố định các số. Sắp xếp cả bảng theo cột này. Gửi email cho 10.000 khách đầu tiên. Dùng 10.000 khách còn lại làm đối chứng.
+
+**Bước 2. So sánh sau 30 ngày.** Tỷ lệ mua lại của nhóm được gửi email là 9,2%. Nhóm đối chứng đạt 8,0%. Chênh lệch là **1,2 điểm phần trăm**.
+
+**Bước 3. Kiểm tra lại.** Hai nhóm lần lượt có 920 và 800 khách mua lại. Lấy (920 − 800) / 10.000 = 0,012, tương ứng 1,2 điểm phần trăm.
+
+Hãy tính cả khách không mở email trong nhóm được gửi. Chênh lệch quan sát được có thể gồm cả tác động của email và dao động ngẫu nhiên. Tuần 10 sẽ giúp bạn đánh giá phần dao động này.
 
 </Concept>
+
+**Thử với Python.** Máy tính tạo điểm trung thành cho 5.000 khách. Trong thực tế, bạn có thể không đo được điểm này.
 
 <PythonCell client:visible id="w09-py-random" title="Tự chọn nhóm và chia ngẫu nhiên" code={`import numpy as np
 rng = np.random.default_rng(1)
@@ -586,32 +621,40 @@ tests={[
   { code: "assert lech_tu_chon > 5", message: "Tự chọn: hai nhóm lệch nhau rõ (confounder)" },
 ]} />
 
-<Concept id="c-observational" title="Khi không thể thí nghiệm: dữ liệu quan sát" summary="Nhiều câu hỏi không chia ngẫu nhiên được. Khi đó tách nhóm theo confounder, so với nhóm tương tự, và viết kết luận ở mức 'tương quan'.">
+**Đọc kết quả.** Khi khách tự chọn, mức trung thành trung bình của nhóm cài ứng dụng cao hơn nhóm không cài **8,3 điểm**. Lần chia ngẫu nhiên này tạo ra hai nhóm gồm 2.579 và 2.421 khách. Điểm trung bình chỉ chênh khoảng **0,1 điểm**.
+
+<Concept id="c-observational" title="Khi không thể thí nghiệm: dữ liệu quan sát" summary="Tìm nhóm tương tự để so sánh và nêu rõ những yếu tố có thể làm lệch kết quả.">
 
 #### Khái niệm
 
-**Dữ liệu quan sát** (observational data): dữ liệu ghi lại những gì đã xảy ra tự nhiên, không có ai chia nhóm ngẫu nhiên. Phần lớn dữ liệu doanh nghiệp (doanh số, giao dịch, hành vi khách) là dữ liệu quan sát.
+**Dữ liệu quan sát** (observational data) ghi lại những gì xảy ra khi người nghiên cứu không quyết định ai nhận can thiệp. Chẳng hạn, bạn có thể xem lịch sử mua hàng nhưng không thể bốc thăm để quyết định ai là khách trung thành.
 
 #### Mô tả
 
-Có nhiều câu hỏi **không thể** hoặc **không nên** thí nghiệm: không thể chia ngẫu nhiên khách vào "trung thành" và "không trung thành"; không nên tăng giá ngẫu nhiên cho một nửa khách trong một tháng nếu điều đó gây phản ứng.
+**Tìm hiểu dữ liệu quan sát qua việc một siêu thị mới mở gần cửa hàng tạp hoá.**
 
-Khi đó, cách làm cẩn thận gồm:
+Bạn muốn biết siêu thị mới có làm giảm doanh số cửa hàng tạp hoá không.
 
-1. **Liệt kê confounder** có thể có (khối confounder ở trên).
-2. **Tách nhóm** theo các confounder đo được, so sánh trong từng nhóm (như ví dụ Titanic dưới đây).
-3. **Tìm nhóm so sánh tự nhiên:** khu vực chưa triển khai, giai đoạn trước, nhóm khách tương tự.
-4. **Viết kết luận ở mức "tương quan"** và nêu các confounder chưa loại được.
+1. **Tìm biến gây nhiễu.** Khu đông dân có thể vừa thu hút siêu thị vừa giúp cửa hàng tạp hoá bán tốt.
+2. **Tách nhóm** theo quy mô cửa hàng và mật độ dân cư. Phần thực hành Titanic minh hoạ cách tách nhóm.
+3. **Tìm nhóm so sánh.** Chọn cửa hàng tương tự trong cùng thành phố nhưng ở đủ xa để ít chịu ảnh hưởng của siêu thị.
+4. **Nêu giới hạn.** Nếu chưa biết khu nào đang sửa đường, bạn có thể bỏ sót một nguyên nhân khiến khách ít ghé mua.
 
 #### Đặc điểm
 
-- **Tách nhóm chỉ xử lý confounder đo được.** Confounder không đo được vẫn còn.
-- **Nhiều nguồn bằng chứng cùng hướng** (tách nhóm, so khu vực, cơ chế hợp lý) làm kết luận mạnh hơn, dù chưa phải chứng minh.
-- **Thứ bậc bằng chứng:** thí nghiệm chia ngẫu nhiên > so sánh có nhóm control tự nhiên > so sánh trước/sau > một tương quan đơn lẻ.
+- Tách nhóm chỉ giúp bạn xem xét những yếu tố đã đo được.
+- So sánh xu hướng doanh số nhiều tháng trước ngày khai trương. Nếu hai nhóm đã tăng giảm rất khác nhau, hãy tìm nhóm so sánh phù hợp hơn.
+- Nhiều nguồn bằng chứng cùng hướng giúp củng cố nhận định. Nếu còn yếu tố gây nhiễu đáng kể, hãy mô tả mối liên hệ và nêu rõ giới hạn.
 
 #### Ví dụ nghiệp vụ
 
-Không thể chia ngẫu nhiên khu vực nào bị đối thủ mở cửa hàng mới. Để ước lượng tác động, bạn so doanh số các cửa hàng **gần** cửa hàng đối thủ mới với cửa hàng **cùng quy mô, cùng thành phố** nhưng ở xa, trước và sau ngày đối thủ khai trương. Kết luận ghi: "ước lượng từ dữ liệu quan sát, có thể còn yếu tố khu vực chưa loại được".
+**Bước 1. So sánh trước và sau.** Tháng trước khi siêu thị mở, cả hai nhóm đạt bình quân 100 triệu đồng mỗi cửa hàng. Tháng sau, nhóm gần đạt 90 triệu, nhóm xa đạt 97 triệu.
+
+**Bước 2. Tính mức giảm.** Nhóm gần giảm 10 triệu đồng. Nhóm xa giảm 3 triệu đồng.
+
+**Bước 3. Kiểm tra lại.** Nhóm gần giảm nhiều hơn 10 − 3 = **7 triệu đồng**. Hai nhóm xuất phát bằng nhau nên có thể kiểm tra bằng 97 − 90 = 7.
+
+Bạn có thể viết "Sau khi siêu thị khai trương, doanh số mỗi cửa hàng gần siêu thị giảm bình quân 10 triệu đồng, so với 3 triệu đồng ở nhóm xa. Chưa rõ bao nhiêu trong mức giảm này là do siêu thị mới."
 
 </Concept>
 
