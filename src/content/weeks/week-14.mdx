@@ -83,69 +83,87 @@ Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và 
 
 ## Bài 14.1. Train bằng quá khứ, test bằng tương lai <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Tuần 12 đã nói ngắn về chia theo thời gian. Với dự báo, đây là quy tắc số một, nên bài này đi kỹ hơn.
+Bạn đã biết doanh số từng tuần của năm 2025. Hãy thử quay lại thời điểm cuối năm 2024: chỉ với số liệu có lúc đó, bạn dự báo sát đến đâu?
 
-<Concept id="c-ts-split" title="Chia train/test theo mốc thời gian" summary="Chọn một mốc: mọi thứ trước là train, mọi thứ sau là test. Chia ngẫu nhiên cho model 'nhìn thấy tương lai' và làm điểm test đẹp giả.">
+<Concept id="c-ts-split" title="Chia train/test theo mốc thời gian" summary="Chọn ngày chốt số liệu. Dùng thông tin đã có khi đó để dự báo. Để riêng kết quả thực tế sau ngày chốt để kiểm tra.">
 
 #### Khái niệm
 
-Với dữ liệu theo thời gian, **không được chia train/test ngẫu nhiên**. Cách đúng: chọn một **mốc thời gian**. Mọi thứ trước mốc là train, mọi thứ sau mốc là test.
+Trong bài này, **mô hình** (model) là quy tắc dùng số liệu đã biết để dự báo. Khi kiểm tra mô hình, bạn chọn một **mốc thời gian** để chốt số liệu.
+
+- **Train** là dữ liệu đã có đến lúc chốt, dùng để mô hình học cách dự báo.
+- **Test** là số liệu thực tế sau mốc đó, dùng để kiểm tra dự báo.
 
 <div class="callout">**Ý chính bắt buộc:** train bằng quá khứ, test bằng tương lai. Chia ngẫu nhiên với dữ liệu theo thời gian thì model "nhìn thấy tương lai".</div>
 
 #### Mô tả
 
-Nếu chia ngẫu nhiên, tháng 6/1960 có thể nằm trong train còn tháng 5/1960 trong test: model "nhìn thấy tương lai" để đoán quá khứ, nên điểm test đẹp hơn thực tế.
+**Tìm hiểu cách chia train và test qua việc dự báo số vé xe khách tháng 5.**
 
-Lý do sâu hơn: các tháng liền nhau rất giống nhau (tháng 7 và tháng 8 cùng mùa cao điểm, cùng mức trend). Chia ngẫu nhiên thì mỗi tháng test có "hàng xóm" trong train, nên đoán dễ một cách giả tạo.
+Cuối tháng 4, nhà xe chưa biết số vé bán được trong tháng 6. Nếu trộn các tháng một cách ngẫu nhiên, bạn có thể vô tình dùng số vé tháng 6 để dự báo tháng 5.
+
+Trong ví dụ hàng không bên dưới cũng vậy: nếu tháng 6/1960 vào train còn tháng 5/1960 vào test, kết quả kiểm tra sẽ đẹp hơn lúc dùng thật.
 
 #### Đặc điểm
 
-- **Test nên dài ít nhất một chu kỳ mùa vụ** (12 tháng với dữ liệu tháng) để thấy model xử lý cả mùa cao và mùa thấp.
-- **Feature cũng phải tôn trọng mốc:** không dùng thông tin tính từ giai đoạn test (trung bình cả năm, số liệu điều chỉnh sau).
-- **Không "nhìn" test khi chọn model:** chọn model bằng một mốc validation trước test, như Tuần 12.
-- **Sau khi chấm xong,** học lại model trên toàn bộ dữ liệu (cả train và test) rồi mới dự báo thật.
+- **Chỉ dùng thông tin đã có lúc dự báo.** Ví dụ, cuối tháng 4 bạn chưa thể dùng doanh số trung bình thực tế của cả năm.
+- **Chọn cách dự báo trước khi chấm.** Dành phần cuối của train làm **tập kiểm định** (validation) để so sánh các cách dự báo, giữ test cho lần chấm cuối.
+- **Chọn độ dài test sát nhu cầu.** Nếu cao điểm lặp lại hằng năm, nên thử đủ 12 tháng khi có thể.
+- **Sau khi chấm**, bạn có thể cho mô hình học lại trên cả train và test để dự báo kỳ tiếp theo.
 
 #### Ví dụ minh hoạ
 
-Với AirPassengers: train từ 1949 đến hết 1958 (120 tháng), test là 1959–1960 (24 tháng). Đây cũng là cách model sẽ được dùng thật: chỉ biết quá khứ, phải đoán tương lai.
+**Bước 1.** Mở `airpassengers.csv` trong Excel. Cột A là tháng (`Month`). Cột B là số lượt khách hàng không quốc tế (`Passengers`), tính bằng nghìn lượt. Giữ tiêu đề ở dòng 1 và sắp xếp cả bảng theo tháng từ cũ đến mới.
+
+**Bước 2.** Chốt ở cuối tháng 12/1958. Dùng 120 tháng từ năm 1949 đến hết năm 1958 làm train (`B2:B121`). Dự báo một lần cho 24 tháng của hai năm 1959 và 1960, giữ riêng `B122:B145` làm test.
+
+**Bước 3. Kiểm tra lại.** Ô A121 phải là tháng 12/1958 và A122 là tháng 1/1959. Hàm `COUNT` đếm các ô chứa số: `=COUNT(B2:B145)` phải cho 144, đúng bằng 120 + 24.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kế hoạch có doanh số theo tuần 2022–2025. Họ chọn mốc: train 2022–2024, test cả năm 2025. Model đạt MAE 6% trên 2025 được báo cáo là "sai số kỳ vọng cho dự báo 2026", vì nó được chấm đúng như cách sẽ dùng.
+Phòng kế hoạch dùng doanh số tuần từ năm 2022 đến hết năm 2024 để dự báo năm 2025. Mỗi tuần, bạn lấy độ lệch giữa dự báo và thực tế, bỏ dấu âm rồi chia cho doanh số thực tế tuần đó (giả sử tuần nào doanh số cũng dương).
+
+Trung bình các tỷ lệ này là **MAPE** (sai số phần trăm tuyệt đối trung bình). Giả sử MAPE năm 2025 là 6%. Đây là mức tham khảo cho sai số khi dự báo năm 2026.
 
 </Concept>
 
-<Concept id="c-horizon" title="Tầm dự báo: càng xa càng sai nhiều" summary="Dự báo 1 tháng tới thường chính xác hơn dự báo 12 tháng tới. Đo sai số theo từng tầm, và trình bày đúng tầm người dùng cần.">
+<Concept id="c-horizon" title="Tầm dự báo: càng xa càng sai nhiều" summary="Dự báo xa thường khó hơn. Sai số có thể tăng hoặc giảm ở từng tầm, nên bạn cần đo riêng.">
 
 #### Khái niệm
 
-**Tầm dự báo** (forecast horizon): khoảng cách từ thời điểm dự báo đến thời điểm được dự báo. Dự báo "tháng sau" có tầm 1; dự báo "tháng 12 năm sau" có tầm 12 trở lên.
+**Tầm dự báo** (forecast horizon) là khoảng cách từ lúc lập dự báo đến kỳ bạn muốn biết kết quả. Cuối tháng 12/2024, dự báo cho tháng 1/2025 có tầm 1 tháng; dự báo cho tháng 12/2025 có tầm 12 tháng.
 
 #### Mô tả
 
-Càng xa, càng nhiều thứ có thể thay đổi: trend đổi hướng, sự kiện bất ngờ, đối thủ, chính sách. Vì vậy sai số thường **tăng theo tầm**.
+**Tìm hiểu tầm dự báo qua việc nhập hàng và xếp ca ở siêu thị.**
+
+Hàng nhập khẩu mất 3 tháng mới về, nên bạn cần dự báo sức mua trước 3 tháng để đặt hàng. Để xếp ca tuần sau, bạn chỉ cần dự báo trước 1 tuần.
 
 #### Đặc điểm
 
-- **Chọn tầm theo quyết định:** đặt hàng nhập khẩu cần 3 tháng thì tầm quan trọng là 3 tháng; xếp lịch nhân sự tuần sau cần tầm 1 tuần.
-- **Báo sai số theo tầm:** bảng "tầm 1, 3, 6, 12 tháng" hữu ích hơn một con số chung.
-- **Dự báo xa nên được cập nhật định kỳ** khi có số liệu mới (dự báo cuốn chiếu, rolling forecast).
-- **Khoảng dự báo** (bài 14.4) cũng nên rộng dần theo tầm.
+- **Đo sai số riêng cho từng tầm**, chẳng hạn 1, 3, 6 và 12 tháng. Dự báo xa thường khó hơn vì giá bán và nhu cầu có thể thay đổi.
+- **Dự báo cuốn chiếu** là cập nhật dự báo định kỳ khi có thêm số liệu.
+- **Khoảng dự báo** là khoảng giá trị dự kiến chứa kết quả thực tế với một xác suất nhất định. Khoảng này thường rộng hơn khi dự báo xa (Bài 14.4).
 
 #### Ví dụ minh hoạ
 
-Một model doanh số có sai số trung bình 4% ở tầm 1 tháng, 7% ở tầm 3 tháng, 12% ở tầm 12 tháng. Báo một con số "sai số 4%" cho dự báo cả năm là đánh lừa.
+**Bước 1.** Chọn hai mốc cuối tháng trong quá khứ. Tại mỗi mốc, dự báo doanh số các tháng cách mốc đó 1, 3 và 12 tháng.
+
+**Bước 2.** Giả sử hai dự báo ở tầm 1 tháng lệch 3% và 5%: MAPE là (3% + 5%) / 2 = **4%**. Ở tầm 3 tháng, hai mức 6% và 8% cho **7%**. Ở tầm 12 tháng, 10% và 14% cho **12%**.
+
+**Bước 3. Kiểm tra lại.** Nhập 3% và 5% vào J2 và J3. Nhập `=AVERAGE(J2:J3)` ở J4 rồi chọn định dạng %. Kết quả 4% chỉ áp dụng cho tầm 1 tháng. Muốn đánh giá dự báo doanh số cả năm, hãy so tổng dự báo với tổng thực tế của năm đó.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay dự báo số khách cho mùa hè từ tháng 1 để lên kế hoạch tàu bay (tầm 6 tháng), và dự báo lại hằng tuần trong tháng 5–6 để điều chỉnh giá và tải (tầm 2–8 tuần). Hai dự báo có sai số khác nhau và phục vụ hai quyết định khác nhau.
+Tháng 1, hãng bay dự báo số khách tháng 7 để bố trí máy bay trước 6 tháng. Trong tháng 5 và tháng 6, hãng cập nhật dự báo hằng tuần ở tầm 2 đến 8 tuần để điều chỉnh giá vé và số ghế mở bán.
 
 </Concept>
 
 ## Bài 14.2. Ba baseline cho chuỗi thời gian <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Ba cách đoán ngây thơ dưới đây đơn giản đến mức bạn làm được bằng Excel. Model phức tạp nào cũng phải thắng được ba cách này mới đáng dùng.
+**Chuỗi thời gian** là các số liệu xếp theo thời gian. **Baseline** là cách dự báo đơn giản dùng làm mốc so sánh. Bạn có thể thử cả ba cách dưới đây trên cùng một bảng Excel.
+
+**Mùa vụ** là kiểu tăng giảm lặp lại theo lịch. **Làm mượt** giúp giảm ảnh hưởng của **nhiễu**, tức những dao động khó đoán. N là số tháng dùng để tính trung bình.
 
 | Phương pháp | Cách đoán | Hợp khi |
 | --- | --- | --- |
@@ -153,91 +171,109 @@ Ba cách đoán ngây thơ dưới đây đơn giản đến mức bạn làm đ
 | **Seasonal naive** | Tháng tương lai = cùng tháng của năm gần nhất | Chuỗi có mùa vụ rõ |
 | **Moving average** | Trung bình N tháng gần nhất | Chuỗi nhiễu, cần làm mượt |
 
-<Concept id="c-naive" title="Naive: 'tương lai bằng hiện tại'" summary="Mọi kỳ tương lai bằng kỳ cuối cùng đã biết. Khó thắng với chuỗi ổn định, nhưng thua xa khi có mùa vụ hoặc trend.">
+Khi so với mô hình, hãy dùng cùng ngày chốt, cùng tầm dự báo và cùng cách đo sai số.
+
+<Concept id="c-naive" title="Naive: 'tương lai bằng hiện tại'" summary="Lấy số thực tế mới nhất làm dự báo cho tất cả các kỳ tới. Kết quả phụ thuộc nhiều vào kỳ cuối.">
 
 #### Khái niệm
 
-**Naive forecast** (dự báo ngây thơ): mọi kỳ tương lai = **giá trị kỳ cuối cùng** đã biết.
+**Naive** là cách lấy giá trị cuối cùng đã biết làm dự báo cho mọi kỳ tiếp theo.
 
 #### Mô tả
 
-Naive là cách đoán dễ nhất có thể, nên nó là **mốc tối thiểu** mọi model phải vượt. Với chuỗi đi ngang, ít mùa vụ, nó khó bị đánh bại hơn bạn nghĩ. Nhưng khi chuỗi có mùa vụ hoặc trend, naive sai nặng: một kỳ cuối không đại diện cho cả năm, và nó không biết chuỗi đang đi lên hay đi xuống.
+**Tìm hiểu cách dự báo naive qua số suất cơm trưa bán ở căn tin.**
+
+Hôm nay căn tin bán 120 suất. Nếu lập kế hoạch cho cả tuần sau theo cách naive, bạn dự kiến bán 120 suất mỗi ngày mở cửa.
 
 #### Đặc điểm
 
-- **Rất mạnh với chuỗi thay đổi chậm, ngẫu nhiên** (giá cổ phiếu, tỷ giá ngắn hạn): nhiều model phức tạp không thắng được naive.
-- **Yếu khi có mùa vụ:** kỳ cuối có thể rơi vào mùa cao hoặc mùa thấp.
-- **Yếu khi có trend:** luôn đoán thấp với chuỗi đang tăng.
-- **Chi phí bằng 0,** nên là mốc so sánh tối thiểu.
+- Cách này dễ tính và đáng thử khi số liệu ít thay đổi.
+- Nếu hôm nay có đoàn khách đông bất thường, dự báo cho ngày mai sẽ quá cao.
+- **Xu hướng** (trend) là hướng thay đổi dài hạn. Nếu lượng khách tăng dần, dự báo theo số cũ dễ thấp hơn thực tế.
 
 #### Ví dụ minh hoạ
 
-Với AirPassengers, tháng cuối của train là 12/1958 với 337 nghìn khách. Naive đoán **mọi tháng** 1959–1960 đều là 337.
+Dùng tiếp bảng AirPassengers ở Bài 14.1. Dành các cột C, D, E cho ba dự báo và ghi sai số tương ứng ở F, G, H. Đơn vị là nghìn lượt khách.
 
-Kết quả: MAE khoảng **115** nghìn khách. Naive sai nặng vì hai lý do: (1) tháng 12 không đại diện cho cả năm (tháng 7/1959 thực tế là 548); (2) trend tăng làm 1960 cao hơn hẳn 1958.
+**Bước 1.** Tháng 12/1958 có 337 nghìn lượt khách. Nhập `=$B$121` vào C122 rồi kéo xuống C145. Dấu `$` giữ cố định ô B121, nên cả 24 tháng của năm 1959 và 1960 đều nhận giá trị **337**.
+
+**Bước 2.** Tại F122, nhập `=ABS(B122-C122)` rồi kéo xuống F145. Hàm `ABS` bỏ dấu âm, cho bạn **sai số tuyệt đối** của từng tháng.
+
+**Bước 3.** Nhập `=AVERAGE(F122:F145)` vào F146. Bạn được **MAE** (sai số tuyệt đối trung bình) bằng **115,25**: mỗi tháng, dự báo lệch trung bình khoảng **115** nghìn lượt khách.
+
+**Bước 4. Kiểm tra lại.** Tháng 7/1959 có 548 nghìn lượt khách. Ô F128 phải bằng 548 − 337 = **211**. Dự báo naive đã bỏ qua cao điểm tháng 7.
 
 #### Ví dụ nghiệp vụ
 
-Tỷ giá VND/USD tuần sau: naive "bằng tỷ giá hôm nay" thường rất khó thắng. Nếu phòng tài chính nhận được một model dự báo tỷ giá, câu đầu tiên cần hỏi là "nó thắng naive bao nhiêu?".
+Phòng tài chính dự báo tỷ giá tuần tới, tức số đồng Việt Nam cần để mua 1 đô la Mỹ. Lấy tỷ giá hôm nay làm mốc rồi so MAE của mốc này với mô hình đang dùng qua nhiều tuần.
 
 </Concept>
 
-<Concept id="c-snaive" title="Seasonal naive: 'bằng cùng kỳ năm trước'" summary="Mỗi tháng tương lai bằng cùng tháng của năm gần nhất. Nắm được mùa vụ, nhưng bỏ qua trend nên đoán thấp với chuỗi đang tăng.">
+<Concept id="c-snaive" title="Seasonal naive: 'bằng cùng kỳ năm trước'" summary="Dùng số thực tế cùng kỳ gần nhất. Khi dự báo nhiều năm từ một mốc, bạn lặp lại các tháng của năm gần nhất đã biết.">
 
 #### Khái niệm
 
-**Seasonal naive**: mỗi kỳ tương lai = **cùng kỳ của chu kỳ gần nhất**. Với dữ liệu tháng có mùa vụ năm: tháng 7 năm sau = tháng 7 năm nay.
+**Seasonal naive** dùng số thực tế của cùng kỳ gần nhất đã biết. Nếu mùa vụ lặp lại hằng năm, bạn dùng tháng 7 gần nhất để dự báo tháng 7 tới.
 
 #### Mô tả
 
-Seasonal naive sửa đúng điểm yếu lớn nhất của naive: nó **nắm được mùa vụ**, vì kỳ cao điểm được đoán cao, kỳ thấp điểm được đoán thấp. Điểm yếu còn lại là **trend**: nó coi năm sau giống hệt năm nay, nên với chuỗi đang tăng đều, nó luôn đoán thấp, và với chuỗi đang giảm thì luôn đoán cao.
+**Tìm hiểu cách dự báo theo mùa vụ qua lượng vé tàu bán trước Tết.**
+
+Bạn lấy số vé bán trong 7 ngày trước Tết năm ngoái để dự báo 7 ngày trước Tết năm nay. Tết tính theo âm lịch nên rơi vào tháng dương lịch khác nhau giữa các năm; cần so đúng "cùng kỳ" chứ không chỉ cùng ngày tháng.
 
 #### Đặc điểm
 
-- **Là baseline mặc định cho chuỗi có mùa vụ:** doanh số bán lẻ, du lịch, điện, nước.
-- **Tương ứng với tư duy "so cùng kỳ"** ở Tuần 11.
-- **Cải tiến đơn giản:** cùng kỳ năm trước × (1 + tăng trưởng gần đây). Đây thường là cách dự báo của nhiều phòng kế hoạch.
-- **Nhạy với sự kiện bất thường năm trước:** nếu tháng 7 năm ngoái có sự cố, năm nay đoán sai theo.
+- Cách này giữ được các đợt cao điểm và thấp điểm, giống cách so cùng kỳ ở Tuần 11.
+- Nếu cùng kỳ trước có sự cố, dự báo sẽ lặp lại cả mức giảm bất thường đó.
+- Cách này không tự điều chỉnh theo xu hướng.
 
 #### Ví dụ minh hoạ
 
-Với AirPassengers, seasonal naive đoán 1959 (và 1960) bằng đúng 12 tháng của 1958. MAE khoảng **71**, tốt hơn nhiều so với naive (115).
+**Bước 1.** Tại D122, nhập `=B110` rồi kéo xuống D133. Bạn vừa dùng 12 tháng năm 1958 để dự báo năm 1959: tháng 7 được dự báo **491**, tháng 11 là **310**.
 
-Nó nắm được mùa vụ: tháng 7 được đoán cao, tháng 11 được đoán thấp. Nhưng vẫn **đoán thấp** vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước. Tổng 1958 là khoảng 4,6 triệu khách; 1959 là 5,1 triệu; 1960 là 5,7 triệu. Đoán 1960 bằng 1958 bỏ lỡ hai năm tăng trưởng.
+**Bước 2.** Tại D134, nhập `=D122` rồi kéo xuống D145 để lặp lại dự báo cho năm 1960. Nếu kéo tiếp công thức ở bước 1, bạn sẽ lấy nhầm số thực tế năm 1959, thứ chưa có lúc chốt.
+
+**Bước 3.** Nhập `=ABS(B122-D122)` vào G122 rồi kéo xuống G145. Tại G146, nhập `=AVERAGE(G122:G145)`. MAE là **71,25** (khoảng **71**), thấp hơn mức **115** của naive.
+
+**Bước 4. Kiểm tra lại.** Tháng 7/1959 lệch 548 − 491 = **57**. Cách này vẫn dự báo thấp hơn thực tế ở cả 24 tháng, vì tổng lượt khách tăng từ 4.572 nghìn năm 1958 lên 5.140 nghìn năm 1959 và 5.714 nghìn năm 1960.
 
 #### Ví dụ nghiệp vụ
 
-Siêu thị dự báo doanh số tuần Tết năm nay bằng tuần Tết năm ngoái (theo âm lịch, không theo dương lịch). Cách này nắm được mùa vụ Tết; phòng kế hoạch nhân thêm tăng trưởng 8% của 6 tháng gần nhất để tính trend.
+Tuần Tết năm ngoái, siêu thị bán được 100 triệu đồng, nên dự báo theo cùng kỳ là 100 triệu đồng. Giả sử doanh số 6 tháng qua tăng 8% so với cùng kỳ. Nếu kỳ vọng tuần Tết cũng tăng 8%, bạn điều chỉnh dự báo thành 100 × (1 + 8%) = **108 triệu đồng**.
 
 </Concept>
 
-<Concept id="c-ma" title="Moving average: trung bình N kỳ gần nhất" summary="Đoán bằng trung bình N kỳ gần nhất. Làm mượt nhiễu, nhưng N càng lớn càng chậm phản ứng, và không tự nắm được mùa vụ.">
+<Concept id="c-ma" title="Moving average: trung bình N kỳ gần nhất" summary="Lấy trung bình một số kỳ gần nhất. Khi có số thực tế mới, thêm kỳ mới và bỏ kỳ cũ nhất để tính lại.">
 
 #### Khái niệm
 
-**Moving average** (trung bình trượt): dự báo = **trung bình N kỳ gần nhất**. Đã dùng `.rolling()` để làm mượt chart ở Tuần 6.
+**Moving average** (trung bình trượt) là trung bình của N kỳ gần nhất. Mỗi khi có thêm một kỳ, bạn bỏ kỳ cũ nhất và thêm kỳ mới.
 
 #### Mô tả
 
-Moving average lấy **trung bình N kỳ gần nhất** làm dự báo. Nó không phụ thuộc vào một kỳ cuối như naive, nhưng đoán mọi kỳ tới bằng cùng một con số nên bỏ qua mùa vụ. Chọn N:
+**Tìm hiểu trung bình trượt qua số cuộc gọi đến tổng đài trong 3 ngày.**
 
-- **N nhỏ** (3 tháng): phản ứng nhanh với thay đổi, nhưng dễ bị nhiễu kéo theo.
-- **N lớn** (12 tháng): mượt, nhưng phản ứng chậm. Với N = 12 và dữ liệu tháng, mùa vụ bị trung bình hoá mất.
+Ba ngày qua có 90, 120 và 90 cuộc gọi. Bạn dự báo ngày mai có (90 + 120 + 90) / 3 = **100** cuộc. Nếu ngày mai thực tế có 150 cuộc, bạn bỏ số 90 đầu tiên; dự báo mới là (120 + 90 + 150) / 3 = **120** cuộc.
 
 #### Đặc điểm
 
-- **Hợp với chuỗi nhiễu, không mùa vụ, không trend rõ:** số ticket hỗ trợ mỗi ngày, số lỗi mỗi tuần.
-- **Luôn trễ so với trend:** chuỗi tăng thì trung bình quá khứ luôn thấp hơn hiện tại.
-- **Dùng tốt để đọc xu hướng** trên chart (đường mượt), kể cả khi không dùng để dự báo.
-- **Exponential smoothing** (bài 14.3) là phiên bản cải tiến: thay vì trọng số đều, cho kỳ gần hơn trọng số lớn hơn.
+- Trung bình 3 tháng phản ứng nhanh hơn trung bình 12 tháng. Lấy cả 12 tháng sẽ gộp mùa cao điểm với mùa thấp điểm.
+- Bạn có thể dùng trung bình trượt để làm mượt biểu đồ như ở Tuần 6 với lệnh `.rolling()` trong Python.
+- Mỗi kỳ trong nhóm có ảnh hưởng ngang nhau. Với **san bằng hàm mũ đơn** (Bài 14.3), số liệu càng gần hiện tại càng có ảnh hưởng lớn.
 
 #### Ví dụ minh hoạ
 
-Với AirPassengers, lấy trung bình 12 tháng của 1958 (khoảng 381) làm dự báo cho mọi tháng 1959–1960. MAE khoảng **78**: tốt hơn naive (vì không phụ thuộc một tháng cuối), kém seasonal naive (vì đoán mọi tháng như nhau, mất mùa vụ).
+**Bước 1.** Tại E122, nhập `=AVERAGE($B$110:$B$121)`. Tổng năm 1958 là 4.572 nghìn lượt khách, nên trung bình mỗi tháng là 4.572 / 12 = **381**.
+
+**Bước 2.** Kéo công thức xuống E145. Cả 24 tháng đều nhận **381** vì bạn chỉ dự báo một lần ở cuối năm 1958.
+
+**Bước 3.** Nhập `=ABS(B122-E122)` vào H122 rồi kéo xuống H145. Tại H146, nhập `=AVERAGE(H122:H145)`. MAE xấp xỉ **78** nghìn lượt khách mỗi tháng.
+
+**Bước 4. Kiểm tra lại.** Tháng 7/1959 lệch 548 − 381 = **167**. So ba ô F146, G146 và H146: trung bình trượt có MAE thấp hơn naive nhưng cao hơn seasonal naive.
 
 #### Ví dụ nghiệp vụ
 
-Trung tâm chăm sóc khách hàng dự báo số cuộc gọi ngày mai bằng trung bình 7 ngày cùng thứ gần nhất (7 thứ Hai gần nhất để đoán thứ Hai). Đây là moving average kết hợp mùa vụ tuần, đơn giản và đủ tốt để xếp ca.
+Để xếp ca thứ Hai, tổng đài lấy trung bình của 7 thứ Hai gần nhất. Nếu lấy 7 ngày liên tiếp, bạn sẽ trộn cả cuối tuần vắng khách vào.
 
 </Concept>
 
@@ -274,12 +310,14 @@ tests={[
 
 ### Bài thêm: dự báo tiền rút ATM theo ngày
 
-AirPassengers là dữ liệu theo tháng. Dữ liệu theo ngày nhiễu hơn nhiều. Ô này dùng cây ATM ở Tuần 11: lấy dữ liệu đến 03/11/2025 làm train, dự báo 8 tuần cuối năm 2025, rồi so 4 cách đoán bằng MAE (triệu đồng mỗi ngày):
+Bạn có số tiền rút mỗi ngày tại một máy ATM ở Việt Nam, đơn vị triệu đồng. Chốt số liệu đến hết thứ Hai 03/11/2025, rồi dự báo từ 04/11 đến hết 31/12/2025: tổng cộng **58 ngày**, tức 8 tuần và 2 ngày.
 
-- **Naive:** mọi ngày tới bằng ngày cuối cùng đã biết.
-- **Seasonal naive theo tuần:** mỗi ngày tới bằng cùng thứ của tuần gần nhất.
-- **Trung bình cùng thứ 4 tuần:** mỗi ngày tới bằng trung bình của cùng thứ trong 4 tuần gần nhất.
-- **Moving average 28 ngày:** mọi ngày tới bằng trung bình 28 ngày gần nhất.
+Thử dự báo cho ngày đầu tiên, thứ Ba 04/11:
+
+- **Naive** lấy số tiền rút ngày 03/11 là 285,01.
+- **Seasonal naive theo tuần** lấy số tiền rút thứ Ba 28/10 là 343,98.
+- **Trung bình cùng thứ trong 4 tuần** lấy (241,15 + 254,80 + 236,60 + 343,98) / 4 ≈ 269,13 cho thứ Ba.
+- **Moving average 28 ngày** lấy trung bình 28 ngày gần nhất, xấp xỉ 288,83.
 
 <PythonCell client:visible id="w14-py-atm" title="ATM theo ngày: bốn baseline và MAE" code={`import numpy as np
 import pandas as pd
@@ -307,9 +345,13 @@ tests={[
   { code: "assert ket_qua['seasonal naive (1 tuần)'] > ket_qua['naive']", message: "Seasonal naive chỉ dùng 1 tuần còn thua naive" },
 ]} />
 
-Bài học: **seasonal naive chép lại cả nhiễu** của tuần gần nhất. Với dữ liệu theo ngày, lấy trung bình cùng thứ của vài tuần vừa giữ được mùa vụ tuần, vừa làm mượt nhiễu. Kể cả cách tốt nhất vẫn sai trung bình khoảng 50 triệu đồng mỗi ngày (khoảng 15% mức rút trung bình), nên kế hoạch nạp tiền phải có **khoảng dự phòng** (Bài 14.4), không chỉ một con số.
+**Kiểm tra lại.** Ngày 04/11, khách thực tế rút 241,15 triệu đồng. Dùng trung bình 4 thứ Ba, dự báo lệch khoảng 269,13 − 241,15 = **27,98** triệu đồng. Chỉ dùng thứ Ba tuần trước thì lệch 343,98 − 241,15 = **102,83** triệu đồng.
 
-Seasonal naive vẫn đoán thấp vì không tính đến **trend tăng**: năm sau luôn đông hơn năm trước.
+Trên cả 58 ngày, **trung bình cùng thứ trong 4 tuần** có MAE thấp nhất, khoảng **52,3 triệu đồng/ngày**. Lấy nhiều tuần giúp giảm ảnh hưởng của một ngày bất thường mà vẫn giữ được khác biệt giữa các thứ.
+
+Mức rút trung bình là 315,2 triệu đồng/ngày, nên MAE bằng khoảng **16,6%** mức này. Nếu tính tỷ lệ sai lệch tuyệt đối từng ngày rồi lấy trung bình, bạn được MAPE **14,7%**.
+
+Khi lên kế hoạch nạp tiền, hãy xem thêm những ngày khách rút nhiều hơn dự báo. Mức lệch trung bình khoảng 50 triệu đồng chưa đủ để quyết định số tiền dự phòng (Bài 14.4).
 
 ## Bài 14.3. Exponential smoothing <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
