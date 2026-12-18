@@ -1,7 +1,7 @@
 ---
 week: 13
 title: Phân loại và hồi quy
-minutes: 190
+minutes: 200
 goals:
   - "Đọc confusion matrix và chỉ ra model hay nhầm ở đâu."
   - "Cân nhắc chi phí của false positive và false negative theo từng bài toán."
@@ -69,25 +69,25 @@ Mẹo học: với mỗi ví dụ số trong khối, **vẽ bảng 2 × 2 ra gi�
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (10 khối), tự vẽ bảng 2 × 2 | 50 đến 60 phút |
+| Đọc 4 bài lý thuyết (10 khối), tự vẽ bảng 2 × 2 | 60 đến 70 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 40 phút đến 3 giờ** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 50 phút đến 3 giờ 10 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
 ## Bài 13.1. Confusion matrix và hai loại sai lầm <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Một con số accuracy gộp mọi kiểu đúng và sai làm một. Bài này tách chúng ra.
+Mô hình dự đoán đúng 85% khi tìm khách có thể huỷ dịch vụ. Trong 15% dự đoán sai, có bao nhiêu lần báo nhầm và bao nhiêu lần bỏ sót?
 
-<Concept id="c-cm" title="Confusion matrix (ma trận nhầm lẫn)" summary="Bảng 2 × 2 so thực tế với dự đoán: bắt đúng (TP), báo nhầm (FP), bỏ sót (FN), bỏ qua đúng (TN). Mọi chỉ số phân loại đều tính từ bốn ô này.">
+<Concept id="c-cm" title="Confusion matrix (ma trận nhầm lẫn)" summary="Đối chiếu dự đoán với thực tế để biết mô hình đúng ở đâu và sai theo cách nào.">
 
 #### Khái niệm
 
-**Confusion matrix** (ma trận nhầm lẫn): bảng đếm số dự đoán theo **thực tế** (hàng) và **dự đoán** (cột). Với bài toán hai lớp (có / không), mỗi dự đoán rơi vào một trong 4 ô:
+**Confusion matrix** (ma trận nhầm lẫn) là bảng đếm số trường hợp theo thực tế và theo dự đoán. Mỗi nhóm kết quả gọi là một **lớp**. Với hai lớp "Có" và "Không", bạn có bảng 2 × 2.
 
 | | Dự đoán: Có | Dự đoán: Không |
 | --- | --- | --- |
@@ -96,55 +96,68 @@ Một con số accuracy gộp mọi kiểu đúng và sai làm một. Bài này 
 
 #### Mô tả
 
-Cách nhớ tên: chữ thứ hai (positive/negative) là **model nói gì**; chữ thứ nhất (true/false) là **model nói đúng hay sai**. False positive = model nói "có" và sai.
+**Tìm hiểu ma trận nhầm lẫn qua danh sách khách có nguy cơ huỷ dịch vụ Internet.**
+
+Đầu tháng, nhà mạng dự đoán khách nào sẽ huỷ. Cuối tháng, bạn đối chiếu với thực tế. "Có" nghĩa là huỷ dịch vụ.
+
+Để nhớ tên viết tắt, bạn đọc chữ cuối trước.
+
+- **Positive (P)** là dự đoán "Có". **Negative (N)** là dự đoán "Không".
+- **True (T)** là đoán đúng. **False (F)** là đoán sai.
+
+Ví dụ, **FP** là dự đoán "Có" nhưng sai: khách vẫn tiếp tục dùng dịch vụ.
 
 #### Đặc điểm
 
-- **Tổng hàng** = số thực tế của mỗi lớp (250 huỷ, 750 không huỷ). **Tổng cột** = số model cảnh báo và không cảnh báo.
-- **Với nhiều lớp** (3 loài hoa), bảng có 3 × 3 ô; đường chéo là đoán đúng, ngoài đường chéo cho biết **nhầm lớp nào với lớp nào**.
-- **Quy ước hàng/cột** khác nhau giữa các công cụ. Trong scikit-learn: hàng là thực tế, cột là dự đoán. Luôn kiểm tra trước khi đọc.
-- **Giống bảng tần suất 1.000 người ở Tuần 8** (bài toán test 99%): cùng một cách tư duy.
+- Cộng theo **hàng** để đếm kết quả thực tế. Cộng theo **cột** để đếm dự đoán.
+- Với 3 loài hoa, bảng có 3 × 3 ô. Khi hàng và cột cùng thứ tự loài, đường chéo từ góc trên trái xuống góc dưới phải ghi số dự đoán đúng.
+- Thư viện Python **scikit-learn** cũng đặt thực tế ở hàng. Công cụ khác có thể đảo hàng và cột, nên hãy đọc tiêu đề trước.
+- Cách đếm này giống bảng 1.000 người trong ví dụ xét nghiệm 99% ở Tuần 8.
 
 #### Ví dụ minh hoạ
 
-Model cảnh báo khách huỷ, 1.000 khách:
+**Bước 1. Đọc theo hàng.** Trong 1.000 khách, 250 người huỷ và 750 người không huỷ.
 
 | | Cảnh báo huỷ | Không cảnh báo |
 | --- | --- | --- |
 | **Thật sự huỷ (250)** | TP = 150 | FN = 100 |
 | **Không huỷ (750)** | FP = 50 | TN = 700 |
 
-Accuracy = (150 + 700) / 1.000 = 85%. Nhưng bảng cho thấy thêm: bỏ sót 100 khách, báo nhầm 50 khách.
+**Bước 2. Đọc theo cột.** Có 150 + 50 = **200 khách** được cảnh báo. Trong 100 + 700 = **800 khách** không được cảnh báo, có 100 người huỷ mà mô hình bỏ sót.
+
+**Bước 3. Tính tỷ lệ dự đoán đúng (accuracy).** Accuracy = (TP + TN) / tổng số khách = (150 + 700) / 1.000 = **85%**. Phần sai 15% gồm 100 lần bỏ sót và 50 lần báo nhầm.
+
+**Bước 4. Kiểm tra trong Excel.** Nhập 150 và 100 vào B2 và C2. Nhập 50 và 700 vào B3 và C3. `=SUM(B2:C3)` cho tổng 1.000. Nhập `=(B2+C3)/SUM(B2:C3)` rồi chọn định dạng phần trăm. Kết quả là 85%.
 
 #### Ví dụ nghiệp vụ
 
-Bộ phận kiểm soát doanh thu dùng model gắn cờ vé có dấu hiệu sai giá. Trong tháng, model gắn cờ 400 vé; kiểm tra thủ công xác nhận 120 vé sai thật (TP), 280 vé đúng giá (FP). Đối soát cuối quý phát hiện thêm 60 vé sai giá không bị gắn cờ (FN). Bảng 2 × 2 cho thấy rõ cả gánh nặng kiểm tra lẫn phần bỏ sót.
+Trong tháng, mô hình đánh dấu 400 vé nghi sai giá. Nhân viên xác nhận 120 vé sai thật (TP) và 280 vé đúng giá (FP). Cuối quý, khi rà lại vé tháng đó, nhóm phát hiện thêm 60 vé sai giá bị bỏ sót (FN). Chưa biết tổng số vé nên chưa tính được TN.
 
 </Concept>
 
-<Concept id="c-error-cost" title="Hai loại sai có chi phí khác nhau" summary="Bỏ sót (FN) và báo nhầm (FP) tốn kém khác nhau tuỳ bài toán. Trước khi chọn model, quy cả hai ra tiền hoặc ra hậu quả.">
+<Concept id="c-error-cost" title="Hai loại sai có chi phí khác nhau" summary="Ước tính thiệt hại do bỏ sót và báo nhầm để chọn loại lỗi cần ưu tiên giảm.">
 
 #### Khái niệm
 
-**Chi phí sai** (cost of error): thiệt hại khi model sai. Hai loại sai thường có chi phí **rất khác nhau**:
-
-- **Chi phí FN:** thiệt hại của một ca bỏ sót.
-- **Chi phí FP:** thiệt hại của một ca báo nhầm.
+**Chi phí sai** (cost of error) là thiệt hại do dự đoán sai. Một lần bỏ sót (FN) có thể tốn hơn nhiều lần báo nhầm (FP), hoặc ngược lại.
 
 #### Mô tả
 
-<div class="callout">**Ý chính bắt buộc:** tuỳ bài toán mà ưu tiên giảm loại sai nào. Trước khi chọn model, hỏi: bỏ sót một ca tốn bao nhiêu, báo nhầm một ca tốn bao nhiêu?</div>
+**Tìm hiểu chi phí sai qua việc lọc thư rác trong hộp thư công ty.**
 
-Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất" là model có **tổng chi phí thấp nhất**, không nhất thiết là model có accuracy cao nhất.
+Thư rác (spam) lọt vào hộp thư đến là một lần **bỏ sót**: bạn mất vài giây để xoá. Chuyển nhầm email hợp đồng vào thư rác là **báo nhầm**: bạn có thể lỡ hạn phản hồi.
+
+<div class="callout">**Ý chính bắt buộc:** tuỳ bài toán mà ưu tiên giảm loại sai nào. Trước khi chọn model, hỏi: bỏ sót một ca tốn bao nhiêu, báo nhầm một ca tốn bao nhiêu?</div>
 
 #### Đặc điểm
 
-- **Chi phí FP thường là công sức:** nhân viên kiểm tra, cuộc gọi, ưu đãi tặng nhầm người.
-- **Chi phí FN thường là thiệt hại trực tiếp:** mất khách, mất tiền gian lận, bỏ lỡ bệnh.
-- **Có chi phí khó đo** (khách khó chịu, uy tín): ước lượng thô vẫn tốt hơn bỏ qua.
-- **Người quyết định chi phí là bên kinh doanh,** không phải người xây model. Đây là chỗ người làm business đóng góp nhiều nhất.
+- **Tổng chi phí sai ước tính** = số FN × chi phí mỗi FN + số FP × chi phí mỗi FP.
+- Hãy cùng bộ phận kinh doanh ước tính chi phí, thời gian xử lý và ảnh hưởng đến khách.
+- Khi các yếu tố khác như nhau, ưu tiên mô hình có tổng chi phí sai thấp hơn.
 
 #### Ví dụ minh hoạ
+
+**Bước 1. So sánh hậu quả.** Mức độ thiệt hại trong bảng còn tuỳ từng tình huống.
 
 | Bài toán | Sai nào tệ hơn | Vì sao |
 | --- | --- | --- |
@@ -152,73 +165,103 @@ Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất
 | Lọc email spam | **False positive** | Chặn nhầm email hợp đồng tệ hơn để lọt vài email rác |
 | Phát hiện gian lận thẻ | Thường là FN | Bỏ sót gian lận gây mất tiền; nhưng FP quá nhiều làm khách khó chịu |
 
+**Bước 2. Ước tính thời gian.** Giả sử bạn mất 10 giây để xoá một thư rác và 5 phút để tìm một thư bị chặn nhầm.
+
+**Bước 3. Kiểm tra lại.** 5 phút = 300 giây. Một lần báo nhầm tốn thời gian bằng 300 / 10 = **30 lần bỏ sót**.
+
 #### Ví dụ nghiệp vụ
 
-Model cảnh báo khách huỷ ở trên: mỗi khách bị bỏ sót mất khoảng 2 triệu lợi nhuận năm; mỗi cảnh báo nhầm tốn một voucher giữ chân 100 nghìn. Chi phí sai = 100 × 2 triệu + 50 × 100 nghìn = 205 triệu. Phần lớn đến từ bỏ sót, nên nên cảnh báo rộng tay hơn (bài 13.2).
+Giả sử mỗi khách bị bỏ sót khiến nhà mạng mất 2 triệu đồng lợi nhuận trong một năm. Mỗi cảnh báo nhầm tốn một phiếu ưu đãi trị giá 100.000 đồng.
+
+- Bỏ sót 100 khách, thiệt hại 100 × 2 triệu = **200 triệu đồng**.
+- Báo nhầm 50 khách, chi phí 50 × 100.000 = **5 triệu đồng**.
+- Tổng chi phí sai ước tính là 200 + 5 = **205 triệu đồng**.
+
+Trong Excel, bạn có thể kiểm tra bằng `=C2*2000000+B3*100000`. Khoản 205 triệu này chưa cho biết gọi điện sẽ giữ được bao nhiêu khách.
 
 </Concept>
 
 ## Bài 13.2. Precision và recall <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Từ bốn ô của confusion matrix, hai tỷ lệ quan trọng nhất là precision và recall. Bài này dùng chúng để chọn ngưỡng cảnh báo.
+Cùng 150 cảnh báo đúng, vì sao có thể tính ra cả 75% lẫn 60%?
 
-<Concept id="c-pr" title="Precision và recall từ bảng 2 × 2" summary="Precision = TP / (TP + FP): báo 'có' thì đúng bao nhiêu. Recall = TP / (TP + FN): cái 'có' thật bắt được bao nhiêu. Mỗi cái đo một loại sai.">
+<Concept id="c-pr" title="Precision và recall từ bảng 2 × 2" summary="Precision và recall cùng đếm số cảnh báo đúng nhưng dùng hai mẫu số khác nhau.">
 
 #### Khái niệm
 
-- **Precision** = TP / (TP + FP): trong những ca model **báo "có"**, bao nhiêu % đúng? Precision thấp = nhiều báo nhầm.
-- **Recall** = TP / (TP + FN): trong những ca **thực tế "có"**, model bắt được bao nhiêu %? Recall thấp = bỏ sót nhiều.
+- **Precision** (độ chính xác của cảnh báo) là tỷ lệ cảnh báo đúng trong tất cả cảnh báo. Precision = TP / (TP + FP).
+- **Recall** (độ phủ) là tỷ lệ phát hiện được trong số các trường hợp thực sự xảy ra. Recall = TP / (TP + FN).
 
 #### Mô tả
 
-Cách nhớ:
+**Tìm hiểu precision và recall qua hai danh sách khách hàng của nhà mạng.**
 
-- **Precision nhìn theo cột "Dự đoán: Có"**: mẫu số là mọi ca bị cảnh báo.
-- **Recall nhìn theo hàng "Thực tế: Có"**: mẫu số là mọi ca thật sự xảy ra.
+Bạn có danh sách khách được cảnh báo và danh sách khách đã huỷ. Khách có tên trong cả hai danh sách là trường hợp cảnh báo đúng (TP).
 
-Đây đúng là bài học đảo điều kiện ở Tuần 8: precision = P(có thật | cảnh báo), recall = P(cảnh báo | có thật). Cùng tử số TP, khác mẫu số.
+- **Precision** lấy tổng cột "Cảnh báo huỷ" làm mẫu số, tức số dùng để chia.
+- **Recall** lấy tổng hàng "Thật sự huỷ" làm mẫu số.
+
+Đổi mẫu số là đổi nhóm đang xét, như bạn đã học ở Tuần 8.
 
 #### Đặc điểm
 
-- **Precision đo FP, recall đo FN.** Muốn biết model mạnh yếu ở loại sai nào, nhìn hai con số này.
-- **Với nhiều lớp,** mỗi lớp có precision và recall riêng (ô code Iris dưới đây).
-- **F1** là trung bình điều hoà của precision và recall, hay gặp trong báo cáo kỹ thuật. Nó tiện để so model nhưng giấu mất bên nào yếu.
-- **Báo cáo cho người kinh doanh** nên dùng lời: "cứ 4 cảnh báo có 3 đúng; bắt được 6 trong 10 khách sẽ huỷ".
+- Precision càng thấp, tỷ lệ báo nhầm trong số cảnh báo càng cao. Recall càng thấp, tỷ lệ bỏ sót trong số khách thật sự huỷ càng cao.
+- Nếu không có cảnh báo nào, precision không xác định vì mẫu số bằng 0. Nếu không có khách nào huỷ, recall cũng không xác định.
+- Với nhiều lớp, bạn có thể tính hai chỉ số cho từng lớp.
+- **F1** là trung bình điều hoà của precision và recall, một cách tính trung bình nghiêng về số thấp hơn. Chỉ nhìn F1, bạn chưa biết chỉ số nào thấp.
 
 #### Ví dụ minh hoạ
 
-Với bảng ở bài 13.1: precision = 150 / (150 + 50) = **75%**; recall = 150 / (150 + 100) = **60%**.
+Dùng lại bảng Excel ở Bài 13.1. Chọn định dạng phần trăm cho các ô kết quả.
+
+**Bước 1. Tính precision.** Nhập `=B2/(B2+B3)`. Kết quả là 150 / (150 + 50) = **75%**. Cứ 4 cảnh báo có 3 cảnh báo đúng.
+
+**Bước 2. Tính recall.** Nhập `=B2/(B2+C2)`. Kết quả là 150 / (150 + 100) = **60%**. Cứ 10 khách thật sự huỷ, mô hình phát hiện được 6 người.
+
+**Bước 3. Kiểm tra lại.** 200 × 75% = 250 × 60% = 150. Cả hai đều cho đúng số TP.
+
+Nếu báo cáo có F1, bạn có thể kiểm tra bằng `=2*B2/(2*B2+B3+C2)`. Kết quả xấp xỉ **66,7%**.
 
 #### Ví dụ nghiệp vụ
 
-Hai model gian lận: A có precision 40%, recall 70%; B có precision 70%, recall 40%. Đội kiểm tra chỉ có người xử lý 200 cảnh báo mỗi ngày và đang quá tải: B phù hợp hơn. Nếu tiền mất mỗi vụ rất lớn và có thể thuê thêm người: A phù hợp hơn.
+Giả sử có 140 vụ gian lận trong ngày. Đội kiểm tra xử lý tối đa 200 cảnh báo mỗi ngày.
+
+- Mô hình A có precision 40%, recall 70%. A phát hiện 140 × 70% = 98 vụ và đưa ra 98 / 40% = 245 cảnh báo.
+- Mô hình B có precision 70%, recall 40%. B phát hiện 140 × 40% = 56 vụ và đưa ra 56 / 70% = 80 cảnh báo.
+
+Đội đủ sức xử lý hết cảnh báo của B nhưng bỏ sót 84 vụ. Với A, có 245 − 200 = 45 cảnh báo vượt khả năng xử lý. Nếu thiệt hại mỗi vụ lớn, hãy cân nhắc tăng nhân sự để dùng A.
 
 </Concept>
 
-<Concept id="c-imbalance" title="Accuracy đánh lừa khi dữ liệu mất cân bằng" summary="Khi một lớp rất hiếm (1% gian lận), đoán 'không bao giờ' cũng đạt 99% accuracy với recall bằng 0. Luôn đọc recall và precision của lớp hiếm.">
+<Concept id="c-imbalance" title="Accuracy đánh lừa khi dữ liệu mất cân bằng" summary="Khi gian lận chỉ chiếm 1%, luôn đoán giao dịch hợp lệ cũng đạt accuracy 99% dù bỏ sót toàn bộ gian lận.">
 
 #### Khái niệm
 
-**Dữ liệu mất cân bằng** (imbalanced data): một lớp chiếm tỷ lệ rất nhỏ. Ví dụ: gian lận 1%, khách huỷ 5%, sản phẩm lỗi 0,5%.
+**Dữ liệu mất cân bằng** (imbalanced data) là dữ liệu có số trường hợp ở các lớp chênh nhau nhiều. Ví dụ, giao dịch gian lận chiếm 1%, khách huỷ dịch vụ chiếm 5% hoặc sản phẩm lỗi chiếm 0,5%.
 
 #### Mô tả
 
-**Accuracy dễ đánh lừa khi dữ liệu mất cân bằng.** Nếu chỉ 1% giao dịch là gian lận, model "luôn đoán không gian lận" đạt accuracy 99%, nhưng recall bằng 0: không bắt được ca nào.
+**Tìm hiểu dữ liệu mất cân bằng qua việc kiểm tra giao dịch thẻ ngân hàng.**
 
-Lý do: accuracy bị lớp đông chi phối. 99 phần trăm số ca là "không gian lận", nên chỉ cần đoán đúng lớp này đã có 99%. Lớp hiếm, thứ ta quan tâm, gần như không ảnh hưởng đến con số.
+Trong 1.000 giao dịch có 10 vụ gian lận. Luôn đoán "Hợp lệ" thì bạn đúng 990 / 1.000 = **99%**. Bạn bỏ sót cả 10 vụ nên recall của lớp gian lận là 0 / 10 = **0%**.
 
 #### Đặc điểm
 
-- **Dấu hiệu:** accuracy cao gần bằng tỷ lệ lớp đông. Luôn tính baseline trước (Tuần 12).
-- **Đọc precision và recall của lớp hiếm,** không phải của cả model.
-- **Bài toán kinh doanh quan trọng thường là bài toán mất cân bằng:** gian lận, churn, lỗi, nợ xấu. Accuracy gần như không bao giờ là chỉ số phù hợp cho chúng.
-- **Model "ăn gian" bằng cách đoán toàn lớp đông** là chuyện thật, không phải giả định: thuật toán tối ưu accuracy sẽ có xu hướng đó.
+- Gian lận là **lớp hiếm**, tức nhóm có rất ít trường hợp. Cứ 100 giao dịch thì có 99 giao dịch hợp lệ nên nhóm này chi phối accuracy.
+- Như ở Tuần 12, hãy lấy cách luôn đoán nhóm đông nhất trong tập học làm mốc so sánh (baseline).
+- Khi mục tiêu là tìm lớp hiếm, hãy xem cả precision, recall và số trường hợp bị bỏ sót.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo: "Model dự báo hành khách không đến (no-show) đạt accuracy 94%." Tỷ lệ no-show thực tế khoảng 6%. Con số 94% bằng đúng baseline "không ai no-show". Câu hỏi đúng: model bắt được bao nhiêu % hành khách no-show thật (recall), và trong số bị dự báo no-show, bao nhiêu % thật sự không đến (precision)?
+**Bước 1.** Mô hình dự đoán khách đã đặt chỗ nhưng không đến bay (**no-show**) đạt accuracy 94%. Giả sử 6% trong 1.000 khách không đến.
+
+**Bước 2.** Có 1.000 × 6% = 60 khách không đến. Luôn đoán "Sẽ đến" thì đúng 940 / 1.000 = **94%**.
+
+**Bước 3. Kiểm tra lại.** 940 + 60 = 1.000. Hai cách cùng đạt 94%. Hãy hỏi mô hình đã phát hiện được bao nhiêu trong 60 khách không đến.
 
 </Concept>
+
+Ô Python dưới đây mô phỏng 100.000 giao dịch. Mỗi giao dịch có 1% khả năng là gian lận.
 
 <PythonCell client:visible id="w13-py-fraud" title="Accuracy 99% mà không bắt được gian lận nào" code={`import numpy as np
 from sklearn.metrics import accuracy_score, recall_score
@@ -236,41 +279,48 @@ tests={[
   { code: "assert recall == 0, f'recall đang là {recall}'", message: "Nhưng recall = 0: không bắt được ca gian lận nào" },
 ]} />
 
-<Concept id="c-threshold" title="Ngưỡng cảnh báo: chỗ đánh đổi precision và recall" summary="Hạ ngưỡng thì cảnh báo nhiều hơn: recall tăng, precision giảm. Chọn ngưỡng cho tổng chi phí sai thấp nhất, không phải mặc định 0,5.">
+Lần chạy này có 1.032 vụ gian lận. Accuracy = 98.968 / 100.000 = **98,968%**, làm tròn thành 99,0%. Recall bằng 0% vì cả 1.032 vụ đều bị bỏ sót.
+
+<Concept id="c-threshold" title="Ngưỡng cảnh báo: chỗ đánh đổi precision và recall" summary="So sánh các ngưỡng theo số cảnh báo, lợi ích ròng và khả năng xử lý.">
 
 #### Khái niệm
 
-Nhiều model cho ra **điểm** hoặc **xác suất** (0,73 khả năng huỷ), không phải "có/không". **Ngưỡng** (threshold) là mức điểm từ đó trở lên thì cảnh báo.
+**Ngưỡng cảnh báo** (threshold) là mức điểm tối thiểu để mô hình đưa ra cảnh báo. Điểm này thường là xác suất, tức khả năng xảy ra sự việc theo ước tính của mô hình.
 
 #### Mô tả
 
-Thường không tối ưu được cả precision và recall cùng lúc: hạ ngưỡng báo động thì recall tăng nhưng precision giảm. Chọn điểm cân bằng theo chi phí của bài 13.1.
+**Tìm hiểu ngưỡng cảnh báo qua cách nhà mạng chọn khách để gọi giữ chân.**
+
+Hai khách có xác suất huỷ lần lượt là 0,73 (73%) và 0,4 (40%). Với ngưỡng 0,5, chỉ khách đầu tiên được gọi. Hạ ngưỡng xuống 0,3, cả hai cùng vào danh sách.
 
 #### Đặc điểm
 
-- **Ngưỡng 0,5 chỉ là mặc định,** không có gì đặc biệt về mặt kinh doanh.
-- **Ngưỡng là quyết định kinh doanh,** có thể thay đổi mà không cần xây lại model.
-- **Năng lực xử lý** cũng giới hạn ngưỡng: đội chỉ gọi được 300 khách mỗi tháng thì không thể cảnh báo 350.
-- **Đổi ngưỡng thì phải báo lại precision và recall:** đó là hai con số đi kèm một ngưỡng cụ thể, không phải của model nói chung.
+- Với cùng nhóm khách và cùng điểm dự đoán, hạ ngưỡng sẽ giữ nguyên hoặc tăng số cảnh báo. Recall không giảm. Precision thường giảm, đôi khi giữ nguyên hoặc tăng.
+- Bạn có thể đổi ngưỡng mà không cần cho mô hình học lại. Mức 0,5 chưa chắc phù hợp.
+- Dùng **tập xác thực** (validation, dữ liệu dành riêng để lựa chọn) để so sánh precision, recall và số cảnh báo ở từng ngưỡng.
 
 #### Ví dụ minh hoạ
 
-1.000 khách, 250 sẽ huỷ. Mỗi khách sắp huỷ được gọi giữ chân thì 30% ở lại (giữ được 2 triệu lợi nhuận); mỗi cuộc gọi kèm ưu đãi tốn 100 nghìn.
+**Bước 1. Đặt giả định.** Trong 1.000 khách, 250 người sẽ huỷ nếu không được gọi. Giả sử cứ gọi 10 người sắp huỷ thì trung bình có 3 người ở lại nhờ cuộc gọi (30%). Mỗi người ở lại giúp giữ 2 triệu đồng lợi nhuận. Mỗi cuộc gọi kèm ưu đãi tốn 100.000 đồng.
+
+**Bước 2. Tính lợi ích ròng.** Lấy lợi nhuận giữ được trừ chi phí của mọi cuộc gọi. Trong bảng, "tr" là triệu đồng.
 
 | Ngưỡng | Cảnh báo | Đúng (TP) | Precision | Recall | Lợi ích ròng |
 | --- | --- | --- | --- | --- | --- |
 | 0,5 | 200 | 150 | 75% | 60% | 150 × 0,3 × 2 tr − 200 × 0,1 tr = **70 triệu** |
 | 0,3 | 350 | 210 | 60% | 84% | 210 × 0,3 × 2 tr − 350 × 0,1 tr = **91 triệu** |
 
-Ngưỡng 0,3 có precision thấp hơn nhưng lời hơn, vì bỏ sót một khách đắt hơn nhiều so với gọi nhầm một khách.
+**Bước 3. Kiểm tra lại.** Hạ ngưỡng giúp phát hiện thêm 210 − 150 = 60 khách sắp huỷ. Dự kiến giữ được thêm 60 × 30% = 18 khách. Gọi thêm 350 − 200 = 150 người tốn 15 triệu đồng. Lợi ích tăng 18 × 2 − 15 = **21 triệu đồng**, khớp với 91 − 70.
+
+**Bước 4. Kiểm tra khả năng thực hiện.** Mức 91 triệu đồng giả định nhà mạng gọi đủ 350 khách. Nếu chỉ gọi được 300 khách mỗi tháng, hãy chọn 300 người có điểm cao nhất rồi tính lại.
 
 #### Ví dụ nghiệp vụ
 
-Ngân hàng đang dùng ngưỡng 0,5 cho model nợ xấu. Bạn đề xuất bảng so sánh 3 ngưỡng (0,3, 0,5, 0,7) với số hồ sơ bị từ chối, số nợ xấu bắt được, và lợi nhuận ước tính. Ban tín dụng chọn ngưỡng dựa trên bảng đó và khẩu vị rủi ro của họ.
+Ngân hàng dùng ngưỡng 0,5 để cảnh báo nguy cơ nợ xấu (nợ khó thu hồi). Bạn thử 3 ngưỡng 0,3, 0,5 và 0,7. Với mỗi ngưỡng, hãy ước tính số hồ sơ bị từ chối, số khoản nợ xấu có thể tránh và lợi nhuận. Ngân hàng chọn theo mức rủi ro chấp nhận được.
 
 </Concept>
 
-Quay lại Iris: đọc confusion matrix để biết model hay nhầm loài nào với loài nào, rồi tự tính precision và recall.
+Trong bộ dữ liệu hoa **Iris**, versicolor là loài thứ hai. Python đếm từ 0 nên bạn đọc hàng và cột có chỉ số 1.
 
 <PythonCell client:visible id="w13-py-iris-cm" title="Iris: confusion matrix, precision và recall" code={`import numpy as np
 from sklearn.datasets import load_iris
@@ -301,104 +351,126 @@ tests={[
   { code: "assert cm[0, 1:].sum() == 0 and cm[1:, 0].sum() == 0", message: "Setosa không bị nhầm; các lỗi nằm giữa versicolor và virginica" },
 ]} />
 
-Hai loài hay bị nhầm là **versicolor** và **virginica**: kích thước cánh hoa của chúng chồng lấn nhau, còn setosa tách hẳn.
+Trong 45 bông, mô hình chỉ nhầm 1 bông **versicolor** thành **virginica**. Với versicolor, TP = 14, FP = 0 và FN = 1. Precision = 14 / 14 = **100%**. Recall = 14 / 15 ≈ **93,3%**.
+
+Kích thước cánh hoa của hai loài này có phần trùng nhau. Hoa **setosa** có cánh nhỏ hơn hẳn, nên cả 15 bông setosa trong tập kiểm tra đều được đoán đúng.
 
 ## Bài 13.3. Hồi quy và MAE <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Chuyển sang bài toán đoán con số. Model đơn giản nhất là linear regression, và nó cũng là model dễ giải thích nhất.
+Ngày mai quán cơm cần chuẩn bị bao nhiêu suất? **Hồi quy** giúp dự đoán một con số như vậy. **MAE** (sai số tuyệt đối trung bình) cho biết dự đoán lệch trung bình bao nhiêu suất.
 
-<Concept id="c-linreg" title="Linear regression (hồi quy tuyến tính)" summary="Dự đoán một con số bằng tổng có trọng số của các feature. Đơn giản, nhanh, dễ giải thích, và thường là đối thủ khó thắng.">
+<Concept id="c-linreg" title="Linear regression (hồi quy tuyến tính)" summary="Nhân từng đầu vào với hệ số tương ứng, cộng các kết quả rồi cộng thêm hằng số.">
 
 #### Khái niệm
 
-**Linear regression** (hồi quy tuyến tính) dự đoán một con số bằng **tổng có trọng số** của các feature:
+**Linear regression** (hồi quy tuyến tính) dự đoán một con số theo công thức sau.
 
-> dự đoán = hằng số + a × feature₁ + b × feature₂ + …
+> Dự đoán = hằng số + a × đặc trưng thứ nhất + b × đặc trưng thứ hai + …
 
-Các trọng số a, b… gọi là **hệ số** (coefficient). Model chọn hệ số sao cho dự đoán sát dữ liệu train nhất.
+- **Đặc trưng** (feature) là thông tin đầu vào, chẳng hạn quãng đường giao hàng.
+- **Hệ số** (coefficient) là số nhân với từng đặc trưng, như a và b.
+- **Hằng số** là phần cộng thêm, giống nhau cho mọi dự đoán.
 
 #### Mô tả
 
-Linear regression đoán con số bằng **một hằng số cộng tổng có trọng số của các feature**. Mỗi hệ số đọc được bằng lời: giữ các feature khác không đổi, feature này tăng 1 đơn vị thì dự đoán đổi bao nhiêu.
+**Tìm hiểu hồi quy tuyến tính qua việc ước tính thời gian giao cơm trưa.**
 
-Ưu điểm: đơn giản, nhanh, ít overfit (khi số feature không quá nhiều so với số dòng), và giải thích được từng hệ số.
+Giả sử mô hình học từ quãng đường và thời gian giao các đơn cũ của quán rồi tìm được công thức sau.
+
+> Thời gian giao dự kiến (phút) = 10 + 4 × quãng đường (km)
+
+Với đơn cách quán 5 km, thời gian dự kiến là 10 + 4 × 5 = **30 phút**. Trong Excel, nhập 5 vào A2 rồi nhập `=10+4*A2` vào B2. Đổi A2 thành 6, kết quả là 34 phút.
 
 #### Đặc điểm
 
-- **Giả định quan hệ là đường thẳng:** tăng cồn từ 9 lên 10 và từ 13 lên 14 cho cùng mức tăng điểm. Thực tế có thể không như vậy.
-- **Dùng tốt làm điểm xuất phát:** nhiều model phức tạp chỉ hơn linear regression một chút.
-- **Nhạy với outlier** (Tuần 4): vài điểm cực đoan có thể kéo lệch các hệ số.
-- **Cũng là một baseline mạnh** cho mọi bài toán hồi quy.
+- Mỗi km đi thêm làm thời gian dự kiến tăng 4 phút. Thời gian thực tế còn tuỳ tình trạng giao thông.
+- **Sai số** là chênh lệch giữa dự đoán và thực tế. Trong ô Python, mô hình chọn hệ số và hằng số để tổng bình phương sai số trên **train** (tập học) nhỏ nhất: mỗi sai số được nhân với chính nó rồi mới cộng.
+- Một vài giá trị khác thường (**outlier**, Tuần 4) có thể làm hệ số thay đổi nhiều.
+- Hồi quy tuyến tính là điểm khởi đầu tốt để so sánh các mô hình.
 
 #### Ví dụ minh hoạ
 
-Với Wine Quality: điểm chất lượng ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × sulphates + …
+**Bước 1. Đọc công thức.** Các hệ số dưới đây được tính trên cả 1.599 mẫu rượu vang đỏ của bộ **Wine Quality**, sau đó làm tròn.
 
-Đọc hệ số của nồng độ cồn: **giữ các feature khác không đổi**, rượu có nồng độ cồn cao hơn 1 điểm phần trăm thì điểm chất lượng dự đoán cao hơn khoảng 0,28 điểm.
+> Điểm chất lượng dự đoán ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × hàm lượng muối sunfat (sulphates) + …
+
+Dấu ba chấm chỉ phần còn lại của công thức.
+
+**Bước 2. Giữ nguyên các đầu vào khác.** Nồng độ cồn từ 9% lên 10% là tăng 1 điểm phần trăm. Trong tệp, hai giá trị này được ghi là 9 và 10.
+
+**Bước 3. Kiểm tra lại.** Điểm dự đoán tăng 0,28 × (10 − 9) = **0,28 điểm**. Từ 13% lên 14%, mức tăng vẫn là 0,28 × (14 − 13) = 0,28 điểm.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kế hoạch dự báo doanh thu phụ trợ (hành lý, chọn chỗ) mỗi chuyến bay: doanh thu ≈ hằng số + a × số khách + b × tỷ lệ khách quốc tế + c × độ dài chặng. Model đơn giản, mỗi hệ số giải thích được cho ban giám đốc, và sai số chỉ kém model phức tạp một chút.
+Hãng bay dự báo doanh thu phụ trợ, chẳng hạn tiền mua thêm hành lý và chọn chỗ. Đầu vào cho mỗi chuyến gồm số khách đã đặt chỗ, tỷ lệ khách quốc tế và độ dài chặng.
 
 </Concept>
 
-<Concept id="c-coef" title="Đọc hệ số cho đúng" summary="Hệ số phụ thuộc đơn vị đo, nên hệ số lớn chưa chắc quan trọng. Hệ số là tương quan có kiểm soát các feature khác, không phải nhân quả.">
+<Concept id="c-coef" title="Đọc hệ số cho đúng" summary="Khi đọc hệ số, hãy xem cả đơn vị đo và mức dao động của đầu vào.">
 
 #### Khái niệm
 
-**Hệ số** của một feature trong linear regression: mức thay đổi của dự đoán khi feature đó tăng **1 đơn vị**, các feature khác giữ nguyên.
+Trong công thức hồi quy tuyến tính ở trên, **hệ số** cho biết dự đoán thay đổi bao nhiêu khi một đầu vào tăng 1 đơn vị và các đầu vào khác giữ nguyên.
 
 #### Mô tả
 
-Hai bẫy khi đọc hệ số:
+**Tìm hiểu cách đọc hệ số qua việc đổi quãng đường giao cơm từ kilômét sang mét.**
 
-**Bẫy 1: đơn vị.** Trong Wine Quality, hệ số của **density** (tỷ trọng) khoảng −17,9, lớn nhất bảng. Nhưng density chỉ dao động trong khoảng rất hẹp (khoảng 0,99 đến 1,00), nên "tăng 1 đơn vị" là điều không bao giờ xảy ra. Ngược lại, cồn dao động từ khoảng 8,4% đến 14,9%, nên hệ số 0,28 tạo ra chênh lệch gần 2 điểm giữa rượu nhẹ nhất và nặng nhất.
+Mỗi km đi thêm ứng với 4 phút. Nếu tính bằng mét, hệ số chỉ còn 4 / 1.000 = 0,004 phút mỗi mét. Với 5.000 m, dự đoán vẫn là 10 + 0,004 × 5.000 = **30 phút**. Hệ số nhỏ đi nhưng ý nghĩa không đổi.
 
-Muốn so tầm quan trọng, nhân hệ số với **độ lệch chuẩn** của feature: cồn 0,28 × 1,07 ≈ 0,30; độ chua bay hơi −1,08 × 0,18 ≈ −0,19.
+Trong Wine Quality, hệ số của `density` (khối lượng riêng) khoảng −17,9, lớn nhất nếu bỏ qua dấu. Nhưng cột này chỉ dao động khoảng 0,99 đến 1,00. Nếu riêng `density` tăng 0,001, điểm dự đoán chỉ giảm khoảng 17,9 × 0,001 = **0,0179 điểm**.
 
-**Bẫy 2: nhân quả.** Hệ số là **tương quan có kiểm soát** các feature trong model, không phải nhân quả (Tuần 9). Confounder không có trong model vẫn có thể đứng sau.
+Nếu chỉ thay đổi nồng độ cồn từ mức thấp nhất 8,4% lên mức cao nhất 14,9%, chênh lệch dự đoán theo hệ số làm tròn là 0,28 × (14,9 − 8,4) = **1,82 điểm**, gần 2 điểm.
 
 #### Đặc điểm
 
-- **Dấu của hệ số** (dương/âm) cho biết hướng quan hệ, khi các feature khác giữ nguyên.
-- **Feature tương quan mạnh với nhau** (cồn và tỷ trọng) làm hệ số khó đọc: model có thể chia "công" giữa chúng một cách tuỳ ý.
-- **Hệ số âm bất ngờ** chưa chắc sai; có thể là vì đã kiểm soát một feature khác (giống Simpson's paradox ở Tuần 5).
-- **Không dùng hệ số để ra quyết định "tăng X để tăng Y"** nếu chưa có thí nghiệm.
+- Khi chỉ một đầu vào tăng, hệ số dương ứng với dự đoán tăng, hệ số âm ứng với dự đoán giảm.
+- Để so sánh sơ bộ, thử tăng riêng từng đầu vào một **độ lệch chuẩn** (mức dao động điển hình quanh trung bình). Với nồng độ cồn, mức thay đổi là 0,28 × 1,07 ≈ **0,30 điểm**. Với độ chua bay hơi, mức thay đổi là −1,08 × 0,18 ≈ **−0,19 điểm**.
+- Khi hai đầu vào liên hệ chặt chẽ, hệ số có thể thiếu ổn định. Thêm một đầu vào cũng có thể khiến hệ số khác đổi dấu.
 
 #### Ví dụ nghiệp vụ
 
-Model doanh số cửa hàng có hệ số "số nhân viên" là +15 triệu/người. Đề xuất "thêm 1 nhân viên để tăng 15 triệu" là vội: cửa hàng đông khách vốn được bố trí nhiều nhân viên (đảo chiều, Tuần 9). Cần thử nghiệm có nhóm control trước khi tuyển thêm.
+Trong mô hình dự báo doanh số tháng, hệ số của "số nhân viên" là +15 triệu đồng/người. Hệ số này chưa chứng minh tuyển thêm 1 người sẽ làm doanh số tăng 15 triệu đồng. Có thể cửa hàng vốn đông khách nên được bố trí nhiều nhân viên hơn.
+
+Muốn biết tác động thật, bạn có thể chọn ngẫu nhiên một số cửa hàng để thử tăng nhân sự, rồi so mức tăng doanh số với **nhóm đối chứng**, tức các cửa hàng tương tự vẫn giữ số nhân viên cũ.
 
 </Concept>
 
-<Concept id="c-mae" title="MAE và baseline cho hồi quy" summary="MAE là trung bình độ lệch tuyệt đối, cùng đơn vị với thứ cần đoán. So với baseline 'luôn đoán trung bình', rồi hỏi khoản cải thiện có đủ dùng cho mục đích không.">
+<Concept id="c-mae" title="MAE và baseline cho hồi quy" summary="So sánh MAE với mức sai số của cách dự đoán đơn giản và mức bạn chấp nhận được.">
 
 #### Khái niệm
 
-**MAE** (mean absolute error): trung bình độ lệch tuyệt đối giữa dự đoán và thực tế. MAE = 0,5 nghĩa là trung bình đoán lệch 0,5 điểm.
+**MAE** (mean absolute error, sai số tuyệt đối trung bình) đo mức lệch trung bình giữa dự đoán và thực tế. Đoán thừa 5 hay thiếu 5 đều tính là lệch 5.
 
-**Baseline cho hồi quy:** luôn đoán giá trị trung bình của train.
+**Baseline** là cách dự đoán dùng làm mốc so sánh. Baseline trong ô Python dưới đây luôn đoán bằng điểm trung bình của tập học.
 
 #### Mô tả
 
-MAE dễ hiểu với người không làm kỹ thuật vì cùng đơn vị với đại lượng cần đoán: "trung bình lệch 0,5 điểm chất lượng", "trung bình lệch 12 khách mỗi chuyến".
+**Tìm hiểu MAE qua dự báo số khách trên ba chuyến bay.**
 
-Ở Wine Quality, baseline có MAE khoảng 0,67; linear regression giảm xuống khoảng 0,50. Cải thiện khoảng một phần tư.
+**Bước 1.** Nhập số khách thực tế 100, 120, 150 vào A2:A4. Nhập dự báo tương ứng 110, 100, 156 vào B2:B4.
 
-Có thể nói thêm theo tỷ lệ: "model giảm sai số 25% so với đoán trung bình". Nhưng câu hỏi quyết định vẫn là: **sai 0,5 điểm có chấp nhận được cho mục đích sử dụng không?**
+**Bước 2.** Nhập `=ABS(B2-A2)` ở C2 rồi kéo đến C4. Hàm `ABS` lấy giá trị tuyệt đối, tức bỏ dấu âm nếu có. Bạn được 10, 20 và 6 khách.
+
+**Bước 3. Kiểm tra lại.** Nhập `=AVERAGE(C2:C4)` để tính trung bình. MAE = (10 + 20 + 6) / 3 = **12 khách mỗi chuyến**.
 
 #### Đặc điểm
 
-- **RMSE** (root mean squared error) là chỉ số khác hay gặp: phạt nặng các sai số lớn. Dùng RMSE khi một lần sai lớn tệ hơn nhiều lần sai nhỏ.
-- **MAPE** (sai số phần trăm trung bình) tiện so sánh giữa các chuỗi có quy mô khác nhau, nhưng hỏng khi giá trị thực gần 0.
-- **MAE trung bình có thể che sai số lớn ở một nhóm** (một cửa hàng, một mùa): xem thêm MAE theo nhóm.
-- **Luôn đặt MAE cạnh baseline** và cạnh mức sai chấp nhận được do kinh doanh đặt ra.
+- MAE cùng đơn vị với đại lượng cần dự đoán. MAE bằng 0,5 điểm nghĩa là trung bình dự đoán lệch 0,5 điểm.
+- Nếu chỉ được đoán một số cố định, **trung vị** cho MAE nhỏ nhất trên tập học. Xếp số từ bé đến lớn rồi lấy số ở giữa; nếu có hai số ở giữa, lấy trung bình của chúng.
+- **RMSE** là căn bậc hai của trung bình bình phương sai số. Chỉ số này nhạy hơn MAE với những lần dự đoán lệch nhiều.
+- **MAPE** là trung bình sai số tuyệt đối tính theo phần trăm giá trị thực. Khi giá trị thực bằng 0, phép chia không xác định; khi gần 0, tỷ lệ có thể rất lớn.
+- Hãy xem thêm MAE theo từng chặng hoặc từng mùa. Mức trung bình chung có thể che mất một nhóm dự báo kém.
 
 #### Ví dụ nghiệp vụ
 
-Model dự báo số suất ăn cần nạp lên chuyến bay có MAE = 4 suất; baseline (trung bình 4 chuyến gần nhất cùng chặng) có MAE = 6. Mỗi suất thừa bị huỷ tốn 80 nghìn, mỗi suất thiếu làm một khách không hài lòng. Với 30.000 chuyến mỗi năm, giảm 2 suất sai mỗi chuyến là khoản đáng kể.
+Hãng bay dự báo số suất ăn bằng trung bình 4 chuyến gần nhất cùng chặng. Baseline này có MAE 6 suất. Mô hình mới có MAE 4 suất, giảm trung bình 2 suất mỗi chuyến.
+
+Nếu duy trì mức cải thiện này trên 30.000 chuyến mỗi năm, tổng độ lệch tuyệt đối giảm 30.000 × 2 = 60.000 suất. Mỗi suất thừa phải huỷ tốn 80 nghìn đồng, còn mỗi suất thiếu có thể khiến một khách không hài lòng. Muốn tính tiền tiết kiệm, bạn cần tách riêng số suất thừa và số suất thiếu.
 
 </Concept>
+
+Ô Python dùng 1.199 mẫu để học và giữ riêng 400 mẫu làm **test** (tập kiểm tra). Vì học trên ít mẫu hơn, hệ số `alcohol` (nồng độ cồn) ở đây xấp xỉ 0,286, khác chút so với 0,276 (làm tròn 0,28) khi học trên cả 1.599 mẫu.
 
 <PythonCell client:visible id="w13-py-wine-lr" title="Wine Quality: linear regression so với baseline" code={`import numpy as np
 import pandas as pd
@@ -423,25 +495,29 @@ tests={[
   { code: "assert mae_lr < mae_baseline, 'Model phải thắng baseline'", message: "Linear regression có MAE thấp hơn baseline" },
 ]} />
 
-Linear regression giảm sai số từ khoảng 0,67 xuống 0,50 điểm. Có đáng không? Tuỳ mục đích: đủ để xếp loại sơ bộ, chưa đủ thay chuyên gia nếm rượu.
+Trên 400 mẫu kiểm tra, MAE giảm từ khoảng **0,67** xuống **0,50 điểm**, tức giảm khoảng **25%** (một phần tư). Nếu cần xếp loại rượu, hãy kiểm tra thêm số mẫu bị xếp sai loại.
 
 ## Bài 13.4. Decision tree và logistic regression <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Hai model phân loại hay gặp nhất trong báo cáo kinh doanh. Bạn không cần tự xây, chỉ cần biết chúng cho ra cái gì.
+Hành khách đã đặt vé có đến sân bay để đi chuyến đó không? Đây là bài toán **phân loại**, tức dự đoán khách thuộc nhóm nào.
 
-<Concept id="c-logistic" title="Logistic regression: phân loại bằng xác suất" summary="Dù tên có 'regression', logistic regression dùng cho phân loại. Nó cho ra xác suất thuộc lớp 'có'; chọn ngưỡng để đổi xác suất thành quyết định.">
+<Concept id="c-logistic" title="Logistic regression: phân loại bằng xác suất" summary="Hồi quy logistic ước tính xác suất. Bạn chọn ngưỡng để quyết định có cảnh báo hay không.">
 
 #### Khái niệm
 
-**Logistic regression:** dù tên là "regression", dùng cho **phân loại**. Nó cho ra **xác suất** thuộc lớp "có" (ví dụ 0,73 khả năng huỷ), nằm trong khoảng 0 đến 1.
+Với hai nhóm "Có" và "Không", **logistic regression** (hồi quy logistic) ước tính **xác suất** thuộc nhóm "Có". Xác suất nằm trong khoảng từ 0 đến 1.
 
 #### Mô tả
 
-Cách hoạt động: giống linear regression, nó tính tổng có trọng số của các feature, rồi "ép" kết quả vào khoảng 0 đến 1 bằng một đường cong hình chữ S. Ô code leakage ở Tuần 12 đã dùng đúng công thức này để mô phỏng khả năng huỷ.
+**Tìm hiểu hồi quy logistic qua cách nhà mạng chọn khách để gọi giữ chân.**
 
-Chọn ngưỡng (0,5 hay 0,2) để đổi xác suất thành quyết định, và ngưỡng đó chính là nơi đánh đổi precision với recall (bài 13.2).
+Mô hình tính tổng như hồi quy tuyến tính. Sau đó, một công thức có đồ thị hình chữ S chuyển tổng này thành xác suất. Tuần 12 đã dùng công thức này để mô phỏng khách huỷ dịch vụ.
 
-So với decision tree (Tuần 12):
+Xác suất huỷ của khách A là 0,73 (73%), của B là 0,3 (30%). Với **ngưỡng** cảnh báo (mức tối thiểu) là 0,5, chỉ A có tên trong danh sách. Hạ xuống 0,2, cả hai đều có tên. Như ở Bài 13.2, đổi ngưỡng làm thay đổi precision và recall.
+
+**Decision tree** (cây quyết định) lần lượt đặt câu hỏi có/không cho đến điểm dừng gọi là **lá**. Nếu 7 trong 10 khách tại lá đã huỷ, cây có thể dự đoán xác suất huỷ 70% cho khách mới rơi vào cùng lá.
+
+Cây quá sâu dễ **quá khớp** (overfitting), tức học cả chi tiết tình cờ nên dự đoán kém trên dữ liệu mới.
 
 | | Decision tree | Logistic regression |
 | --- | --- | --- |
@@ -449,45 +525,54 @@ So với decision tree (Tuần 12):
 | Giải thích | Bộ quy tắc có/không | Hệ số của từng feature |
 | Rủi ro chính | Overfitting nếu cây quá sâu | Giả định quan hệ đơn giản |
 
+"Xác suất mượt" nghĩa là xác suất thay đổi liên tục khi đầu vào dạng số thay đổi. Cây thì cho cùng một xác suất cho mọi khách trong một lá.
+
 #### Đặc điểm
 
-- **Xác suất cho phép xếp hạng:** gọi 300 khách có xác suất huỷ cao nhất trước, khi không đủ người gọi hết.
-- **Xác suất cần được kiểm tra:** trong nhóm khách được dự đoán 0,7, có thật khoảng 70% huỷ không? Nếu không, xác suất bị lệch dù xếp hạng vẫn có thể dùng được.
-- **Hệ số đọc theo hướng:** hệ số dương làm tăng khả năng "có", hệ số âm làm giảm. Vẫn là tương quan, không phải nhân quả.
-- **Là baseline mạnh cho phân loại,** giống linear regression cho hồi quy.
+- Nếu chỉ gọi được 300 khách, bạn có thể ưu tiên 300 người có xác suất huỷ cao nhất.
+- Với nhóm có xác suất huỷ dự đoán khoảng 0,7, tỷ lệ huỷ thực tế có gần 70% không? Mô hình có thể xếp hạng đúng dù ước tính xác suất chưa sát.
+- Trong hồi quy logistic, khi chỉ một đầu vào tăng, hệ số dương ứng với xác suất "Có" tăng, hệ số âm ứng với xác suất giảm. Hệ số chưa chứng minh quan hệ nhân quả.
 
 #### Ví dụ nghiệp vụ
 
-Model logistic cho mỗi hành khách một xác suất no-show. Phòng doanh thu dùng **tổng xác suất** của cả chuyến để ước lượng số ghế trống dự kiến (ví dụ 180 khách × trung bình 0,05 ≈ 9 ghế), từ đó quyết định bán vượt (overbooking) bao nhiêu ghế.
+**Bước 1.** Chuyến bay có 180 khách đặt chỗ. Xác suất không đến bay (**no-show**) trung bình là 0,05.
+
+**Bước 2.** Số khách dự kiến không đến là 180 × 0,05 = **9 người**.
+
+**Bước 3. Kiểm tra trong Excel.** Nhập xác suất từng khách vào B2:B181. Tổng `=SUM(B2:B181)` bằng 9 khi trung bình đúng bằng 5%.
+
+Thực tế có thể vắng ít hơn 9 khách. Trước khi **bán vượt số ghế** (overbooking), hãng cần tính đến nguy cơ thiếu chỗ cho khách có mặt.
 
 </Concept>
 
-<Concept id="c-choose-model" title="Chọn model: đơn giản trước, phức tạp khi đáng" summary="Bắt đầu bằng baseline và model đơn giản. Chỉ dùng model phức tạp khi nó thắng rõ trên test và khoản thắng đáng chi phí giải thích, vận hành.">
+<Concept id="c-choose-model" title="Chọn model: đơn giản trước, phức tạp khi đáng" summary="Cân nhắc mức giảm sai số cùng chi phí vận hành và khả năng giải thích dự đoán.">
 
 #### Khái niệm
 
-**Thứ tự chọn model** hợp lý: baseline → model đơn giản (linear/logistic regression, cây nông) → model phức tạp (nhiều cây ghép, mạng nơ-ron) chỉ khi cần.
+**Chọn mô hình** là cân nhắc chất lượng dự đoán và chi phí sử dụng. Bắt đầu bằng baseline, sau đó thử hồi quy tuyến tính để dự đoán con số hoặc hồi quy logistic để phân loại.
 
 #### Mô tả
 
-Mỗi bậc phức tạp thêm mang theo chi phí:
+**Tìm hiểu cách chọn mô hình qua việc dự báo số suất cơm trưa cho văn phòng.**
 
-- **Khó giải thích hơn:** khách bị từ chối vay có quyền hỏi lý do; kiểm toán cần biết model làm gì.
-- **Khó vận hành hơn:** cần người bảo trì, theo dõi, học lại.
-- **Dễ overfit hơn** (Tuần 12) và dễ giấu leakage hơn.
+Để dự báo cho thứ Hai, quán lấy số suất bán thứ Hai tuần trước làm mốc. Mô hình đơn giản dùng thêm số người đăng ký đến văn phòng. Mô hình phức tạp hơn kết hợp nhiều cây quyết định.
 
-Câu hỏi để quyết định: model phức tạp thắng model đơn giản **bao nhiêu trên test**, và khoản đó quy ra tiền có lớn hơn chi phí trên không?
+Nếu cách thứ ba chỉ giúp quán bớt thừa vài suất, số tiền tiết kiệm có đủ trả chi phí vận hành không?
 
 #### Đặc điểm
 
-- **Bảng so sánh tối thiểu** trong mọi đề xuất model: baseline, model đơn giản, model đề xuất; cùng tập test, cùng chỉ số.
-- **Chênh lệch nhỏ trên test có thể là may rủi** (Tuần 10): test 300 dòng thì 1 điểm accuracy chỉ là 3 dòng.
-- **Model đơn giản ổn định hơn khi dữ liệu thay đổi.**
-- **Ngành có quy định** (tín dụng, bảo hiểm, y tế) thường yêu cầu model giải thích được.
+- So sánh các cách dự đoán bằng cùng chỉ số trên cùng **tập xác thực** (validation, dữ liệu dành riêng để lựa chọn). Giữ tập test để chấm lần cuối.
+- Với 300 dòng, accuracy tăng 1 điểm phần trăm chỉ tương ứng thêm 3 dự đoán đúng. Chênh lệch này có thể do ngẫu nhiên.
+- Kiểm tra độ ổn định khi dữ liệu thay đổi. Loại các đầu vào chưa có lúc dự đoán.
+- Với tín dụng, bảo hiểm và y tế, hãy cân nhắc cả khả năng giải thích dự đoán.
 
 #### Ví dụ nghiệp vụ
 
-Vendor đề xuất model gradient boosting dự báo nhu cầu, MAE 10,2; logistic/linear tương ứng 10,8; baseline cùng kỳ năm trước 12,5. Phần lớn cải thiện (12,5 → 10,8) đến từ model đơn giản. Bạn đề nghị bắt đầu bằng model đơn giản, đo thêm 3 tháng, rồi mới quyết định có đáng chi thêm cho bản phức tạp không.
+**Bước 1.** Giả sử nhà cung cấp dự báo số khách mỗi chuyến bằng ba cách. MAE khi dùng số liệu cùng kỳ năm trước là 12,5 khách. Hồi quy tuyến tính đạt 10,8. **Gradient boosting** (thêm từng cây để sửa sai cho các cây trước) đạt 10,2.
+
+**Bước 2.** Hồi quy tuyến tính giảm MAE được 12,5 − 10,8 = **1,7 khách**. Gradient boosting giảm thêm 10,8 − 10,2 = **0,6 khách**.
+
+**Bước 3. Kiểm tra lại.** 1,7 + 0,6 = 2,3, đúng bằng 12,5 − 10,2. Bạn có thể dùng hồi quy tuyến tính trước, theo dõi 3 tháng rồi mới quyết định có nên chi thêm cho mô hình phức tạp.
 
 </Concept>
 
