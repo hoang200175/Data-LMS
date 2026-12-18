@@ -1,7 +1,7 @@
 ---
 week: 14
 title: Dự báo chuỗi thời gian
-minutes: 215
+minutes: 225
 goals:
   - "Chia train/test theo thời gian: train bằng quá khứ, test bằng tương lai."
   - "Dựng và so sánh các baseline: naive, seasonal naive, moving average."
@@ -70,14 +70,14 @@ Mẹo học: trước khi chạy mỗi ô code, **nhìn chart AirPassengers và 
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (10 khối) | 45 đến 55 phút |
+| Đọc 4 bài lý thuyết (10 khối) | 55 đến 65 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm dữ liệu ATM) | 60 đến 70 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
 | Ôn 14 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 5 (Sổ tay Phase 5) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 20 phút đến 3 giờ 40 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -355,72 +355,90 @@ Khi lên kế hoạch nạp tiền, hãy xem thêm những ngày khách rút nhi
 
 ## Bài 14.3. Exponential smoothing <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Bài này giới thiệu một model dự báo thật sự, nhưng ý tưởng của nó rất gần với các baseline vừa học. Bạn chỉ cần chạy code mẫu và đọc MAE.
+Hôm nay căn tin bán vượt dự kiến 20 suất cơm. Ngày mai nên chuẩn bị thêm bao nhiêu?
 
-<Concept id="c-es" title="Exponential smoothing: quá khứ gần nặng ký hơn" summary="Dự báo bằng trung bình có trọng số của quá khứ, trọng số giảm dần theo thời gian. Một tham số quyết định model 'nhớ' xa đến đâu.">
+<Concept id="c-es" title="Exponential smoothing: quá khứ gần nặng ký hơn" summary="Dùng số thực tế mới nhất để điều chỉnh dự báo cũ. Số liệu càng gần hiện tại càng có ảnh hưởng lớn.">
 
 #### Khái niệm
 
-**Exponential smoothing** (làm mượt hàm mũ) dự báo bằng trung bình có trọng số của quá khứ, trong đó **dữ liệu gần đây có trọng số lớn hơn**, và trọng số giảm dần theo cấp số nhân khi lùi về quá khứ.
+**Exponential smoothing** (san bằng hàm mũ) là nhóm phương pháp dự báo ưu tiên số liệu gần đây. Bản đơn giản nhất kết hợp số thực tế kỳ vừa qua với dự báo đã lập cho kỳ đó.
+
+**Trọng số** cho biết mỗi số đóng góp bao nhiêu vào kết quả. **Hệ số san bằng** (α, đọc là an-pha) là trọng số của số thực tế mới nhất; trọng số của dự báo cũ là 1 − α.
 
 #### Mô tả
 
-Nó nằm giữa hai baseline:
+**Tìm hiểu cách san bằng hàm mũ qua số suất cơm trưa bán ở căn tin.**
 
-- **Naive:** toàn bộ trọng số dồn vào kỳ cuối.
-- **Moving average:** trọng số chia đều cho N kỳ, các kỳ cũ hơn bằng 0.
-- **Exponential smoothing:** kỳ cuối nặng nhất, kỳ trước nhẹ hơn một chút, kỳ trước nữa nhẹ hơn nữa…
+So với hai cách dự báo làm mốc (baseline) ở Bài 14.2:
+
+- **Naive** lấy số suất bán hôm nay để dự báo ngày mai.
+- **Trung bình trượt** chia đều trọng số cho N ngày gần nhất; các ngày cũ hơn có trọng số bằng 0.
+- **San bằng hàm mũ đơn** giữ lại một phần dự báo cũ. Với α = 0,5, trọng số giảm một nửa mỗi khi lùi một ngày: hôm nay góp 50%, hôm qua 25%, hôm kia 12,5%. Phần còn lại đến từ các ngày trước nữa và giá trị ban đầu.
 
 #### Đặc điểm
 
-- **Tham số được máy chọn** sao cho sai số trên train nhỏ nhất (`.fit()`).
-- **Bản cơ bản không xử lý trend và mùa vụ;** cần bản mở rộng (khối tiếp theo).
-- **Nhanh, ổn định, dễ giải thích:** được dùng rộng rãi trong dự báo tồn kho, nhu cầu.
-- **Vẫn phải thắng baseline** trên test theo thời gian mới đáng dùng.
+- α nằm từ 0 đến 1. α càng lớn, dự báo càng nhạy với số liệu mới.
+- Bản đơn phù hợp khi số liệu khá ổn định, không có xu hướng và mùa vụ rõ.
+- Lệnh `.fit()` ước tính các hệ số từ dữ liệu học (train). Sau đó hãy so với baseline trên dữ liệu để riêng (test).
 
 #### Ví dụ minh hoạ
 
-Với tham số 0,5: kỳ cuối nặng 50%, kỳ trước 25%, kỳ trước nữa 12,5%… Tham số càng lớn, model càng "quên" nhanh và bám sát dữ liệu mới.
+**Bước 1.** Bạn dự báo bán 100 suất hôm nay. Thực tế bán 120 suất. Chọn α = 0,5.
+
+**Bước 2.** Dự báo ngày mai là 50% × 120 + 50% × 100 = **110 suất**. Trong Excel, nhập 120 vào A2, 100 vào B2 và 50% vào C2, rồi dùng `=C2*A2+(1-C2)*B2`.
+
+**Bước 3. Kiểm tra lại.** Bạn chỉ điều chỉnh thêm một nửa phần bán vượt dự báo: 100 + 20 / 2 = 110 suất.
 
 #### Ví dụ nghiệp vụ
 
-Kho phụ tùng dự báo nhu cầu cho 5.000 mã hàng mỗi tuần. Không thể xây model riêng phức tạp cho từng mã; exponential smoothing chạy tự động cho cả 5.000 mã trong vài giây, mỗi mã tự chọn tham số riêng.
+Kho phụ tùng dự báo nhu cầu hằng tuần cho 5.000 mã hàng. Phần mềm có thể ước tính hệ số α riêng cho từng mã mà không cần người chỉnh tay.
 
 </Concept>
 
-<Concept id="c-hw" title="Holt-Winters: tách mức, trend và mùa vụ" summary="Bản mở rộng của exponential smoothing, theo dõi riêng ba phần: mức hiện tại, trend và mùa vụ. Mùa vụ có thể cộng hoặc nhân.">
+<Concept id="c-hw" title="Holt-Winters: tách mức, trend và mùa vụ" summary="Dự báo dựa trên mức hiện tại, xu hướng và quy luật lặp lại theo mùa. Tác động của mùa vụ có thể tính bằng số lượng hoặc tỷ lệ.">
 
 #### Khái niệm
 
-**Holt-Winters** là phiên bản exponential smoothing tách riêng **ba phần**, mỗi phần được làm mượt riêng:
+**Holt-Winters** là phương pháp san bằng hàm mũ theo dõi ba thành phần.
 
-- **Mức** (level): giá trị nền hiện tại.
-- **Trend**: mức tăng/giảm mỗi kỳ.
-- **Mùa vụ** (seasonality): hệ số cho từng tháng trong năm.
+- **Mức** (level) là giá trị nền hiện tại sau khi tách ảnh hưởng mùa vụ.
+- **Xu hướng** (trend) cho biết mức nền tăng hay giảm bao nhiêu mỗi kỳ.
+- **Mùa vụ** (seasonality) là phần tăng giảm lặp lại theo lịch.
 
-Dự báo = (mức + trend × số kỳ tới) kết hợp với hệ số mùa vụ của tháng đó.
+Với xu hướng cộng, bạn tính mức nền tương lai trước, rồi mới điều chỉnh theo mùa vụ.
+
+> Mức nền tương lai = Mức hiện tại + Mức thay đổi mỗi tháng × Số tháng dự báo trước
 
 #### Mô tả
 
-Hai kiểu mùa vụ:
+**Tìm hiểu hai kiểu mùa vụ qua lượng khách đi máy bay trong tháng 7.**
 
-- **Cộng** (additive): tháng 7 luôn cao hơn trung bình một **lượng cố định**, ví dụ +80 nghìn khách.
-- **Nhân** (multiplicative): tháng 7 luôn cao hơn trung bình một **tỷ lệ cố định**, ví dụ +20%.
+Giả sử sau khi tính xu hướng, mức nền tháng 7 là 400 nghìn lượt khách.
+
+- **Mùa vụ cộng** (additive) thêm 80 nghìn lượt, được 480 nghìn.
+- **Mùa vụ nhân** (multiplicative) tăng 20%, cũng được 480 nghìn.
+
+Nếu mức nền lên 500 nghìn, cách cộng cho 580 nghìn, còn cách nhân cho 600 nghìn.
 
 #### Đặc điểm
 
-- **Nhìn chart để chọn cộng hay nhân:** dao động mùa vụ giữ nguyên độ rộng → cộng; dao động mở rộng theo mức → nhân.
-- **Cần ít nhất 2 chu kỳ** dữ liệu (2 năm với dữ liệu tháng) để ước lượng mùa vụ.
-- **Giả định trend tiếp tục:** nếu thị trường bão hoà hoặc có cú sốc, dự báo xa sẽ sai.
-- **Thường thắng seasonal naive** khi chuỗi có cả trend và mùa vụ, vì nó cộng thêm trend mà seasonal naive bỏ qua.
+- Nếu chênh lệch giữa mùa cao điểm và thấp điểm tăng theo mức nền, hãy thử mùa vụ nhân. Nếu chênh lệch khá ổn định, hãy thử mùa vụ cộng.
+- Mã bên dưới cần ít nhất 2 chu kỳ mùa vụ, tức 2 năm với chu kỳ 12 tháng.
+- Dự báo xa dễ lệch khi xu hướng thay đổi đột ngột.
 
 #### Ví dụ minh hoạ
 
-Với AirPassengers, biên độ mùa vụ **lớn dần** theo thời gian (đỉnh và đáy cách xa nhau hơn khi chuỗi tăng), nên mùa vụ nhân hợp hơn. Trong code: `trend="add", seasonal="mul", seasonal_periods=12`.
+**Bước 1.** Xem lượng khách theo tháng trong AirPassengers, đơn vị nghìn lượt. Năm 1949, tháng cao nhất và thấp nhất chênh 148 − 104 = **44**. Năm 1958, chênh lệch là 505 − 310 = **195**. Biên độ mùa vụ lớn dần theo mức nền, nên mùa vụ nhân hợp lý hơn.
+
+**Bước 2.** Chọn mùa vụ nhân (`seasonal="mul"`) với chu kỳ 12 tháng (`seasonal_periods=12`). Xu hướng cộng (`trend="add"`) nghĩa là trong dự báo, mức nền thay đổi một lượng cố định mỗi tháng.
+
+**Bước 3.** Chạy ô Python để dự báo 24 tháng của năm 1959 và 1960 từ cuối năm 1958. **MAE** (sai số tuyệt đối trung bình) của Holt-Winters khoảng **29** nghìn lượt khách mỗi tháng, so với **71,25** nghìn của cách lấy cùng kỳ gần nhất (seasonal naive).
+
+**Bước 4. Kiểm tra lại.** Tháng 7/1959 có 548 nghìn lượt khách. Holt-Winters dự báo khoảng 531, lệch 17. Seasonal naive dự báo 491, lệch 57.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay dự báo số khách theo tháng cho một đường bay đang tăng trưởng 10%/năm, đỉnh hè và Tết. Holt-Winters nhân bắt được cả tăng trưởng lẫn đỉnh mùa; seasonal naive "bằng năm ngoái" sẽ đoán thấp khoảng 10% mỗi tháng.
+Lượng khách trên một đường bay tăng 10% trong năm, nhưng từng tháng có thể tăng khác nhau. Hãng cần kiểm tra riêng cao điểm hè và Tết. Tết có thể rơi vào tháng 1 hoặc tháng 2, nên mô hình theo tháng dương lịch dễ dự báo nhầm tháng đông khách.
 
 </Concept>
 
@@ -449,93 +467,106 @@ tests={[
 
 ## Bài 14.4. Dự báo luôn có sai số <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Phần quan trọng nhất của một dự báo không phải con số, mà là **khoảng** quanh con số đó.
+Nếu dự kiến có 1.000 đơn tháng tới, bạn có nên chuẩn bị đúng 1.000 hộp đóng hàng?
 
-<Concept id="c-fc-interval" title="Dự báo phải kèm khoảng" summary="Một con số dự báo gần như chắc chắn sai; câu hỏi là sai bao nhiêu. Trình bày 'dự kiến X, 80% khả năng trong khoảng A đến B'.">
+<Concept id="c-fc-interval" title="Dự báo phải kèm khoảng" summary="Bên cạnh con số dự kiến, hãy nêu khoảng giá trị có thể xảy ra và xác suất ước tính đi kèm.">
 
 #### Khái niệm
 
-**Dự báo điểm** (point forecast): một con số, ví dụ 1.000 đơn. **Khoảng dự báo** (prediction interval): khoảng mà giá trị thực tế có khả năng rơi vào, ví dụ 80% khả năng trong 850–1.150.
+**Dự báo điểm** (point forecast) là một con số dự kiến, chẳng hạn 1.000 đơn. **Khoảng dự báo** (prediction interval) là khoảng giá trị dự kiến chứa kết quả tương lai với một xác suất nhất định.
 
 #### Mô tả
 
-Dự báo "tháng sau bán 1.000 đơn" gần như chắc chắn sai: câu hỏi chỉ là sai bao nhiêu. Người dùng dự báo (mua hàng, nhân sự, tài chính) cần biết **khoảng** để quyết định tồn kho an toàn, ngân sách dự phòng.
+**Tìm hiểu khoảng dự báo qua việc chuẩn bị hộp đóng hàng cho cửa hàng trực tuyến.**
+
+**Bước 1.** Mỗi đơn cần 1 hộp. Khoảng dự báo 80% cho tháng tới là từ 850 đến 1.150 đơn.
+
+**Bước 2.** Nếu chuẩn bị 1.000 hộp, bạn dư 150 hộp khi có 850 đơn và thiếu 150 hộp khi có 1.150 đơn. Số đơn thực tế vẫn có thể nằm ngoài khoảng.
+
+**Bước 3. Kiểm tra lại.** Trong 100 lần dự báo tương tự, giả sử 80 lần có kết quả nằm trong khoảng đã báo. Tỷ lệ này gọi là **độ bao phủ**, bằng 80 / 100 = 80%, khớp với mức 80% đã cam kết.
 
 <div class="callout">**Ý chính bắt buộc:** luôn trình bày dự báo kèm khoảng, ví dụ "dự kiến 1.000 đơn, 80% khả năng trong khoảng 850–1.150", không chỉ một con số.</div>
 
-Khoảng dự báo khác **CI** ở Tuần 10: CI nói về độ chắc của một **trung bình hay tỷ lệ**; khoảng dự báo nói về **một giá trị tương lai cụ thể**, nên rộng hơn nhiều.
+**Khoảng tin cậy** (CI, Tuần 10) ước tính số đơn trung bình mỗi tháng. Khoảng dự báo cho riêng tháng tới thường rộng hơn, vì số đơn từng tháng còn dao động quanh mức trung bình đó.
 
 #### Đặc điểm
 
-- **Khoảng 80%** (từ P10 đến P90) thường hữu ích hơn khoảng 95% cho quyết định kinh doanh: đủ chắc mà không quá rộng.
-- **Khoảng rộng dần theo tầm dự báo** (bài 14.1).
-- **Khoảng quá hẹp là dấu hiệu tự tin thái quá:** kiểm tra lại bằng backtest xem thực tế có rơi vào khoảng đúng khoảng 80% số lần không.
-- **Viết rõ khoảng bao nhiêu phần trăm** và tính bằng cách nào.
+- **Phân vị** là mốc chia các giá trị đã xếp từ nhỏ đến lớn. Dưới P10 có khoảng 10% số giá trị, trên P90 cũng có khoảng 10%, nên giữa hai mốc là khoảng 80%.
+- Khoảng 95% rộng hơn khoảng 80%. Chọn mức phù hợp với rủi ro bạn chấp nhận.
+- Khoảng thường rộng hơn khi dự báo xa (Bài 14.1). Ghi rõ cách tính rồi kiểm tra độ bao phủ trên dữ liệu mới.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo dự báo quý gửi ban giám đốc: "Doanh thu quý 3 dự kiến 120 tỷ, 80% khả năng trong 108–130 tỷ. Kịch bản thấp (108 tỷ) vẫn đủ chi trả kế hoạch đầu tư; kịch bản cao cần chuẩn bị thêm hàng." Ban giám đốc quyết định dựa trên cả khoảng, không chỉ con số 120.
+Doanh thu quý 3 dự kiến 120 tỷ đồng, khoảng dự báo 80% là từ 108 đến 130 tỷ đồng. Ở mức 108 tỷ, phòng tài chính kiểm tra khả năng thu đủ tiền cho kế hoạch đầu tư. Ở mức 130 tỷ, phòng mua hàng xem có cần bổ sung hàng.
 
 </Concept>
 
-<Concept id="c-backtest" title="Backtest: đo sai số bằng cách giả vờ đứng ở quá khứ" summary="Đứng ở một mốc quá khứ, dự báo giai đoạn đã biết đáp án, đo sai số. Phân phối sai số đó cho ra khoảng dự báo thực tế.">
+<Concept id="c-backtest" title="Backtest: đo sai số bằng cách giả vờ đứng ở quá khứ" summary="Thử dự báo tại nhiều mốc trong quá khứ. So với thực tế để biết dự báo thường lệch bao nhiêu và về phía nào.">
 
 #### Khái niệm
 
-**Backtest** (kiểm tra ngược): giả vờ đứng ở một thời điểm trong quá khứ, chạy dự báo cho giai đoạn **đã biết đáp án**, rồi đo sai số. Lặp lại ở nhiều mốc để có nhiều mẫu sai số.
+**Backtest** (kiểm tra ngược) là thử dự báo trên dữ liệu cũ. Tại mỗi mốc, bạn chỉ dùng thông tin đã có lúc đó; dự báo xong mới xem kết quả thực tế.
 
 #### Mô tả
 
-Một cách đơn giản để có khoảng: dùng phân phối sai số backtest để tạo khoảng cho dự báo mới.
+**Tìm hiểu backtest qua việc dự báo số ổ bánh mì bán mỗi ngày.**
 
-1. Đứng ở cuối 1957, dự báo 12 tháng của 1958 (đã biết thực tế).
-2. Tính sai số theo phần trăm cho từng tháng: (thực tế − dự báo) / dự báo.
-3. Lấy phân vị 10% và 90% của các sai số đó (Tuần 4: percentile).
-4. Dự báo 1961, rồi nhân với (1 + P10) và (1 + P90) để ra cận thấp và cận cao.
+Quay lại tối Chủ nhật, bạn dự báo thứ Hai bán 100 ổ. Thực tế bán 106 ổ, cao hơn dự báo (106 − 100) / 100 = **6%**. Tiếp theo, bạn dùng dữ liệu đến tối thứ Hai để dự báo thứ Ba, và cứ thế lặp lại.
 
 #### Đặc điểm
 
-- **Backtest càng nhiều mốc** (đứng ở cuối 1955, 1956, 1957…), phân phối sai số càng đáng tin.
-- **Sai số phần trăm** giúp áp dụng cho các mức chuỗi khác nhau; sai số tuyệt đối hợp khi mức chuỗi ổn định.
-- **Backtest cũng là cách so model** một cách công bằng: cùng mốc, cùng giai đoạn, cùng chỉ số.
-- **Quá khứ không bảo đảm tương lai:** cú sốc chưa từng xảy ra trong backtest sẽ không có trong khoảng.
+- So các mô hình ở cùng mốc, cùng tầm dự báo và cùng cách đo sai số.
+- Để lập khoảng, hãy giữ dấu của sai số (thực tế trừ dự báo). Dấu dương nghĩa là thực tế cao hơn dự báo. Nếu dự báo có thể bằng 0, hãy dùng chênh lệch theo đơn vị gốc thay cho phần trăm.
+- Thử nhiều mốc, chẳng hạn cuối năm 1955, 1956, 1957. Khi đủ dữ liệu, tính riêng cho từng tầm dự báo.
 
 #### Ví dụ minh hoạ
 
-Sai số backtest từ −8% đến +6% ở P10 và P90; dự báo tháng 7/1961 là 650 → khoảng 80% là khoảng 598 đến 689.
+**Bước 1.** Dùng AirPassengers đến hết năm 1957 để dự báo 12 tháng năm 1958. Trên trang tính Excel mới, đặt số thực tế ở B2:B13 và dự báo ở C2:C13. Nhập `=(B2-C2)/C2` vào D2 rồi kéo xuống D13 và chọn định dạng %.
+
+**Bước 2.** Tìm P10 và P90 của sai số bằng `=PERCENTILE.INC(D2:D13,10%)` và `=PERCENTILE.INC(D2:D13,90%)`. Cách này gộp 12 sai số ở 12 tầm khác nhau, nên khoảng thu được chỉ là ước tính sơ bộ.
+
+**Bước 3.** Giờ lấy mốc cuối năm 1960. Để tập tính, **giả sử** P10 là −8%, P90 là +6% và dự báo tháng 7/1961 là 650 nghìn lượt khách.
+
+- Cận dưới bằng 650 × (1 − 8%) = **598**.
+- Cận trên bằng 650 × (1 + 6%) = **689**.
+
+**Bước 4. Kiểm tra lại.** (598 − 650) / 650 = −8% và (689 − 650) / 650 = +6%. Đây là số giả định để tập tính; ô Python ở phần sau cho kết quả khác.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kế hoạch backtest dự báo doanh số tuần trong 52 tuần năm ngoái: 80% số tuần có sai số trong khoảng −12% đến +10%. Từ nay, mỗi dự báo tuần đều gửi kèm khoảng (dự báo × 0,88; dự báo × 1,10), và mỗi quý kiểm tra lại xem thực tế có rơi vào khoảng khoảng 80% số tuần không.
+Từ 52 tuần năm ngoái, phòng kế hoạch ước tính P10 là −12% và P90 là +10%. Nhân dự báo tuần tới với 0,88 và 1,10 để có hai cận. Mỗi quý, kiểm tra độ bao phủ thực tế so với mục tiêu 80%.
 
 </Concept>
 
-<Concept id="c-fc-decide" title="Dùng khoảng dự báo để ra quyết định" summary="Chọn mức đặt hàng, nhân sự hay ngân sách bằng cách so chi phí thiếu với chi phí thừa. Thiếu đắt hơn thừa thì chọn gần cận trên, và ngược lại.">
+<Concept id="c-fc-decide" title="Dùng khoảng dự báo để ra quyết định" summary="Cùng một dự báo, bạn có thể chuẩn bị nhiều hoặc ít hơn tuỳ thiệt hại khi thiếu và khi thừa.">
 
 #### Khái niệm
 
-**Quyết định dưới bất định**: chọn một mức (đặt hàng bao nhiêu, xếp bao nhiêu người) khi chỉ biết tương lai nằm trong một khoảng. Mức tốt nhất phụ thuộc vào **chi phí thiếu** so với **chi phí thừa**.
+**Quyết định dưới bất định** là chọn cách làm khi chưa biết chắc kết quả. **Chi phí thiếu** là thiệt hại khi chuẩn bị quá ít. **Chi phí thừa** là thiệt hại khi chuẩn bị quá nhiều.
 
 #### Mô tả
 
-Dự báo 1.000 đơn, khoảng 80% là 850–1.150:
+**Tìm hiểu cách chọn lượng hàng qua việc đặt hộp đóng hàng cho tháng tới.**
 
-- **Thiếu hàng đắt hơn thừa** (mất khách, phạt hợp đồng): đặt gần cận trên, ví dụ 1.100.
-- **Thừa hàng đắt hơn thiếu** (hàng tươi sống, hàng thời trang hết mùa): đặt gần hoặc dưới dự báo, ví dụ 950.
-- **Hai chi phí tương đương:** đặt gần dự báo điểm.
+Cửa hàng dự kiến có 1.000 đơn, khoảng dự báo 80% là từ 850 đến 1.150 đơn. Giả sử kho chưa có hộp nào.
 
-Đây là cùng tư duy với chọn ngưỡng ở Tuần 13: so chi phí hai loại sai, rồi chọn điểm cân bằng.
+- Nếu thiếu hộp khiến cửa hàng bị phạt giao trễ, bạn có thể đặt 1.100 hộp.
+- Nếu hộp in riêng cho Tết và khó dùng lại, bạn có thể đặt 950 hộp.
+- Nếu mỗi hộp thiếu và mỗi hộp thừa gây thiệt hại bằng nhau, hãy đặt theo **trung vị**, tức P50 của nhu cầu.
 
 #### Đặc điểm
 
-- **Tồn kho an toàn** (safety stock) chính là phần đặt thêm trên dự báo điểm để phòng thiếu hàng.
-- **Người dự báo đưa khoảng; người dùng chọn mức** theo chi phí của họ. Đừng để người dự báo "độn" sẵn vào con số.
-- **Ghi lại quyết định và kết quả** để điều chỉnh tỷ lệ chi phí qua thời gian.
-- **Kết hợp với EV** ở Tuần 7: mức tốt nhất là mức có chi phí kỳ vọng thấp nhất.
+- **Tồn kho an toàn** là lượng dự trữ thêm để ứng phó với biến động nhu cầu hoặc thời gian giao hàng.
+- Tương tự Tuần 13, hãy so hai loại thiệt hại. Ghi riêng lượng dự báo và lượng đặt.
+- Để tính **chi phí kỳ vọng** (EV, Tuần 7), nhân chi phí mỗi tình huống với xác suất tương ứng rồi cộng lại. Ưu tiên phương án có chi phí kỳ vọng thấp nhất.
 
 #### Ví dụ nghiệp vụ
 
-Bếp suất ăn hàng không dự báo 180 suất cho một chuyến, khoảng 80% từ 165 đến 190. Thiếu suất ăn làm khách không hài lòng và có thể bị khiếu nại; thừa thì huỷ một suất 80 nghìn. Bếp chọn nạp 188 suất, gần cận trên, vì chi phí thiếu cao hơn nhiều.
+**Bước 1.** Bếp suất ăn hàng không dự báo cần 180 suất, khoảng dự báo 80% là từ 165 đến 190 suất. Mỗi suất thừa phải huỷ, tốn 80 nghìn đồng.
+
+**Bước 2.** Bếp nạp 188 suất để giảm nguy cơ thiếu. Nếu khách dùng 180 suất, chi phí thừa là (188 − 180) × 80.000 = **640.000 đồng**.
+
+**Bước 3. Kiểm tra lại.** Nếu khách cần 190 suất, bếp vẫn thiếu 2 suất. Muốn biết 188 có phải lựa chọn tốt nhất, bạn cần thêm xác suất của từng mức nhu cầu và chi phí mỗi suất thiếu.
 
 </Concept>
 
