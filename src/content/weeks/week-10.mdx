@@ -93,69 +93,92 @@ Mẹo học: sau mỗi khối, thử nói lại bằng **một câu tiếng Vi�
 
 ## Bài 10.1. Confidence interval <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Mọi con số tính từ mẫu đều "rung" một chút: đo lại trên một mẫu khác sẽ ra số hơi khác. Bài này cho bạn cách nói "rung bao nhiêu".
+Trong 1.000 khách ghé tiệm bánh mì, 100 người mua hàng. Nếu bạn quan sát 1.000 khách khác, liệu vẫn có đúng 100 người mua?
 
-<Concept id="c-sample-noise" title="Vì sao con số từ mẫu luôn dao động" summary="Một tỷ lệ đo trên 1.000 khách là một lần rút thăm. Rút lần khác sẽ ra số khác. Sai số chuẩn đo độ dao động đó, và nhỏ đi theo căn bậc hai cỡ mẫu.">
+<Concept id="c-sample-noise" title="Vì sao con số từ mẫu luôn dao động" summary="Hai mẫu cùng cỡ có thể cho tỷ lệ mua khác nhau. Sai số chuẩn đo mức dao động đó.">
 
 #### Khái niệm
 
-**Giá trị thật** (true value): con số ta sẽ có nếu đo được **toàn bộ** tổng thể. **Ước lượng** (estimate): con số tính từ mẫu.
+**Tổng thể** là toàn bộ nhóm bạn muốn tìm hiểu. **Mẫu** là phần bạn quan sát. **Giá trị thật** là con số của cả tổng thể. **Ước lượng** là con số bạn tính từ mẫu.
 
-**Sai số chuẩn** (standard error, SE): độ dao động điển hình của ước lượng giữa các lần lấy mẫu. Đã gặp ở Tuần 8: SE của trung bình = sd / √n.
+**Sai số chuẩn** (standard error, viết tắt SE) đo mức dao động của ước lượng qua nhiều lần lấy mẫu theo cùng một cách.
 
 #### Mô tả
 
-Mỗi con số tính từ mẫu chỉ là **một lần rút thăm** trong rất nhiều lần có thể: đo trên một mẫu khác sẽ ra số hơi khác. Mức "rung" đó được đo bằng **sai số chuẩn** (SE). Với một tỷ lệ p đo trên n người:
+**Tìm hiểu sai số chuẩn qua tỷ lệ mua hàng tại một tiệm bánh mì.**
+
+Ở đây, **tỷ lệ chuyển đổi** là tỷ lệ khách mua trong số khách ghé tiệm. Giả sử bạn chọn khách ngẫu nhiên và các khách quyết định mua độc lập với nhau.
+
+Gọi số khách được chọn là **cỡ mẫu** n. Gọi tỷ lệ mua trong mẫu là p. Bạn ước tính SE bằng công thức sau.
 
 > SE của tỷ lệ = √(p × (1 − p) / n)
 
+Dấu √ chỉ căn bậc hai. Với trung bình mẫu, SE = sd / √n (Tuần 8). Độ lệch chuẩn (sd) đo mức phân tán quanh trung bình.
+
 #### Đặc điểm
 
-- **SE giảm theo √n:** mẫu gấp 4 lần thì SE giảm một nửa (CLT Tuần 8).
-- **SE chỉ đo sai số ngẫu nhiên.** Nó không đo được bias (Tuần 9): mẫu lệch thì SE nhỏ đến mấy cũng sai.
-- **Tỷ lệ gần 50% dao động nhiều nhất,** tỷ lệ gần 0% hoặc 100% dao động ít hơn (vì p × (1 − p) lớn nhất khi p = 0,5).
-- **"pp" (điểm phần trăm)** là đơn vị chênh lệch giữa hai tỷ lệ: từ 10% lên 12% là +2 pp, tức tăng 20% tương đối. Luôn nói rõ đang dùng đơn vị nào.
+- Giữ nguyên p, tăng cỡ mẫu gấp 4 lần thì SE giảm một nửa.
+- Cùng cỡ mẫu, SE lớn nhất khi p = 0,5 (50%) và nhỏ dần khi p gần 0% hoặc 100%.
+- SE chỉ đo dao động ngẫu nhiên. Mẫu chỉ gồm khách giờ cao điểm có thể thiếu đại diện dù SE nhỏ.
+- **Điểm phần trăm** (pp) đo chênh lệch giữa hai tỷ lệ. Từ 10% lên 12% là tăng 2 pp, tương đương tăng 2 / 10 = 20% so với ban đầu.
 
 #### Ví dụ minh hoạ
 
-Bạn đo tỷ lệ chuyển đổi trên 1.000 khách: 10%. Nếu đo lại trên 1.000 khách khác, con số sẽ hơi khác (8,9%, 11,2%…). Ước lượng 10% là **một lần rút thăm** trong rất nhiều lần có thể.
+**Bước 1. Tính tỷ lệ.** Trong 1.000 khách có 100 người mua. Tỷ lệ mua là 100 / 1.000 = **10%**. Mẫu khác có thể cho 8,9% hoặc 11,2%.
 
-Với p = 10%, n = 1.000: SE = √(0,1 × 0,9 / 1.000) ≈ 0,95 điểm phần trăm (pp).
+**Bước 2. Tính SE.** Với p = 0,1 và n = 1.000, SE ≈ √(0,1 × 0,9 / 1.000) ≈ 0,00949, tức **0,95 pp**.
+
+**Bước 3. Kiểm tra lại trong Excel.** Nhập 1000 vào A2, 10% vào B2 và `=SQRT(B2*(1-B2)/A2)` vào C2. Hàm SQRT tính căn bậc hai. Định dạng C2 theo phần trăm với hai chữ số thập phân. Kết quả hiển thị là 0,95%.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo tuần: "Tỷ lệ chuyển đổi chi nhánh A tuần này 10%, tuần trước 11%, giảm 1 pp." Chi nhánh có khoảng 1.000 khách mỗi tuần, nên SE khoảng 1 pp. Giảm 1 pp nằm trong mức "rung" bình thường; chưa cần họp khẩn.
+Chi nhánh A theo dõi khoảng 1.000 khách mỗi tuần. Tỷ lệ mua giảm từ 11% xuống 10%, tức giảm 1 pp. SE tuần trước là 0,99 pp, tuần này là 0,95 pp. Cả hai đều xấp xỉ 1 pp.
+
+Giả sử kết quả tuần này độc lập với tuần trước. SE của **chênh lệch giữa hai tuần** là √(0,99² + 0,95²) ≈ 1,37 pp. Mức giảm 1 pp chưa đủ để kết luận tỷ lệ mua thật đã giảm.
 
 </Concept>
 
-<Concept id="c-ci" title="Confidence interval (khoảng tin cậy)" summary="CI 95% ≈ ước lượng ± 1,96 × SE. Khoảng càng hẹp, ước lượng càng chắc. Mẫu gấp 4 thì khoảng hẹp một nửa.">
+<Concept id="c-ci" title="Confidence interval (khoảng tin cậy)" summary="Khi báo cáo tỷ lệ, hãy ghi cả khoảng tin cậy và cỡ mẫu.">
 
 #### Khái niệm
 
-**Confidence interval** (khoảng tin cậy, CI) là một khoảng quanh ước lượng, cho biết khoảng dao động hợp lý của giá trị thật. Hay dùng nhất là CI 95%:
+**Khoảng tin cậy** (confidence interval, viết tắt CI) là khoảng ước tính cho giá trị thật. Với mẫu đủ lớn, bạn có thể dùng công thức gần đúng sau.
 
 > CI 95% ≈ ước lượng ± 1,96 × SE
 
-Với tỷ lệ: CI 95% ≈ p ± 1,96 × √(p × (1 − p) / n)
+Với tỷ lệ, CI 95% ≈ p ± 1,96 × √(p × (1 − p) / n).
+
+Phần 1,96 × SE gọi là **biên sai số**. Dấu ± nhắc bạn trừ biên sai số để tìm đầu dưới và cộng để tìm đầu trên.
 
 #### Mô tả
 
-Số 1,96 đến từ phân phối normal (Tuần 7): khoảng 95% giá trị nằm trong ± 1,96 độ lệch chuẩn quanh trung bình. Nhờ CLT (Tuần 8), ước lượng từ mẫu đủ lớn có phân phối gần normal.
+**Tìm hiểu khoảng tin cậy qua việc báo cáo tỷ lệ mua hàng của tiệm bánh mì.**
+
+Bạn có thể báo cáo với chủ tiệm "Tỷ lệ mua là 10% (CI 95% từ 8,1% đến 11,9%, n = 1.000)."
+
+Hệ số 1,96 đến từ **phân phối chuẩn** hình chuông (Tuần 7). Khoảng 95% giá trị trong phân phối này cách trung bình không quá 1,96 độ lệch chuẩn. Khi mẫu đủ lớn, tỷ lệ từ các lần lấy mẫu cũng có phân phối gần chuẩn (Tuần 8).
 
 #### Đặc điểm
 
-- **Khoảng càng hẹp, ước lượng càng chắc.** Mẫu lớn gấp 4 lần thì khoảng hẹp đi một nửa.
-- **CI 99% rộng hơn CI 95%** (dùng 2,58 thay cho 1,96): muốn chắc hơn thì phải chấp nhận khoảng rộng hơn.
-- **Công thức nhanh này** hoạt động tốt khi n × p và n × (1 − p) đều từ khoảng 10 trở lên. Tỷ lệ rất nhỏ trên mẫu nhỏ cần cách tính khác (thư viện sẽ lo).
-- **Báo cáo con số luôn kèm CI** (hoặc ít nhất kèm cỡ mẫu): "10% (8,1% đến 11,9%, n = 1.000)".
+- Giữ nguyên tỷ lệ và mức tin cậy, tăng cỡ mẫu gấp 4 lần thì độ rộng khoảng giảm một nửa.
+- Cùng dữ liệu, CI 99% rộng hơn CI 95% vì dùng hệ số 2,58 thay cho 1,96.
+- Đếm số khách mua (n × p) và không mua (n × (1 − p)). Mỗi nhóm nên có khoảng 10 người trở lên. Nếu ít hơn, công thức có thể thiếu chính xác.
 
 #### Ví dụ minh hoạ
 
-Với p = 10%, n = 1.000: 10% ± 1,9 pp, tức **8,1% đến 11,9%**. Với n = 10.000: 10% ± 0,6 pp, tức **9,4% đến 10,6%**.
+**Bước 1. Tính biên sai số.** Với 1.000 khách và tỷ lệ mua 10%, bạn được 1,96 × 0,95 ≈ **1,9 pp**.
+
+**Bước 2. Tìm hai đầu.** Lấy 10% trừ và cộng 1,9 pp. CI 95% xấp xỉ **8,1% đến 11,9%**.
+
+**Bước 3. Kiểm tra lại trong Excel.** Dùng B2 và C2 ở ví dụ trước. Nhập `=B2-1.96*C2` và `=B2+1.96*C2` vào hai ô trống. Hiển thị theo phần trăm với một chữ số thập phân. Nếu Excel dùng dấu phẩy thập phân, thay `1.96` bằng `1,96`.
+
+Với 10.000 khách và cùng tỷ lệ mua 10%, biên sai số còn khoảng 0,6 pp. CI 95% là **9,4% đến 10,6%**.
 
 #### Ví dụ nghiệp vụ
 
-Khảo sát 400 khách: 62% hài lòng. CI 95% ≈ 62% ± 1,96 × √(0,62 × 0,38 / 400) ≈ 62% ± 4,8 pp, tức khoảng 57% đến 67%. Mục tiêu KPI là 65%: nằm trong khoảng, nên chưa thể nói chắc là đã đạt hay chưa đạt.
+Trong 400 khách được khảo sát, 62% hài lòng. Biên sai số là 1,96 × √(0,62 × 0,38 / 400) ≈ 4,8 pp. CI 95% từ 57,2% đến 66,8%, làm tròn là **57% đến 67%**.
+
+Cửa hàng dùng tỷ lệ hài lòng làm **chỉ số đánh giá kết quả** (KPI). Mục tiêu là 65%. CI vẫn chứa 65% nên chưa đủ bằng chứng kết luận tỷ lệ thật dưới 65%.
 
 </Concept>
 
@@ -173,109 +196,135 @@ tests={[
   { code: "a = ci_95(0.1, 1000); b = ci_95(0.1, 4000); assert abs((b[1]-b[0]) / (a[1]-a[0]) - 0.5) < 1e-9", message: "Mẫu gấp 4 thì khoảng hẹp đi một nửa" },
 ]} />
 
-<Concept id="c-ci-read" title="Đọc CI cho đúng, và CI của một chênh lệch" summary="CI là về cách tính, không phải '95% xác suất giá trị thật nằm trong đây'. Với A/B test, nhìn CI của chênh lệch: có chứa 0 không, và đầu thấp có đủ đáng làm không.">
+<Concept id="c-ci-read" title="Đọc CI cho đúng, và CI của một chênh lệch" summary="Khoảng tin cậy của chênh lệch B − A có chứa 0 không? Mức tăng có đủ bù chi phí không?">
 
 #### Khái niệm
 
-**Cách đọc chính xác:** "nếu lặp lại việc lấy mẫu rất nhiều lần, khoảng 95% các khoảng tính theo cách này sẽ chứa giá trị thật".
+**Mức tin cậy 95%** mô tả cách lập khoảng. Nếu các giả định phù hợp và bạn lặp lại quy trình lấy mẫu rất nhiều lần, khoảng 95% các khoảng lập được sẽ chứa giá trị thật.
 
-**Cách đọc thực dụng:** giá trị thật **hợp lý** nằm đâu đó trong khoảng; khoảng càng hẹp, ước lượng càng chắc.
+Tránh viết "có 95% xác suất giá trị thật nằm trong khoảng này". Khoảng vừa tính có thể chứa hoặc bỏ sót giá trị thật.
 
 #### Mô tả
 
-Trong A/B test, thứ ta cần là **CI của chênh lệch** B − A, không phải CI riêng của từng nhóm. Hai câu hỏi khi đọc nó:
+**Tìm hiểu cách đọc CI qua hai giao diện đặt cơm văn phòng.**
 
-1. **Khoảng có chứa 0 không?** Có chứa: chưa đủ bằng chứng có khác biệt.
-2. **Đầu thấp của khoảng có đủ đáng làm không?** Nếu cả trường hợp xấu nhất hợp lý vẫn đáng làm, quyết định dễ.
+Trong **thử nghiệm A/B**, bạn chia ngẫu nhiên khách thành hai nhóm. Nhóm A dùng giao diện cũ, nhóm B dùng giao diện mới.
+
+Khi đọc **CI của chênh lệch B − A**, hãy hỏi hai câu.
+
+1. **Khoảng có chứa 0 không?** Nếu có, dữ liệu vẫn phù hợp với khả năng hai tỷ lệ thật bằng nhau.
+2. **Mức tăng ở đầu dưới có đủ bù chi phí không?** Nếu có, bạn có thêm cơ sở để triển khai.
 
 #### Đặc điểm
 
-- **CI cho nhiều thông tin hơn p-value:** vừa cho biết có khác biệt không, vừa cho biết khác biệt **lớn cỡ nào**.
-- **Hai CI của A và B chồng lên nhau** chưa chắc có nghĩa là không khác biệt; muốn kết luận phải nhìn CI **của chênh lệch**.
-- **Không nói "95% xác suất giá trị thật nằm trong khoảng này"** trong văn bản chính thức; nói "khoảng tin cậy 95%" là đủ.
+- Hai CI riêng của A và B có thể chồng lên nhau dù CI của chênh lệch không chứa 0.
+- Với hai nhóm độc lập, để tính SE của chênh lệch, bạn nhân từng SE với chính nó. Cộng hai kết quả rồi lấy căn bậc hai. Trong Excel, nếu hai SE nằm ở C2 và C3, nhập `=SQRT(C2^2+C3^2)`.
+- Giá trị thật vẫn có thể nằm ngoài khoảng.
 
 #### Ví dụ minh hoạ
 
-Conversion A = 10%, B = 12%:
+**Bước 1. Tính chênh lệch.** Tỷ lệ đặt hàng của A là 10%, của B là 12%. Chênh lệch B − A = **+2 pp**.
 
-- n = 1.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **−0,7 đến +4,7 pp**. Khoảng chứa 0: B có thể không hơn A, thậm chí kém hơn.
-- n = 10.000 mỗi nhóm: chênh lệch +2 pp, CI 95% khoảng **+1,1 đến +2,9 pp**. Khoảng không chứa 0, và cả đầu thấp vẫn dương.
+**Bước 2. Tính với 1.000 khách mỗi nhóm.** SE của A khoảng 0,95 pp, của B khoảng 1,03 pp. SE của chênh lệch xấp xỉ 1,40 pp. CI 95% là 2 ± 1,96 × 1,40, tức khoảng **−0,7 đến +4,7 pp**. Khoảng chứa 0. B có thể kém hơn A.
+
+**Bước 3. Kiểm tra lại với 10.000 khách mỗi nhóm.** Giữ nguyên hai tỷ lệ. SE của chênh lệch còn khoảng 0,44 pp. Tính 2 ± 1,96 × 0,44, bạn được CI 95% từ **+1,1 đến +2,9 pp**. Cả hai đầu đều dương. Trung điểm (1,1 + 2,9) / 2 vẫn là 2 pp.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo A/B test viết tốt: "Giao diện B tăng tỷ lệ đặt hàng thêm 1,8 pp (CI 95%: +0,9 đến +2,7 pp). Ngay cả ở đầu thấp +0,9 pp, lợi nhuận tăng thêm vẫn vượt chi phí triển khai. Đề xuất triển khai."
+Trong một thử nghiệm khác, tỷ lệ đặt hàng của B cao hơn A 1,8 pp. CI 95% từ +0,9 đến +2,7 pp. Nếu ngay cả mức tăng 0,9 pp cũng đủ bù chi phí và có lãi, bạn có cơ sở đề xuất triển khai.
 
 </Concept>
 
 ## Bài 10.2. p-value và ý nghĩa thống kê <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-p-value là con số thống kê được dùng nhiều nhất và bị hiểu sai nhiều nhất. Bài này đi chậm qua từng bước.
+Nếu hai giao diện hiệu quả như nhau, bạn có dễ gặp chênh lệch từ 2 pp trở lên theo bất kỳ hướng nào không? **p-value** giúp bạn trả lời câu hỏi này.
 
-<Concept id="c-h0" title="Giả thuyết H0 và H1" summary="H0: không có khác biệt, mọi chênh lệch do may rủi. H1: có khác biệt. Kiểm định hỏi: dữ liệu có đủ mâu thuẫn với H0 để bác bỏ nó không?">
+<Concept id="c-h0" title="Giả thuyết H0 và H1" summary="Chưa đủ bằng chứng bác bỏ H0 có nghĩa là gì?">
 
 #### Khái niệm
 
-- **H0** (null hypothesis, giả thuyết không): "A và B không khác nhau, mọi chênh lệch là do may rủi".
-- **H1** (alternative hypothesis, giả thuyết đối): "A và B khác nhau".
+**Giả thuyết** là nhận định bạn muốn kiểm tra. Trong bài này, bạn so sánh hai tỷ lệ thật.
 
-**Kiểm định giả thuyết** (hypothesis testing) không chứng minh H1 trực tiếp. Nó hỏi: **nếu H0 đúng, dữ liệu như thế này có lạ không?** Nếu rất lạ, ta bác bỏ H0.
+- **H0** (giả thuyết không, null hypothesis) cho rằng hai tỷ lệ bằng nhau.
+- **H1** (giả thuyết đối, alternative hypothesis) cho rằng hai tỷ lệ khác nhau.
+
+**Kiểm định giả thuyết** giúp bạn quyết định có đủ bằng chứng bác bỏ H0 hay chưa. Khi xét cả khả năng B cao hơn và thấp hơn A, bạn đang làm **kiểm định hai phía**.
 
 #### Mô tả
 
-Giống phiên toà: bị cáo được coi là **vô tội** (H0) cho đến khi có đủ bằng chứng. Hai kết quả có thể:
+**Tìm hiểu H0 và H1 qua chính sách đổi trả của một cửa hàng quần áo.**
 
-- **Bác bỏ H0** ("có tội"): bằng chứng đủ mạnh.
-- **Không bác bỏ H0** ("không đủ bằng chứng kết tội"): **không** có nghĩa là đã chứng minh vô tội.
+Cửa hàng muốn biết chính sách mới có thay đổi tỷ lệ mua lại không. Theo H0, tỷ lệ mua lại bằng nhau giữa hai chính sách. Theo H1, tỷ lệ này có thể tăng hoặc giảm.
 
-Áp vào A/B test: không bác bỏ được H0 **không có nghĩa** A và B như nhau, chỉ là dữ liệu chưa đủ để thấy khác biệt.
+- **Bác bỏ H0.** Có đủ bằng chứng về khác biệt theo tiêu chí đã chọn.
+- **Không bác bỏ H0.** Chưa đủ bằng chứng về khác biệt. Bạn chưa thể khẳng định hai chính sách hiệu quả như nhau.
 
 #### Đặc điểm
 
-- **H0 luôn là "không có gì xảy ra"**: không khác biệt, không tác động.
-- **Có hai kiểu sai:** bác bỏ H0 khi nó đúng (báo động nhầm, như test 99% ở Tuần 8) và không bác bỏ H0 khi nó sai (bỏ sót tác động thật, hay gặp khi mẫu nhỏ).
-- **Ngưỡng 0,05** quy ước rằng ta chấp nhận khoảng 5% rủi ro báo động nhầm khi H0 đúng.
-- **H0 và H1 phải viết ra trước** khi chạy thí nghiệm (chống confirmation bias, Tuần 9).
+- **Báo động nhầm** là bác bỏ H0 khi H0 đúng, giống trường hợp người không mắc bệnh vẫn nhận kết quả dương tính trong ví dụ xét nghiệm 99% ở Tuần 8.
+- **Bỏ sót** là không bác bỏ H0 khi H0 sai. Mẫu nhỏ dễ bỏ sót khác biệt nhỏ.
+- **Mức ý nghĩa** là ngưỡng rủi ro báo động nhầm. Với ngưỡng 0,05, nếu H0 đúng và kiểm định phù hợp, tỷ lệ báo động nhầm qua nhiều lần thử được kiểm soát ở mức 5%.
+- Ghi trước H0, H1 và ngưỡng quyết định để tránh chọn cách phân tích theo kết quả mong muốn (Tuần 9).
 
 #### Ví dụ nghiệp vụ
 
-Thử chính sách đổi trả mới. H0: tỷ lệ mua lại của nhóm có chính sách mới **bằng** nhóm chính sách cũ. H1: khác nhau. Nếu sau thí nghiệm không bác bỏ được H0, báo cáo viết: "chưa thấy bằng chứng chính sách mới thay đổi tỷ lệ mua lại", không viết "chính sách mới vô tác dụng".
+**Bước 1. Chia ngẫu nhiên.** Cho 1.000 khách dùng chính sách cũ và 1.000 khách dùng chính sách mới.
+
+**Bước 2. Đếm khách mua lại.** Trong cùng thời gian, nhóm cũ có 100 người mua lại, nhóm mới có 120 người. Tỷ lệ lần lượt là 10% và 12%.
+
+**Bước 3. Kiểm tra lại.** Chênh lệch là 12% − 10% = 2 pp. CI 95% từ −0,7 đến +4,7 pp chứa 0. Chưa đủ bằng chứng cho thấy chính sách mới thay đổi tỷ lệ mua lại.
 
 </Concept>
 
-<Concept id="c-pvalue" title="p-value" summary="Nếu H0 đúng, xác suất thấy chênh lệch lớn bằng hoặc hơn mức quan sát được. p nhỏ: khó là may rủi. p lớn: chưa đủ bằng chứng.">
+<Concept id="c-pvalue" title="p-value" summary="Nếu H0 đúng, kết quả bạn quan sát được bất thường đến đâu?">
 
 #### Khái niệm
 
-**p-value** = nếu H0 đúng (thật sự không khác nhau), xác suất thấy chênh lệch **lớn bằng hoặc hơn** chênh lệch quan sát được.
+**p-value** là xác suất gặp kết quả lệch khỏi dự kiến ít nhất bằng mức đã quan sát, nếu H0 và các giả định của phép kiểm định đều đúng. Với kiểm định hai phía, bạn xét cả hai hướng lệch.
 
 #### Mô tả
 
-- p nhỏ (thường dưới 0,05): chênh lệch như vậy **khó xảy ra do may rủi** → "có ý nghĩa thống kê".
-- p lớn: chênh lệch có thể chỉ do may rủi → **chưa đủ bằng chứng**. Không có nghĩa là "chứng minh A và B giống nhau".
+**Tìm hiểu p-value qua trò tung đồng xu chọn đội giao bóng.**
+
+Bạn tung 10 lần và được 8 lần sấp. Theo H0, đồng xu cân đối nên bạn dự kiến có 5 lần sấp. Cả 8 sấp và 2 sấp đều cách mức dự kiến 3 lần, theo hai hướng ngược nhau.
+
+Ở Bài 10.1, p là tỷ lệ mẫu. Từ đây, p viết tắt cho p-value. Bài này chọn ngưỡng 0,05. Khi p dưới 0,05, bạn bác bỏ H0 và gọi kết quả là **có ý nghĩa thống kê**. Với p từ 0,05 trở lên, bạn chưa bác bỏ H0.
 
 #### Đặc điểm
 
-- **p phụ thuộc vào cả độ lớn chênh lệch và cỡ mẫu.** Cùng chênh lệch 2 pp, mẫu 1.000 cho p ≈ 0,17, mẫu 10.000 cho p dưới 0,001 (ô code bài 10.4).
-- **0,05 là quy ước,** không phải ranh giới tự nhiên. p = 0,049 và p = 0,051 gần như là cùng một mức bằng chứng.
-- **p-value và CI luôn khớp nhau:** p dưới 0,05 tương ứng với CI 95% của chênh lệch không chứa 0.
+- p-value phụ thuộc cả mức chênh lệch và cỡ mẫu. Với A đạt 10% và B đạt 12%, phép kiểm định ở Bài 10.4 cho p ≈ 0,17 với 1.000 khách mỗi nhóm và p dưới 0,001 với 10.000 khách mỗi nhóm.
+- 0,05 là ngưỡng quy ước. Hai kết quả p = 0,049 và p = 0,051 cho mức bằng chứng gần nhau.
+- Với kiểm định hai phía và CI 95% tương ứng, p dưới 0,05 khi CI của chênh lệch không chứa 0. Dùng hai phương pháp khác nhau có thể cho kết luận khác nhau khi kết quả sát ngưỡng.
 
 #### Ví dụ minh hoạ
 
-Hình dung bằng đồng xu (Tuần 8): bạn nghi đồng xu bị lệch. H0: đồng xu cân. Tung 10 lần ra 8 sấp. Nếu đồng xu cân, xác suất ra 8 sấp trở lên (hoặc 8 ngửa trở lên) khoảng 11%. Đó là p-value ≈ 0,11: chưa đủ lạ để kết luận đồng xu lệch. Tung 100 lần ra 80 sấp thì p rất nhỏ: gần như không thể do may rủi.
+**Bước 1. Đếm các khả năng.** Mỗi lần tung có 2 kết quả. Với đồng xu cân đối, 10 lần tung độc lập cho 2¹⁰ = 1.024 chuỗi có xác suất bằng nhau.
+
+**Bước 2. Tính cả hai phía.** Để có đúng 8 sấp, bạn chọn 2 vị trí ra ngửa trong 10 lần tung. Có 10 × 9 / 2 = 45 cách vì đổi thứ tự hai vị trí vẫn cho cùng một chuỗi.
+
+Có thêm 10 chuỗi ra 9 sấp và 1 chuỗi ra 10 sấp. Tổng cộng có 56 chuỗi ra ít nhất 8 sấp. Phía có ít nhất 8 ngửa cũng có 56 chuỗi.
+
+**Bước 3. Kiểm tra lại.** Nhập `=2*(45+10+1)/2^10` trong Excel. p-value = 112 / 1.024 ≈ **0,11**, tức khoảng **11%**. Chưa đủ bằng chứng kết luận đồng xu lệch.
+
+Nếu tung 100 lần độc lập được 80 sấp, tỷ lệ sấp vẫn là 80%. Lúc này p-value rất nhỏ, dưới 0,001.
 
 #### Ví dụ nghiệp vụ
 
-A/B test nút "Mua ngay" màu cam so với màu xanh: p = 0,02. Câu viết đúng: "Nếu màu nút không ảnh hưởng gì, chỉ khoảng 2% khả năng thấy chênh lệch lớn như vậy. Khác biệt khó là do may rủi." Câu viết sai: "98% khả năng nút cam tốt hơn."
+Thử hai màu cam và xanh cho nút "Mua ngay", bạn được p = 0,02. Giả sử hai màu cho cùng tỷ lệ mua thật và các giả định đều đúng. Khi đó, xác suất gặp chênh lệch lớn như đã thấy hoặc lớn hơn là 2% khi xét cả hai hướng. Bạn không thể suy ra nút cam có 98% khả năng tốt hơn.
 
 </Concept>
 
-<Concept id="c-p-myths" title="Ba ngộ nhận về p-value" summary="p không phải xác suất H0 đúng; p nhỏ không có nghĩa hiệu ứng lớn; p lớn không có nghĩa không có hiệu ứng.">
+<Concept id="c-p-myths" title="Ba ngộ nhận về p-value" summary="Khi đọc p-value, hãy xem cả mức chênh lệch và khoảng tin cậy.">
 
 #### Khái niệm
 
-Ba cách hiểu sai p-value phổ biến nhất, gặp cả trong báo cáo của người có kinh nghiệm.
+p-value càng nhỏ, dữ liệu càng khó giải thích theo H0 nếu các giả định khác đều đúng. Bạn cần xem thêm mức thay đổi và CI để ra quyết định.
 
 #### Mô tả
+
+**Tìm hiểu ba ngộ nhận về p-value qua thử nghiệm giao diện đặt đồ ăn.**
+
+Bạn đo **hiệu ứng** của giao diện mới bằng mức thay đổi tỷ lệ khách đặt món.
 
 | Ngộ nhận | Thực ra |
 | --- | --- |
@@ -283,18 +332,23 @@ Ba cách hiểu sai p-value phổ biến nhất, gặp cả trong báo cáo củ
 | p nhỏ nghĩa là hiệu ứng lớn | Mẫu rất lớn thì hiệu ứng rất nhỏ cũng cho p nhỏ |
 | p = 0,06 nghĩa là không có hiệu ứng | Chỉ là chưa đủ bằng chứng với cỡ mẫu này |
 
-Ngộ nhận thứ nhất chính là **đảo điều kiện** ở Tuần 8: p-value là P(dữ liệu lạ như vậy | H0 đúng), còn câu hỏi ta muốn là P(H0 đúng | dữ liệu). Hai con số khác nhau, giống như P(dương tính | bệnh) khác P(bệnh | dương tính).
+Ngộ nhận đầu là **đảo điều kiện** (Tuần 8), tức đổi chỗ điều đã giả sử với điều cần tính xác suất. Bạn đang giả sử H0 đúng để tính p-value. Muốn tính xác suất H0 đúng khi đã thấy dữ liệu, bạn cần thêm thông tin.
 
 #### Đặc điểm
 
-- **Ngộ nhận 1** khiến người đọc quá tự tin vào kết quả.
-- **Ngộ nhận 2** khiến công ty triển khai những thay đổi quá nhỏ để đáng làm (bài 10.3).
-- **Ngộ nhận 3** khiến công ty bỏ những ý tưởng tốt chỉ vì thí nghiệm quá nhỏ (tình huống cuối tuần).
-- **Thử nhiều test cùng lúc** (20 chỉ số, 20 phân khúc), trung bình 1 trong 20 test sẽ có p dưới 0,05 do tình cờ, dù không có gì thật. Đừng "đi câu" p nhỏ.
+- Để biết thay đổi có đáng làm không, hãy xem mức tăng, CI và chi phí (Bài 10.3).
+- Nếu p = 0,06 ở ngưỡng 0,05, hãy xem CI còn chứa những mức tăng đáng quan tâm nào.
+- Thử riêng 20 chỉ số hoặc 20 nhóm khách có thể làm tăng cơ hội gặp p nhỏ do tình cờ.
 
 #### Ví dụ nghiệp vụ
 
-Team chạy A/B test rồi cắt kết quả theo 20 tỉnh. Có 1 tỉnh p = 0,04, báo cáo viết "giao diện mới hiệu quả ở Đà Nẵng". Với 20 lần thử, gặp 1 kết quả như vậy là bình thường dù không có hiệu ứng nào. Muốn tin, cần chạy lại thí nghiệm riêng cho Đà Nẵng.
+**Bước 1. Đếm số lần thử.** Bạn so sánh hai giao diện tại 20 tỉnh, thành phố. Chỉ Đà Nẵng có p dưới 0,05, với p = 0,04.
+
+**Bước 2. Ước tính số báo động nhầm.** Giả sử H0 đúng ở cả 20 nơi và mỗi kiểm định có tỷ lệ báo động nhầm 5%. Trung bình mỗi đợt có 20 × 0,05 = **1 báo động nhầm**.
+
+**Bước 3. Kiểm tra lại.** Trong 100 đợt như vậy, tổng số phép kiểm định là 100 × 20 = 2.000. Bạn dự kiến có 2.000 × 5% = 100 báo động nhầm. Mỗi đợt có thể gặp 0, 1 hoặc nhiều hơn.
+
+Hãy coi kết quả ở Đà Nẵng là gợi ý. Bạn có thể kiểm tra lại bằng thử nghiệm riêng với kế hoạch xác định từ trước.
 
 </Concept>
 
