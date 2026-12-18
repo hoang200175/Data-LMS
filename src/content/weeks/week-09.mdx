@@ -1,7 +1,7 @@
 ---
 week: 9
 title: Tương quan, nhân quả và bias
-minutes: 225
+minutes: 235
 goals:
   - "Phân biệt tương quan và nhân quả; tìm được confounder trong một kết luận."
   - "Nhận ra sampling bias và 4 loại bias hay gặp: selection, survivorship, confirmation, thiếu dữ liệu không ngẫu nhiên."
@@ -80,7 +80,7 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 5 phần lý thuyết (14 khối), tự nghĩ ví dụ của mình | 55 đến 65 phút |
+| Đọc 5 phần lý thuyết (14 khối), tự nghĩ ví dụ của mình | 65 đến 75 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm Bank Marketing) | 60 đến 70 phút |
 | 4 tình huống | 45 phút |
@@ -88,184 +88,211 @@ Mẹo học: sau mỗi khối, nghĩ ra **một ví dụ từ chính công việ
 | Nghe podcast | 6 phút |
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 40 phút đến 3 giờ 55 phút** |
+| **Tổng** | **khoảng 3 giờ 50 phút đến 4 giờ 5 phút** |
 
 </div>
 
 ## Bài 9.1. Tương quan không phải nhân quả <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Hai con số cùng tăng giảm với nhau là chuyện rất hay gặp trong báo cáo. Bài này giúp bạn liệt kê **mọi cách giải thích** cho hiện tượng đó, trước khi chọn cách giải thích "A gây ra B".
+Giả sử các cửa hàng chi nhiều tiền quảng cáo thường có doanh thu cao. Nếu bạn tăng ngân sách quảng cáo, doanh thu có tăng theo không?
 
-<Concept id="c-corr-cause" title="Tương quan và nhân quả: bốn cách giải thích" summary="Hai biến đi cùng nhau có thể do A gây ra B, B gây ra A, một biến C gây ra cả hai, hoặc tình cờ. Nhân quả chỉ là một trong bốn.">
+<Concept id="c-corr-cause" title="Tương quan và nhân quả: bốn cách giải thích" summary="Hai việc thường đi cùng nhau có thể vì việc này gây ra việc kia, vì có nguyên nhân chung hoặc vì tình cờ.">
 
 #### Khái niệm
 
-**Tương quan** (correlation): hai biến có xu hướng thay đổi cùng nhau. Khi A cao thì B thường cao (tương quan thuận), hoặc thường thấp (tương quan nghịch).
+**Biến** là thông tin có thể nhận các giá trị khác nhau, như tiền quảng cáo hay doanh thu của từng cửa hàng.
 
-**Nhân quả** (causation): thay đổi A **làm** B thay đổi. Nếu ta can thiệp vào A (tăng ngân sách, đổi giá), B sẽ đổi theo.
+**Tương quan** (correlation) mô tả xu hướng thay đổi cùng nhau của hai biến. **Tương quan thuận** nghĩa là khi A cao, B thường cũng cao. **Tương quan nghịch** nghĩa là khi A cao, B thường thấp.
 
-Tương quan chỉ nói "đi cùng nhau". Nhân quả nói "nếu tôi làm A, B sẽ đổi". Quyết định kinh doanh cần cái thứ hai.
+**Quan hệ nhân quả** (causation) nghĩa là thay đổi A làm B thay đổi. Chẳng hạn, quảng cáo có tác động nếu cửa hàng bán được nhiều bánh hơn khi tăng ngân sách so với khi giữ nguyên, trong cùng điều kiện.
 
 #### Mô tả
 
-Khi thấy A và B đi cùng nhau, có bốn cách giải thích:
+**Tìm hiểu bốn cách giải thích tương quan qua việc bán bánh Trung thu.**
 
-1. **A gây ra B** (nhân quả thật).
-2. **B gây ra A** (đảo chiều): cửa hàng bán chạy nên được cấp thêm ngân sách quảng cáo, chứ không phải quảng cáo làm bán chạy.
-3. **Một biến thứ ba C gây ra cả A và B**: đây là **confounder** (biến gây nhiễu), khối tiếp theo.
-4. **Tình cờ**, nhất là khi dữ liệu ít hoặc thử rất nhiều cặp biến.
+Gọi tiền quảng cáo là A và doanh thu là B. Gần rằm tháng Tám, cả hai cùng tăng. Hãy xét bốn khả năng thường gặp.
+
+1. **A làm tăng B.** Quảng cáo giúp nhiều người biết đến cửa hàng và đặt bánh.
+2. **B tác động ngược lại A.** Thấy doanh thu tuần trước cao, chủ cửa hàng tăng tiền quảng cáo tuần này. Đây là **nhân quả đảo chiều**.
+3. **C ảnh hưởng đến cả A và B.** Càng gần Tết Trung thu, cửa hàng càng đẩy mạnh quảng cáo và khách càng mua nhiều bánh. Thời điểm trong mùa là **biến gây nhiễu** (confounder) vì ảnh hưởng đến cả hai.
+4. **Tình cờ.** Nếu chỉ xem vài ngày, bạn có thể bắt gặp hai con số cùng tăng dù chúng không tác động đến nhau.
 
 <div class="callout">**Ý chính bắt buộc:** tương quan không chứng minh nhân quả. Trước khi nói "A làm tăng B", hỏi: có biến C nào gây ra cả hai không (confounder)? Mỗi kết luận phải ghi rõ là "tương quan" hay "nhân quả".</div>
 
 #### Đặc điểm
 
-- **Tương quan dễ tìm, nhân quả khó chứng minh.** Một dòng `df.corr()` cho ra hàng chục tương quan; mỗi kết luận nhân quả cần lý lẽ và thường cần thí nghiệm.
-- **Tương quan vẫn có ích:** để dự báo (khách có hành vi X thường rời đi), để khoanh vùng nơi cần điều tra.
-- **Thử càng nhiều cặp biến,** càng chắc chắn gặp vài tương quan "đẹp" do tình cờ. Một tương quan bất ngờ cần được kiểm tra lại trên dữ liệu khác.
-- **Ngôn ngữ phải khớp bằng chứng:** "đi kèm với", "liên quan đến" cho tương quan; "làm tăng", "nhờ", "do" cho nhân quả.
+- Nhiều cách giải thích có thể cùng đúng. Chủ cửa hàng tăng ngân sách vì bán chạy, rồi quảng cáo lại giúp bán thêm.
+- Với bảng `df` chỉ gồm các cột số, lệnh Python `df.corr()` đo tương quan giữa từng cặp cột. Càng thử nhiều cặp, bạn càng dễ gặp kết quả nổi bật do tình cờ.
+- Tương quan có thể giúp dự báo. Hãy kiểm tra lại trên dữ liệu khác trước khi dùng.
+- Khi mới thấy tương quan, hãy viết **"đi kèm với"** hoặc **"có liên quan đến"**. Chỉ dùng **"làm tăng"**, **"nhờ"** hoặc **"do"** khi có bằng chứng về nguyên nhân.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo: "Khách xem trang so sánh giá có tỷ lệ mua cao gấp 3 lần." Câu viết đúng là "khách xem trang so sánh giá **đi kèm với** tỷ lệ mua cao hơn". Rất có thể khách đã gần quyết định mua mới đi so sánh giá (đảo chiều). Đưa trang so sánh lên trang chủ chưa chắc tăng được doanh số.
+**Bước 1. So sánh hai nhóm.** Trong 100 khách xem trang so sánh giá, 30 người mua hàng. Trong 200 khách không xem, 20 người mua.
+
+**Bước 2. Tính tỷ lệ mua.** Nhóm xem đạt 30 / 100 = 30%. Nhóm không xem đạt 20 / 200 = 10%.
+
+**Bước 3. Kiểm tra lại.** 30% / 10% = **3 lần**. Tính ngược, 3 × 10% = 30%.
+
+Nhóm xem trang có tỷ lệ mua cao gấp 3 lần nhóm không xem. Có thể khách vốn định mua mới chủ động so sánh giá. Đưa trang này lên trang chủ chưa chắc giúp bán thêm.
 
 </Concept>
 
-<Concept id="c-confounder" title="Confounder: biến thứ ba gây ra cả hai" summary="Một biến C ảnh hưởng đến cả A và B làm A và B trông như có quan hệ nhân quả. Hỏi: nhóm có A khác nhóm không có A ở điểm nào khác nữa?">
+<Concept id="c-confounder" title="Confounder: biến thứ ba gây ra cả hai" summary="Một yếu tố có sẵn từ trước có thể ảnh hưởng đến cả việc khách dùng ứng dụng và số tiền họ chi. Hãy tìm yếu tố đó trước khi so sánh.">
 
 #### Khái niệm
 
-**Confounder** (biến gây nhiễu) là một biến C ảnh hưởng **cả** đến A (thứ ta nghĩ là nguyên nhân) **và** đến B (kết quả). Nó tạo ra tương quan giữa A và B, kể cả khi A hoàn toàn không ảnh hưởng đến B.
+**Biến gây nhiễu** (confounder) là yếu tố C có trước A và ảnh hưởng đến cả A lẫn kết quả B. Nếu bỏ qua C, bạn có thể đánh giá sai tác động của A lên B.
 
 #### Mô tả
 
-Confounder là biến thứ ba tác động lên **cả** A **và** B, khiến hai thứ đi cùng nhau dù A có thể không gây ra B. Nó nguy hiểm vì thường không nằm sẵn trong bảng dữ liệu. Câu hỏi để tìm confounder: **"Nhóm có A khác nhóm không có A ở những điểm nào khác nữa?"** Mỗi điểm khác biệt đó, nếu cũng ảnh hưởng đến B, là một ứng viên confounder.
+**Tìm hiểu biến gây nhiễu qua ứng dụng tích điểm của siêu thị.**
+
+Khách dùng ứng dụng (app) chi nhiều tiền hơn khách không dùng. Hai nhóm đã khác nhau ở điểm nào **trước khi có app**?
+
+Khách mua thường xuyên có thể thích cài app để tích điểm. Họ cũng thường chi nhiều hơn. Tần suất mua trước khi có app có thể gây nhiễu.
 
 #### Đặc điểm
 
-- **Confounder thường là các biến "nền":** quy mô (dân số, diện tích cửa hàng), thời gian (mùa vụ), thu nhập, độ tuổi, mức gắn bó của khách.
-- **Có confounder đo được và không đo được.** Đo được thì có thể tách nhóm để kiểm tra (như ví dụ Titanic cuối tuần). Không đo được (tính cách, động lực) thì chỉ thí nghiệm chia ngẫu nhiên mới xử lý được.
-- **Tách nhóm theo confounder** là kỹ thuật đơn giản nhất: so sánh A và B **trong từng nhóm** có cùng C. Nếu quan hệ biến mất, C là thủ phạm.
-- **Confounder có thể làm đảo ngược kết luận,** không chỉ phóng đại (nhớ Simpson's paradox ở Tuần 5).
+- Hãy xem xét tuổi, thu nhập hoặc mùa mua sắm. Một khác biệt xuất hiện sau khi cài app có thể là kết quả của việc dùng app, nên không coi nó là biến gây nhiễu.
+- Nếu có dữ liệu về C, hãy so sánh trong từng nhóm có cùng mức C. Phần thực hành với dữ liệu Titanic cuối tuần minh hoạ cách này.
+- Khi tách nhóm, mối liên hệ có thể yếu đi hoặc biến mất. Nếu xu hướng chung ngược với xu hướng trong từng nhóm, bạn gặp **nghịch lý Simpson** (Tuần 5). Tách nhóm chưa đủ để chứng minh nguyên nhân.
+- Chia nhóm ngẫu nhiên giúp cân bằng cả những yếu tố khó đo như động lực mua hàng. Từng lần chia vẫn có thể lệch.
 
 #### Ví dụ minh hoạ
 
-Khách dùng app chi tiêu nhiều hơn khách không dùng app. App làm khách chi nhiều hơn? Có thể, nhưng cũng có thể **khách trung thành** vừa hay cài app vừa hay mua nhiều. "Mức trung thành" là confounder:
+**Bước 1. Chia nhóm.** Giả sử có 10 khách dùng app và 10 khách không dùng. Trong tháng này, mỗi khách vốn mua thường xuyên chi 300 nghìn đồng. Mỗi khách vốn ít mua chi 100 nghìn đồng.
 
-- Trung thành → cài app.
-- Trung thành → chi nhiều.
-- Kết quả: cài app và chi nhiều đi cùng nhau, dù app có thể không đóng góp gì.
+**Bước 2. Tính mức chi trung bình.** Đơn vị tính là nghìn đồng mỗi khách.
+
+- Nhóm dùng app có 8 khách thường xuyên và 2 khách ít mua. Trung bình là (8 × 300 + 2 × 100) / 10 = **260**.
+- Nhóm không dùng app có 2 khách thường xuyên và 8 khách ít mua. Trung bình là (2 × 300 + 8 × 100) / 10 = **140**.
+
+**Bước 3. Kiểm tra lại.** Trong nhóm thường xuyên, khách dùng và không dùng app đều chi 300 nghìn đồng. Trong nhóm ít mua, cả hai đều chi 100 nghìn đồng. Mức chênh 260 − 140 = **120 nghìn đồng** xuất hiện vì tỷ lệ khách thường xuyên khác nhau.
 
 #### Ví dụ nghiệp vụ
 
-"Cửa hàng có máy pha cà phê tự phục vụ có doanh số cao hơn 40%." Nhưng máy chỉ được lắp ở cửa hàng **lớn, vị trí đẹp**. Quy mô và vị trí là confounder. So sánh công bằng hơn: chỉ so các cửa hàng **cùng hạng diện tích và cùng loại vị trí**, có máy và không có máy.
+Cửa hàng có máy pha cà phê tự phục vụ đạt doanh số cao hơn 40% so với nơi chưa lắp máy. Máy chỉ được lắp ở cửa hàng lớn, vị trí đẹp. Hãy tìm cửa hàng chưa lắp máy có diện tích và vị trí tương đương để so sánh.
 
 </Concept>
 
-<Concept id="c-reverse" title="Nhân quả đảo chiều" summary="Có khi B gây ra A chứ không phải A gây ra B. Hỏi: cái nào xảy ra trước, và ai quyết định A?">
+<Concept id="c-reverse" title="Nhân quả đảo chiều" summary="Kết quả trước đây có thể quyết định ai được cấp ngân sách, đào tạo hoặc hỗ trợ. Hãy kiểm tra thứ tự thời gian và cách ra quyết định.">
 
 #### Khái niệm
 
-**Nhân quả đảo chiều** (reverse causation): ta nghĩ A gây ra B, nhưng thực ra **B gây ra A**.
+**Nhân quả đảo chiều** (reverse causation) xảy ra khi bạn cho rằng A gây ra B, trong khi B lại tác động đến A.
 
 #### Mô tả
 
-Hai câu hỏi phát hiện đảo chiều:
+**Tìm hiểu nhân quả đảo chiều qua cách chọn nhân viên đi học kỹ năng bán hàng.**
 
-1. **Cái nào xảy ra trước?** Nguyên nhân phải đến trước kết quả.
-2. **Ai quyết định A, và dựa vào đâu?** Nếu A được phân bổ **dựa trên** B (ngân sách cấp theo doanh số), đảo chiều gần như chắc chắn có mặt.
+Giả sử báo cáo cho thấy nhân viên đi học thường bán được nhiều hàng hơn. Hãy hỏi hai câu.
+
+1. **Điều gì xảy ra trước?** Những nhân viên này đã bán tốt từ trước khi đi học chưa?
+2. **Ai chọn người đi học?** Trưởng phòng có ưu tiên người đạt doanh số cao tháng trước không?
 
 #### Đặc điểm
 
-- **Rất hay gặp khi A là một quyết định quản lý** (ngân sách, nhân sự, ưu đãi), vì quản lý thường phân bổ dựa trên kết quả cũ.
-- **Có thể tồn tại cùng lúc với nhân quả thuận:** quảng cáo làm tăng doanh số **và** doanh số cao kéo theo ngân sách quảng cáo cao. Dữ liệu quan sát trộn lẫn cả hai chiều.
-- **Dữ liệu theo thời gian** (A thay đổi trước rồi B mới đổi) giúp loại bớt đảo chiều, nhưng không loại được confounder.
+- Nơi có nhiều vụ phạm tội có thể được bố trí thêm cảnh sát. Dân số đông cũng có thể khiến cả số cảnh sát và số vụ phạm tội cùng cao.
+- Nếu khách nhận nhiều cuộc gọi từ bộ phận chăm sóc khách hàng rồi huỷ dịch vụ, hãy kiểm tra lý do gọi. Có thể khách đã yêu cầu huỷ nên công ty mới gọi để giữ khách.
+- Xem thứ tự thời gian giúp bạn loại bớt cách giải thích không hợp lý. Bạn vẫn cần kiểm tra các biến gây nhiễu.
 
 #### Ví dụ minh hoạ
 
-Ví dụ thường gặp:
+**Bước 1. Xem tháng sau khoá học.** Nhóm đi học chốt trung bình 14 đơn mỗi người. Nhóm không đi học đạt 10 đơn. Chênh lệch là 4 đơn.
 
-- "Thành phố nhiều cảnh sát thì nhiều tội phạm": nơi nhiều tội phạm được **bố trí** nhiều cảnh sát.
-- "Nhân viên được đào tạo nhiều thì hiệu suất cao": có thể nhân viên giỏi được **chọn** đi đào tạo nhiều hơn.
-- "Khách nhận nhiều cuộc gọi CSKH thì hay rời bỏ": khách sắp rời bỏ thường đang gặp vấn đề, nên **họ** gọi lên nhiều.
+**Bước 2. Xem tháng trước khoá học.** Hai nhóm lần lượt đạt 12 và 8 đơn mỗi người. Trưởng phòng đã chọn người bán tốt đi học.
+
+**Bước 3. Kiểm tra lại.** Nhóm đi học tăng 14 − 12 = 2 đơn mỗi người. Nhóm còn lại tăng 10 − 8 = 2 đơn mỗi người. Khoảng cách 4 đơn đã có trước khoá học.
 
 #### Ví dụ nghiệp vụ
 
-Phân tích cho thấy khách hàng doanh nghiệp được giao **account manager riêng** có doanh thu cao gấp 4 lần. Đề xuất: giao account manager cho mọi khách. Nhưng công ty vốn chỉ giao account manager cho khách **đã** có doanh thu lớn. Con số "gấp 4" chủ yếu phản ánh quy tắc phân bổ, không phải tác dụng của account manager.
+Khách doanh nghiệp có nhân viên phụ trách riêng (account manager) mang lại doanh thu bình quân cao gấp 4 lần nhóm còn lại. Công ty vốn ưu tiên hỗ trợ khách đã có doanh thu lớn. Chưa thể dùng mức gấp 4 lần để dự báo hiệu quả khi mở rộng dịch vụ.
 
 </Concept>
 
-<Concept id="c-before-after" title="Bẫy so sánh trước và sau" summary="'Sau khi ra mắt, doanh thu tăng 15%' chưa chứng minh gì: mùa vụ, khuyến mãi, đối thủ cũng thay đổi cùng lúc. Cần nhóm so sánh.">
+<Concept id="c-before-after" title="Bẫy so sánh trước và sau" summary="Doanh thu tăng sau khi ra mắt tính năng có thể do nhiều yếu tố. Hãy xem doanh thu có thể thay đổi thế nào nếu chưa ra mắt.">
 
 #### Khái niệm
 
-**So sánh trước/sau** (before/after) là đo chỉ số trước và sau một thay đổi, rồi quy toàn bộ chênh lệch cho thay đổi đó. Đây là cách đánh giá phổ biến nhất trong doanh nghiệp, và cũng dễ sai nhất.
+**So sánh trước và sau** (before/after) là đo cùng một chỉ số ở hai thời điểm. Bẫy nằm ở việc quy toàn bộ chênh lệch cho một thay đổi diễn ra giữa hai thời điểm đó.
 
 #### Mô tả
 
-"Sau khi ra mắt tính năng, doanh thu tăng 15%." Nhưng trong cùng giai đoạn còn có:
+**Tìm hiểu bẫy so sánh trước và sau qua tính năng đặt quà Tết trên ứng dụng mua sắm.**
 
-- **Mùa vụ:** tháng 11–12 doanh thu vốn tăng.
-- **Hoạt động khác:** một đợt khuyến mãi, một chiến dịch quảng cáo chạy cùng lúc.
-- **Bên ngoài:** đối thủ tăng giá, thời tiết, tin tức.
-- **Regression to the mean:** nếu tính năng được ra mắt **vì** doanh thu đang tệ bất thường (Bài 9.3).
+Sau khi ra mắt tính năng, doanh thu tăng 15%. Hãy kiểm tra những yếu tố khác cùng lúc tác động đến doanh thu.
 
-So trước/sau mà không có **nhóm so sánh** thì không tách được tác động của tính năng khỏi những thứ trên.
+- **Mùa vụ** là biến động lặp lại theo thời điểm trong năm. Chẳng hạn, doanh thu thường tăng vào tháng 11 và tháng 12.
+- Cửa hàng chạy khuyến mãi hoặc quảng cáo. Đối thủ cũng có thể vừa tăng giá.
+- Nếu công ty ra mắt tính năng sau một tháng bán kém bất thường, doanh thu có thể tự trở về gần mức thường thấy. Đây là **hồi quy về trung bình** (Bài 9.3).
 
 #### Đặc điểm
 
-- **Cách cải thiện đơn giản:** so với **cùng kỳ năm trước** để loại mùa vụ.
-- **Cách tốt hơn:** có một nhóm **không** nhận thay đổi (khu vực khác, nhóm khách khác) và so **mức thay đổi** của hai nhóm. Ví dụ: nhóm có tính năng tăng 15%, nhóm không có tăng 11% → tác động ước lượng khoảng 4 điểm phần trăm.
-- **Cách tốt nhất:** chia ngẫu nhiên ai nhận thay đổi (Bài 9.4, Tuần 10 A/B test).
+- So sánh với cùng kỳ năm trước giúp bạn xem xét mùa vụ. Lịch nghỉ lễ và sức mua vẫn có thể khác nhau.
+- **Nhóm so sánh** gồm những người chưa nhận tính năng. Hãy xem doanh thu hai nhóm có tăng giảm tương tự nhau qua nhiều kỳ trước khi ra mắt không.
+- Khi có thể, hãy chia ngẫu nhiên khách vào hai nhóm để so sánh hai phiên bản. Đó là **thử nghiệm A/B** (Bài 9.4 và Tuần 10).
 
 #### Ví dụ nghiệp vụ
 
-Phòng marketing báo cáo: "Sau khi đổi bao bì mới tháng 6, doanh số tháng 7 tăng 12%." Bạn kiểm tra: tháng 7 năm ngoái (bao bì cũ) doanh số cũng tăng 10% so với tháng 6, do mùa hè. Phần có thể gán cho bao bì mới chỉ khoảng 2 điểm, và vẫn cần thêm bằng chứng.
+**Bước 1. Tính mức tăng.** Giả sử trước khi ra mắt, mỗi nhóm đều mang lại 100 triệu đồng. Sau đó, nhóm có tính năng đạt 115 triệu, tăng 15%. Nhóm chưa có đạt 111 triệu, tăng 11%.
+
+**Bước 2. So sánh.** Chênh lệch giữa hai tỷ lệ tăng là 15% − 11% = **4 điểm phần trăm**.
+
+**Bước 3. Kiểm tra lại.** Hai nhóm cùng xuất phát từ 100 triệu đồng. Mức tăng doanh thu chênh nhau 15 − 11 = **4 triệu đồng**. Muốn dùng số này để ước tính tác động, cần có cơ sở cho rằng hai nhóm sẽ tăng như nhau nếu chưa ra mắt tính năng.
+
+Tương tự, sau khi đổi bao bì tháng 6, doanh số tháng 7 tăng 12% so với tháng 6. Năm ngoái, khi còn dùng bao bì cũ, mức tăng cùng kỳ là 10%. Chênh lệch **2 điểm phần trăm** chưa cho biết riêng bao bì đóng góp bao nhiêu.
 
 </Concept>
 
 ## Bài 9.2. Sampling và các loại bias <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Phần lớn dữ liệu ta có là một **phần** của thực tế: khách trả lời khảo sát, đơn hàng trong hệ thống, cửa hàng còn hoạt động. Bài này hỏi: phần đó có đại diện cho toàn bộ không?
+Bạn muốn biết khách hàng có chấp nhận giá mới không. Nếu chỉ hỏi những người theo dõi cửa hàng trên Facebook, bạn đang bỏ sót ai?
 
-<Concept id="c-sampling" title="Sampling và sampling bias" summary="Mẫu chỉ đáng tin khi đại diện cho tổng thể. Sampling bias làm mẫu lệch có hệ thống, và mẫu lớn không sửa được lệch này.">
+<Concept id="c-sampling" title="Sampling và sampling bias" summary="Lấy mẫu là chọn một phần của nhóm cần tìm hiểu. Nếu cách chọn khiến một số nhóm xuất hiện quá nhiều hoặc quá ít, kết quả có thể lệch.">
 
 #### Khái niệm
 
-**Tổng thể** (population): toàn bộ đối tượng ta muốn kết luận (mọi khách hàng, mọi đơn hàng). **Mẫu** (sample): phần ta thực sự quan sát.
+**Tổng thể** (population) là toàn bộ đối tượng bạn muốn tìm hiểu. **Mẫu** (sample) là phần bạn chọn để quan sát. **Lấy mẫu** (sampling) là cách bạn chọn phần đó.
 
-**Sampling bias** (sai lệch lấy mẫu): cách chọn mẫu làm mẫu **khác tổng thể một cách có hệ thống**, không phải do ngẫu nhiên.
+**Sai lệch** (bias) là xu hướng kết quả nghiêng về một phía. Nếu cách chọn mẫu khiến bạn thường ước tính quá cao hoặc quá thấp chỉ số cần biết, đó là **sai lệch lấy mẫu** (sampling bias).
 
 #### Mô tả
 
-Có hai loại sai số khi dùng mẫu:
+**Tìm hiểu sai lệch lấy mẫu qua khảo sát thói quen dùng Internet ở Việt Nam.**
 
-- **Sai số ngẫu nhiên:** mẫu này hơi cao, mẫu khác hơi thấp. Mẫu **càng lớn càng nhỏ** (LLN, CLT Tuần 8).
-- **Sai số hệ thống (bias):** mẫu luôn lệch về một phía. Mẫu lớn **không** sửa được. Hỏi 50.000 người đọc trang tin công nghệ về thói quen dùng internet thì có 50.000 câu trả lời lệch.
+Bạn muốn biết người dân cả nước dùng Internet bao lâu mỗi ngày. Hãy phân biệt hai nguồn sai số.
 
-Cách chuẩn để có mẫu đại diện: **lấy mẫu ngẫu nhiên**, mỗi đối tượng trong tổng thể có cơ hội được chọn như nhau.
+- **Sai số ngẫu nhiên.** Hai lần bốc thăm từ cùng danh sách có thể chọn trúng những người khác nhau. Tăng cỡ mẫu thường giúp kết quả bớt dao động.
+- **Sai lệch có hệ thống.** Nếu chỉ hỏi độc giả một trang tin công nghệ, bạn dễ gặp người dùng Internet thường xuyên. Dù thu được 50.000 câu trả lời qua email, bạn vẫn bỏ sót người không dùng Internet.
 
 #### Đặc điểm
 
-- **Câu hỏi then chốt:** "Ai có cơ hội vào mẫu, ai không?" Nhóm không có cơ hội vào mẫu là nhóm kết luận không áp dụng được.
-- **Kênh thu thập quyết định mẫu:** khảo sát online bỏ sót người ít dùng internet; khảo sát tại quầy bỏ sót khách mua online.
-- **Tỷ lệ phản hồi thấp** là cảnh báo: người trả lời thường khác người không trả lời (quá vui hoặc quá bực).
-- **Một mẫu nhỏ ngẫu nhiên** thường tốt hơn một mẫu lớn bị lệch.
+- Hãy hỏi **ai có cơ hội được chọn**. Khảo sát tại quầy có thể bỏ sót khách chỉ mua trực tuyến.
+- **Tỷ lệ phản hồi** là số người trả lời chia cho số người đủ điều kiện được mời. Tỷ lệ thấp là tín hiệu cần kiểm tra. Kết quả dễ lệch nếu người trả lời và người im lặng có ý kiến khác nhau.
+- Phân biệt **số người được mời** với **số người trả lời**.
 
 #### Ví dụ nghiệp vụ
 
-Muốn biết khách nghĩ gì về giá mới, nhóm sản phẩm khảo sát 3.000 khách trong fanpage. Fanpage chủ yếu là khách trẻ và khách trung thành. Kết quả "80% chấp nhận giá mới" không áp dụng được cho khách lớn tuổi hay khách mua lẻ thỉnh thoảng. Cách tốt hơn: chọn ngẫu nhiên 400 khách từ toàn bộ danh sách mua hàng 12 tháng qua.
+**Bước 1. Đọc đúng kết quả.** Giả sử 3.000 khách trả lời khảo sát trên trang Facebook của cửa hàng. Có 80% chấp nhận giá mới, tức 3.000 × 80% = **2.400 người**. Trang này chủ yếu thu hút khách trẻ và khách trung thành.
+
+**Bước 2. Chọn lại mẫu trong Excel.** Lập danh sách toàn bộ khách đã mua trong 12 tháng qua, mỗi khách một dòng. Ở cột trống, nhập `=RAND()` rồi kéo xuống để tạo số ngẫu nhiên. Sao chép cột đó rồi chọn **Paste Special, Values** để cố định các số. Sắp xếp cả bảng theo cột này và mời 400 khách đầu tiên.
+
+**Bước 3. Kiểm tra lại.** 2.400 / 3.000 = 80% chỉ mô tả người trả lời trên Facebook. Với mẫu mới, hãy kiểm tra đủ 400 mã khách khác nhau và ghi riêng số người thực sự trả lời.
 
 </Concept>
 
-<Concept id="c-sampling-methods" title="Bốn cách lấy mẫu ngẫu nhiên" summary="Ngẫu nhiên đơn giản, phân tầng, hệ thống, theo cụm. Chọn cách nào tuỳ danh sách bạn có và nhóm nào không được phép thiếu trong mẫu.">
+<Concept id="c-sampling-methods" title="Bốn cách lấy mẫu ngẫu nhiên" summary="Bạn có thể bốc thăm trực tiếp, chia nhóm rồi bốc thăm, chọn cách đều từ điểm bắt đầu ngẫu nhiên hoặc bốc thăm cả cụm.">
 
 #### Khái niệm
 
-"Lấy mẫu ngẫu nhiên" có 4 cách làm phổ biến. Cả 4 đều dựa trên may rủi chứ không dựa trên ý người chọn, nên đều tránh được sampling bias nếu làm đúng.
+Khi **lấy mẫu ngẫu nhiên**, bạn đặt trước quy tắc chọn. Mỗi người trong tổng thể có xác suất được chọn lớn hơn 0 và bạn tính được xác suất đó. Các nhóm có thể có cơ hội được chọn khác nhau.
 
 #### Mô tả
 
-Ví dụ chung: hãng bay có 100.000 hành khách trong tháng và muốn khảo sát 1.000 người.
+**Tìm hiểu bốn cách lấy mẫu qua khảo sát hành khách của một hãng hàng không.**
+
+Giả sử trong tháng có 100.000 hành khách, mỗi người đi một chuyến. Hãng muốn khảo sát 1.000 người. Ba hạng dịch vụ gồm Thương gia (Business), Phổ thông đặc biệt (Eco Plus) và Phổ thông (Eco).
 
 | Cách | Làm thế nào | Dùng khi |
 | --- | --- | --- |
@@ -276,26 +303,42 @@ Ví dụ chung: hãng bay có 100.000 hành khách trong tháng và muốn khả
 
 #### Đặc điểm
 
-- **Phân tầng** cho kết quả ổn định hơn khi các nhóm khác nhau rõ. Hạng Eco Plus chỉ chiếm khoảng 7% hành khách: bốc thăm đơn giản có thể ra quá ít khách Eco Plus để kết luận về nhóm này.
-- **Hệ thống** bị lệch nếu danh sách có nhịp lặp lại trùng với bước nhảy. Ví dụ danh sách xếp theo ngày, cứ 7 dòng lấy 1 thì có thể toàn rơi vào thứ Hai.
-- **Theo cụm** rẻ nhưng kém chính xác hơn, vì người trong cùng một cụm thường giống nhau (cùng chuyến bay thì cùng bị trễ, cùng tổ tiếp viên).
-- Cả 4 cách đều vô dụng nếu **danh sách gốc** đã thiếu người: khảo sát qua email thì khách không để lại email không bao giờ có cơ hội vào mẫu.
+- **Phân tầng** lấy người từ từng nhóm. Nếu Eco Plus chiếm 7%, lấy theo tỷ lệ sẽ chọn 1.000 × 7% = 70 người. Bạn có thể lấy thêm để so sánh.
+- **Lấy mẫu hệ thống** dùng bước nhảy 100.000 / 1.000 = 100. Bốc thăm từ 1 đến 100. Nếu được 37, hãy lấy dòng 37, 137, 237… Cẩn thận với chu kỳ. Nếu mỗi ngày có một dòng, cứ 7 dòng lấy 1 sẽ luôn rơi vào cùng thứ trong tuần.
+- **Lấy mẫu theo cụm** chỉ chọn một số chuyến. Tổng số khách trên 20 chuyến có thể khác 1.000. Khách cùng chuyến dễ có trải nghiệm giống nhau, chẳng hạn cùng bị trễ giờ.
+- Cả bốn cách đều cần danh sách người hoặc danh sách cụm phù hợp. Nếu chỉ gửi email, bạn sẽ không liên hệ được với khách không để lại địa chỉ email.
 
 #### Ví dụ nghiệp vụ
 
-Phòng chất lượng dịch vụ muốn đo mức hài lòng theo hạng vé. Nếu lấy ngẫu nhiên đơn giản 500 phiếu, có thể chỉ được khoảng 35 phiếu hạng Eco Plus, quá ít để so sánh. Lấy mẫu phân tầng: 200 phiếu mỗi hạng, khi tính con số chung thì gán trọng số theo tỷ trọng thật của từng hạng (weighted average, Tuần 5).
+**Bước 1. Ước tính số phiếu.** Nếu chọn ngẫu nhiên đơn giản 500 khách và ai cũng trả lời, số phiếu Eco Plus dự kiến là 500 × 7% = **35**. Số thực tế có thể khác.
+
+**Bước 2. Lấy mẫu phân tầng.** Để dễ so sánh, hãng chọn ngẫu nhiên 200 khách mỗi hạng. Giả sử mỗi hạng thu đủ 200 phiếu. Tỷ lệ hài lòng của Business, Eco Plus và Eco lần lượt là 95%, 90% và 80%.
+
+**Bước 3. Tính và kiểm tra lại.** Giả sử ba hạng chiếm 10%, 7% và 83% tổng số khách. Đây là **trọng số**, tức phần đóng góp của mỗi hạng khi tính tỷ lệ chung.
+
+- Kiểm tra tổng trọng số. 10% + 7% + 83% = 100%.
+- Tỷ lệ hài lòng ước tính là 95% × 10% + 90% × 7% + 80% × 83% = **82,2%**.
+- Trung bình đơn giản là (95% + 90% + 80%) / 3 ≈ **88,33%**. Cách này coi ba hạng có số khách bằng nhau.
+
+Trong Excel, nhập tỷ lệ hài lòng vào B2 đến B4 và trọng số tương ứng vào C2 đến C4. Hàm `=SUMPRODUCT(B2:B4*C2:C4)` nhân từng cặp rồi cộng lại. Chọn định dạng **%** để đọc kết quả.
 
 </Concept>
 
-<Concept id="c-selection-survivor" title="Selection bias và survivorship bias" summary="Selection: cách chọn đối tượng làm kết quả lệch. Survivorship: chỉ nhìn những gì 'sống sót', bỏ qua những gì đã biến mất khỏi dữ liệu.">
+<Concept id="c-selection-survivor" title="Selection bias và survivorship bias" summary="Nếu bạn chỉ thấy cửa hàng còn mở, bạn sẽ bỏ sót những cửa hàng đã đóng. Hãy tìm lại danh sách ban đầu trước khi kết luận.">
 
 #### Khái niệm
 
-**Selection bias** (thiên lệch chọn mẫu): cách đối tượng được chọn vào dữ liệu có liên quan đến chính kết quả đang đo.
+**Thiên lệch lựa chọn** (selection bias) xảy ra khi cách chọn hoặc giữ lại đối tượng trong dữ liệu làm lệch kết luận.
 
-**Survivorship bias** (thiên lệch kẻ sống sót): một dạng selection bias, khi dữ liệu chỉ còn những đối tượng "sống sót" qua một quá trình lọc, còn những đối tượng thất bại đã biến mất.
+**Thiên lệch sống sót** (survivorship bias) là một dạng thiên lệch lựa chọn. Bạn chỉ nhìn những đối tượng còn lại sau một quá trình và bỏ qua những đối tượng đã rời đi.
 
 #### Mô tả
+
+**Tìm hiểu thiên lệch sống sót qua các quán phở trong cùng một khu phố.**
+
+Bạn muốn biết mở quán phở có dễ sinh lời không. Nếu chỉ hỏi chủ quán đang bán, bạn sẽ không gặp những người đã phải đóng quán vì thua lỗ.
+
+Trong bảng dưới, **online** nghĩa là trực tuyến và **startup** là doanh nghiệp khởi nghiệp.
 
 | Bias | Là gì | Ví dụ |
 | --- | --- | --- |
@@ -304,119 +347,148 @@ Phòng chất lượng dịch vụ muốn đo mức hài lòng theo hạng vé. 
 
 #### Đặc điểm
 
-- **Dấu hiệu nhận biết survivorship:** dữ liệu chỉ có "những cái còn lại": khách đang hoạt động, sản phẩm đang bán, cửa hàng đang mở, nhân viên đang làm.
-- **Câu hỏi để kiểm tra:** "Những đối tượng đã rời đi, đóng cửa, bị loại ở đâu trong dữ liệu?"
-- **Hệ quả thường gặp:** kết quả trông **đẹp hơn thực tế** (tỷ lệ hài lòng cao, lợi nhuận trung bình cao) vì cái xấu đã bị lọc ra.
-- **Bảng xếp hạng "top"** thường dính survivorship: chỉ những ai lọt top mới được nghiên cứu.
+- Hãy hỏi **ai đã biến mất khỏi dữ liệu**. Đó có thể là khách ngừng mua, nhân viên đã nghỉ hoặc sản phẩm bị ngừng bán.
+- Nếu nhóm gặp khó khăn rời đi nhiều hơn, kết quả của nhóm còn lại thường trông tốt hơn.
+- Chỉ nghiên cứu người đứng đầu bảng có thể gây thiên lệch lựa chọn, ngay cả khi người đứng cuối vẫn có trong dữ liệu.
 
 #### Ví dụ minh hoạ
 
-Ví dụ kinh điển về survivorship: trong Thế chiến II, người ta định gia cố những chỗ trên máy bay trở về có nhiều vết đạn. Abraham Wald chỉ ra: phải gia cố chỗ **không** có vết đạn, vì máy bay trúng đạn ở đó đã không trở về.
+**Bước 1. Tìm danh sách ban đầu.** Giả sử 10 quán cùng khai trương trong một năm. Sau 5 năm, 6 quán còn bán. Mỗi quán này lãi tổng cộng 100 triệu đồng.
+
+**Bước 2. Tìm những quán đã đóng.** Bốn quán còn lại lỗ 50 triệu đồng mỗi quán trước khi đóng cửa.
+
+**Bước 3. Tính và kiểm tra lại.** Lãi bình quân là (6 × 100 − 4 × 50) / 10 = **40 triệu đồng**. Nhân lại, 10 × 40 = 400 triệu đồng, đúng bằng 600 − 200. Nếu chỉ xét 6 quán còn mở, mức bình quân là **100 triệu đồng**.
+
+Trong Thế chiến II, Abraham Wald nghiên cứu vết đạn trên máy bay trở về. Một vị trí ít thấy vết đạn có thể là nơi dễ bị tổn thương. Máy bay trúng đạn ở đó có thể đã không trở về để được ghi nhận.
 
 #### Ví dụ nghiệp vụ
 
-"Các cửa hàng mở từ 5 năm trở lên có lợi nhuận trung bình cao gấp đôi cửa hàng mới." Kết luận "cửa hàng càng lâu năm càng lời" bỏ qua những cửa hàng lỗ đã **đóng cửa** trước năm thứ 5. Muốn so sánh đúng: theo dõi tất cả cửa hàng mở cùng năm, kể cả cửa hàng đã đóng.
+Các cửa hàng hoạt động từ 5 năm trở lên có lợi nhuận trung bình cao gấp đôi cửa hàng mới. Để tìm hiểu lợi nhuận thay đổi thế nào theo thời gian, hãy theo dõi cả nhóm mở cùng năm. Ghi lại cả kết quả của những cửa hàng đóng trước năm thứ 5.
 
 </Concept>
 
-<Concept id="c-confirmation" title="Confirmation bias" summary="Chỉ tìm và tin bằng chứng ủng hộ điều mình đã tin. Đây là bias của người phân tích, không phải của dữ liệu.">
+<Concept id="c-confirmation" title="Confirmation bias" summary="Khi đã tin một điều, bạn dễ chú ý đến bằng chứng ủng hộ nó. Hãy chủ động tìm cả kết quả có thể khiến bạn đổi ý.">
 
 #### Khái niệm
 
-**Confirmation bias** (thiên lệch xác nhận): xu hướng **tìm, chú ý và tin** những bằng chứng ủng hộ điều mình đã tin sẵn, và bỏ qua hoặc giải thích cho qua những bằng chứng ngược lại.
+**Thiên lệch xác nhận** (confirmation bias) là xu hướng ưu tiên bằng chứng ủng hộ điều bạn đã tin và xem nhẹ bằng chứng trái ngược.
 
 #### Mô tả
 
-Khác với selection hay survivorship (nằm trong cách thu thập dữ liệu), confirmation bias nằm trong **cách người phân tích làm việc**:
+**Tìm hiểu thiên lệch xác nhận qua việc chọn quán ăn trưa cho cả phòng.**
 
-- Chỉ chạy những phân tích có khả năng ra kết quả mong muốn.
-- Khi kết quả không như ý, kiểm tra lại dữ liệu thật kỹ; khi kết quả như ý, chấp nhận ngay.
-- Thử nhiều cách cắt dữ liệu, rồi chỉ báo cáo cách cắt cho kết quả đẹp.
+Bạn thích một quán cơm gần công ty. Khi đọc đánh giá, bạn nhớ ngay lời khen "đồ ăn ngon". Với lời chê "giao muộn", bạn lại nghĩ hôm đó chắc quán quá đông.
+
+Khi phân tích dữ liệu, bạn cũng dễ kiểm tra kỹ kết quả trái ý và chấp nhận ngay kết quả đúng kỳ vọng.
 
 #### Đặc điểm
 
-- **Ai cũng mắc,** kể cả người giỏi, nhất là khi mình là người đề xuất dự án.
-- **Cách chống thứ nhất:** viết **giả thuyết và cách kiểm tra trước** khi nhìn dữ liệu (quy trình EDA cuối tuần).
-- **Cách chống thứ hai:** chủ động hỏi "bằng chứng nào sẽ cho thấy tôi sai?" rồi đi tìm bằng chứng đó.
-- **Cách chống thứ ba:** nhờ người không liên quan đọc lại phân tích.
-- Kiểm tra kỹ mọi kết quả **như nhau**, dù nó vui hay buồn.
+- Viết trước **giả thuyết**, tức nhận định bạn muốn kiểm tra. Chọn cách đo trước khi xem kết quả.
+- Tự hỏi **"Kết quả nào sẽ khiến bạn đổi ý?"** rồi tìm cả bằng chứng đó.
+- Khi **khám phá dữ liệu** (EDA), bạn có thể thử nhiều cách chia nhóm để tìm điểm đáng chú ý. Hãy kiểm tra phát hiện mới trên dữ liệu khác.
+- Dùng cùng tiêu chuẩn kiểm tra cho mọi kết quả. Nhờ người không tham gia dự án đọc lại phân tích.
 
 #### Ví dụ nghiệp vụ
 
-Trưởng nhóm tin rằng chương trình khách hàng thân thiết hiệu quả. Nhóm phân tích 6 chỉ số, 2 chỉ số tăng, 4 không đổi. Slide báo cáo chỉ có 2 chỉ số tăng. Báo cáo trung thực phải trình bày cả 6, và nói rõ 4 chỉ số không đổi.
+**Bước 1. Ghi kỳ vọng.** Trưởng nhóm tin rằng chương trình khách hàng thân thiết giúp khách quay lại. Nhóm chọn tỷ lệ mua lại làm chỉ số chính và theo dõi thêm 5 chỉ số.
+
+**Bước 2. Xem đủ kết quả.** Có 2 chỉ số tăng và 4 chỉ số không đổi. Giả sử tỷ lệ mua lại nằm trong nhóm không đổi.
+
+**Bước 3. Kiểm tra lại.** Báo cáo đủ 2 + 4 = **6 chỉ số**. Ghi rõ tỷ lệ mua lại không đổi. Nếu chỉ nêu 2 chỉ số tăng, người đọc dễ nghĩ khách đã quay lại nhiều hơn.
 
 </Concept>
 
-<Concept id="c-mnar" title="Dữ liệu thiếu không ngẫu nhiên" summary="Khi dữ liệu thiếu liên quan đến chính giá trị bị thiếu, phần còn lại bị lệch. Bỏ dòng thiếu không phải là cách 'trung lập'.">
+<Concept id="c-mnar" title="Dữ liệu thiếu không ngẫu nhiên" summary="Nếu người thu nhập cao thường bỏ trống câu hỏi thu nhập, mức trung bình tính từ các câu trả lời có thể thấp hơn thực tế.">
 
 #### Khái niệm
 
-**Thiếu dữ liệu không ngẫu nhiên** (missing not at random): khả năng một giá trị bị thiếu **phụ thuộc vào chính giá trị đó**. Đã gặp ở Tuần 5 khi xử lý missing.
+**Thiếu dữ liệu không ngẫu nhiên** (missing not at random, viết tắt MNAR) xảy ra khi khả năng thiếu vẫn phụ thuộc vào thông tin chưa quan sát được, ngay cả sau khi đã xét các thông tin có sẵn.
 
 #### Mô tả
 
-Khi khả năng bị thiếu phụ thuộc vào chính giá trị bị thiếu, bỏ các dòng thiếu là âm thầm loại đi một nhóm có giá trị đặc biệt, và kết quả lệch theo một hướng đoán trước được. Các trường hợp hay gặp:
+**Tìm hiểu dữ liệu thiếu không ngẫu nhiên qua phiếu khảo sát thu nhập của nhân viên văn phòng.**
 
-- Khách không hài lòng không trả lời khảo sát → điểm hài lòng trung bình bị đẩy lên.
-- Đơn hàng lỗi bị huỷ trước khi ghi nhận thời gian giao → thời gian giao trung bình trông nhanh hơn.
-- Nhân viên nghỉ việc không có điểm đánh giá cuối năm → điểm trung bình trông cao hơn.
+Giả sử bạn so sánh những người cùng phòng ban, chức vụ và thâm niên. Trong từng nhóm, người thu nhập cao vẫn có xu hướng bỏ trống câu hỏi thu nhập nhiều hơn. Việc bỏ trống phụ thuộc vào chính số tiền bạn muốn biết.
+
+Tương tự, nếu khách càng không hài lòng càng ít trả lời, điểm hài lòng tính từ người trả lời có thể cao hơn thực tế.
 
 #### Đặc điểm
 
-- **Không có công thức tự động sửa** loại thiếu này. Thay missing bằng trung bình hay bỏ dòng đều giữ nguyên lệch.
-- **Việc cần làm:** đếm tỷ lệ thiếu **theo nhóm** (Tuần 5). Nếu một nhóm thiếu nhiều hơn hẳn, thiếu có thể không ngẫu nhiên.
-- **Trong báo cáo,** ghi rõ "tính trên X% dòng có dữ liệu" và nói hướng lệch có thể có.
+- Tính tỷ lệ thiếu theo nhóm như ở Tuần 5. Một nhóm thiếu nhiều hơn là dấu hiệu cần tìm hiểu. Chỉ nhìn các ô đã điền thường chưa đủ để xác nhận MNAR.
+- Bỏ dòng thiếu hoặc điền bằng trung bình của các giá trị đã biết không tự khắc phục được sai lệch.
+- Kiểm tra xem dữ liệu có thực sự bị thiếu hay không. Đơn bị huỷ trước khi giao không có thời điểm giao thành công. Nhân viên nghỉ trước kỳ đánh giá có thể chưa từng được chấm điểm.
+- Nêu rõ tỷ lệ có dữ liệu, nhóm có thể bị bỏ sót và hướng sai lệch dự kiến nếu có căn cứ.
 
 #### Ví dụ minh hoạ
 
-Người thu nhập cao hay bỏ trống câu hỏi thu nhập. Nếu bỏ các dòng thiếu rồi tính thu nhập trung bình, kết quả **thấp hơn thực tế**, vì nhóm bị loại chủ yếu là người thu nhập cao.
+**Bước 1. Thử trong Excel.** Nhập thu nhập tháng của 4 nhân viên vào A2 đến A5, lần lượt là 8, 10, 12 và 30 triệu đồng. Nhập `=AVERAGE(A2:A5)` vào A6. Trung bình là **15 triệu đồng**.
+
+**Bước 2. Thử bỏ một câu trả lời.** Xoá số 30 ở A5. Excel bỏ qua ô trống nên kết quả còn (8 + 10 + 12) / 3 = **10 triệu đồng**.
+
+**Bước 3. Kiểm tra lại.** Điền vào ô trống trung bình của ba người còn lại, tức 10. Trung bình vẫn là 10 triệu đồng, thấp hơn mức thật 5 triệu đồng. Trong khảo sát thật, bạn thường không biết con số bị thiếu là bao nhiêu.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo "thời gian xử lý khiếu nại trung bình 2 ngày" chỉ tính các khiếu nại **đã đóng**. 15% khiếu nại còn mở, phần lớn là ca khó đã kéo dài hơn 10 ngày. Thời gian thực tế cao hơn 2 ngày. Báo cáo đúng cần nêu cả số ca còn mở và tuổi của chúng.
+Thời gian xử lý trung bình **2 ngày** chỉ tính trên các khiếu nại đã đóng. Còn 15% đang mở. Phần lớn ca đang mở đã kéo dài hơn 10 ngày.
+
+Bạn biết các ca đang mở đã chờ bao lâu nhưng chưa biết khi nào chúng kết thúc. Đây là **dữ liệu bị kiểm duyệt phải** (right censoring). Việc một ca còn mở chưa đủ để kết luận là MNAR. Hãy báo cáo riêng thời gian xử lý của 85% ca đã đóng và thời gian đã chờ của 15% ca còn mở.
 
 </Concept>
 
 <Quiz client:visible id="w09-q-bias" questions={[
-  { q: "Khảo sát độ hài lòng chỉ gửi cho khách đã mua lại lần 2. Kết quả 95% hài lòng. Đây là bias gì?", options: ["Confirmation bias", "Survivorship / selection bias: khách không hài lòng đã rời đi", "Không có bias"], answer: 1, explain: "Mẫu chỉ gồm những khách 'sống sót', nên không đại diện cho toàn bộ khách." },
-  { q: "Khảo sát 50.000 người qua email của một trang tin công nghệ. Mẫu rất lớn nên kết quả đại diện cho cả nước?", options: ["Đúng, 50.000 là đủ lớn", "Sai: mẫu lớn không sửa được sampling bias", "Đúng nếu p-value nhỏ"], answer: 1, explain: "Người đọc trang tin công nghệ khác hẳn dân số chung. Thêm người cùng kiểu không làm mẫu đại diện hơn." },
+  { q: "Khảo sát độ hài lòng chỉ gửi cho khách đã mua lại lần 2. Kết quả 95% hài lòng. Đây là bias gì?", options: ["Confirmation bias", "Survivorship / selection bias: khách không hài lòng đã rời đi", "Không có bias"], answer: 1, explain: "Nếu muốn biết mức hài lòng của toàn bộ khách, bạn đã bỏ sót người không mua lại. Chưa biết họ hài lòng hay không. Mức 95% chỉ mô tả những người được hỏi." },
+  { q: "Khảo sát 50.000 người qua email của một trang tin công nghệ. Mẫu rất lớn nên kết quả đại diện cho cả nước?", options: ["Đúng, 50.000 là đủ lớn", "Sai: mẫu lớn không sửa được sampling bias", "Đúng nếu p-value nhỏ"], answer: 1, explain: "Người ngoài danh sách email không có cơ hội được chọn, và mẫu lớn không sửa được lỗi này. p-value chỉ cho biết kết quả có dễ xuất hiện do ngẫu nhiên hay không nếu giả thuyết không (H0) đúng. Nó không cho biết mẫu có đại diện cho cả nước hay không." },
   { q: "Thành phố có nhiều cảnh sát hơn thì có nhiều tội phạm hơn. Kết luận nào hợp lý nhất?", options: ["Cảnh sát gây ra tội phạm", "Có thể là đảo chiều: nơi nhiều tội phạm được bố trí nhiều cảnh sát; hoặc quy mô dân số là confounder", "Nên giảm cảnh sát"], answer: 1, explain: "Tương quan có thể do đảo chiều nhân quả hoặc confounder (dân số)." },
 ]} />
 
 ## Bài 9.3. Regression to the mean <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Đây là hiện tượng khiến nhiều chương trình "cải thiện nhóm yếu nhất" trông hiệu quả dù không làm được gì. Nó không cần ai sai, chỉ cần có may rủi trong dữ liệu.
+Bạn tổ chức đào tạo cho nhân viên ở 10 cửa hàng bán kém nhất. Tháng sau, doanh số tăng. Nếu không đào tạo, liệu doanh số có tăng không?
 
-<Concept id="c-rtm" title="Regression to the mean" summary="Chọn ra nhóm cực đoan là chọn trúng cả may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên nhóm đó tự quay về gần trung bình.">
+<Concept id="c-rtm" title="Regression to the mean" summary="Nhóm được chọn vì kết quả quá cao hoặc quá thấp thường có kết quả gần mức trung bình hơn ở lần đo sau.">
 
 #### Khái niệm
 
-**Regression to the mean** (hồi quy về trung bình): các đối tượng được chọn vì có kết quả **cực đoan** ở lần đo này thường có kết quả **gần trung bình hơn** ở lần đo sau, dù không có can thiệp nào.
+**Hồi quy về trung bình** (regression to the mean) thường xuất hiện khi bạn chọn một nhóm vì kết quả **cực đoan**, tức cao hoặc thấp khác thường. Ở lần đo sau, kết quả trung bình của nhóm có xu hướng gần mức trung bình chung hơn, dù bạn chưa làm gì.
 
 #### Mô tả
 
-Kết quả quan sát = **năng lực thật** + **may rủi**. Khi chọn ra các đối tượng cực đoan (tệ nhất hoặc tốt nhất), ta chọn trúng cả những đối tượng đang gặp may rủi cực đoan. Kỳ sau may rủi không lặp lại, nên kết quả **tự quay về gần mức trung bình**.
+**Tìm hiểu hồi quy về trung bình qua doanh số của các quán cơm văn phòng.**
+
+Doanh số phản ánh cả sức bán thường ngày và những yếu tố tạm thời. Tháng này, nhiều khách quen của một quán cùng đi công tác. Một quán khác bất ngờ nhận đơn lớn cho hội nghị.
+
+Quán đầu có thể lọt vào nhóm bán ít nhất tháng này. Tháng sau, khách quen trở lại. Doanh số tăng dù chủ quán vẫn bán như cũ. Quán nhận đơn hội nghị có thể thấy doanh số giảm nếu không có đơn lớn tương tự.
 
 #### Đặc điểm
 
-- **Càng nhiều may rủi** trong chỉ số (mẫu nhỏ, giai đoạn ngắn), hiệu ứng càng mạnh.
-- **Xảy ra theo cả hai chiều:** nhóm tệ nhất tự tốt lên, nhóm tốt nhất tự kém đi.
-- **Không có nghĩa mọi thứ đều về trung bình:** phần năng lực thật vẫn giữ nguyên. Cửa hàng yếu thật sự vẫn yếu, chỉ bớt tệ hơn tháng xui.
-- **Dấu hiệu cảnh báo:** một chương trình được áp dụng **chỉ cho nhóm có kết quả cực đoan**, rồi đánh giá bằng so sánh trước/sau.
+- **Hiện tượng này xảy ra theo cả hai chiều.** Nhóm thấp nhất thường tăng, nhóm cao nhất thường giảm.
+- **Đây là xu hướng của nhóm.** Từng quán có thể đi ngược xu hướng. Quán vốn ít khách có thể tiếp tục bán dưới mức trung bình.
+- Khi bạn chỉ theo dõi vài ngày, một đơn hàng lớn dễ làm thay đổi thứ hạng.
+- Hãy thận trọng khi chỉ đào tạo nhóm yếu nhất rồi đánh giá bằng cách so sánh trước và sau.
 
 #### Ví dụ minh hoạ
 
-Chọn 10 cửa hàng có doanh số tệ nhất tháng này để đào tạo lại. Tháng sau cả 10 cửa hàng đều cải thiện. Đào tạo có hiệu quả không? **Chưa biết**: một phần (có khi toàn bộ) mức cải thiện là regression to the mean.
+**Bước 1. Chọn nhóm.** Giả sử công ty đào tạo nhân viên tại 10 cửa hàng có doanh số thấp nhất tháng. Tháng sau, cả 10 cửa hàng đều tăng doanh số.
 
-Chiều ngược lại cũng đúng: nhân viên xuất sắc nhất quý được khen thưởng, quý sau thường kém hơn một chút. Không phải khen thưởng làm họ tự mãn, mà quý trước họ có thêm may mắn.
+**Bước 2. Xem một cửa hàng.** Cửa hàng thường bán được 100 triệu đồng mỗi tháng. Tháng được chọn, doanh số chỉ đạt 80 triệu đồng. Sau đào tạo, doanh số đạt 100 triệu đồng.
+
+**Bước 3. Kiểm tra lại.** Doanh số tăng (100 − 80) / 80 = **25%**. Tính ngược, 80 × 1,25 = 100 triệu đồng. Cửa hàng vừa trở lại mức thường thấy. Chưa rõ đào tạo đóng góp bao nhiêu.
+
+Tương tự, nhân viên xuất sắc nhất quý có thể bán ít hơn vào quý sau. Chưa thể kết luận việc khen thưởng khiến họ tự mãn.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay đưa 5 đường bay có hệ số sử dụng ghế thấp nhất quý 1 vào chương trình khuyến mãi đặc biệt. Quý 2, cả 5 đường tăng trung bình 8 điểm. Trước khi kết luận, cần xem: 5 đường bay thấp nhất quý 1 **năm trước** có tự tăng ở quý 2 không? Có những đường bay thấp tương tự nhưng không khuyến mãi để so sánh không?
+Hãng mở khuyến mãi trên 5 đường bay có **hệ số sử dụng ghế** thấp nhất quý 1. Chỉ số này cho biết mức độ lấp đầy ghế, có tính đến quãng đường bay. Sang quý 2, hệ số trên cả 5 đường bay đều tăng. Mức tăng trung bình là **8 điểm phần trăm**.
+
+Hãy xem lại 5 đường bay có hệ số thấp nhất quý 1 năm trước. Sang quý 2 năm đó, hệ số có tăng không? Năm nay có đường bay nào thấp tương tự nhưng không khuyến mãi để so sánh không?
+
+**Can thiệp** là thay đổi bạn chủ động áp dụng, như đào tạo hay khuyến mãi. **Nhóm đối chứng** (control) là nhóm dùng để so sánh.
 
 </Concept>
 
 <div class="callout">**Ý chính bắt buộc:** giá trị cực đoan tự quay về mức trung bình → muốn kết luận một can thiệp có hiệu quả, cần **nhóm control**: các đối tượng cực đoan tương tự nhưng không được can thiệp.</div>
+
+**Thử với Python.** Máy tính mô phỏng 200 cửa hàng trong 2 tháng. Sức bán từng cửa hàng giữ nguyên. Yếu tố ngẫu nhiên của hai tháng độc lập với nhau. Không cửa hàng nào được đào tạo.
 
 <PythonCell client:visible id="w09-py-rtm" title="Mô phỏng: 10 cửa hàng tệ nhất tự cải thiện" code={`import numpy as np
 rng = np.random.default_rng(9)
@@ -440,71 +512,92 @@ tests={[
   { code: "assert thay_doi_tot < -10", message: "Nhóm tốt nhất tự giảm: regression to the mean theo cả hai chiều" },
 ]} />
 
-<Concept id="c-control" title="Nhóm control" summary="Nhóm control giống nhóm được can thiệp ở mọi mặt trừ can thiệp. Nó cho biết 'nếu không làm gì thì chuyện gì xảy ra'.">
+**Đọc kết quả.** Nhóm 10 cửa hàng có doanh số thấp nhất tháng 1 tăng trung bình **21,0 đơn vị doanh số**. Trong lần mô phỏng này, 9 cửa hàng tăng và 1 cửa hàng giảm. Nhóm 10 cửa hàng có doanh số cao nhất giảm trung bình **15,0 đơn vị**.
+
+<Concept id="c-control" title="Nhóm control" summary="Nhóm đối chứng giúp ước tính điều gì sẽ xảy ra nếu nhóm được can thiệp vẫn làm theo cách cũ.">
 
 #### Khái niệm
 
-**Nhóm control** (nhóm đối chứng): nhóm **không** nhận can thiệp, nhưng giống nhóm được can thiệp ở mọi mặt khác. Nhóm nhận can thiệp gọi là **treatment**.
+**Nhóm can thiệp** (treatment) nhận thay đổi đang được đánh giá. **Nhóm đối chứng** (control) tiếp tục theo cách cũ hoặc nhận phương án bạn chọn để so sánh.
 
 #### Mô tả
 
-Nhóm control trả lời câu hỏi mà so sánh trước/sau không trả lời được: **"Nếu không làm gì, chuyện gì sẽ xảy ra?"**
+**Tìm hiểu nhóm đối chứng qua chương trình đào tạo nhân viên bán hàng.**
+
+Bạn muốn biết doanh số sẽ thay đổi thế nào nếu cửa hàng chưa được đào tạo. Hãy bốc thăm để một nhóm học trước, một nhóm học sau.
+
+Trong lúc nhóm thứ hai chưa học, bạn có thể ước tính tác động như sau.
 
 > Tác động của can thiệp ≈ mức thay đổi của treatment − mức thay đổi của control
 
 #### Đặc điểm
 
-- **Control phải thực sự giống treatment.** Nếu control là "các cửa hàng còn lại" (gồm cả cửa hàng bình thường), nó không giống nhóm tệ nhất và không loại được regression to the mean.
-- **Control phải trải qua cùng giai đoạn:** cùng mùa vụ, cùng khuyến mãi, cùng thị trường. Nhờ vậy nó cũng loại được bẫy trước/sau.
-- **Cách chọn control tốt nhất** là chia ngẫu nhiên (bài tiếp theo).
-- **Giữ một nhóm control đôi khi bị phản đối** ("sao không đào tạo hết?"). Lý lẽ trả lời: không có control thì không biết đào tạo có đáng tiền không.
+- **Chọn cùng tiêu chí.** Nếu chỉ đào tạo nhóm yếu nhất, lấy toàn bộ cửa hàng còn lại làm đối chứng dễ khiến bạn đánh giá quá cao hiệu quả.
+- **Đo cùng thời gian, cùng cách.** Kiểm tra xem có nhóm nào được khuyến mãi thêm hoặc gặp biến động thị trường riêng không.
+- Công thức trên giả định hai nhóm sẽ có mức thay đổi trung bình tương tự nhau nếu chưa đào tạo.
 
 #### Ví dụ minh hoạ
 
-Trong ví dụ đào tạo cửa hàng: 10 cửa hàng được đào tạo tăng 18%, 10 cửa hàng tệ tương tự không đào tạo tăng 14%. Tác động ước lượng của đào tạo: khoảng 4 điểm phần trăm, không phải 18%.
+**Bước 1. Chia nhóm.** Từ 20 cửa hàng có doanh số thấp tương tự, bốc thăm chọn 10 cửa hàng học trước. 10 cửa hàng còn lại học sau.
+
+**Bước 2. Tính mức tăng.** Giả sử doanh số bình quân ban đầu của mỗi nhóm là 100 triệu đồng mỗi cửa hàng. Nhóm học trước đạt 118 triệu, tăng 18%. Nhóm học sau đạt 114 triệu, tăng 14%.
+
+**Bước 3. Kiểm tra lại.** Mức tăng chênh nhau 18% − 14% = **4 điểm phần trăm**. Vì hai nhóm cùng xuất phát từ 100 triệu đồng, chênh lệch này tương ứng 118 − 114 = **4 triệu đồng mỗi cửa hàng**.
 
 #### Ví dụ nghiệp vụ
 
-Ngân hàng gửi tin nhắn nhắc nợ cho 1.000 khách trễ hạn, giữ 200 khách trễ hạn tương tự không nhắn. Sau 2 tuần, 60% nhóm được nhắn đã trả, nhóm không nhắn là 48% (nhiều khách tự trả). Tác động của tin nhắn khoảng 12 điểm, chứ không phải 60%.
+Ngân hàng nhắn tin nhắc nợ cho 1.000 khách trễ hạn. Nhóm đối chứng có 200 khách trễ hạn tương tự, không nhận tin. Sau 2 tuần, tỷ lệ đã trả nợ lần lượt là 60% và 48%.
+
+- Nhóm nhận tin có 1.000 × 60% = 600 khách đã trả.
+- Nhóm đối chứng có 200 × 48% = 96 khách đã trả.
+
+Hai nhóm khác quy mô nên hãy so tỷ lệ. Nếu hai nhóm có thể so sánh công bằng, mức tăng ước tính nhờ tin nhắn là 60% − 48% = **12 điểm phần trăm**.
 
 </Concept>
 
 ## Bài 9.4. Randomization: nhóm control và treatment <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Có nhóm control rồi, câu hỏi tiếp theo là: **ai** vào nhóm nào? Câu trả lời mạnh nhất là để may rủi quyết định.
+Nếu nhân viên chọn toàn khách quen vào nhóm nhận email, liệu so sánh với nhóm còn lại có công bằng không?
 
-<Concept id="c-randomization" title="Chia ngẫu nhiên (randomization)" summary="Tung đồng xu quyết định ai vào treatment, ai vào control. Nhờ đó mọi confounder, kể cả thứ không đo được, chia đều giữa hai nhóm.">
+<Concept id="c-randomization" title="Chia ngẫu nhiên (randomization)" summary="Bốc thăm giúp tránh thiên vị khi chia nhóm. Hai nhóm vẫn có thể khác nhau do tình cờ.">
 
 #### Khái niệm
 
-**Randomization** (chia ngẫu nhiên): mỗi đối tượng được **tung đồng xu** để vào nhóm treatment hoặc control. Không ai (kể cả người làm thí nghiệm, kể cả đối tượng) chọn nhóm.
-
-Thí nghiệm có chia ngẫu nhiên là cách mạnh nhất để chứng minh nhân quả.
+**Chia ngẫu nhiên** (randomization) nghĩa là để một quy trình như bốc thăm quyết định ai vào nhóm nào. Ví dụ, bạn tung đồng xu cân đối cho từng khách. Ngửa thì vào nhóm can thiệp, sấp thì vào nhóm đối chứng.
 
 #### Mô tả
 
-Cách mạnh nhất để chứng minh nhân quả là **thí nghiệm có chia ngẫu nhiên**:
+**Tìm hiểu cách chia ngẫu nhiên qua email gợi ý sản phẩm của siêu thị.**
 
-- **Treatment:** nhóm nhận can thiệp (được đào tạo, thấy giao diện mới).
-- **Control:** nhóm không nhận can thiệp, nhưng mọi thứ khác giống hệt.
-- **Chia ngẫu nhiên:** đồng xu quyết định nhóm.
+Siêu thị muốn biết gửi email có giúp khách mua lại trong 30 ngày tới không.
 
-Vì đồng xu không biết gì về đối tượng, mọi confounder, **kể cả những thứ ta không đo được** (mức trung thành, tính cách, may rủi), được phân bổ gần đều giữa hai nhóm. Khác biệt sau thí nghiệm khi đó chủ yếu do can thiệp (cộng thêm một phần tình cờ, mà Tuần 10 sẽ học cách đo).
+- **Nhóm can thiệp** nhận email gợi ý sản phẩm.
+- **Nhóm đối chứng** không nhận email này.
+- Lòng trung thành có thể là **biến gây nhiễu** (confounder). Khách trung thành vừa dễ được nhân viên chọn gửi email, vừa hay mua lại.
+
+Bốc thăm giúp hạn chế thiên vị kể cả khi bạn chưa đo được lòng trung thành.
 
 <div class="callout">**Ý chính bắt buộc:** chia ngẫu nhiên làm các confounder phân bổ đều giữa 2 nhóm, nên khác biệt giữa treatment và control có thể quy cho can thiệp.</div>
 
 #### Đặc điểm
 
-- **Tự chọn không phải ngẫu nhiên:** khách tự cài app, cửa hàng tự đăng ký chương trình, nhân viên tự xin đi học. Người tự chọn thường khác người không chọn.
-- **Người quản lý chọn cũng không phải ngẫu nhiên:** họ thường chọn đối tượng "có triển vọng" hoặc "cần giúp nhất".
-- **Ngẫu nhiên phải đủ lớn** mới cân bằng: với 10 đối tượng, hai nhóm vẫn có thể lệch do tình cờ; với vài nghìn, lệch rất nhỏ (LLN Tuần 8).
-- **Trên máy tính:** `rng.random(n) < 0.5` cho mỗi đối tượng một lần tung đồng xu.
+- **"Phân bổ đều" là xu hướng qua nhiều lần chia.** Với 10 khách, hai nhóm có thể rất khác nhau do tình cờ. Với vài nghìn khách, tỷ lệ khách trung thành thường gần nhau hơn.
+- Khi khách tự chọn cài ứng dụng hoặc quản lý chọn người đi học, hai nhóm có thể đã khác nhau từ đầu.
+- Lệnh Python `rng.random(n) < 0.5` giống như tung đồng xu cho từng người trong số n người. Mỗi người có 50% cơ hội vào mỗi nhóm. Số người hai nhóm có thể khác nhau.
 
 #### Ví dụ nghiệp vụ
 
-Muốn biết email gợi ý sản phẩm có tăng mua lại không, công ty lấy 20.000 khách, chia ngẫu nhiên: 10.000 nhận email, 10.000 không. Sau 30 ngày, tỷ lệ mua lại 9,2% so với 8,0%. Vì hai nhóm được chia ngẫu nhiên, chênh lệch 1,2 điểm có thể quy cho email (sau khi kiểm tra tình cờ ở Tuần 10).
+**Bước 1. Chia đều trong Excel.** Lập danh sách 20.000 khách, mỗi khách một dòng. Thêm cột `=RAND()` để tạo số ngẫu nhiên. Sao chép cột đó rồi chọn **Paste Special, Values** để cố định các số. Sắp xếp cả bảng theo cột này. Gửi email cho 10.000 khách đầu tiên. Dùng 10.000 khách còn lại làm đối chứng.
+
+**Bước 2. So sánh sau 30 ngày.** Tỷ lệ mua lại của nhóm được gửi email là 9,2%. Nhóm đối chứng đạt 8,0%. Chênh lệch là **1,2 điểm phần trăm**.
+
+**Bước 3. Kiểm tra lại.** Hai nhóm lần lượt có 920 và 800 khách mua lại. Lấy (920 − 800) / 10.000 = 0,012, tương ứng 1,2 điểm phần trăm.
+
+Hãy tính cả khách không mở email trong nhóm được gửi. Chênh lệch quan sát được có thể gồm cả tác động của email và dao động ngẫu nhiên. Tuần 10 sẽ giúp bạn đánh giá phần dao động này.
 
 </Concept>
+
+**Thử với Python.** Máy tính tạo điểm trung thành cho 5.000 khách. Trong thực tế, bạn có thể không đo được điểm này.
 
 <PythonCell client:visible id="w09-py-random" title="Tự chọn nhóm và chia ngẫu nhiên" code={`import numpy as np
 rng = np.random.default_rng(1)
@@ -528,32 +621,40 @@ tests={[
   { code: "assert lech_tu_chon > 5", message: "Tự chọn: hai nhóm lệch nhau rõ (confounder)" },
 ]} />
 
-<Concept id="c-observational" title="Khi không thể thí nghiệm: dữ liệu quan sát" summary="Nhiều câu hỏi không chia ngẫu nhiên được. Khi đó tách nhóm theo confounder, so với nhóm tương tự, và viết kết luận ở mức 'tương quan'.">
+**Đọc kết quả.** Khi khách tự chọn, mức trung thành trung bình của nhóm cài ứng dụng cao hơn nhóm không cài **8,3 điểm**. Lần chia ngẫu nhiên này tạo ra hai nhóm gồm 2.579 và 2.421 khách. Điểm trung bình chỉ chênh khoảng **0,1 điểm**.
+
+<Concept id="c-observational" title="Khi không thể thí nghiệm: dữ liệu quan sát" summary="Tìm nhóm tương tự để so sánh và nêu rõ những yếu tố có thể làm lệch kết quả.">
 
 #### Khái niệm
 
-**Dữ liệu quan sát** (observational data): dữ liệu ghi lại những gì đã xảy ra tự nhiên, không có ai chia nhóm ngẫu nhiên. Phần lớn dữ liệu doanh nghiệp (doanh số, giao dịch, hành vi khách) là dữ liệu quan sát.
+**Dữ liệu quan sát** (observational data) ghi lại những gì xảy ra khi người nghiên cứu không quyết định ai nhận can thiệp. Chẳng hạn, bạn có thể xem lịch sử mua hàng nhưng không thể bốc thăm để quyết định ai là khách trung thành.
 
 #### Mô tả
 
-Có nhiều câu hỏi **không thể** hoặc **không nên** thí nghiệm: không thể chia ngẫu nhiên khách vào "trung thành" và "không trung thành"; không nên tăng giá ngẫu nhiên cho một nửa khách trong một tháng nếu điều đó gây phản ứng.
+**Tìm hiểu dữ liệu quan sát qua việc một siêu thị mới mở gần cửa hàng tạp hoá.**
 
-Khi đó, cách làm cẩn thận gồm:
+Bạn muốn biết siêu thị mới có làm giảm doanh số cửa hàng tạp hoá không.
 
-1. **Liệt kê confounder** có thể có (khối confounder ở trên).
-2. **Tách nhóm** theo các confounder đo được, so sánh trong từng nhóm (như ví dụ Titanic dưới đây).
-3. **Tìm nhóm so sánh tự nhiên:** khu vực chưa triển khai, giai đoạn trước, nhóm khách tương tự.
-4. **Viết kết luận ở mức "tương quan"** và nêu các confounder chưa loại được.
+1. **Tìm biến gây nhiễu.** Khu đông dân có thể vừa thu hút siêu thị vừa giúp cửa hàng tạp hoá bán tốt.
+2. **Tách nhóm** theo quy mô cửa hàng và mật độ dân cư. Phần thực hành Titanic minh hoạ cách tách nhóm.
+3. **Tìm nhóm so sánh.** Chọn cửa hàng tương tự trong cùng thành phố nhưng ở đủ xa để ít chịu ảnh hưởng của siêu thị.
+4. **Nêu giới hạn.** Nếu chưa biết khu nào đang sửa đường, bạn có thể bỏ sót một nguyên nhân khiến khách ít ghé mua.
 
 #### Đặc điểm
 
-- **Tách nhóm chỉ xử lý confounder đo được.** Confounder không đo được vẫn còn.
-- **Nhiều nguồn bằng chứng cùng hướng** (tách nhóm, so khu vực, cơ chế hợp lý) làm kết luận mạnh hơn, dù chưa phải chứng minh.
-- **Thứ bậc bằng chứng:** thí nghiệm chia ngẫu nhiên > so sánh có nhóm control tự nhiên > so sánh trước/sau > một tương quan đơn lẻ.
+- Tách nhóm chỉ giúp bạn xem xét những yếu tố đã đo được.
+- So sánh xu hướng doanh số nhiều tháng trước ngày khai trương. Nếu hai nhóm đã tăng giảm rất khác nhau, hãy tìm nhóm so sánh phù hợp hơn.
+- Nhiều nguồn bằng chứng cùng hướng giúp củng cố nhận định. Nếu còn yếu tố gây nhiễu đáng kể, hãy mô tả mối liên hệ và nêu rõ giới hạn.
 
 #### Ví dụ nghiệp vụ
 
-Không thể chia ngẫu nhiên khu vực nào bị đối thủ mở cửa hàng mới. Để ước lượng tác động, bạn so doanh số các cửa hàng **gần** cửa hàng đối thủ mới với cửa hàng **cùng quy mô, cùng thành phố** nhưng ở xa, trước và sau ngày đối thủ khai trương. Kết luận ghi: "ước lượng từ dữ liệu quan sát, có thể còn yếu tố khu vực chưa loại được".
+**Bước 1. So sánh trước và sau.** Tháng trước khi siêu thị mở, cả hai nhóm đạt bình quân 100 triệu đồng mỗi cửa hàng. Tháng sau, nhóm gần đạt 90 triệu, nhóm xa đạt 97 triệu.
+
+**Bước 2. Tính mức giảm.** Nhóm gần giảm 10 triệu đồng. Nhóm xa giảm 3 triệu đồng.
+
+**Bước 3. Kiểm tra lại.** Nhóm gần giảm nhiều hơn 10 − 3 = **7 triệu đồng**. Hai nhóm xuất phát bằng nhau nên có thể kiểm tra bằng 97 − 90 = 7.
+
+Bạn có thể viết "Sau khi siêu thị khai trương, doanh số mỗi cửa hàng gần siêu thị giảm bình quân 10 triệu đồng, so với 3 triệu đồng ở nhóm xa. Chưa rõ bao nhiêu trong mức giảm này là do siêu thị mới."
 
 </Concept>
 
