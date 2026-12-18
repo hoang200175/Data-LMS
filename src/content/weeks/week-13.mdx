@@ -81,13 +81,13 @@ Mẹo học: với mỗi ví dụ số trong khối, **vẽ bảng 2 × 2 ra gi�
 
 ## Bài 13.1. Confusion matrix và hai loại sai lầm <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Một con số accuracy gộp mọi kiểu đúng và sai làm một. Bài này tách chúng ra.
+Mô hình dự đoán đúng 85% khi tìm khách có thể huỷ dịch vụ. Trong 15% dự đoán sai, có bao nhiêu lần báo nhầm và bao nhiêu lần bỏ sót?
 
-<Concept id="c-cm" title="Confusion matrix (ma trận nhầm lẫn)" summary="Bảng 2 × 2 so thực tế với dự đoán: bắt đúng (TP), báo nhầm (FP), bỏ sót (FN), bỏ qua đúng (TN). Mọi chỉ số phân loại đều tính từ bốn ô này.">
+<Concept id="c-cm" title="Confusion matrix (ma trận nhầm lẫn)" summary="Đối chiếu dự đoán với thực tế để biết mô hình đúng ở đâu và sai theo cách nào.">
 
 #### Khái niệm
 
-**Confusion matrix** (ma trận nhầm lẫn): bảng đếm số dự đoán theo **thực tế** (hàng) và **dự đoán** (cột). Với bài toán hai lớp (có / không), mỗi dự đoán rơi vào một trong 4 ô:
+**Confusion matrix** (ma trận nhầm lẫn) là bảng đếm số trường hợp theo thực tế và theo dự đoán. Mỗi nhóm kết quả gọi là một **lớp**. Với hai lớp "Có" và "Không", bạn có bảng 2 × 2.
 
 | | Dự đoán: Có | Dự đoán: Không |
 | --- | --- | --- |
@@ -96,55 +96,68 @@ Một con số accuracy gộp mọi kiểu đúng và sai làm một. Bài này 
 
 #### Mô tả
 
-Cách nhớ tên: chữ thứ hai (positive/negative) là **model nói gì**; chữ thứ nhất (true/false) là **model nói đúng hay sai**. False positive = model nói "có" và sai.
+**Tìm hiểu ma trận nhầm lẫn qua danh sách khách có nguy cơ huỷ dịch vụ Internet.**
+
+Đầu tháng, nhà mạng dự đoán khách nào sẽ huỷ. Cuối tháng, bạn đối chiếu với thực tế. "Có" nghĩa là huỷ dịch vụ.
+
+Để nhớ tên viết tắt, bạn đọc chữ cuối trước.
+
+- **Positive (P)** là dự đoán "Có". **Negative (N)** là dự đoán "Không".
+- **True (T)** là đoán đúng. **False (F)** là đoán sai.
+
+Ví dụ, **FP** là dự đoán "Có" nhưng sai: khách vẫn tiếp tục dùng dịch vụ.
 
 #### Đặc điểm
 
-- **Tổng hàng** = số thực tế của mỗi lớp (250 huỷ, 750 không huỷ). **Tổng cột** = số model cảnh báo và không cảnh báo.
-- **Với nhiều lớp** (3 loài hoa), bảng có 3 × 3 ô; đường chéo là đoán đúng, ngoài đường chéo cho biết **nhầm lớp nào với lớp nào**.
-- **Quy ước hàng/cột** khác nhau giữa các công cụ. Trong scikit-learn: hàng là thực tế, cột là dự đoán. Luôn kiểm tra trước khi đọc.
-- **Giống bảng tần suất 1.000 người ở Tuần 8** (bài toán test 99%): cùng một cách tư duy.
+- Cộng theo **hàng** để đếm kết quả thực tế. Cộng theo **cột** để đếm dự đoán.
+- Với 3 loài hoa, bảng có 3 × 3 ô. Khi hàng và cột cùng thứ tự loài, đường chéo từ góc trên trái xuống góc dưới phải ghi số dự đoán đúng.
+- Thư viện Python **scikit-learn** cũng đặt thực tế ở hàng. Công cụ khác có thể đảo hàng và cột, nên hãy đọc tiêu đề trước.
+- Cách đếm này giống bảng 1.000 người trong ví dụ xét nghiệm 99% ở Tuần 8.
 
 #### Ví dụ minh hoạ
 
-Model cảnh báo khách huỷ, 1.000 khách:
+**Bước 1. Đọc theo hàng.** Trong 1.000 khách, 250 người huỷ và 750 người không huỷ.
 
 | | Cảnh báo huỷ | Không cảnh báo |
 | --- | --- | --- |
 | **Thật sự huỷ (250)** | TP = 150 | FN = 100 |
 | **Không huỷ (750)** | FP = 50 | TN = 700 |
 
-Accuracy = (150 + 700) / 1.000 = 85%. Nhưng bảng cho thấy thêm: bỏ sót 100 khách, báo nhầm 50 khách.
+**Bước 2. Đọc theo cột.** Có 150 + 50 = **200 khách** được cảnh báo. Trong 100 + 700 = **800 khách** không được cảnh báo, có 100 người huỷ mà mô hình bỏ sót.
+
+**Bước 3. Tính tỷ lệ dự đoán đúng (accuracy).** Accuracy = (TP + TN) / tổng số khách = (150 + 700) / 1.000 = **85%**. Phần sai 15% gồm 100 lần bỏ sót và 50 lần báo nhầm.
+
+**Bước 4. Kiểm tra trong Excel.** Nhập 150 và 100 vào B2 và C2. Nhập 50 và 700 vào B3 và C3. `=SUM(B2:C3)` cho tổng 1.000. Nhập `=(B2+C3)/SUM(B2:C3)` rồi chọn định dạng phần trăm. Kết quả là 85%.
 
 #### Ví dụ nghiệp vụ
 
-Bộ phận kiểm soát doanh thu dùng model gắn cờ vé có dấu hiệu sai giá. Trong tháng, model gắn cờ 400 vé; kiểm tra thủ công xác nhận 120 vé sai thật (TP), 280 vé đúng giá (FP). Đối soát cuối quý phát hiện thêm 60 vé sai giá không bị gắn cờ (FN). Bảng 2 × 2 cho thấy rõ cả gánh nặng kiểm tra lẫn phần bỏ sót.
+Trong tháng, mô hình đánh dấu 400 vé nghi sai giá. Nhân viên xác nhận 120 vé sai thật (TP) và 280 vé đúng giá (FP). Cuối quý, khi rà lại vé tháng đó, nhóm phát hiện thêm 60 vé sai giá bị bỏ sót (FN). Chưa biết tổng số vé nên chưa tính được TN.
 
 </Concept>
 
-<Concept id="c-error-cost" title="Hai loại sai có chi phí khác nhau" summary="Bỏ sót (FN) và báo nhầm (FP) tốn kém khác nhau tuỳ bài toán. Trước khi chọn model, quy cả hai ra tiền hoặc ra hậu quả.">
+<Concept id="c-error-cost" title="Hai loại sai có chi phí khác nhau" summary="Ước tính thiệt hại do bỏ sót và báo nhầm để chọn loại lỗi cần ưu tiên giảm.">
 
 #### Khái niệm
 
-**Chi phí sai** (cost of error): thiệt hại khi model sai. Hai loại sai thường có chi phí **rất khác nhau**:
-
-- **Chi phí FN:** thiệt hại của một ca bỏ sót.
-- **Chi phí FP:** thiệt hại của một ca báo nhầm.
+**Chi phí sai** (cost of error) là thiệt hại do dự đoán sai. Một lần bỏ sót (FN) có thể tốn hơn nhiều lần báo nhầm (FP), hoặc ngược lại.
 
 #### Mô tả
 
-<div class="callout">**Ý chính bắt buộc:** tuỳ bài toán mà ưu tiên giảm loại sai nào. Trước khi chọn model, hỏi: bỏ sót một ca tốn bao nhiêu, báo nhầm một ca tốn bao nhiêu?</div>
+**Tìm hiểu chi phí sai qua việc lọc thư rác trong hộp thư công ty.**
 
-Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất" là model có **tổng chi phí thấp nhất**, không nhất thiết là model có accuracy cao nhất.
+Thư rác (spam) lọt vào hộp thư đến là một lần **bỏ sót**: bạn mất vài giây để xoá. Chuyển nhầm email hợp đồng vào thư rác là **báo nhầm**: bạn có thể lỡ hạn phản hồi.
+
+<div class="callout">**Ý chính bắt buộc:** tuỳ bài toán mà ưu tiên giảm loại sai nào. Trước khi chọn model, hỏi: bỏ sót một ca tốn bao nhiêu, báo nhầm một ca tốn bao nhiêu?</div>
 
 #### Đặc điểm
 
-- **Chi phí FP thường là công sức:** nhân viên kiểm tra, cuộc gọi, ưu đãi tặng nhầm người.
-- **Chi phí FN thường là thiệt hại trực tiếp:** mất khách, mất tiền gian lận, bỏ lỡ bệnh.
-- **Có chi phí khó đo** (khách khó chịu, uy tín): ước lượng thô vẫn tốt hơn bỏ qua.
-- **Người quyết định chi phí là bên kinh doanh,** không phải người xây model. Đây là chỗ người làm business đóng góp nhiều nhất.
+- **Tổng chi phí sai ước tính** = số FN × chi phí mỗi FN + số FP × chi phí mỗi FP.
+- Hãy cùng bộ phận kinh doanh ước tính chi phí, thời gian xử lý và ảnh hưởng đến khách.
+- Khi các yếu tố khác như nhau, ưu tiên mô hình có tổng chi phí sai thấp hơn.
 
 #### Ví dụ minh hoạ
+
+**Bước 1. So sánh hậu quả.** Mức độ thiệt hại trong bảng còn tuỳ từng tình huống.
 
 | Bài toán | Sai nào tệ hơn | Vì sao |
 | --- | --- | --- |
@@ -152,73 +165,103 @@ Tổng chi phí sai = FN × chi phí FN + FP × chi phí FP. Model "tốt nhất
 | Lọc email spam | **False positive** | Chặn nhầm email hợp đồng tệ hơn để lọt vài email rác |
 | Phát hiện gian lận thẻ | Thường là FN | Bỏ sót gian lận gây mất tiền; nhưng FP quá nhiều làm khách khó chịu |
 
+**Bước 2. Ước tính thời gian.** Giả sử bạn mất 10 giây để xoá một thư rác và 5 phút để tìm một thư bị chặn nhầm.
+
+**Bước 3. Kiểm tra lại.** 5 phút = 300 giây. Một lần báo nhầm tốn thời gian bằng 300 / 10 = **30 lần bỏ sót**.
+
 #### Ví dụ nghiệp vụ
 
-Model cảnh báo khách huỷ ở trên: mỗi khách bị bỏ sót mất khoảng 2 triệu lợi nhuận năm; mỗi cảnh báo nhầm tốn một voucher giữ chân 100 nghìn. Chi phí sai = 100 × 2 triệu + 50 × 100 nghìn = 205 triệu. Phần lớn đến từ bỏ sót, nên nên cảnh báo rộng tay hơn (bài 13.2).
+Giả sử mỗi khách bị bỏ sót khiến nhà mạng mất 2 triệu đồng lợi nhuận trong một năm. Mỗi cảnh báo nhầm tốn một phiếu ưu đãi trị giá 100.000 đồng.
+
+- Bỏ sót 100 khách, thiệt hại 100 × 2 triệu = **200 triệu đồng**.
+- Báo nhầm 50 khách, chi phí 50 × 100.000 = **5 triệu đồng**.
+- Tổng chi phí sai ước tính là 200 + 5 = **205 triệu đồng**.
+
+Trong Excel, bạn có thể kiểm tra bằng `=C2*2000000+B3*100000`. Khoản 205 triệu này chưa cho biết gọi điện sẽ giữ được bao nhiêu khách.
 
 </Concept>
 
 ## Bài 13.2. Precision và recall <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Từ bốn ô của confusion matrix, hai tỷ lệ quan trọng nhất là precision và recall. Bài này dùng chúng để chọn ngưỡng cảnh báo.
+Cùng 150 cảnh báo đúng, vì sao có thể tính ra cả 75% lẫn 60%?
 
-<Concept id="c-pr" title="Precision và recall từ bảng 2 × 2" summary="Precision = TP / (TP + FP): báo 'có' thì đúng bao nhiêu. Recall = TP / (TP + FN): cái 'có' thật bắt được bao nhiêu. Mỗi cái đo một loại sai.">
+<Concept id="c-pr" title="Precision và recall từ bảng 2 × 2" summary="Precision và recall cùng đếm số cảnh báo đúng nhưng dùng hai mẫu số khác nhau.">
 
 #### Khái niệm
 
-- **Precision** = TP / (TP + FP): trong những ca model **báo "có"**, bao nhiêu % đúng? Precision thấp = nhiều báo nhầm.
-- **Recall** = TP / (TP + FN): trong những ca **thực tế "có"**, model bắt được bao nhiêu %? Recall thấp = bỏ sót nhiều.
+- **Precision** (độ chính xác của cảnh báo) là tỷ lệ cảnh báo đúng trong tất cả cảnh báo. Precision = TP / (TP + FP).
+- **Recall** (độ phủ) là tỷ lệ phát hiện được trong số các trường hợp thực sự xảy ra. Recall = TP / (TP + FN).
 
 #### Mô tả
 
-Cách nhớ:
+**Tìm hiểu precision và recall qua hai danh sách khách hàng của nhà mạng.**
 
-- **Precision nhìn theo cột "Dự đoán: Có"**: mẫu số là mọi ca bị cảnh báo.
-- **Recall nhìn theo hàng "Thực tế: Có"**: mẫu số là mọi ca thật sự xảy ra.
+Bạn có danh sách khách được cảnh báo và danh sách khách đã huỷ. Khách có tên trong cả hai danh sách là trường hợp cảnh báo đúng (TP).
 
-Đây đúng là bài học đảo điều kiện ở Tuần 8: precision = P(có thật | cảnh báo), recall = P(cảnh báo | có thật). Cùng tử số TP, khác mẫu số.
+- **Precision** lấy tổng cột "Cảnh báo huỷ" làm mẫu số, tức số dùng để chia.
+- **Recall** lấy tổng hàng "Thật sự huỷ" làm mẫu số.
+
+Đổi mẫu số là đổi nhóm đang xét, như bạn đã học ở Tuần 8.
 
 #### Đặc điểm
 
-- **Precision đo FP, recall đo FN.** Muốn biết model mạnh yếu ở loại sai nào, nhìn hai con số này.
-- **Với nhiều lớp,** mỗi lớp có precision và recall riêng (ô code Iris dưới đây).
-- **F1** là trung bình điều hoà của precision và recall, hay gặp trong báo cáo kỹ thuật. Nó tiện để so model nhưng giấu mất bên nào yếu.
-- **Báo cáo cho người kinh doanh** nên dùng lời: "cứ 4 cảnh báo có 3 đúng; bắt được 6 trong 10 khách sẽ huỷ".
+- Precision càng thấp, tỷ lệ báo nhầm trong số cảnh báo càng cao. Recall càng thấp, tỷ lệ bỏ sót trong số khách thật sự huỷ càng cao.
+- Nếu không có cảnh báo nào, precision không xác định vì mẫu số bằng 0. Nếu không có khách nào huỷ, recall cũng không xác định.
+- Với nhiều lớp, bạn có thể tính hai chỉ số cho từng lớp.
+- **F1** là trung bình điều hoà của precision và recall, một cách tính trung bình nghiêng về số thấp hơn. Chỉ nhìn F1, bạn chưa biết chỉ số nào thấp.
 
 #### Ví dụ minh hoạ
 
-Với bảng ở bài 13.1: precision = 150 / (150 + 50) = **75%**; recall = 150 / (150 + 100) = **60%**.
+Dùng lại bảng Excel ở Bài 13.1. Chọn định dạng phần trăm cho các ô kết quả.
+
+**Bước 1. Tính precision.** Nhập `=B2/(B2+B3)`. Kết quả là 150 / (150 + 50) = **75%**. Cứ 4 cảnh báo có 3 cảnh báo đúng.
+
+**Bước 2. Tính recall.** Nhập `=B2/(B2+C2)`. Kết quả là 150 / (150 + 100) = **60%**. Cứ 10 khách thật sự huỷ, mô hình phát hiện được 6 người.
+
+**Bước 3. Kiểm tra lại.** 200 × 75% = 250 × 60% = 150. Cả hai đều cho đúng số TP.
+
+Nếu báo cáo có F1, bạn có thể kiểm tra bằng `=2*B2/(2*B2+B3+C2)`. Kết quả xấp xỉ **66,7%**.
 
 #### Ví dụ nghiệp vụ
 
-Hai model gian lận: A có precision 40%, recall 70%; B có precision 70%, recall 40%. Đội kiểm tra chỉ có người xử lý 200 cảnh báo mỗi ngày và đang quá tải: B phù hợp hơn. Nếu tiền mất mỗi vụ rất lớn và có thể thuê thêm người: A phù hợp hơn.
+Giả sử có 140 vụ gian lận trong ngày. Đội kiểm tra xử lý tối đa 200 cảnh báo mỗi ngày.
+
+- Mô hình A có precision 40%, recall 70%. A phát hiện 140 × 70% = 98 vụ và đưa ra 98 / 40% = 245 cảnh báo.
+- Mô hình B có precision 70%, recall 40%. B phát hiện 140 × 40% = 56 vụ và đưa ra 56 / 70% = 80 cảnh báo.
+
+Đội đủ sức xử lý hết cảnh báo của B nhưng bỏ sót 84 vụ. Với A, có 245 − 200 = 45 cảnh báo vượt khả năng xử lý. Nếu thiệt hại mỗi vụ lớn, hãy cân nhắc tăng nhân sự để dùng A.
 
 </Concept>
 
-<Concept id="c-imbalance" title="Accuracy đánh lừa khi dữ liệu mất cân bằng" summary="Khi một lớp rất hiếm (1% gian lận), đoán 'không bao giờ' cũng đạt 99% accuracy với recall bằng 0. Luôn đọc recall và precision của lớp hiếm.">
+<Concept id="c-imbalance" title="Accuracy đánh lừa khi dữ liệu mất cân bằng" summary="Khi gian lận chỉ chiếm 1%, luôn đoán giao dịch hợp lệ cũng đạt accuracy 99% dù bỏ sót toàn bộ gian lận.">
 
 #### Khái niệm
 
-**Dữ liệu mất cân bằng** (imbalanced data): một lớp chiếm tỷ lệ rất nhỏ. Ví dụ: gian lận 1%, khách huỷ 5%, sản phẩm lỗi 0,5%.
+**Dữ liệu mất cân bằng** (imbalanced data) là dữ liệu có số trường hợp ở các lớp chênh nhau nhiều. Ví dụ, giao dịch gian lận chiếm 1%, khách huỷ dịch vụ chiếm 5% hoặc sản phẩm lỗi chiếm 0,5%.
 
 #### Mô tả
 
-**Accuracy dễ đánh lừa khi dữ liệu mất cân bằng.** Nếu chỉ 1% giao dịch là gian lận, model "luôn đoán không gian lận" đạt accuracy 99%, nhưng recall bằng 0: không bắt được ca nào.
+**Tìm hiểu dữ liệu mất cân bằng qua việc kiểm tra giao dịch thẻ ngân hàng.**
 
-Lý do: accuracy bị lớp đông chi phối. 99 phần trăm số ca là "không gian lận", nên chỉ cần đoán đúng lớp này đã có 99%. Lớp hiếm, thứ ta quan tâm, gần như không ảnh hưởng đến con số.
+Trong 1.000 giao dịch có 10 vụ gian lận. Luôn đoán "Hợp lệ" thì bạn đúng 990 / 1.000 = **99%**. Bạn bỏ sót cả 10 vụ nên recall của lớp gian lận là 0 / 10 = **0%**.
 
 #### Đặc điểm
 
-- **Dấu hiệu:** accuracy cao gần bằng tỷ lệ lớp đông. Luôn tính baseline trước (Tuần 12).
-- **Đọc precision và recall của lớp hiếm,** không phải của cả model.
-- **Bài toán kinh doanh quan trọng thường là bài toán mất cân bằng:** gian lận, churn, lỗi, nợ xấu. Accuracy gần như không bao giờ là chỉ số phù hợp cho chúng.
-- **Model "ăn gian" bằng cách đoán toàn lớp đông** là chuyện thật, không phải giả định: thuật toán tối ưu accuracy sẽ có xu hướng đó.
+- Gian lận là **lớp hiếm**, tức nhóm có rất ít trường hợp. Cứ 100 giao dịch thì có 99 giao dịch hợp lệ nên nhóm này chi phối accuracy.
+- Như ở Tuần 12, hãy lấy cách luôn đoán nhóm đông nhất trong tập học làm mốc so sánh (baseline).
+- Khi mục tiêu là tìm lớp hiếm, hãy xem cả precision, recall và số trường hợp bị bỏ sót.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo: "Model dự báo hành khách không đến (no-show) đạt accuracy 94%." Tỷ lệ no-show thực tế khoảng 6%. Con số 94% bằng đúng baseline "không ai no-show". Câu hỏi đúng: model bắt được bao nhiêu % hành khách no-show thật (recall), và trong số bị dự báo no-show, bao nhiêu % thật sự không đến (precision)?
+**Bước 1.** Mô hình dự đoán khách đã đặt chỗ nhưng không đến bay (**no-show**) đạt accuracy 94%. Giả sử 6% trong 1.000 khách không đến.
+
+**Bước 2.** Có 1.000 × 6% = 60 khách không đến. Luôn đoán "Sẽ đến" thì đúng 940 / 1.000 = **94%**.
+
+**Bước 3. Kiểm tra lại.** 940 + 60 = 1.000. Hai cách cùng đạt 94%. Hãy hỏi mô hình đã phát hiện được bao nhiêu trong 60 khách không đến.
 
 </Concept>
+
+Ô Python dưới đây mô phỏng 100.000 giao dịch. Mỗi giao dịch có 1% khả năng là gian lận.
 
 <PythonCell client:visible id="w13-py-fraud" title="Accuracy 99% mà không bắt được gian lận nào" code={`import numpy as np
 from sklearn.metrics import accuracy_score, recall_score
@@ -236,41 +279,48 @@ tests={[
   { code: "assert recall == 0, f'recall đang là {recall}'", message: "Nhưng recall = 0: không bắt được ca gian lận nào" },
 ]} />
 
-<Concept id="c-threshold" title="Ngưỡng cảnh báo: chỗ đánh đổi precision và recall" summary="Hạ ngưỡng thì cảnh báo nhiều hơn: recall tăng, precision giảm. Chọn ngưỡng cho tổng chi phí sai thấp nhất, không phải mặc định 0,5.">
+Lần chạy này có 1.032 vụ gian lận. Accuracy = 98.968 / 100.000 = **98,968%**, làm tròn thành 99,0%. Recall bằng 0% vì cả 1.032 vụ đều bị bỏ sót.
+
+<Concept id="c-threshold" title="Ngưỡng cảnh báo: chỗ đánh đổi precision và recall" summary="So sánh các ngưỡng theo số cảnh báo, lợi ích ròng và khả năng xử lý.">
 
 #### Khái niệm
 
-Nhiều model cho ra **điểm** hoặc **xác suất** (0,73 khả năng huỷ), không phải "có/không". **Ngưỡng** (threshold) là mức điểm từ đó trở lên thì cảnh báo.
+**Ngưỡng cảnh báo** (threshold) là mức điểm tối thiểu để mô hình đưa ra cảnh báo. Điểm này thường là xác suất, tức khả năng xảy ra sự việc theo ước tính của mô hình.
 
 #### Mô tả
 
-Thường không tối ưu được cả precision và recall cùng lúc: hạ ngưỡng báo động thì recall tăng nhưng precision giảm. Chọn điểm cân bằng theo chi phí của bài 13.1.
+**Tìm hiểu ngưỡng cảnh báo qua cách nhà mạng chọn khách để gọi giữ chân.**
+
+Hai khách có xác suất huỷ lần lượt là 0,73 (73%) và 0,4 (40%). Với ngưỡng 0,5, chỉ khách đầu tiên được gọi. Hạ ngưỡng xuống 0,3, cả hai cùng vào danh sách.
 
 #### Đặc điểm
 
-- **Ngưỡng 0,5 chỉ là mặc định,** không có gì đặc biệt về mặt kinh doanh.
-- **Ngưỡng là quyết định kinh doanh,** có thể thay đổi mà không cần xây lại model.
-- **Năng lực xử lý** cũng giới hạn ngưỡng: đội chỉ gọi được 300 khách mỗi tháng thì không thể cảnh báo 350.
-- **Đổi ngưỡng thì phải báo lại precision và recall:** đó là hai con số đi kèm một ngưỡng cụ thể, không phải của model nói chung.
+- Với cùng nhóm khách và cùng điểm dự đoán, hạ ngưỡng sẽ giữ nguyên hoặc tăng số cảnh báo. Recall không giảm. Precision thường giảm, đôi khi giữ nguyên hoặc tăng.
+- Bạn có thể đổi ngưỡng mà không cần cho mô hình học lại. Mức 0,5 chưa chắc phù hợp.
+- Dùng **tập xác thực** (validation, dữ liệu dành riêng để lựa chọn) để so sánh precision, recall và số cảnh báo ở từng ngưỡng.
 
 #### Ví dụ minh hoạ
 
-1.000 khách, 250 sẽ huỷ. Mỗi khách sắp huỷ được gọi giữ chân thì 30% ở lại (giữ được 2 triệu lợi nhuận); mỗi cuộc gọi kèm ưu đãi tốn 100 nghìn.
+**Bước 1. Đặt giả định.** Trong 1.000 khách, 250 người sẽ huỷ nếu không được gọi. Giả sử cứ gọi 10 người sắp huỷ thì trung bình có 3 người ở lại nhờ cuộc gọi (30%). Mỗi người ở lại giúp giữ 2 triệu đồng lợi nhuận. Mỗi cuộc gọi kèm ưu đãi tốn 100.000 đồng.
+
+**Bước 2. Tính lợi ích ròng.** Lấy lợi nhuận giữ được trừ chi phí của mọi cuộc gọi. Trong bảng, "tr" là triệu đồng.
 
 | Ngưỡng | Cảnh báo | Đúng (TP) | Precision | Recall | Lợi ích ròng |
 | --- | --- | --- | --- | --- | --- |
 | 0,5 | 200 | 150 | 75% | 60% | 150 × 0,3 × 2 tr − 200 × 0,1 tr = **70 triệu** |
 | 0,3 | 350 | 210 | 60% | 84% | 210 × 0,3 × 2 tr − 350 × 0,1 tr = **91 triệu** |
 
-Ngưỡng 0,3 có precision thấp hơn nhưng lời hơn, vì bỏ sót một khách đắt hơn nhiều so với gọi nhầm một khách.
+**Bước 3. Kiểm tra lại.** Hạ ngưỡng giúp phát hiện thêm 210 − 150 = 60 khách sắp huỷ. Dự kiến giữ được thêm 60 × 30% = 18 khách. Gọi thêm 350 − 200 = 150 người tốn 15 triệu đồng. Lợi ích tăng 18 × 2 − 15 = **21 triệu đồng**, khớp với 91 − 70.
+
+**Bước 4. Kiểm tra khả năng thực hiện.** Mức 91 triệu đồng giả định nhà mạng gọi đủ 350 khách. Nếu chỉ gọi được 300 khách mỗi tháng, hãy chọn 300 người có điểm cao nhất rồi tính lại.
 
 #### Ví dụ nghiệp vụ
 
-Ngân hàng đang dùng ngưỡng 0,5 cho model nợ xấu. Bạn đề xuất bảng so sánh 3 ngưỡng (0,3, 0,5, 0,7) với số hồ sơ bị từ chối, số nợ xấu bắt được, và lợi nhuận ước tính. Ban tín dụng chọn ngưỡng dựa trên bảng đó và khẩu vị rủi ro của họ.
+Ngân hàng dùng ngưỡng 0,5 để cảnh báo nguy cơ nợ xấu (nợ khó thu hồi). Bạn thử 3 ngưỡng 0,3, 0,5 và 0,7. Với mỗi ngưỡng, hãy ước tính số hồ sơ bị từ chối, số khoản nợ xấu có thể tránh và lợi nhuận. Ngân hàng chọn theo mức rủi ro chấp nhận được.
 
 </Concept>
 
-Quay lại Iris: đọc confusion matrix để biết model hay nhầm loài nào với loài nào, rồi tự tính precision và recall.
+Trong bộ dữ liệu hoa **Iris**, versicolor là loài thứ hai. Python đếm từ 0 nên bạn đọc hàng và cột có chỉ số 1.
 
 <PythonCell client:visible id="w13-py-iris-cm" title="Iris: confusion matrix, precision và recall" code={`import numpy as np
 from sklearn.datasets import load_iris
@@ -301,7 +351,9 @@ tests={[
   { code: "assert cm[0, 1:].sum() == 0 and cm[1:, 0].sum() == 0", message: "Setosa không bị nhầm; các lỗi nằm giữa versicolor và virginica" },
 ]} />
 
-Hai loài hay bị nhầm là **versicolor** và **virginica**: kích thước cánh hoa của chúng chồng lấn nhau, còn setosa tách hẳn.
+Trong 45 bông, mô hình chỉ nhầm 1 bông **versicolor** thành **virginica**. Với versicolor, TP = 14, FP = 0 và FN = 1. Precision = 14 / 14 = **100%**. Recall = 14 / 15 ≈ **93,3%**.
+
+Kích thước cánh hoa của hai loài này có phần trùng nhau. Hoa **setosa** có cánh nhỏ hơn hẳn, nên cả 15 bông setosa trong tập kiểm tra đều được đoán đúng.
 
 ## Bài 13.3. Hồi quy và MAE <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
