@@ -1,7 +1,7 @@
 ---
 week: 11
 title: Phân rã driver
-minutes: 225
+minutes: 235
 goals:
   - "Phân rã một chỉ tiêu thành driver tree và tính đóng góp của từng driver."
   - "Tách thay đổi doanh thu thành price, volume và mix."
@@ -76,7 +76,7 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 5 bài lý thuyết (9 khối), tự tính lại ví dụ | 50 đến 60 phút |
+| Đọc 5 bài lý thuyết (9 khối), tự tính lại ví dụ | 60 đến 70 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm dữ liệu ATM) | 65 đến 75 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
@@ -84,7 +84,7 @@ Mẹo học: trước khi làm ô code, **tự tính ví dụ nhỏ trong khối
 | Ôn 17 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 4 (Sổ tay Phase 4) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 25 phút đến 3 giờ 45 phút** (video tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 35 phút đến 3 giờ 55 phút** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -362,29 +362,38 @@ Tính gộp hai năm, giá bán trung bình mỗi đơn vị của Office Suppli
 
 ## Bài 11.3. Leading và lagging indicator <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Phân rã giúp hiểu chuyện đã xảy ra. Bài này hỏi: có con số nào báo trước chuyện sắp xảy ra không?
+Cuối quý, bạn biết doanh thu có đạt mục tiêu hay chưa. Ngay từ đầu quý, bạn có thể theo dõi gì để kịp điều chỉnh?
 
-<Concept id="c-lead-lag" title="Leading và lagging indicator" summary="Lagging đo kết quả đã xảy ra: chính xác nhưng muộn. Leading báo hiệu trước kết quả: kịp hành động. Bộ KPI tốt cần cả hai.">
+<Concept id="c-lead-lag" title="Leading và lagging indicator" summary="Dùng chỉ số sớm để cảnh báo và chỉ số trễ để kiểm tra kết quả.">
 
 #### Khái niệm
 
-- **Lagging indicator** (chỉ số trễ): đo **kết quả** đã xảy ra. Doanh thu quý, lợi nhuận, tỷ lệ khách rời bỏ năm. Chính xác nhưng biết thì đã muộn.
-- **Leading indicator** (chỉ số sớm): báo hiệu **trước** kết quả. Số lượt dùng thử, số đơn trong pipeline, số ticket phàn nàn tuần này, tỷ lệ khách giảm tần suất mua.
+- **Lagging indicator (chỉ số trễ)** đo kết quả đã xảy ra, chẳng hạn doanh thu quý vừa qua.
+- **Leading indicator (chỉ số sớm)** giúp dự báo kết quả sắp tới. Ví dụ, số người học thử tuần này có thể báo trước số người đóng học phí tuần sau.
 
 #### Mô tả
 
-Một bộ KPI tốt có cả hai: lagging để biết mình đạt mục tiêu chưa, leading để kịp hành động.
+**Tìm hiểu chỉ số sớm và chỉ số trễ qua việc tuyển sinh của một trung tâm tiếng Anh.**
 
-Trong driver tree, các driver ở tầng dưới thường là leading của chỉ tiêu ở trên: lượt truy cập và tỷ lệ chuyển đổi tuần này báo trước doanh thu tháng này.
+Trung tâm theo dõi số học viên mới đóng học phí mỗi tháng. Nếu số người học thử giảm ngay từ đầu tháng, nhân viên có thể kiểm tra lịch học và gọi lại cho người đã đăng ký.
+
+Bộ **KPI** (các chỉ số đánh giá kết quả công việc) nên gồm cả số người học thử và số người đóng phí.
 
 #### Đặc điểm
 
-- **Leading thường kém chính xác hơn:** không phải ai dùng thử cũng trả phí.
-- **Leading dễ tác động hơn:** ta không "làm" doanh thu trực tiếp, nhưng làm được chuyển đổi dùng thử.
-- **Leading có thể bị "chơi"** (Goodhart, Tuần 6): ép tăng số lượt dùng thử bằng khuyến mãi, nhưng khách chất lượng thấp.
-- **Khoảng cách thời gian** giữa leading và lagging phải đủ dài để kịp phản ứng.
+- **Vai trò phụ thuộc vào mục tiêu.** Khi đánh giá đợt tuyển sinh vừa qua, số người học thử là chỉ số trễ. Khi dự báo số người đóng phí, đó lại là chỉ số sớm.
+- **Cần đủ thời gian hành động.** Trong cây động lực (Bài 11.1), lượt truy cập và tỷ lệ đặt hàng tuần đầu có thể giúp dự báo doanh thu cả tháng.
+- **Cẩn thận khi giao chỉ tiêu.** Nếu chỉ thưởng theo lượt học thử, nhân viên có thể mời cả người không có nhu cầu học. Khi đó, chỉ số dễ mất giá trị dự báo (định luật Goodhart, Tuần 6).
 
 #### Ví dụ minh hoạ
+
+**Bước 1. Theo dõi cùng một nhóm.** Trong 50 người học thử tuần trước, có 10 người đóng học phí tuần này.
+
+**Bước 2. Dự báo.** Tỷ lệ từ học thử sang trả phí là 10 / 50 = 20%. Tuần này có 40 người mới học thử. Nếu tỷ lệ giữ nguyên, tuần sau dự kiến có 40 × 20% = **8 người đóng phí**.
+
+**Bước 3. Kiểm tra lại.** 8 / 40 = 20%. Tuần sau, hãy đếm xem trong 40 người này có bao nhiêu người thực sự đóng phí.
+
+Bảng dưới gợi ý các cặp chỉ số cần kiểm chứng. **Pipeline bán hàng** là tập hợp các cơ hội bán hàng đang được theo đuổi. **Ticket** là phiếu ghi nhận yêu cầu hoặc phàn nàn. **Hệ số sử dụng ghế** cho biết mức độ lấp đầy ghế trên chuyến bay.
 
 | Lagging | Leading tương ứng |
 | --- | --- |
@@ -394,105 +403,124 @@ Trong driver tree, các driver ở tầng dưới thường là leading của ch
 
 #### Ví dụ nghiệp vụ
 
-Phòng kinh doanh hàng không theo dõi **booking curve**: số chỗ đã bán ở các mốc 60, 30, 14 ngày trước khởi hành. Nếu ở mốc 30 ngày, số chỗ đã bán thấp hơn cùng kỳ năm trước 15%, đó là tín hiệu sớm để mở thêm hạng giá thấp hoặc đẩy khuyến mãi, trước khi hệ số sử dụng ghế (lagging) xấu đi.
+Hãng bay theo dõi **booking curve** (đường biểu diễn số chỗ đã đặt tính đến từng thời điểm) ở các mốc 60, 30 và 14 ngày trước khởi hành.
+
+Giả sử cùng ở mốc 30 ngày, chuyến bay năm nay đã có 170 chỗ được đặt. Chuyến tương ứng năm trước có 200 chỗ. Số chỗ đã đặt giảm (200 − 170) / 200 = **15%**. Hãy kiểm tra số ghế cung ứng, lịch bay và tốc độ đặt chỗ trước khi quyết định bán thêm vé giá thấp.
 
 </Concept>
 
-<Concept id="c-lead-check" title="Kiểm chứng một leading indicator" summary="Một chỉ số chỉ là leading khi dữ liệu cho thấy nó thực sự đi trước kết quả. So nó với kết quả của kỳ sau, không phải cùng kỳ.">
+<Concept id="c-lead-check" title="Kiểm chứng một leading indicator" summary="Kiểm tra xem tín hiệu có giúp dự báo tốt hơn trên dữ liệu mới không.">
 
 #### Khái niệm
 
-**Kiểm chứng leading indicator**: kiểm tra bằng dữ liệu quá khứ rằng chỉ số đó **thay đổi trước** và **đi cùng hướng** với kết quả ở kỳ sau.
+**Kiểm chứng chỉ số sớm** là đánh giá xem tín hiệu hôm nay có giúp bạn dự báo chính xác hơn không.
+
+**Độ trễ** là khoảng cách giữa kỳ ghi nhận tín hiệu và kỳ đo kết quả. So cùng tháng thì độ trễ bằng 0. Từ tháng 3 đến tháng 4 thì độ trễ là 1 tháng.
 
 #### Mô tả
 
-Cách làm đơn giản:
+**Tìm hiểu cách kiểm chứng chỉ số sớm qua các cuộc gọi phàn nàn về mạng Internet.**
 
-1. Lấy chuỗi leading (ví dụ ticket phàn nàn mỗi tháng) và chuỗi kết quả (khách rời bỏ mỗi tháng).
-2. **Dời** chuỗi kết quả lên 1, 2, 3 tháng, rồi xem tương quan giữa leading tháng t và kết quả tháng t + k.
-3. Nếu tương quan rõ ở k = 1 hoặc 2 nhưng yếu ở k = 0, chỉ số đó thật sự đi trước.
-4. Kiểm tra lại trên giai đoạn khác: mối quan hệ có ổn định không?
+Số khách phàn nàn có báo trước số khách huỷ dịch vụ không? Bạn thử ghép số khách phàn nàn tháng này với số khách huỷ cùng tháng, rồi lần lượt với số khách huỷ sau 1, 2 và 3 tháng.
+
+**Hệ số tương quan** đo mức độ liên hệ tuyến tính giữa hai dãy số, với giá trị từ −1 đến +1. Gần +1 nghĩa là hai dãy thường tăng giảm cùng chiều. Gần −1 nghĩa là chúng thường đi ngược chiều. Cả hai hướng đều có thể giúp cảnh báo.
 
 #### Đặc điểm
 
-- **Đây là tương quan, không phải nhân quả** (Tuần 9). Leading dùng để **cảnh báo**, không chắc dùng được để **điều khiển**.
-- **Mối quan hệ có thể thay đổi** khi hành vi khách hoặc thị trường thay đổi. Nên kiểm tra lại định kỳ.
-- **Leading phải có sẵn đúng lúc:** chỉ số tốt nhưng có số sau 2 tháng thì không còn là leading.
-- **Ít mà chắc:** 2 đến 3 leading đã kiểm chứng tốt hơn 15 chỉ số "có vẻ liên quan".
+- Hai chỉ số có thể cùng tăng theo thời gian hoặc cùng tăng vào dịp Tết. Khi đó, tương quan cao có thể gây hiểu nhầm (Bài 11.4).
+- **Tương quan chưa chứng minh được nguyên nhân** (Tuần 9). Ghi ít phiếu phàn nàn hơn chưa chắc giữ được khách.
+- Nếu cần báo trước 1 tháng mà phải đợi 2 tháng mới có số liệu, tín hiệu đến quá muộn.
+- Có 15 chỉ số có vẻ liên quan? Hãy bắt đầu với 2 đến 3 chỉ số đã kiểm chứng.
 
 #### Ví dụ nghiệp vụ
 
-Team CSKH tin rằng "số khách gọi tổng đài phàn nàn" báo trước khách rời bỏ. Dữ liệu 24 tháng cho thấy tương quan rõ giữa phàn nàn tháng t và rời bỏ tháng t + 1, nhưng yếu ở cùng tháng. Chỉ số được đưa vào dashboard với ngưỡng cảnh báo, kèm ghi chú "đã kiểm chứng trên dữ liệu 2 năm".
+**Bước 1. Xếp dữ liệu trong Excel.** Nhập 24 tháng liên tiếp từ cũ đến mới vào A2:A25. Cột B ghi số khách phàn nàn. Cột C ghi số khách huỷ dịch vụ.
+
+**Bước 2. Ghép đúng tháng.** Hàm `CORREL` tính hệ số tương quan. Nhập `=CORREL(B2:B24,C3:C25)` để ghép phàn nàn tháng này với huỷ dịch vụ tháng sau. Tuỳ cài đặt Excel, bạn có thể cần thay dấu phẩy bằng dấu chấm phẩy.
+
+**Bước 3. Kiểm tra lại.** Có 24 − 1 = **23 cặp tháng**. Cặp đầu là B2 với C3, cặp cuối là B24 với C25. Để so cùng tháng, nhập `=CORREL(B2:B25,C2:C25)`.
+
+**Bước 4. Thử trên giai đoạn khác.** Giả sử trong 2 năm trên, tương quan cùng tháng yếu nhưng tương quan sau 1 tháng rõ hơn. Trong các tháng mới, hãy so dự báo theo cách cũ với dự báo có thêm số khách phàn nàn. Nếu cách mới thường xuyên sát thực tế hơn, bạn có thể đặt ngưỡng cảnh báo.
 
 </Concept>
 
 ## Bài 11.4. Trend và seasonality <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Rất nhiều câu "tăng mạnh" hay "giảm sâu" trong báo cáo thực ra chỉ là mùa vụ. Bài này giúp bạn tách mùa vụ ra trước khi kết luận.
+Tháng 12 bán được nhiều hàng hơn tháng 11. Cửa hàng đang tăng trưởng hay cứ đến cuối năm khách lại mua nhiều hơn?
 
-<Concept id="c-ts-parts" title="Ba thành phần của chuỗi thời gian" summary="Trend: xu hướng dài hạn. Seasonality: mẫu hình lặp lại theo chu kỳ cố định. Nhiễu: phần dao động còn lại. Nhìn ít nhất 2 đến 3 năm mới thấy rõ mùa vụ.">
+<Concept id="c-ts-parts" title="Ba thành phần của chuỗi thời gian" summary="Phân biệt xu hướng dài hạn, biến động lặp lại theo lịch và phần còn lại.">
 
 #### Khái niệm
 
-Chuỗi thời gian (time series) thường gồm:
+**Chuỗi thời gian** (time series) là dãy số được ghi theo thứ tự thời gian, chẳng hạn doanh số từng tháng. Bạn có thể xem xét ba thành phần.
 
-- **Trend:** xu hướng dài hạn (tăng dần, giảm dần).
-- **Seasonality:** mẫu hình **lặp lại theo chu kỳ** cố định (tháng 12 cao vì mua sắm cuối năm, tháng Tết thấp với B2B).
-- **Nhiễu:** phần dao động còn lại.
+- **Trend (xu hướng)** là hướng thay đổi dài hạn, như doanh số tăng dần qua nhiều năm.
+- **Seasonality (mùa vụ)** là biến động thường lặp lại theo lịch, như doanh số tăng vào tháng 12 hằng năm.
+- **Phần còn lại** là biến động chưa được giải thích bằng xu hướng và mùa vụ. Phần này có thể gồm nhiễu (dao động ngẫu nhiên) và sự kiện bất thường.
 
 #### Mô tả
 
-Có thể hình dung: doanh số tháng = mức trend × hệ số mùa vụ × nhiễu. Ví dụ trend 1.000, tháng 12 có hệ số mùa vụ 1,4, nhiễu ± 3%: doanh số tháng 12 khoảng 1.400 ± 42.
+**Tìm hiểu ba thành phần của chuỗi thời gian qua số hộp bánh bán ra vào tháng 12.**
 
-Mùa vụ có nhiều chu kỳ:
+**Bước 1. Xác định mức theo xu hướng.** Giả sử cửa hàng dự kiến bán 1.000 hộp trước khi tính ảnh hưởng của mùa vụ.
 
-- **Năm:** Tết, hè, cuối năm, mùa tựu trường.
-- **Tuần:** cuối tuần khác ngày thường (bán lẻ cao cuối tuần, B2B thấp cuối tuần).
-- **Ngày:** giờ cao điểm.
-- **Lịch:** số ngày làm việc trong tháng, tháng có 5 cuối tuần, Tết âm lịch rơi vào tháng 1 hay tháng 2.
+**Bước 2. Tính ảnh hưởng mùa vụ.** Giả sử tháng 12 thường bán nhiều hơn 40% so với mức 1.000 hộp. Bạn nhân với 1 + 40% = 1,4. Số nhân này gọi là **hệ số mùa vụ**. Lượng bán dự kiến là 1.000 × 1,4 = **1.400 hộp**.
+
+**Bước 3. Kiểm tra lại.** Nếu lượng bán cao hoặc thấp hơn dự kiến 3%, mức lệch là 1.400 × 3% = 42 hộp. Hai mốc 1.400 ± 42 là **1.358 và 1.442 hộp**. Mức ±3% chỉ dùng để minh hoạ. Thực tế có thể lệch nhiều hơn.
 
 #### Đặc điểm
 
-- **Cần ít nhất 2 đến 3 chu kỳ** (2 đến 3 năm cho mùa vụ năm) để phân biệt mùa vụ với tình cờ.
-- **Tết âm lịch dịch chuyển** giữa tháng 1 và tháng 2, nên so tháng 1 năm này với tháng 1 năm trước có thể lệch. Hay so theo "tuần trước/sau Tết".
-- **Vẽ line chart** (Tuần 4) theo tháng của nhiều năm, chồng các năm lên nhau, là cách nhanh nhất để thấy mùa vụ.
-- **Trend có thể đổi hướng,** nên trend 5 năm trước chưa chắc còn đúng.
+- Mùa vụ có thể lặp theo năm (mùa tựu trường), tuần (cuối tuần đông khách) hoặc ngày (giờ cao điểm). Cửa hàng bán cho doanh nghiệp (B2B) có thể vắng khách vào cuối tuần.
+- Nên xem từ 2 đến 3 chu kỳ để bước đầu nhận ra sự lặp lại. Với mùa vụ năm, hãy xem 2 đến 3 năm dữ liệu. Xu hướng 5 năm trước có thể đã đổi.
+- Kiểm tra số ngày làm việc và xem tháng nào có 5 cuối tuần. Tết âm lịch có thể rơi vào tháng 1 hoặc tháng 2. Hãy thử so tuần ngay trước Tết của hai năm.
+- Trong Excel, xếp tháng 1 đến 12 theo hàng, mỗi năm một cột. Chọn bảng rồi vào **Insert, Line** để vẽ biểu đồ đường. Tìm các tháng mà nhiều năm cùng tăng hoặc cùng giảm.
 
 #### Ví dụ nghiệp vụ
 
-Đường bay Hà Nội – Đà Nẵng: hệ số sử dụng ghế cao tháng 6–8 (hè), thấp tháng 9–11, tăng lại quanh Tết. Một trưởng phòng mới thấy tháng 9 giảm 15 điểm so với tháng 8 và lo lắng. Bảng 3 năm cho thấy năm nào tháng 9 cũng giảm khoảng như vậy.
+Giả sử trên đường bay Hà Nội đi Đà Nẵng, hệ số sử dụng ghế thường cao từ tháng 6 đến tháng 8, thấp từ tháng 9 đến tháng 11 và tăng lại quanh Tết.
+
+Từ 90% tháng 8 xuống 75% tháng 9 là giảm 90 − 75 = **15 điểm phần trăm**. Nếu cả 3 năm đều giảm khoảng 15 điểm vào tháng 9, đây có thể là mùa vụ. Hãy so thêm với tháng 9 các năm trước.
 
 </Concept>
 
-<Concept id="c-yoy" title="So cùng kỳ thay vì so tháng liền trước" summary="Có mùa vụ thì so tháng này với tháng này năm trước (YoY), không so với tháng trước (MoM). Muốn đo tác động một hành động thì cần nhóm control.">
+<Concept id="c-yoy" title="So cùng kỳ thay vì so tháng liền trước" summary="MoM cho biết mức thay đổi gần đây. YoY giúp so các tháng ở cùng thời điểm trong năm.">
 
 #### Khái niệm
 
-- **MoM** (month over month): so với tháng liền trước.
-- **YoY** (year over year, so cùng kỳ): so với **cùng tháng năm trước**.
+- **MoM** (month over month) là so với tháng liền trước.
+- **YoY** (year over year) là so với cùng kỳ năm trước. Với dữ liệu tháng, bạn so cùng tháng của hai năm.
+
+Nếu doanh thu kỳ gốc lớn hơn 0, tỷ lệ tăng trưởng = doanh thu kỳ này / doanh thu kỳ gốc − 1.
 
 #### Mô tả
 
-Bẫy phổ biến: so **tháng này với tháng trước** khi có mùa vụ. Tháng 12 tăng 30% so với tháng 11 có thể chỉ là mùa vụ. Cách so đúng: so **cùng kỳ năm trước** (tháng 12 năm nay với tháng 12 năm ngoái), hoặc so với nhóm control.
+**Tìm hiểu MoM và YoY qua doanh thu tháng 12 của cửa hàng quà tặng.**
 
-YoY loại được mùa vụ năm vì hai tháng có **cùng hệ số mùa vụ**. Phần còn lại là trend cộng với những gì thật sự mới.
+Tháng 12 bán được nhiều hơn tháng 11 bao nhiêu? So với mùa mua sắm cuối năm trước, cửa hàng tăng trưởng thế nào?
+
+MoM trả lời câu đầu. YoY trả lời câu sau. So hai tháng 12 giúp giảm ảnh hưởng của mùa vụ nếu thói quen mua quà cuối năm tương đối ổn định.
 
 #### Đặc điểm
 
-- **YoY vẫn chứa trend:** công ty đang tăng trưởng 12%/năm thì YoY nào cũng khoảng +12%. Hành động mới chỉ đáng ghi nhận khi YoY **vượt** mức tăng trưởng thường.
-- **YoY không loại được** sự kiện chỉ có ở một năm (dịch bệnh, sự kiện thể thao, đối thủ đóng cửa).
-- **Kiểm tra số ngày:** tháng 2 năm nhuận, số ngày cuối tuần, Tết rơi vào tháng nào.
-- **Muốn đo tác động một hành động** (chiến dịch, giá mới), YoY chưa đủ; cần nhóm control (Tuần 9, 10).
+- YoY vẫn phản ánh xu hướng dài hạn. Nếu doanh thu thường tăng khoảng 12% mỗi năm, mức tăng 12% so với cùng kỳ có thể phù hợp với xu hướng đó.
+- Kiểm tra số ngày cuối tuần, tháng 2 năm nhuận, lịch Tết và sự kiện riêng từng năm như đối thủ đóng cửa.
+- YoY cao chưa đủ để kết luận quảng cáo có hiệu quả. Bạn có thể làm thử nghiệm với **nhóm đối chứng**, tức nhóm tương đương không nhận quảng cáo (Tuần 9 và 10).
 
 #### Ví dụ minh hoạ
 
-Cách đọc kết hợp: "tháng 12 tăng 30% so với tháng 11 (MoM), nhưng chỉ tăng 12% so với tháng 12 năm trước (YoY), tương đương mức tăng trưởng trung bình cả năm". Kết luận: tháng 12 không có gì đặc biệt ngoài mùa vụ.
+**Bước 1. Nhập doanh thu.** Trong Excel, nhập lần lượt 325, 280 và 364 vào A2, B2 và C2. Đó là doanh thu tháng 12 năm trước, tháng 11 năm nay và tháng 12 năm nay, tính bằng triệu đồng.
+
+**Bước 2. Tính hai mức tăng.** Nhập `=C2/B2-1` để tính MoM và `=C2/A2-1` để tính YoY. Chọn định dạng phần trăm. Kết quả là **+30% MoM** và **+12% YoY**.
+
+**Bước 3. Kiểm tra lại.** 280 × 130% = 364 và 325 × 112% = 364. Nếu mức tăng YoY trung bình của các tháng trong năm là 12%, tháng 12 tăng đúng bằng mức đó.
 
 #### Ví dụ nghiệp vụ
 
-Báo cáo tháng 7: "Doanh thu +22% MoM". Bạn bổ sung: "+9% YoY, so với mức tăng trưởng YoY trung bình 6 tháng đầu năm là +8%". Người đọc hiểu ngay: tháng 7 cao chủ yếu do hè, chỉ nhỉnh hơn xu hướng khoảng 1 điểm.
+Tháng 7, doanh thu tăng 22% so với tháng 6 và tăng 9% so với tháng 7 năm trước. Mức tăng YoY trung bình 6 tháng đầu năm là 8%. Mức tăng YoY tháng 7 cao hơn mốc này **1 điểm phần trăm**. Hãy xem thêm các mùa hè trước để đánh giá ảnh hưởng của mùa vụ.
 
 </Concept>
+
+Ô Python sau mô phỏng 4 năm bán hàng, tức tạo số liệu để bạn luyện tập.
 
 <PythonCell client:visible id="w11-py-season" title="Tìm tháng cao điểm lặp lại" code={`import numpy as np
 import pandas as pd
@@ -519,9 +547,11 @@ tests={[
   { code: "assert so_thang_truoc > so_cung_ky + 0.05", message: "So với tháng trước phóng đại tăng trưởng nhiều so với so cùng kỳ" },
 ]} />
 
+Tháng 12 có doanh số trung bình cao nhất trong 4 năm. Tháng 12/2025 tăng khoảng **24% MoM** và **10% YoY**.
+
 ### Bài thêm: một cây ATM qua 11 năm
 
-Ô trên dùng dữ liệu mô phỏng. Ô này dùng dữ liệu theo ngày của **một cây ATM ở Việt Nam, 2015–2025** (từ khoá Big Data của BKACAD): số lần rút và số tiền rút mỗi ngày, đơn vị **triệu đồng**. Cùng một chuỗi có đủ cả ba thành phần: trend nhiều năm, mùa vụ theo tuần và theo năm, và những biến động chỉ có ở một năm.
+Dữ liệu từ khoá học Big Data (dữ liệu lớn) của BKACAD ghi số lần rút và số tiền rút mỗi ngày tại **một máy rút tiền tự động (ATM) ở Việt Nam từ 2015 đến 2025**. Cột `tong_tien` tính bằng **triệu đồng**. Chia cho 1.000 để đổi sang tỷ đồng.
 
 <PythonCell client:visible id="w11-py-atm" title="ATM Việt Nam: trend, mùa vụ tuần và mùa vụ năm" code={`import pandas as pd
 import matplotlib.pyplot as plt
@@ -553,46 +583,52 @@ tests={[
   { code: "assert mom > 0 > yoy", message: "Tháng 12/2025: MoM tăng nhưng YoY giảm" },
 ]} />
 
-Đọc kết quả theo ba thành phần:
-
-- **Trend:** tăng đều 2015–2019, giảm mạnh năm 2020 (dịch COVID, một sự kiện chỉ có ở một năm), hồi lại 2021–2023, rồi giảm liên tục 2024–2025. Lần giảm sau kéo dài nhiều năm, phù hợp với việc người dân chuyển sang chuyển khoản và quét mã QR. Trend đã **đổi hướng**, nên trend của 2015–2019 không còn dùng để dự báo được.
-- **Mùa vụ tuần:** thứ Sáu và thứ Bảy cao nhất, Chủ nhật thấp nhất. Ngân hàng cần nạp tiền cho cây trước cuối tuần.
-- **Mùa vụ năm:** tháng 12 và tháng 1 cao nhất (cuối năm, chuẩn bị Tết). Tháng 12/2025 **tăng** khoảng 18% so với tháng 11 (MoM), nhưng **giảm** khoảng 25% so với tháng 12/2024 (YoY). Báo cáo chỉ ghi "tháng 12 tăng 18%" sẽ che mất xu hướng giảm thật.
+- **Xu hướng.** Tổng tiền rút tăng từ năm 2015 đến 2019, giảm năm 2020 rồi tăng lại trong năm 2021 và 2022. Từ 218,5 tỷ đồng năm 2022, số tiền giảm còn 209,8 tỷ năm 2023, 147,4 tỷ năm 2024 và 109,2 tỷ năm 2025.
+- **Mùa vụ tuần.** Số tiền rút trung bình cao nhất vào thứ Bảy (606 triệu đồng), tiếp đến thứ Sáu (563 triệu). Chủ nhật thấp nhất (362 triệu). Ngân hàng nên kiểm tra lượng tiền còn trong máy trước cuối tuần.
+- **Mùa vụ năm.** Khi so tổng tiền rút trung bình của từng tháng qua 11 năm, tháng 12 đứng đầu, tháng 1 đứng thứ hai. Tháng 12/2025 **tăng khoảng 18%** so với tháng 11/2025 nhưng **giảm khoảng 25%** so với tháng 12/2024.
+- **Điều cần kiểm tra thêm.** Dữ liệu một máy chưa đủ để kết luận mức giảm năm 2020 do dịch COVID-19. Cũng cần thêm dữ liệu để biết khách có chuyển sang thanh toán bằng chuyển khoản hoặc quét mã QR hay không.
 
 ## Bài 11.5. Feedback loop <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Bài cuối ngắn, nhưng giải thích vì sao một số dữ liệu "tự xác nhận" chính nó.
+Một mẫu áo bán chạy vì khách thích hay vì cửa hàng luôn đặt mẫu đó ở vị trí dễ thấy nhất?
 
-<Concept id="c-feedback" title="Feedback loop (vòng phản hồi)" summary="Metric làm thay đổi hành động, hành động lại làm thay đổi chính metric. Dữ liệu khi đó phản ánh quyết định cũ của mình, không chỉ nhu cầu thật.">
+<Concept id="c-feedback" title="Feedback loop (vòng phản hồi)" summary="Quyết định hôm nay làm thay đổi số liệu ngày mai. Số liệu mới lại ảnh hưởng đến quyết định tiếp theo.">
 
 #### Khái niệm
 
-**Feedback loop** (vòng phản hồi): kết quả của một metric làm thay đổi hành động, và hành động đó lại làm thay đổi chính metric.
+**Feedback loop (vòng phản hồi)** xảy ra khi bạn dựa vào một chỉ số để hành động. Hành động đó làm thay đổi chỉ số và ảnh hưởng đến lần ra quyết định tiếp theo.
 
 #### Mô tả
 
-Vòng phản hồi xảy ra khi **quyết định dựa trên dữ liệu lại tạo ra chính dữ liệu đó**: thứ được ưu tiên thì có thêm kết quả, và kết quả ấy lại biện minh cho việc ưu tiên. Dữ liệu khi đó "tự xác nhận" chính nó. Khi đọc dữ liệu từ một hệ thống có vòng phản hồi, hãy hỏi: con số này phản ánh nhu cầu thật, hay phản ánh chính quyết định trước đó của mình?
+**Tìm hiểu vòng phản hồi qua mục gợi ý sản phẩm của một cửa hàng quần áo trên mạng.**
+
+Cửa hàng ưu tiên giới thiệu áo bán chạy. Càng nhiều người thấy mẫu áo, cửa hàng càng có cơ hội bán thêm. Hôm sau, số đơn cao lại giúp mẫu đó tiếp tục được ưu tiên.
+
+Mẫu mới ít xuất hiện nên có thể nhận ít đơn. Chỉ xem số đơn, bạn khó biết khách thích mẫu nào hơn.
 
 #### Đặc điểm
 
-- **Vòng tự củng cố** (giàu càng giàu) và **vòng tự cân bằng** (tăng thì bị kéo về) đều có.
-- **Dấu hiệu:** metric được dùng để ra quyết định tự động hoặc định kỳ, và quyết định đó ảnh hưởng ngược lại metric.
-- **Cách phá vòng:** dành một phần nhỏ cho thử nghiệm ngẫu nhiên (ví dụ 5% vị trí gợi ý cho sản phẩm ngẫu nhiên), để có dữ liệu không bị quyết định cũ chi phối.
-- **Dữ liệu hết hàng** là vùng mù: không bán được không có nghĩa là không có nhu cầu.
+- **Vòng tự củng cố** làm thay đổi ban đầu mạnh thêm. Ví dụ, cửa hàng tăng ngân sách quảng cáo cho kênh bán chạy. Kênh đó lại có thêm đơn.
+- **Vòng tự cân bằng** kéo chỉ số về gần mục tiêu. Ví dụ, khi khách phải chờ lâu, cửa hàng mở thêm quầy để giảm thời gian chờ.
+- **Giá cũng tạo vòng phản hồi.** Cửa hàng thường giảm giá khi bán chậm. Khách quen chờ giảm giá nên hàng càng khó bán ở giá gốc.
 
 #### Ví dụ minh hoạ
 
-Hệ thống gợi ý chỉ đẩy sản phẩm đang bán chạy → sản phẩm đó càng bán chạy → càng được đẩy. Sản phẩm mới không có cơ hội được nhìn thấy, nên dữ liệu "cho thấy" chúng bán kém.
+**Bước 1. Đếm lượt hiển thị.** Mỗi lần mẫu áo xuất hiện trong mục gợi ý được tính là một lượt hiển thị. Mẫu A có 900 lượt và 45 đơn từ gợi ý. Mẫu B có 100 lượt và 7 đơn.
 
-Các vòng khác hay gặp:
+**Bước 2. Tính số đơn trên 100 lượt.** A có 45 / 900 × 100 = **5 đơn**. B có 7 / 100 × 100 = **7 đơn**.
 
-- **Tồn kho:** sản phẩm bán ít → nhập ít → hay hết hàng → bán càng ít. Dữ liệu bán hàng đánh giá thấp nhu cầu thật.
-- **Phân bổ ngân sách:** kênh có doanh thu cao được thêm ngân sách → doanh thu càng cao (đảo chiều nhân quả, Tuần 9).
-- **Giá:** hạ giá khi bán chậm → khách học cách chờ giảm giá → bán càng chậm ở giá gốc.
+**Bước 3. Kiểm tra lại.** 900 × 5% = 45 và 100 × 7% = 7. Mẫu B có ít đơn hơn nhưng nhiều đơn hơn trên 100 lượt hiển thị.
+
+**Bước 4. Thử phân bổ ngẫu nhiên.** Hai mẫu có thể đã tiếp cận các nhóm khách khác nhau, và 100 lượt của B còn ít. Hãy dành 5% trong 1.000 lượt gợi ý tiếp theo, tức 50 lượt, để chọn ngẫu nhiên giữa hai mẫu còn hàng. Cần theo dõi thêm trước khi kết luận.
 
 #### Ví dụ nghiệp vụ
 
-Phòng mua hàng dùng doanh số 3 tháng qua để quyết định nhập hàng. Một mẫu áo bị hết hàng 6 tuần trong 3 tháng, nên doanh số thấp, nên lần sau nhập ít hơn. Sửa: tính nhu cầu trên **những ngày còn hàng** (doanh số / số ngày có hàng), thay vì trên toàn bộ 3 tháng.
+Phòng mua hàng dùng số áo bán trong 3 tháng qua để quyết định nhập hàng. Giả sử cửa hàng mở cả 90 ngày trong 3 tháng đó. Mẫu áo bán được 240 chiếc nhưng hết hàng 6 tuần, tức 42 ngày.
+
+Chia cho cả 90 ngày, bạn được 240 / 90 ≈ 2,67 chiếc/ngày. Nếu chỉ tính 90 − 42 = 48 ngày còn hàng, bạn được **240 / 48 = 5 chiếc/ngày**.
+
+Nhập ít vì thấy mức 2,67 có thể khiến áo tiếp tục hết sớm. Mức 5 chiếc/ngày là mốc tham khảo. Nếu áo hay hết vào cuối tuần đông khách, nhu cầu thực tế có thể còn cao hơn.
 
 </Concept>
 
