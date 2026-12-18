@@ -1,7 +1,7 @@
 ---
 week: 13
 title: Phân loại và hồi quy
-minutes: 190
+minutes: 200
 goals:
   - "Đọc confusion matrix và chỉ ra model hay nhầm ở đâu."
   - "Cân nhắc chi phí của false positive và false negative theo từng bài toán."
@@ -69,13 +69,13 @@ Mẹo học: với mỗi ví dụ số trong khối, **vẽ bảng 2 × 2 ra gi�
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (10 khối), tự vẽ bảng 2 × 2 | 50 đến 60 phút |
+| Đọc 4 bài lý thuyết (10 khối), tự vẽ bảng 2 × 2 | 60 đến 70 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 2 tình huống | 25 phút |
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 40 phút đến 3 giờ** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 50 phút đến 3 giờ 10 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -357,100 +357,120 @@ Kích thước cánh hoa của hai loài này có phần trùng nhau. Hoa **seto
 
 ## Bài 13.3. Hồi quy và MAE <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Chuyển sang bài toán đoán con số. Model đơn giản nhất là linear regression, và nó cũng là model dễ giải thích nhất.
+Ngày mai quán cơm cần chuẩn bị bao nhiêu suất? **Hồi quy** giúp dự đoán một con số như vậy. **MAE** (sai số tuyệt đối trung bình) cho biết dự đoán lệch trung bình bao nhiêu suất.
 
-<Concept id="c-linreg" title="Linear regression (hồi quy tuyến tính)" summary="Dự đoán một con số bằng tổng có trọng số của các feature. Đơn giản, nhanh, dễ giải thích, và thường là đối thủ khó thắng.">
+<Concept id="c-linreg" title="Linear regression (hồi quy tuyến tính)" summary="Nhân từng đầu vào với hệ số tương ứng, cộng các kết quả rồi cộng thêm hằng số.">
 
 #### Khái niệm
 
-**Linear regression** (hồi quy tuyến tính) dự đoán một con số bằng **tổng có trọng số** của các feature:
+**Linear regression** (hồi quy tuyến tính) dự đoán một con số theo công thức sau.
 
-> dự đoán = hằng số + a × feature₁ + b × feature₂ + …
+> Dự đoán = hằng số + a × đặc trưng thứ nhất + b × đặc trưng thứ hai + …
 
-Các trọng số a, b… gọi là **hệ số** (coefficient). Model chọn hệ số sao cho dự đoán sát dữ liệu train nhất.
+- **Đặc trưng** (feature) là thông tin đầu vào, chẳng hạn quãng đường giao hàng.
+- **Hệ số** (coefficient) là số nhân với từng đặc trưng, như a và b.
+- **Hằng số** là phần cộng thêm, giống nhau cho mọi dự đoán.
 
 #### Mô tả
 
-Linear regression đoán con số bằng **một hằng số cộng tổng có trọng số của các feature**. Mỗi hệ số đọc được bằng lời: giữ các feature khác không đổi, feature này tăng 1 đơn vị thì dự đoán đổi bao nhiêu.
+**Tìm hiểu hồi quy tuyến tính qua việc ước tính thời gian giao cơm trưa.**
 
-Ưu điểm: đơn giản, nhanh, ít overfit (khi số feature không quá nhiều so với số dòng), và giải thích được từng hệ số.
+Giả sử mô hình học từ quãng đường và thời gian giao các đơn cũ của quán rồi tìm được công thức sau.
+
+> Thời gian giao dự kiến (phút) = 10 + 4 × quãng đường (km)
+
+Với đơn cách quán 5 km, thời gian dự kiến là 10 + 4 × 5 = **30 phút**. Trong Excel, nhập 5 vào A2 rồi nhập `=10+4*A2` vào B2. Đổi A2 thành 6, kết quả là 34 phút.
 
 #### Đặc điểm
 
-- **Giả định quan hệ là đường thẳng:** tăng cồn từ 9 lên 10 và từ 13 lên 14 cho cùng mức tăng điểm. Thực tế có thể không như vậy.
-- **Dùng tốt làm điểm xuất phát:** nhiều model phức tạp chỉ hơn linear regression một chút.
-- **Nhạy với outlier** (Tuần 4): vài điểm cực đoan có thể kéo lệch các hệ số.
-- **Cũng là một baseline mạnh** cho mọi bài toán hồi quy.
+- Mỗi km đi thêm làm thời gian dự kiến tăng 4 phút. Thời gian thực tế còn tuỳ tình trạng giao thông.
+- **Sai số** là chênh lệch giữa dự đoán và thực tế. Trong ô Python, mô hình chọn hệ số và hằng số để tổng bình phương sai số trên **train** (tập học) nhỏ nhất: mỗi sai số được nhân với chính nó rồi mới cộng.
+- Một vài giá trị khác thường (**outlier**, Tuần 4) có thể làm hệ số thay đổi nhiều.
+- Hồi quy tuyến tính là điểm khởi đầu tốt để so sánh các mô hình.
 
 #### Ví dụ minh hoạ
 
-Với Wine Quality: điểm chất lượng ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × sulphates + …
+**Bước 1. Đọc công thức.** Các hệ số dưới đây được tính trên cả 1.599 mẫu rượu vang đỏ của bộ **Wine Quality**, sau đó làm tròn.
 
-Đọc hệ số của nồng độ cồn: **giữ các feature khác không đổi**, rượu có nồng độ cồn cao hơn 1 điểm phần trăm thì điểm chất lượng dự đoán cao hơn khoảng 0,28 điểm.
+> Điểm chất lượng dự đoán ≈ hằng số + 0,28 × nồng độ cồn − 1,08 × độ chua bay hơi + 0,92 × hàm lượng muối sunfat (sulphates) + …
+
+Dấu ba chấm chỉ phần còn lại của công thức.
+
+**Bước 2. Giữ nguyên các đầu vào khác.** Nồng độ cồn từ 9% lên 10% là tăng 1 điểm phần trăm. Trong tệp, hai giá trị này được ghi là 9 và 10.
+
+**Bước 3. Kiểm tra lại.** Điểm dự đoán tăng 0,28 × (10 − 9) = **0,28 điểm**. Từ 13% lên 14%, mức tăng vẫn là 0,28 × (14 − 13) = 0,28 điểm.
 
 #### Ví dụ nghiệp vụ
 
-Phòng kế hoạch dự báo doanh thu phụ trợ (hành lý, chọn chỗ) mỗi chuyến bay: doanh thu ≈ hằng số + a × số khách + b × tỷ lệ khách quốc tế + c × độ dài chặng. Model đơn giản, mỗi hệ số giải thích được cho ban giám đốc, và sai số chỉ kém model phức tạp một chút.
+Hãng bay dự báo doanh thu phụ trợ, chẳng hạn tiền mua thêm hành lý và chọn chỗ. Đầu vào cho mỗi chuyến gồm số khách đã đặt chỗ, tỷ lệ khách quốc tế và độ dài chặng.
 
 </Concept>
 
-<Concept id="c-coef" title="Đọc hệ số cho đúng" summary="Hệ số phụ thuộc đơn vị đo, nên hệ số lớn chưa chắc quan trọng. Hệ số là tương quan có kiểm soát các feature khác, không phải nhân quả.">
+<Concept id="c-coef" title="Đọc hệ số cho đúng" summary="Khi đọc hệ số, hãy xem cả đơn vị đo và mức dao động của đầu vào.">
 
 #### Khái niệm
 
-**Hệ số** của một feature trong linear regression: mức thay đổi của dự đoán khi feature đó tăng **1 đơn vị**, các feature khác giữ nguyên.
+Trong công thức hồi quy tuyến tính ở trên, **hệ số** cho biết dự đoán thay đổi bao nhiêu khi một đầu vào tăng 1 đơn vị và các đầu vào khác giữ nguyên.
 
 #### Mô tả
 
-Hai bẫy khi đọc hệ số:
+**Tìm hiểu cách đọc hệ số qua việc đổi quãng đường giao cơm từ kilômét sang mét.**
 
-**Bẫy 1: đơn vị.** Trong Wine Quality, hệ số của **density** (tỷ trọng) khoảng −17,9, lớn nhất bảng. Nhưng density chỉ dao động trong khoảng rất hẹp (khoảng 0,99 đến 1,00), nên "tăng 1 đơn vị" là điều không bao giờ xảy ra. Ngược lại, cồn dao động từ khoảng 8,4% đến 14,9%, nên hệ số 0,28 tạo ra chênh lệch gần 2 điểm giữa rượu nhẹ nhất và nặng nhất.
+Mỗi km đi thêm ứng với 4 phút. Nếu tính bằng mét, hệ số chỉ còn 4 / 1.000 = 0,004 phút mỗi mét. Với 5.000 m, dự đoán vẫn là 10 + 0,004 × 5.000 = **30 phút**. Hệ số nhỏ đi nhưng ý nghĩa không đổi.
 
-Muốn so tầm quan trọng, nhân hệ số với **độ lệch chuẩn** của feature: cồn 0,28 × 1,07 ≈ 0,30; độ chua bay hơi −1,08 × 0,18 ≈ −0,19.
+Trong Wine Quality, hệ số của `density` (khối lượng riêng) khoảng −17,9, lớn nhất nếu bỏ qua dấu. Nhưng cột này chỉ dao động khoảng 0,99 đến 1,00. Nếu riêng `density` tăng 0,001, điểm dự đoán chỉ giảm khoảng 17,9 × 0,001 = **0,0179 điểm**.
 
-**Bẫy 2: nhân quả.** Hệ số là **tương quan có kiểm soát** các feature trong model, không phải nhân quả (Tuần 9). Confounder không có trong model vẫn có thể đứng sau.
+Nếu chỉ thay đổi nồng độ cồn từ mức thấp nhất 8,4% lên mức cao nhất 14,9%, chênh lệch dự đoán theo hệ số làm tròn là 0,28 × (14,9 − 8,4) = **1,82 điểm**, gần 2 điểm.
 
 #### Đặc điểm
 
-- **Dấu của hệ số** (dương/âm) cho biết hướng quan hệ, khi các feature khác giữ nguyên.
-- **Feature tương quan mạnh với nhau** (cồn và tỷ trọng) làm hệ số khó đọc: model có thể chia "công" giữa chúng một cách tuỳ ý.
-- **Hệ số âm bất ngờ** chưa chắc sai; có thể là vì đã kiểm soát một feature khác (giống Simpson's paradox ở Tuần 5).
-- **Không dùng hệ số để ra quyết định "tăng X để tăng Y"** nếu chưa có thí nghiệm.
+- Khi chỉ một đầu vào tăng, hệ số dương ứng với dự đoán tăng, hệ số âm ứng với dự đoán giảm.
+- Để so sánh sơ bộ, thử tăng riêng từng đầu vào một **độ lệch chuẩn** (mức dao động điển hình quanh trung bình). Với nồng độ cồn, mức thay đổi là 0,28 × 1,07 ≈ **0,30 điểm**. Với độ chua bay hơi, mức thay đổi là −1,08 × 0,18 ≈ **−0,19 điểm**.
+- Khi hai đầu vào liên hệ chặt chẽ, hệ số có thể thiếu ổn định. Thêm một đầu vào cũng có thể khiến hệ số khác đổi dấu.
 
 #### Ví dụ nghiệp vụ
 
-Model doanh số cửa hàng có hệ số "số nhân viên" là +15 triệu/người. Đề xuất "thêm 1 nhân viên để tăng 15 triệu" là vội: cửa hàng đông khách vốn được bố trí nhiều nhân viên (đảo chiều, Tuần 9). Cần thử nghiệm có nhóm control trước khi tuyển thêm.
+Trong mô hình dự báo doanh số tháng, hệ số của "số nhân viên" là +15 triệu đồng/người. Hệ số này chưa chứng minh tuyển thêm 1 người sẽ làm doanh số tăng 15 triệu đồng. Có thể cửa hàng vốn đông khách nên được bố trí nhiều nhân viên hơn.
+
+Muốn biết tác động thật, bạn có thể chọn ngẫu nhiên một số cửa hàng để thử tăng nhân sự, rồi so mức tăng doanh số với **nhóm đối chứng**, tức các cửa hàng tương tự vẫn giữ số nhân viên cũ.
 
 </Concept>
 
-<Concept id="c-mae" title="MAE và baseline cho hồi quy" summary="MAE là trung bình độ lệch tuyệt đối, cùng đơn vị với thứ cần đoán. So với baseline 'luôn đoán trung bình', rồi hỏi khoản cải thiện có đủ dùng cho mục đích không.">
+<Concept id="c-mae" title="MAE và baseline cho hồi quy" summary="So sánh MAE với mức sai số của cách dự đoán đơn giản và mức bạn chấp nhận được.">
 
 #### Khái niệm
 
-**MAE** (mean absolute error): trung bình độ lệch tuyệt đối giữa dự đoán và thực tế. MAE = 0,5 nghĩa là trung bình đoán lệch 0,5 điểm.
+**MAE** (mean absolute error, sai số tuyệt đối trung bình) đo mức lệch trung bình giữa dự đoán và thực tế. Đoán thừa 5 hay thiếu 5 đều tính là lệch 5.
 
-**Baseline cho hồi quy:** luôn đoán giá trị trung bình của train.
+**Baseline** là cách dự đoán dùng làm mốc so sánh. Baseline trong ô Python dưới đây luôn đoán bằng điểm trung bình của tập học.
 
 #### Mô tả
 
-MAE dễ hiểu với người không làm kỹ thuật vì cùng đơn vị với đại lượng cần đoán: "trung bình lệch 0,5 điểm chất lượng", "trung bình lệch 12 khách mỗi chuyến".
+**Tìm hiểu MAE qua dự báo số khách trên ba chuyến bay.**
 
-Ở Wine Quality, baseline có MAE khoảng 0,67; linear regression giảm xuống khoảng 0,50. Cải thiện khoảng một phần tư.
+**Bước 1.** Nhập số khách thực tế 100, 120, 150 vào A2:A4. Nhập dự báo tương ứng 110, 100, 156 vào B2:B4.
 
-Có thể nói thêm theo tỷ lệ: "model giảm sai số 25% so với đoán trung bình". Nhưng câu hỏi quyết định vẫn là: **sai 0,5 điểm có chấp nhận được cho mục đích sử dụng không?**
+**Bước 2.** Nhập `=ABS(B2-A2)` ở C2 rồi kéo đến C4. Hàm `ABS` lấy giá trị tuyệt đối, tức bỏ dấu âm nếu có. Bạn được 10, 20 và 6 khách.
+
+**Bước 3. Kiểm tra lại.** Nhập `=AVERAGE(C2:C4)` để tính trung bình. MAE = (10 + 20 + 6) / 3 = **12 khách mỗi chuyến**.
 
 #### Đặc điểm
 
-- **RMSE** (root mean squared error) là chỉ số khác hay gặp: phạt nặng các sai số lớn. Dùng RMSE khi một lần sai lớn tệ hơn nhiều lần sai nhỏ.
-- **MAPE** (sai số phần trăm trung bình) tiện so sánh giữa các chuỗi có quy mô khác nhau, nhưng hỏng khi giá trị thực gần 0.
-- **MAE trung bình có thể che sai số lớn ở một nhóm** (một cửa hàng, một mùa): xem thêm MAE theo nhóm.
-- **Luôn đặt MAE cạnh baseline** và cạnh mức sai chấp nhận được do kinh doanh đặt ra.
+- MAE cùng đơn vị với đại lượng cần dự đoán. MAE bằng 0,5 điểm nghĩa là trung bình dự đoán lệch 0,5 điểm.
+- Nếu chỉ được đoán một số cố định, **trung vị** cho MAE nhỏ nhất trên tập học. Xếp số từ bé đến lớn rồi lấy số ở giữa; nếu có hai số ở giữa, lấy trung bình của chúng.
+- **RMSE** là căn bậc hai của trung bình bình phương sai số. Chỉ số này nhạy hơn MAE với những lần dự đoán lệch nhiều.
+- **MAPE** là trung bình sai số tuyệt đối tính theo phần trăm giá trị thực. Khi giá trị thực bằng 0, phép chia không xác định; khi gần 0, tỷ lệ có thể rất lớn.
+- Hãy xem thêm MAE theo từng chặng hoặc từng mùa. Mức trung bình chung có thể che mất một nhóm dự báo kém.
 
 #### Ví dụ nghiệp vụ
 
-Model dự báo số suất ăn cần nạp lên chuyến bay có MAE = 4 suất; baseline (trung bình 4 chuyến gần nhất cùng chặng) có MAE = 6. Mỗi suất thừa bị huỷ tốn 80 nghìn, mỗi suất thiếu làm một khách không hài lòng. Với 30.000 chuyến mỗi năm, giảm 2 suất sai mỗi chuyến là khoản đáng kể.
+Hãng bay dự báo số suất ăn bằng trung bình 4 chuyến gần nhất cùng chặng. Baseline này có MAE 6 suất. Mô hình mới có MAE 4 suất, giảm trung bình 2 suất mỗi chuyến.
+
+Nếu duy trì mức cải thiện này trên 30.000 chuyến mỗi năm, tổng độ lệch tuyệt đối giảm 30.000 × 2 = 60.000 suất. Mỗi suất thừa phải huỷ tốn 80 nghìn đồng, còn mỗi suất thiếu có thể khiến một khách không hài lòng. Muốn tính tiền tiết kiệm, bạn cần tách riêng số suất thừa và số suất thiếu.
 
 </Concept>
+
+Ô Python dùng 1.199 mẫu để học và giữ riêng 400 mẫu làm **test** (tập kiểm tra). Vì học trên ít mẫu hơn, hệ số `alcohol` (nồng độ cồn) ở đây xấp xỉ 0,286, khác chút so với 0,276 (làm tròn 0,28) khi học trên cả 1.599 mẫu.
 
 <PythonCell client:visible id="w13-py-wine-lr" title="Wine Quality: linear regression so với baseline" code={`import numpy as np
 import pandas as pd
@@ -475,25 +495,29 @@ tests={[
   { code: "assert mae_lr < mae_baseline, 'Model phải thắng baseline'", message: "Linear regression có MAE thấp hơn baseline" },
 ]} />
 
-Linear regression giảm sai số từ khoảng 0,67 xuống 0,50 điểm. Có đáng không? Tuỳ mục đích: đủ để xếp loại sơ bộ, chưa đủ thay chuyên gia nếm rượu.
+Trên 400 mẫu kiểm tra, MAE giảm từ khoảng **0,67** xuống **0,50 điểm**, tức giảm khoảng **25%** (một phần tư). Nếu cần xếp loại rượu, hãy kiểm tra thêm số mẫu bị xếp sai loại.
 
 ## Bài 13.4. Decision tree và logistic regression <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Hai model phân loại hay gặp nhất trong báo cáo kinh doanh. Bạn không cần tự xây, chỉ cần biết chúng cho ra cái gì.
+Hành khách đã đặt vé có đến sân bay để đi chuyến đó không? Đây là bài toán **phân loại**, tức dự đoán khách thuộc nhóm nào.
 
-<Concept id="c-logistic" title="Logistic regression: phân loại bằng xác suất" summary="Dù tên có 'regression', logistic regression dùng cho phân loại. Nó cho ra xác suất thuộc lớp 'có'; chọn ngưỡng để đổi xác suất thành quyết định.">
+<Concept id="c-logistic" title="Logistic regression: phân loại bằng xác suất" summary="Hồi quy logistic ước tính xác suất. Bạn chọn ngưỡng để quyết định có cảnh báo hay không.">
 
 #### Khái niệm
 
-**Logistic regression:** dù tên là "regression", dùng cho **phân loại**. Nó cho ra **xác suất** thuộc lớp "có" (ví dụ 0,73 khả năng huỷ), nằm trong khoảng 0 đến 1.
+Với hai nhóm "Có" và "Không", **logistic regression** (hồi quy logistic) ước tính **xác suất** thuộc nhóm "Có". Xác suất nằm trong khoảng từ 0 đến 1.
 
 #### Mô tả
 
-Cách hoạt động: giống linear regression, nó tính tổng có trọng số của các feature, rồi "ép" kết quả vào khoảng 0 đến 1 bằng một đường cong hình chữ S. Ô code leakage ở Tuần 12 đã dùng đúng công thức này để mô phỏng khả năng huỷ.
+**Tìm hiểu hồi quy logistic qua cách nhà mạng chọn khách để gọi giữ chân.**
 
-Chọn ngưỡng (0,5 hay 0,2) để đổi xác suất thành quyết định, và ngưỡng đó chính là nơi đánh đổi precision với recall (bài 13.2).
+Mô hình tính tổng như hồi quy tuyến tính. Sau đó, một công thức có đồ thị hình chữ S chuyển tổng này thành xác suất. Tuần 12 đã dùng công thức này để mô phỏng khách huỷ dịch vụ.
 
-So với decision tree (Tuần 12):
+Xác suất huỷ của khách A là 0,73 (73%), của B là 0,3 (30%). Với **ngưỡng** cảnh báo (mức tối thiểu) là 0,5, chỉ A có tên trong danh sách. Hạ xuống 0,2, cả hai đều có tên. Như ở Bài 13.2, đổi ngưỡng làm thay đổi precision và recall.
+
+**Decision tree** (cây quyết định) lần lượt đặt câu hỏi có/không cho đến điểm dừng gọi là **lá**. Nếu 7 trong 10 khách tại lá đã huỷ, cây có thể dự đoán xác suất huỷ 70% cho khách mới rơi vào cùng lá.
+
+Cây quá sâu dễ **quá khớp** (overfitting), tức học cả chi tiết tình cờ nên dự đoán kém trên dữ liệu mới.
 
 | | Decision tree | Logistic regression |
 | --- | --- | --- |
@@ -501,45 +525,54 @@ So với decision tree (Tuần 12):
 | Giải thích | Bộ quy tắc có/không | Hệ số của từng feature |
 | Rủi ro chính | Overfitting nếu cây quá sâu | Giả định quan hệ đơn giản |
 
+"Xác suất mượt" nghĩa là xác suất thay đổi liên tục khi đầu vào dạng số thay đổi. Cây thì cho cùng một xác suất cho mọi khách trong một lá.
+
 #### Đặc điểm
 
-- **Xác suất cho phép xếp hạng:** gọi 300 khách có xác suất huỷ cao nhất trước, khi không đủ người gọi hết.
-- **Xác suất cần được kiểm tra:** trong nhóm khách được dự đoán 0,7, có thật khoảng 70% huỷ không? Nếu không, xác suất bị lệch dù xếp hạng vẫn có thể dùng được.
-- **Hệ số đọc theo hướng:** hệ số dương làm tăng khả năng "có", hệ số âm làm giảm. Vẫn là tương quan, không phải nhân quả.
-- **Là baseline mạnh cho phân loại,** giống linear regression cho hồi quy.
+- Nếu chỉ gọi được 300 khách, bạn có thể ưu tiên 300 người có xác suất huỷ cao nhất.
+- Với nhóm có xác suất huỷ dự đoán khoảng 0,7, tỷ lệ huỷ thực tế có gần 70% không? Mô hình có thể xếp hạng đúng dù ước tính xác suất chưa sát.
+- Trong hồi quy logistic, khi chỉ một đầu vào tăng, hệ số dương ứng với xác suất "Có" tăng, hệ số âm ứng với xác suất giảm. Hệ số chưa chứng minh quan hệ nhân quả.
 
 #### Ví dụ nghiệp vụ
 
-Model logistic cho mỗi hành khách một xác suất no-show. Phòng doanh thu dùng **tổng xác suất** của cả chuyến để ước lượng số ghế trống dự kiến (ví dụ 180 khách × trung bình 0,05 ≈ 9 ghế), từ đó quyết định bán vượt (overbooking) bao nhiêu ghế.
+**Bước 1.** Chuyến bay có 180 khách đặt chỗ. Xác suất không đến bay (**no-show**) trung bình là 0,05.
+
+**Bước 2.** Số khách dự kiến không đến là 180 × 0,05 = **9 người**.
+
+**Bước 3. Kiểm tra trong Excel.** Nhập xác suất từng khách vào B2:B181. Tổng `=SUM(B2:B181)` bằng 9 khi trung bình đúng bằng 5%.
+
+Thực tế có thể vắng ít hơn 9 khách. Trước khi **bán vượt số ghế** (overbooking), hãng cần tính đến nguy cơ thiếu chỗ cho khách có mặt.
 
 </Concept>
 
-<Concept id="c-choose-model" title="Chọn model: đơn giản trước, phức tạp khi đáng" summary="Bắt đầu bằng baseline và model đơn giản. Chỉ dùng model phức tạp khi nó thắng rõ trên test và khoản thắng đáng chi phí giải thích, vận hành.">
+<Concept id="c-choose-model" title="Chọn model: đơn giản trước, phức tạp khi đáng" summary="Cân nhắc mức giảm sai số cùng chi phí vận hành và khả năng giải thích dự đoán.">
 
 #### Khái niệm
 
-**Thứ tự chọn model** hợp lý: baseline → model đơn giản (linear/logistic regression, cây nông) → model phức tạp (nhiều cây ghép, mạng nơ-ron) chỉ khi cần.
+**Chọn mô hình** là cân nhắc chất lượng dự đoán và chi phí sử dụng. Bắt đầu bằng baseline, sau đó thử hồi quy tuyến tính để dự đoán con số hoặc hồi quy logistic để phân loại.
 
 #### Mô tả
 
-Mỗi bậc phức tạp thêm mang theo chi phí:
+**Tìm hiểu cách chọn mô hình qua việc dự báo số suất cơm trưa cho văn phòng.**
 
-- **Khó giải thích hơn:** khách bị từ chối vay có quyền hỏi lý do; kiểm toán cần biết model làm gì.
-- **Khó vận hành hơn:** cần người bảo trì, theo dõi, học lại.
-- **Dễ overfit hơn** (Tuần 12) và dễ giấu leakage hơn.
+Để dự báo cho thứ Hai, quán lấy số suất bán thứ Hai tuần trước làm mốc. Mô hình đơn giản dùng thêm số người đăng ký đến văn phòng. Mô hình phức tạp hơn kết hợp nhiều cây quyết định.
 
-Câu hỏi để quyết định: model phức tạp thắng model đơn giản **bao nhiêu trên test**, và khoản đó quy ra tiền có lớn hơn chi phí trên không?
+Nếu cách thứ ba chỉ giúp quán bớt thừa vài suất, số tiền tiết kiệm có đủ trả chi phí vận hành không?
 
 #### Đặc điểm
 
-- **Bảng so sánh tối thiểu** trong mọi đề xuất model: baseline, model đơn giản, model đề xuất; cùng tập test, cùng chỉ số.
-- **Chênh lệch nhỏ trên test có thể là may rủi** (Tuần 10): test 300 dòng thì 1 điểm accuracy chỉ là 3 dòng.
-- **Model đơn giản ổn định hơn khi dữ liệu thay đổi.**
-- **Ngành có quy định** (tín dụng, bảo hiểm, y tế) thường yêu cầu model giải thích được.
+- So sánh các cách dự đoán bằng cùng chỉ số trên cùng **tập xác thực** (validation, dữ liệu dành riêng để lựa chọn). Giữ tập test để chấm lần cuối.
+- Với 300 dòng, accuracy tăng 1 điểm phần trăm chỉ tương ứng thêm 3 dự đoán đúng. Chênh lệch này có thể do ngẫu nhiên.
+- Kiểm tra độ ổn định khi dữ liệu thay đổi. Loại các đầu vào chưa có lúc dự đoán.
+- Với tín dụng, bảo hiểm và y tế, hãy cân nhắc cả khả năng giải thích dự đoán.
 
 #### Ví dụ nghiệp vụ
 
-Vendor đề xuất model gradient boosting dự báo nhu cầu, MAE 10,2; logistic/linear tương ứng 10,8; baseline cùng kỳ năm trước 12,5. Phần lớn cải thiện (12,5 → 10,8) đến từ model đơn giản. Bạn đề nghị bắt đầu bằng model đơn giản, đo thêm 3 tháng, rồi mới quyết định có đáng chi thêm cho bản phức tạp không.
+**Bước 1.** Giả sử nhà cung cấp dự báo số khách mỗi chuyến bằng ba cách. MAE khi dùng số liệu cùng kỳ năm trước là 12,5 khách. Hồi quy tuyến tính đạt 10,8. **Gradient boosting** (thêm từng cây để sửa sai cho các cây trước) đạt 10,2.
+
+**Bước 2.** Hồi quy tuyến tính giảm MAE được 12,5 − 10,8 = **1,7 khách**. Gradient boosting giảm thêm 10,8 − 10,2 = **0,6 khách**.
+
+**Bước 3. Kiểm tra lại.** 1,7 + 0,6 = 2,3, đúng bằng 12,5 − 10,2. Bạn có thể dùng hồi quy tuyến tính trước, theo dõi 3 tháng rồi mới quyết định có nên chi thêm cho mô hình phức tạp.
 
 </Concept>
 
