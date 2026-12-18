@@ -90,179 +90,217 @@ Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con
 
 ## Bài 12.1. Supervised và unsupervised <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Trước khi đánh giá model, cần nói chung một ngôn ngữ: model học từ cái gì, và để làm gì.
+Khách nào có thể huỷ dịch vụ Internet tháng tới? Nhà mạng có thể dùng dữ liệu cũ để dự đoán.
 
-<Concept id="c-ml-what" title="Machine learning là gì: feature, nhãn, model" summary="Model học quy luật từ ví dụ cũ để đoán cho trường hợp mới. Feature là thông tin đầu vào, nhãn là đáp án cần đoán.">
+<Concept id="c-ml-what" title="Machine learning là gì: feature, nhãn, model" summary="Mô hình học từ thông tin đầu vào và kết quả đã biết để dự đoán cho trường hợp mới.">
 
 #### Khái niệm
 
-**Machine learning** (học máy): máy **tự tìm quy luật** từ dữ liệu ví dụ, thay vì con người viết quy tắc bằng tay.
+**Machine learning** (học máy) là cách máy tính tìm quy luật từ dữ liệu. Để dự đoán khách huỷ dịch vụ, bạn cần hiểu ba khái niệm.
 
-- **Feature** (đặc trưng, biến đầu vào): thông tin dùng để đoán. Ví dụ: số tháng dùng dịch vụ, số lần phàn nàn, giá gói.
-- **Nhãn** (label, target): thứ cần đoán. Ví dụ: khách có huỷ không.
-- **Model**: quy luật học được, nhận feature và trả ra dự đoán.
+- **Feature (đặc trưng)** là thông tin đầu vào, như số tháng sử dụng dịch vụ, số lần phàn nàn và giá gói cước.
+- **Nhãn** (label hay target) là kết quả cần dự đoán. Trong ví dụ này, nhãn cho biết khách có huỷ dịch vụ trong tháng tiếp theo hay không.
+- **Model (mô hình)** dùng quy luật đã học để đưa ra dự đoán từ thông tin đầu vào.
 
 #### Mô tả
 
-Dữ liệu cho machine learning thường là một bảng: **mỗi dòng là một ví dụ** (một khách, một đơn hàng, một ngày), các cột là feature, một cột là nhãn. Đây chính là **grain** ở Tuần 2: phải rõ một dòng là gì.
+**Tìm hiểu cách máy tính học qua bảng theo dõi khách hàng của một nhà mạng.**
+
+Trong bảng Excel ngày 31/3, mỗi dòng là một khách đang dùng dịch vụ. Đó là **mức chi tiết** của bảng (grain, Tuần 2).
+
+Cột B ghi số lần phàn nàn trong tháng 3. Cột C ghi số tháng đã dùng dịch vụ tính đến ngày 31/3. Cả hai đều là đặc trưng.
+
+Hết tháng 4, bạn điền nhãn vào cột D. Ghi "Có" nếu khách huỷ trong tháng 4. Ghi "Không" nếu khách không huỷ trong tháng đó.
 
 #### Đặc điểm
 
-- **Model chỉ học được từ quá khứ.** Khi thị trường thay đổi mạnh, quy luật cũ có thể không còn đúng.
-- **Model học tương quan, không học nhân quả** (Tuần 9). Model đoán tốt không có nghĩa là thay đổi feature sẽ thay đổi kết quả.
-- **Chất lượng dữ liệu quyết định chất lượng model** (Tuần 5): dữ liệu bẩn, thiếu, lệch thì model cũng lệch.
-- **Không phải bài toán nào cũng cần machine learning:** quy tắc đơn giản hoặc báo cáo tốt thường đủ.
+- **Chỉ dùng thông tin có sẵn lúc dự đoán.** Ngày 31/3, bạn chưa thể dùng kết quả tháng 4 ở cột D.
+- **Dự đoán đúng chưa chứng minh nguyên nhân** (Tuần 9). Khách có thể vừa phàn nàn vừa huỷ dịch vụ vì mạng chậm.
+- Dữ liệu nhập sai, thiếu hoặc chỉ gồm một nhóm khách có thể làm dự đoán thiếu chính xác (Tuần 5).
+- Khi gói cước thay đổi, hãy kiểm tra xem quy luật cũ còn đúng không.
 
 #### Ví dụ minh hoạ
 
-Cách truyền thống: chuyên gia viết quy tắc "nếu phàn nàn trên 3 lần và dùng dưới 6 tháng thì cảnh báo huỷ". Cách machine learning: đưa cho máy 10.000 khách cũ với feature và kết quả thật (huỷ hay không), máy tự tìm quy tắc phù hợp nhất.
+**Bước 1. Đặt quy tắc.** Cảnh báo nếu khách phàn nàn trên 3 lần trong tháng và dùng dịch vụ dưới 6 tháng.
+
+**Bước 2. Kiểm tra trong Excel.** Nhập 4 vào B2 (số lần phàn nàn) và 5 vào C2 (số tháng). Tại E2, nhập `=AND(B2>3,C2<6)`. Hàm `AND` trả về `TRUE` (đúng) vì cả hai điều kiện đều thoả mãn. Đổi B2 thành 3, kết quả là `FALSE` (sai).
+
+**Bước 3. Thử học máy.** Cho máy học từ đặc trưng và nhãn của 10.000 khách cũ. So sánh dự đoán của hai cách với kết quả thực tế của cùng một nhóm khách mới. Quy tắc đơn giản có thể đã đủ tốt.
 
 #### Ví dụ nghiệp vụ
 
-Ngân hàng muốn chấm điểm hồ sơ vay. Mỗi dòng là một khoản vay cũ. Feature: thu nhập, tuổi, lịch sử tín dụng, số khoản vay đang có. Nhãn: có trả đúng hạn không. Model học từ 50.000 khoản vay cũ, rồi chấm điểm cho hồ sơ mới.
+Ngân hàng dùng 50.000 khoản vay cũ để dự đoán khả năng trả nợ đúng hạn. Mỗi dòng là một khoản vay. Đầu vào gồm thu nhập, tuổi, lịch sử trả nợ và số khoản vay đang có khi nộp hồ sơ. Nhãn cho biết khách có trả kỳ đầu đúng hạn không.
 
 </Concept>
 
-<Concept id="c-sup-unsup" title="Supervised và unsupervised learning" summary="Supervised: có đáp án sẵn để học, gồm phân loại (đoán nhóm) và hồi quy (đoán con số). Unsupervised: không có đáp án, model tự tìm nhóm.">
+<Concept id="c-sup-unsup" title="Supervised và unsupervised learning" summary="Học có giám sát dùng nhãn để học cách dự đoán. Học không giám sát tìm quy luật mà không cần nhãn.">
 
 #### Khái niệm
 
-- **Supervised learning** (học có giám sát): dữ liệu có sẵn **đáp án** (nhãn). Model học từ ví dụ có đáp án để đoán đáp án cho ví dụ mới.
-- **Unsupervised learning** (học không giám sát): **không có đáp án**; model tự tìm cấu trúc trong dữ liệu.
+- **Supervised learning (học có giám sát)** dùng các ví dụ đã có nhãn để học cách dự đoán cho trường hợp mới.
+- **Unsupervised learning (học không giám sát)** tìm cấu trúc trong dữ liệu mà không cần nhãn cho bài toán đó.
 
 #### Mô tả
 
-Supervised chia hai loại theo kiểu nhãn:
+**Tìm hiểu hai cách học qua danh sách khách đặt cơm trưa tại văn phòng.**
 
-- **Phân loại** (classification): nhãn là **nhóm**. Khách có rời bỏ không, giao dịch có gian lận không, email có phải spam không, bông hoa thuộc loài nào.
-- **Hồi quy** (regression): nhãn là **con số**. Doanh số tháng sau, điểm chất lượng rượu, giá nhà.
+Từ lịch sử đặt món, bạn có thể đặt ba câu hỏi.
 
-Unsupervised hay gặp nhất là **clustering** (phân cụm): chia khách hàng thành các nhóm có hành vi giống nhau, khi chưa ai định nghĩa trước các nhóm đó.
+- **Phân loại** (classification). Ngày mai khách có đặt cơm không? Có hai nhóm, "Có" và "Không". Mỗi nhóm gọi là một **lớp**.
+- **Hồi quy** (regression). Ngày mai quán bán được bao nhiêu suất? Bạn cần dự đoán số lượng.
+- **Phân cụm** (clustering). Khách có những kiểu đặt món nào? Máy tự gom khách theo số lần đặt và số tiền mỗi lần.
+
+Hai câu đầu dùng kết quả các ngày trước làm nhãn để học có giám sát. Phân cụm là một cách học không giám sát.
 
 #### Đặc điểm
 
-- **Supervised đo được độ chính xác** vì có đáp án để so. Unsupervised khó chấm điểm hơn: nhóm nào là "đúng"?
-- **Kết quả clustering cần con người đặt tên và đánh giá:** nhóm 3 là "khách săn khuyến mãi" hay chỉ là nhóm do thuật toán tạo ra?
-- **Chọn loại bài toán theo câu hỏi kinh doanh,** không theo thuật toán: "cần đoán điều gì, ở dạng nào?"
-- **Khoá học này tập trung vào supervised** vì đó là loại hay được trình bày cho người làm business nhất.
+- Nhãn "Có" và "Không" có thể ghi bằng 1 và 0. Đây vẫn là phân loại vì hai số này đại diện cho hai nhóm.
+- Với học có giám sát, bạn so dự đoán với thực tế. Với phân cụm, hãy xem mỗi nhóm có đặc điểm gì và cách chia có hữu ích không.
+- Đừng vội gọi cụm số 3 là "khách săn khuyến mãi". Hãy kiểm tra xem họ có thường đặt khi được giảm giá không.
+- Khoá học này tập trung vào học có giám sát.
 
 #### Ví dụ nghiệp vụ
 
-Hãng bay có ba câu hỏi: (1) khách nào sẽ mua thêm hành lý? (phân loại); (2) tuần sau bán được bao nhiêu vé chặng HAN–SGN? (hồi quy); (3) khách hàng thân thiết có những kiểu hành vi nào? (clustering, không có nhãn sẵn).
+Hãng bay có ba câu hỏi.
+
+1. Khách nào sẽ mua thêm hành lý? Dự đoán có hoặc không cho từng khách là **phân loại**.
+2. Tuần sau bán được bao nhiêu vé từ Hà Nội (HAN) đi TP.HCM (SGN)? Dự đoán số vé là **hồi quy**.
+3. Khách hàng thân thiết có những kiểu hành vi nào? Gom nhóm dựa trên tần suất bay và thời điểm đặt vé là **phân cụm**.
 
 </Concept>
 
 ## Bài 12.2. Train/test và baseline <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Hai câu hỏi đầu tiên với bất kỳ model nào: "điểm này chấm trên dữ liệu nào?" và "so với cách đoán ngây thơ thì sao?".
+Mô hình dự đoán đúng 90%. Bạn hãy hỏi xem điểm này được chấm trên dữ liệu nào. Một cách đoán đơn giản hơn đạt bao nhiêu phần trăm?
 
-<Concept id="c-train-test" title="Chia train và test" summary="Model đoán tốt trên dữ liệu đã thấy là chuyện dễ. Giấu một phần dữ liệu làm test, chỉ dùng một lần ở cuối, để ước lượng hiệu quả thật.">
+<Concept id="c-train-test" title="Chia train và test" summary="Dùng tập train để học. Giữ riêng tập test để chấm điểm cuối cùng.">
 
 #### Khái niệm
 
-Model nào cũng đoán tốt trên **dữ liệu nó đã thấy**. Câu hỏi thật là: nó đoán tốt trên **dữ liệu mới** không? Vì vậy ta chia dữ liệu:
-
-- **Train:** phần để model học (thường 70–80%).
-- **Test:** phần giấu đi, chỉ dùng **một lần** ở cuối để chấm điểm. Điểm test là ước lượng cho hiệu quả thật.
+- **Train (tập huấn luyện)** là dữ liệu để mô hình học. Khi chia hai tập, bạn có thể dành từ 70% đến 80% cho train.
+- **Test (tập kiểm tra)** là dữ liệu giữ riêng để chấm sau khi chọn mô hình. Điểm test giúp ước tính khả năng dự đoán trên dữ liệu mới tương tự.
 
 #### Mô tả
 
-Giống thi cử: giáo viên không lấy đúng đề đã chữa trên lớp để làm đề thi, vì học sinh học thuộc đáp án cũng được điểm cao. Đề thi phải là **câu mới** để đo năng lực thật.
+**Tìm hiểu cách chia train và test qua việc ôn thi bằng lái xe.**
 
-Chia ngẫu nhiên là cách mặc định. Với bài toán phân loại, nên chia **phân tầng** (stratify): tỷ lệ các nhóm trong train và test giống nhau. Ví dụ dữ liệu có 25% khách huỷ thì cả train lẫn test đều khoảng 25%.
+Nếu đề thi chỉ lặp lại câu đã ôn, bạn có thể đạt điểm cao nhờ nhớ đáp án. Câu hỏi mới giúp kiểm tra khả năng áp dụng kiến thức.
+
+Mô hình cũng có thể đạt điểm cao trên train nhưng đoán sai nhiều khi gặp khách mới.
 
 #### Đặc điểm
 
-- **Test chỉ dùng một lần.** Nếu thử 20 model rồi chọn model có điểm test cao nhất, điểm test đó đã bị "dùng để chọn" và lạc quan hơn thực tế (giống đi câu p-value, Tuần 10).
-- **Muốn so sánh nhiều model,** chia thêm một phần **validation** để chọn, giữ test cho lần chấm cuối cùng.
-- **Test phải giống dữ liệu dùng thật:** nếu model sẽ dự báo tương lai, test nên là giai đoạn sau train (khối chia theo thời gian ở bài 12.4).
-- **`random_state`** cố định cách chia để kết quả lặp lại được.
+- **Chia ngẫu nhiên** giống như bốc thăm từng dòng. Cách này phù hợp khi các dòng độc lập và đại diện cho các trường hợp sẽ gặp. Nếu muốn dự đoán cho khách mới, hãy tránh để cùng một khách xuất hiện ở cả hai tập.
+- **Chia phân tầng** (stratify) giúp giữ tỷ lệ các lớp gần với tỷ lệ ban đầu. Trong Python, đặt `random_state` bằng một số cố định giúp lặp lại cách chia trên cùng dữ liệu và thứ tự dòng.
+- **Chia theo thời gian** khi dự báo tương lai. Dùng giai đoạn trước để học và giai đoạn sau để kiểm tra (Bài 12.4).
+- Nếu thử 20 mô hình rồi chọn theo điểm test cao nhất, bạn có thể đánh giá quá cao mô hình được chọn. Hãy dành riêng một phần dữ liệu làm **validation (tập xác thực)** để chọn mô hình. Chỉ chấm trên test ở bước cuối.
 
 #### Ví dụ nghiệp vụ
 
-Vendor báo "model dự báo doanh số sai số chỉ 2%". Câu hỏi đầu tiên của bạn: "2% tính trên dữ liệu nào?" Nếu là trên chính dữ liệu đã dùng để xây model, con số đó gần như không nói lên điều gì về hiệu quả tháng sau.
+**Bước 1. Đếm khách.** Có 1.000 khách, mỗi người một dòng. Trong đó, 25% đã huỷ dịch vụ, tức 250 người.
+
+**Bước 2. Chia phân tầng.** Dành 80% cho train và 20% cho test. Train có 800 khách, gồm 200 người huỷ. Test có 200 khách, gồm 50 người huỷ.
+
+**Bước 3. Kiểm tra lại.** 200 / 800 = 50 / 200 = **25%**. Tổng số người huỷ là 200 + 50 = 250.
+
+Nhà cung cấp nói dự báo doanh số chỉ sai 2%. Bạn hãy hỏi cách tính sai số và những tháng dùng để chấm. Sai số 2% trên train chưa cho biết hiệu quả tháng sau.
 
 </Concept>
 
-<Concept id="c-baseline" title="Baseline: so với cách đoán ngây thơ" summary="Luôn đoán lớp phổ biến nhất, luôn đoán trung bình, hoặc 'tháng sau bằng tháng này'. Model chỉ có giá trị khi thắng baseline đủ nhiều.">
+<Concept id="c-baseline" title="Baseline: so với cách đoán ngây thơ" summary="Dùng cách dự đoán đơn giản làm mốc để đánh giá mô hình.">
 
 #### Khái niệm
 
-**Baseline** là cách đoán ngây thơ nhất, không cần model:
+**Baseline** là cách dự đoán dùng làm mốc so sánh. Dưới đây là ba ví dụ.
 
-- **Phân loại:** luôn đoán lớp phổ biến nhất.
-- **Hồi quy:** luôn đoán giá trị trung bình (hoặc median).
-- **Dự báo theo thời gian:** "tháng sau bằng tháng này", hoặc "bằng cùng kỳ năm trước".
-
-Model chỉ có giá trị khi **thắng được baseline**, và thắng đủ nhiều để đáng chi phí xây dựng và vận hành.
+- **Phân loại.** Luôn đoán lớp xuất hiện nhiều nhất trong tập train.
+- **Hồi quy.** Dùng trung bình hoặc trung vị của nhãn trong train. Để tìm **trung vị**, xếp các số từ bé đến lớn rồi lấy số ở giữa. Nếu có hai số ở giữa, lấy trung bình của chúng.
+- **Dự báo theo thời gian.** Dùng doanh số tuần này cho tuần sau. Nếu doanh số thay đổi theo mùa, thử dùng cùng kỳ năm trước.
 
 #### Mô tả
 
-Một con số accuracy đứng một mình không nói được gì. Muốn biết model có giá trị không, phải so với **baseline**: cách đoán ngây thơ nhất có thể (luôn đoán nhóm đông nhất, hoặc "tuần sau bằng tuần này"). Khi nhóm cần tìm rất hiếm, baseline có thể đạt accuracy rất cao mà không làm được gì có ích.
+**Tìm hiểu baseline qua việc phát hiện giao dịch gian lận trên thẻ ngân hàng.**
+
+**Accuracy** là tỷ lệ dự đoán đúng trên tổng số trường hợp. Nếu gần như mọi giao dịch đều hợp lệ, chỉ cần luôn đoán "hợp lệ" cũng có thể đạt accuracy rất cao.
 
 <div class="callout">**Ý chính bắt buộc:** model phải thắng được cách đoán ngây thơ (baseline) trên dữ liệu test thì mới có giá trị. Accuracy 90% nghe cao, nhưng nếu baseline đã đạt 89% thì model gần như vô dụng.</div>
 
+**Chỉ nhìn accuracy thì chưa thể kết luận "gần như vô dụng".** Từ 89% lên 90% là thêm 10 dự đoán đúng trên 1.000 trường hợp. Hãy xem loại lỗi nào giảm và tránh được bao nhiêu thiệt hại.
+
 #### Đặc điểm
 
-- **Luôn báo điểm model cạnh điểm baseline,** trên cùng tập test.
-- **Lớp càng mất cân bằng** (hiếm như gian lận, churn thấp), baseline accuracy càng cao, và accuracy càng ít ý nghĩa.
-- **Thắng baseline chưa đủ:** khoản thắng phải lớn hơn chi phí xây dựng, vận hành, giải thích model.
-- **Baseline cũng là phương án dự phòng:** nếu model hỏng, hệ thống vẫn chạy được bằng baseline.
+- So sánh trên cùng tập test, cùng thời điểm dự báo và cùng cách chấm điểm.
+- Khi một lớp rất hiếm, hãy xem mô hình phát hiện được bao nhiêu trường hợp thuộc lớp đó.
+- So sánh lợi ích tăng thêm với chi phí xây dựng và vận hành. Baseline có thể là phương án dự phòng.
 
 #### Ví dụ minh hoạ
 
-Chỉ 3% giao dịch là gian lận. Một "model" luôn đoán "không gian lận" đạt accuracy **97%** mà không phát hiện được một vụ gian lận nào. Model gian lận đạt 97,5% chỉ hơn baseline 0,5 điểm.
+**Bước 1. Đếm giao dịch.** Trong 1.000 giao dịch, 3% là gian lận. Có 30 giao dịch gian lận và 970 giao dịch hợp lệ.
 
-Với dự báo doanh số, baseline "tuần sau bằng tuần này" thường rất khó thắng, nhất là khi doanh số ổn định. Nhiều model phức tạp thua baseline này.
+**Bước 2. Tính điểm baseline.** Luôn đoán "hợp lệ" thì đúng 970 / 1.000 = **97%**. Cả 30 vụ gian lận đều bị bỏ sót.
+
+**Bước 3. So với mô hình.** Mô hình đạt 97,5%, tức đoán đúng 975 giao dịch. Lấy 97,5% trừ 97%, bạn được mức tăng **0,5 điểm phần trăm**.
+
+**Bước 4. Kiểm tra lại.** Mô hình đoán đúng thêm 975 − 970 = 5 giao dịch. Nếu phát hiện 25 vụ nhưng báo nhầm 20 lần, mô hình cũng đúng thêm 25 − 20 = 5 giao dịch. Chỉ nhìn accuracy, bạn chưa biết đã phát hiện bao nhiêu vụ.
 
 #### Ví dụ nghiệp vụ
 
-Team đề xuất model dự báo nhu cầu suất ăn trên chuyến bay, sai số trung bình 6 suất mỗi chuyến. Baseline "bằng trung bình 4 chuyến cùng chặng, cùng giờ gần nhất" sai số 7 suất. Model chỉ tốt hơn 1 suất mỗi chuyến; cần tính xem 1 suất đó có bù được chi phí vận hành model không.
+Để dự báo số suất ăn, hãng bay lấy số suất tiêu thụ trung bình của 4 chuyến gần nhất cùng chặng, cùng giờ. Cách này lệch trung bình 7 suất mỗi chuyến. Mô hình mới lệch 6 suất. Mức lệch giảm 1 suất. Hãng vẫn cần tính chi phí khi thừa hoặc thiếu suất ăn.
 
 </Concept>
 
-<Concept id="c-metrics" title="Đo độ chính xác: accuracy, precision, recall, MAE" summary="Accuracy: tỷ lệ đoán đúng. Precision: trong số bị cảnh báo, bao nhiêu đúng. Recall: trong số thật sự xảy ra, bắt được bao nhiêu. MAE: sai lệch trung bình cho bài toán con số.">
+<Concept id="c-metrics" title="Đo độ chính xác: accuracy, precision, recall, MAE" summary="Đo tỷ lệ dự đoán đúng, khả năng phát hiện khách huỷ và mức lệch khi dự báo số lượng.">
 
 #### Khái niệm
 
-Với phân loại:
+Có ba **chỉ số đánh giá** (metric) thường dùng khi dự đoán khách huỷ dịch vụ.
 
-- **Accuracy:** tỷ lệ dự đoán đúng trên tổng số.
-- **Precision** (độ chính xác của cảnh báo): trong số trường hợp model **cảnh báo**, bao nhiêu phần **đúng là** có.
-- **Recall** (độ phủ): trong số trường hợp **thật sự** có, model **bắt được** bao nhiêu phần.
+- **Accuracy (tỷ lệ đúng chung).** Trong tất cả khách hàng, mô hình dự đoán đúng bao nhiêu phần trăm?
+- **Precision (độ chính xác của cảnh báo).** Trong số khách được dự đoán sẽ huỷ, bao nhiêu phần trăm thực sự huỷ?
+- **Recall (độ phủ).** Trong số khách thực sự huỷ, mô hình đã cảnh báo được bao nhiêu phần trăm?
 
-Với hồi quy:
-
-- **MAE** (mean absolute error): trung bình độ lệch tuyệt đối giữa dự đoán và thực tế, cùng đơn vị với nhãn.
+Với hồi quy, **MAE** (mean absolute error, sai số tuyệt đối trung bình) cho biết mỗi dự đoán lệch trung bình bao nhiêu đơn vị. **Sai số tuyệt đối** là độ lớn của chênh lệch, bỏ qua dấu âm hay dương.
 
 #### Mô tả
 
-Accuracy đếm tỷ lệ đoán đúng trên tất cả, nên khi nhóm cần tìm chiếm ít, con số này bị nhóm đông chi phối. Với bài toán phân loại, hai câu hỏi hữu ích hơn: **precision** (trong những gì model cảnh báo, bao nhiêu phần đúng?) và **recall** (trong những gì thật sự xảy ra, model bắt được bao nhiêu phần?). Tăng bên này thường làm giảm bên kia, nên chọn theo chi phí của báo nhầm và của bỏ sót. Với hồi quy, **MAE** cho biết trung bình mỗi dự đoán lệch bao nhiêu, cùng đơn vị với nhãn.
+**Tìm hiểu precision và recall qua danh sách khách cần gọi để giữ chân.**
+
+Đầu tháng, nhà mạng lập danh sách khách có nguy cơ huỷ. Cuối tháng, bạn lập danh sách khách thực sự đã huỷ. Người có tên trong cả hai danh sách là trường hợp cảnh báo đúng.
+
+Cả hai chỉ số đều dùng số cảnh báo đúng làm tử số. Mẫu số phụ thuộc vào danh sách bạn chọn. Với **precision**, bạn chia cho số khách được cảnh báo. Với **recall**, bạn chia cho số khách thực sự huỷ.
 
 #### Đặc điểm
 
-- **Precision và recall thường đánh đổi nhau:** cảnh báo nhiều hơn thì bắt được nhiều hơn (recall tăng) nhưng báo nhầm cũng nhiều hơn (precision giảm).
-- **Chọn metric theo chi phí sai:** bỏ sót gian lận đắt → ưu tiên recall; mỗi cảnh báo tốn một cuộc gọi của nhân viên → cần precision đủ cao.
-- **Liên hệ Tuần 8:** precision chính là P(có thật | cảnh báo), recall là P(cảnh báo | có thật). Hai con số khác nhau, giống bài toán test 99%.
-- **MAE dễ giải thích** cho người không chuyên: "trung bình sai khoảng 8 đơn vị".
+- Giống ví dụ xét nghiệm chính xác 99% ở Tuần 8, đổi nhóm làm mẫu số có thể khiến kết quả khác hẳn.
+- Hạ **ngưỡng cảnh báo** (mức rủi ro tối thiểu để đưa khách vào danh sách) có thể tăng recall nhưng làm giảm precision.
+- Nếu bỏ sót gây thiệt hại lớn, hãy chú ý recall. Nếu mỗi cảnh báo tốn một cuộc gọi, cần precision đủ cao.
 
 #### Ví dụ minh hoạ
 
-1.000 khách, 250 khách thật sự huỷ. Model cảnh báo 200 khách, trong đó 150 khách đúng là huỷ.
+**Bước 1. Đọc số liệu.** Trong một nhóm khác gồm 1.000 khách, 250 người thực sự huỷ. Mô hình cảnh báo 200 người, trong đó 150 người thực sự huỷ.
 
-- Precision = 150 / 200 = **75%**: cứ 4 cảnh báo thì 3 đúng.
-- Recall = 150 / 250 = **60%**: bắt được 60% khách sẽ huỷ, bỏ sót 100 khách.
-- Accuracy = (150 đúng huỷ + 700 đúng không huỷ) / 1.000 = **85%**, so với baseline "không ai huỷ" là 75%.
+**Bước 2. Tính precision và recall.**
 
-MAE: thực tế 100, 120, 90; dự đoán 110, 115, 100. Sai lệch 10, 5, 10 → MAE ≈ **8,3**.
+- Precision = 150 / 200 = **75%**. Cứ 4 cảnh báo thì 3 cảnh báo đúng.
+- Recall = 150 / 250 = **60%**. Mô hình bỏ sót 250 − 150 = **100 người**.
+
+**Bước 3. Tính accuracy.** Có 200 − 150 = 50 cảnh báo nhầm. Trong 750 khách không huỷ, mô hình đoán đúng 750 − 50 = 700 người. Accuracy = (150 + 700) / 1.000 = **85%**. Baseline "không ai huỷ" đạt 750 / 1.000 = **75%**.
+
+**Bước 4. Kiểm tra lại.** Có 150 + 700 = 850 dự đoán đúng và 50 + 100 = 150 dự đoán sai. Tổng bằng 1.000 khách.
+
+**Bước 5. Tính MAE cho quán cơm.** Ba ngày quán bán được 100, 120 và 90 suất cơm. Dự báo lần lượt là 110, 115 và 100 suất. Sai số tuyệt đối là 10, 5 và 10 suất. MAE = (10 + 5 + 10) / 3 ≈ **8,3 suất**, tức trung bình lệch khoảng 8 suất mỗi ngày.
+
+**Bước 6. Kiểm tra MAE trong Excel.** Nhập số thực tế vào A2:A4 và số dự báo vào B2:B4. Nhập `=ABS(B2-A2)` ở C2 để lấy độ lệch tuyệt đối. Kéo xuống C4. Tại C5, nhập `=AVERAGE(C2:C4)` để tính trung bình.
 
 #### Ví dụ nghiệp vụ
 
-Model cảnh báo gian lận thẻ: recall 90% (bắt 9/10 vụ), precision 5% (cứ 20 cảnh báo mới có 1 vụ thật). Nếu mỗi cảnh báo khoá thẻ khách 1 giờ, 19 khách vô tội bị phiền cho mỗi vụ bắt được. Quyết định có dùng hay không phụ thuộc vào so sánh chi phí đó với thiệt hại gian lận.
+Mô hình phát hiện gian lận thẻ có recall 90%, tức phát hiện 9/10 vụ. Precision là 5%, tức cứ 20 cảnh báo mới có 1 vụ thật. Nếu mỗi cảnh báo tự động khoá thẻ 1 giờ, mỗi vụ phát hiện đúng đi kèm 19 lần khoá nhầm. Ngân hàng cần cân nhắc cả thiệt hại do gian lận lẫn bất tiện cho khách.
 
 </Concept>
 
-Dữ liệu **Iris** (có sẵn trong scikit-learn): 150 bông hoa thuộc 3 loài, mỗi bông đo 4 chỉ số (dài và rộng của đài hoa, cánh hoa). Bài toán: từ 4 chỉ số, đoán loài.
+Bộ dữ liệu **Iris** trong thư viện học máy **scikit-learn** của Python có 150 bông hoa thuộc 3 loài. Mỗi bông có 4 số đo gồm chiều dài và chiều rộng của đài hoa và cánh hoa.
+
+Trong ô mã dưới đây, `X` chứa các số đo, còn `y` chứa nhãn loài hoa. **Cây quyết định** (decision tree) dự đoán loài bằng một chuỗi câu hỏi về các số đo. Ví dụ, chiều dài cánh hoa có vượt một mức nhất định không?
 
 <PythonCell client:visible id="w12-py-split" title="Iris: train/test, baseline và decision tree" code={`import numpy as np
 from sklearn.datasets import load_iris
@@ -286,6 +324,8 @@ tests={[
   { code: "assert acc_model >= 0.9, f'Accuracy test {acc_model:.2f}'", message: "Decision tree đạt accuracy test ≥ 90%" },
   { code: "assert acc_model > acc_baseline + 0.3", message: "Model thắng baseline rõ rệt" },
 ]} />
+
+Tập train có 105 bông. Vì mỗi loài đều có 35 bông, đoạn mã chọn loài có mã nhỏ nhất làm mốc. Trên 45 bông trong test, baseline đoán đúng 15 / 45 ≈ **33,3%**. Cây quyết định đoán đúng 44 / 45 ≈ **97,8%** trong lần chia này.
 
 ## Bài 12.3. Overfitting <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
