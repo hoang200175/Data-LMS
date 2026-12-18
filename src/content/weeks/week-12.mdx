@@ -1,7 +1,7 @@
 ---
 week: 12
 title: Nguyên lý machine learning
-minutes: 180
+minutes: 190
 goals:
   - "Giải thích vì sao phải chia train/test, và chia đúng cách."
   - "Nhận ra overfitting qua chênh lệch điểm train và test."
@@ -77,14 +77,14 @@ Mẹo học: khi đọc từng khối, nghĩ về **một model hoặc một con
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (9 khối) | 45 đến 55 phút |
+| Đọc 4 bài lý thuyết (9 khối) | 55 đến 65 phút |
 | Đọc phần nền Python (1 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 1 tình huống | 15 phút |
 | Nghe podcast | 6 phút |
 | Ôn 16 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 2 giờ 30 phút đến 2 giờ 50 phút** (video tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 2 giờ 40 phút đến 3 giờ** (video tuần này sẽ bổ sung sau) |
 
 </div>
 
@@ -329,74 +329,95 @@ Tập train có 105 bông. Vì mỗi loài đều có 35 bông, đoạn mã ch�
 
 ## Bài 12.3. Overfitting <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Model càng phức tạp càng khớp dữ liệu train. Bài này giải thích vì sao khớp quá lại là vấn đề.
+Đoán đúng mọi ví dụ đã học có đảm bảo mô hình đoán đúng cho khách mới không?
 
-<Concept id="c-tree" title="Decision tree: model dạng câu hỏi có/không" summary="Cây quyết định hỏi lần lượt các câu có/không về feature cho đến khi ra dự đoán. Độ sâu là số câu hỏi tối đa: càng sâu càng chi tiết.">
+<Concept id="c-tree" title="Decision tree: model dạng câu hỏi có/không" summary="Mỗi câu trả lời dẫn tới câu hỏi tiếp theo hoặc một dự đoán.">
 
 #### Khái niệm
 
-**Decision tree** (cây quyết định) là model dự đoán bằng một chuỗi câu hỏi **có/không** về feature. Mỗi câu hỏi chia dữ liệu thành hai nhánh; đến cuối mỗi nhánh (lá) là một dự đoán.
+**Decision tree** (cây quyết định) là mô hình đặt câu hỏi về **đặc trưng** (feature), tức thông tin đầu vào. Bạn trả lời từng câu bằng "Có" hoặc "Không".
 
-**Độ sâu** (depth): số câu hỏi tối đa từ gốc đến lá.
+- **Gốc** là nơi đặt câu hỏi đầu tiên.
+- **Nhánh** là đường đi ứng với một câu trả lời.
+- **Lá** là điểm dừng, nơi cây đưa ra dự đoán.
+- **Độ sâu** (depth) là số câu hỏi trên đường dài nhất từ gốc đến lá.
 
 #### Mô tả
 
-Cây quyết định đoán bằng một chuỗi câu hỏi có/không, giống cách một chuyên gia lần lượt loại trừ. Máy tự chọn câu hỏi nào và ngưỡng nào chia dữ liệu "sạch" nhất. Cây độ sâu 3 có tối đa 8 lá; cây không giới hạn độ sâu có thể hỏi tiếp cho đến khi mỗi lá chỉ còn **một** ví dụ train.
+**Tìm hiểu cây quyết định qua cách nhà mạng dự đoán khách huỷ dịch vụ.**
+
+Cây thử nhiều cách chia khách thành hai nhóm có tỷ lệ huỷ khác nhau. Mốc dùng để chia nhóm gọi là **ngưỡng**, chẳng hạn 3 lần phàn nàn trong tháng.
 
 #### Đặc điểm
 
-- **Dễ giải thích:** có thể vẽ cây ra và đọc như một bộ quy tắc. Đây là lý do nó được dùng trong khoá này.
-- **Dùng cho cả phân loại** (`DecisionTreeClassifier`) **và hồi quy** (`DecisionTreeRegressor`, lá là một con số trung bình).
-- **Cây không giới hạn rất dễ overfitting** (khối tiếp theo).
-- **Model mạnh hơn trong thực tế** (random forest, gradient boosting) là nhiều cây ghép lại, nhưng nguyên lý đánh giá vẫn như tuần này.
+- Bạn có thể lần theo từng câu trả lời để giải thích dự đoán.
+- Cây **phân loại** (`DecisionTreeClassifier`) mặc định dự đoán nhóm đông nhất tại lá.
+- Cây **hồi quy** (`DecisionTreeRegressor`) mặc định lấy trung bình các kết quả tại lá. Với hai điểm 5 và 7, cây dự đoán (5 + 7) / 2 = 6.
+- Cây sâu 3 có tối đa 2 × 2 × 2 = **8 lá**. Nếu không giới hạn độ sâu, một lá có thể chỉ còn một ví dụ.
+- **Random forest** (rừng ngẫu nhiên) kết hợp dự đoán của nhiều cây. **Gradient boosting** thêm từng cây để sửa sai cho các cây trước.
 
 #### Ví dụ minh hoạ
 
-Cây dự đoán churn có thể trông như:
+Tháng tới, khách có ngừng dùng dịch vụ (**churn**) không?
 
-1. Số ticket phàn nàn trên 3? → Có: hỏi tiếp câu 2. Không: đoán "không huỷ".
-2. Dùng dịch vụ dưới 12 tháng? → Có: đoán "huỷ". Không: đoán "không huỷ".
+**Bước 1.** Khách có trên 3 phiếu phàn nàn trong tháng không? Nếu không, cây đoán "Không huỷ". Với 4 phiếu, bạn đi tiếp.
+
+**Bước 2.** Số tháng sử dụng dịch vụ có nhỏ hơn 12 không? Khách mới dùng 8 tháng nên cây đoán "Huỷ". Từ 12 tháng trở lên, cây đoán "Không huỷ".
+
+**Bước 3. Kiểm tra trong Excel.** Nhập 4 vào B2 và 8 vào C2. Hàm `AND` kiểm tra cả hai điều kiện. Hàm `IF` chọn kết quả tương ứng. Công thức `=IF(AND(B2>3,C2<12),"Huỷ","Không huỷ")` trả về "Huỷ". Đổi C2 thành 12, kết quả là "Không huỷ".
 
 #### Ví dụ nghiệp vụ
 
-Phòng tín dụng thích cây độ sâu 3 hơn một model phức tạp chính xác hơn 1 điểm, vì họ cần giải thích cho khách và cho kiểm toán lý do từ chối hồ sơ: "thu nhập dưới X, và đã có trên 2 khoản vay đang trả".
+Phòng tín dụng có thể chọn cây sâu 3 dù mô hình khác có tỷ lệ đoán đúng cao hơn 1 điểm phần trăm. Cây giúp giải thích đề xuất từ chối hồ sơ, chẳng hạn khách có thu nhập dưới ngưỡng và đang trả trên 2 khoản vay.
 
 </Concept>
 
-<Concept id="c-overfit" title="Overfitting (quá khớp)" summary="Model học thuộc cả nhiễu trong train: điểm train rất cao, điểm test thấp hơn hẳn. Luôn so điểm train với điểm test.">
+<Concept id="c-overfit" title="Overfitting (quá khớp)" summary="Mô hình học cả chi tiết tình cờ nên có thể đoán tốt trên dữ liệu cũ nhưng kém trên dữ liệu mới.">
 
 #### Khái niệm
 
-**Overfitting** (quá khớp): model **học thuộc** dữ liệu train, kể cả phần nhiễu ngẫu nhiên, nên đoán train rất giỏi nhưng đoán dữ liệu mới kém. Ngược lại là **underfitting** (chưa khớp): model quá đơn giản, đoán kém cả train lẫn test.
+**Overfitting** (quá khớp) xảy ra khi mô hình bám quá sát dữ liệu đã học. Mô hình học cả **nhiễu** (noise), tức những biến động tình cờ. Điều này làm giảm khả năng dự đoán trên dữ liệu mới.
+
+**Underfitting** (chưa khớp) xảy ra khi mô hình chưa nắm được quy luật chính. Mô hình thường dự đoán kém cả trên dữ liệu đã học lẫn dữ liệu mới.
 
 #### Mô tả
 
-Nhớ Tuần 8: kết quả quan sát = quy luật thật + may rủi. Model tốt học **quy luật thật**. Model overfitting học cả **may rủi** của từng ví dụ train, mà may rủi đó không lặp lại ở dữ liệu mới.
+**Tìm hiểu hiện tượng quá khớp qua việc ôn thi bằng lái xe.**
 
-**Dấu hiệu:** điểm train rất cao, điểm test thấp hơn hẳn. Cách giảm: model đơn giản hơn (ví dụ giới hạn độ sâu của cây), nhiều dữ liệu hơn, ít feature hơn.
+Bạn thuộc đáp án đề cũ nhưng chưa hiểu quy tắc nhường đường. Gặp tình huống giao thông mới, bạn lúng túng.
+
+Đề cũ giống **train** (tập học). Đề mới giống **test** (tập kiểm tra).
 
 <div class="callout">**Ý chính bắt buộc:** dấu hiệu overfitting là điểm train cao, điểm test thấp; model học thuộc noise. Luôn so điểm train với điểm test.</div>
 
 #### Đặc điểm
 
-- **Khoảng cách train–test** là chỉ báo chính, không phải điểm train.
-- **Ít dữ liệu, nhiều feature** là công thức của overfitting: model có quá nhiều cách để "khớp" một số ít ví dụ.
-- **Overfitting không có nghĩa model vô dụng,** mà nghĩa là **điểm train đánh lừa**. Chỉ tin điểm test.
-- **Có điểm cân bằng:** từ đơn giản đến phức tạp, điểm test thường tốt dần rồi xấu đi. Chọn độ phức tạp ở đỉnh điểm test (dùng validation).
+- **Tỷ lệ dự đoán đúng** càng cao càng tốt. **Sai số** càng thấp càng tốt. Hãy so train và test trên cùng một chỉ số.
+- Chênh lệch lớn là dấu hiệu cần kiểm tra. Dữ liệu mới khác hẳn dữ liệu cũ cũng có thể làm kết quả giảm.
+- Ít ví dụ nhưng nhiều đặc trưng dễ dẫn đến quá khớp. Bạn có thể giới hạn độ sâu, bỏ đặc trưng ít hữu ích hoặc bổ sung dữ liệu phù hợp.
+- Dùng **validation** (tập xác thực) để chọn độ sâu. Giữ test cho lần đánh giá cuối.
 
 #### Ví dụ minh hoạ
 
-Giống học sinh học thuộc đáp án đề cũ: đề cũ được 10 điểm, đề mới thì không.
+**Bước 1.** Chọn hai đề khó tương đương. Mỗi đề có 10 câu, mỗi câu 1 điểm.
+
+**Bước 2.** Đề cũ bạn được 10 điểm. Đề mới bạn được 6 điểm, giảm 10 − 6 = **4 điểm**.
+
+**Bước 3. Kiểm tra lại.** 6 câu đúng + 4 câu sai = 10 câu. Bạn có hay sai khi tình huống nhường đường thay đổi không?
 
 #### Ví dụ nghiệp vụ
 
-Nhóm phân tích xây model dự báo doanh số từng cửa hàng với 80 feature, trên dữ liệu 18 tháng. Sai số trên train 1%, trên 3 tháng tiếp theo 14%, trong khi baseline "cùng kỳ năm trước × tăng trưởng chung" sai 11%. Model học thuộc 18 tháng cũ; bản đơn giản hơn với 8 feature quan trọng nhất cho sai số 9%.
+Nhóm phân tích dùng 80 đặc trưng để dự báo doanh số cửa hàng. Sai số là 1% trên 18 tháng dùng để học và 14% trên 3 tháng tiếp theo.
+
+Trong cùng 3 tháng đó, cách dự báo làm mốc (**baseline**) có sai số 11%. Cách này lấy doanh số cùng kỳ năm trước nhân với hệ số tăng trưởng chung. Mô hình dùng 8 đặc trưng có sai số 9%. Nếu đã dùng 3 tháng này để chọn mô hình, hãy chấm lần cuối trên một giai đoạn khác.
 
 </Concept>
 
 <DatasetCard file="winequality_red.csv" />
 
-Dữ liệu **Wine Quality** (rượu vang đỏ, 1.599 mẫu): 11 chỉ số hoá học và điểm chất lượng từ chuyên gia (thang 0–10). Bài toán: đoán điểm chất lượng. Đo sai số bằng **MAE**.
+Bộ dữ liệu **Wine Quality** có 1.599 mẫu rượu vang đỏ. Bạn dùng 11 chỉ số hoá lý để dự đoán điểm chất lượng do chuyên gia chấm trên thang từ 0 đến 10.
+
+**MAE** là sai số tuyệt đối trung bình. MAE bằng 0,5 nghĩa là dự đoán lệch trung bình nửa điểm, bất kể lệch lên hay xuống.
 
 <PythonCell client:visible id="w12-py-overfit" title="Cây không giới hạn và cây độ sâu 3" code={`import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -421,42 +442,53 @@ tests={[
   { code: "assert abs(ket_qua['3'][1] - ket_qua['3'][0]) < 0.1", message: "Cây độ sâu 3: train và test gần nhau" },
 ]} />
 
-Lưu ý: cây không giới hạn ở đây vẫn có MAE test hơi thấp hơn cây độ sâu 3. Overfitting không có nghĩa model vô dụng, mà nghĩa là **điểm train đánh lừa**: nếu chỉ báo điểm train (MAE ≈ 0), bạn sẽ hứa hẹn một model hoàn hảo, trong khi thực tế sai khoảng 0,5 điểm.
+Mỗi cặp số ghi MAE trên train trước, trên test sau.
+
+- **Không giới hạn độ sâu** (`None`): MAE train bằng 0, MAE test bằng **0,468**. Cây đoán đúng toàn bộ tập học nhưng lệch gần nửa điểm với rượu mới.
+- **Giới hạn độ sâu ở 3**: MAE train 0,501, MAE test **0,538**. Hai kết quả gần nhau hơn.
+
+Tính chung 400 dòng test, cây không giới hạn vẫn có MAE thấp hơn. **Cây quá khớp vẫn có thể thắng cây đơn giản hơn trên một tập test.**
+
+Kiểm tra thêm cho thấy 78 dòng test trùng cả 11 chỉ số và điểm chất lượng với một dòng trong train. Chỉ xét 322 dòng còn lại, MAE của cây không giới hạn là **0,581**, còn cây sâu 3 là **0,542**. Trên rượu thật sự mới, cây đơn giản dự đoán sát hơn.
 
 ## Bài 12.4. Data leakage <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Leakage là cách phổ biến nhất khiến một model "98%" trên giấy trở thành vô dụng khi chạy thật.
+Mô hình dự đoán đúng 98% khi kiểm tra. Liệu nó có được xem trước một phần đáp án?
 
-<Concept id="c-leakage" title="Data leakage (rò rỉ dữ liệu)" summary="Model dùng thông tin mà lúc cần dự báo chưa thể có. Test đẹp bất thường, chạy thật thì sụp. Hỏi với mỗi feature: lúc ra quyết định đã biết giá trị này chưa?">
+<Concept id="c-leakage" title="Data leakage (rò rỉ dữ liệu)" summary="Lúc cần dự đoán, bạn đã biết giá trị trong cột này chưa?">
 
 #### Khái niệm
 
-**Data leakage** (rò rỉ dữ liệu): model dùng một feature chứa thông tin mà **tại thời điểm cần dự báo chưa thể có**. Kết quả test đẹp bất thường, nhưng khi đưa vào dùng thật thì sụp đổ.
+**Data leakage** (rò rỉ dữ liệu) xảy ra khi mô hình học từ thông tin cần giữ riêng để kiểm tra, hoặc dùng thông tin chưa có lúc dự đoán. Kết quả kiểm tra khi đó đẹp hơn thực tế.
 
 #### Mô tả
 
-Leakage xảy ra khi model được dùng một thông tin **mà lúc dự đoán thật chưa thể có**. Model học được "đáp án" chứ không học được quy luật, nên điểm test đẹp bất thường rồi sụp khi chạy thật. Các dạng hay gặp:
+**Tìm hiểu rò rỉ dữ liệu qua việc dự đoán khách huỷ hợp đồng Internet.**
 
-- **Feature cập nhật sau sự kiện:** "số ngày quá hạn" khi dự đoán khả năng trả nợ; "trạng thái tài khoản = đã khoá" khi dự đoán gian lận.
-- **Feature tính trên toàn bộ dữ liệu:** "doanh số trung bình cả năm" khi dự báo doanh số tháng 3 (có chứa tháng 4–12).
-- **Bản ghi trùng** (Tuần 5): cùng một khách xuất hiện cả trong train và test, model nhận ra khách thay vì học quy luật.
+Ngày 31/3, nhà mạng muốn biết ai sẽ huỷ trong tháng 4. Nếu tải bảng khách hàng vào cuối tháng 4, bạn sẽ thấy cột ngày huỷ thực tế. Cột này tiết lộ đáp án.
 
 #### Đặc điểm
 
-- **Dấu hiệu nghi ngờ:** kết quả **tốt bất thường**; một feature quá quan trọng; feature được ghi nhận **sau** sự kiện cần dự đoán.
-- **Câu hỏi kiểm tra:** với mỗi feature, "lúc ra quyết định, mình đã biết giá trị này chưa?"
-- **Leakage không lộ ra trong điểm test,** vì test cũng có feature rò rỉ. Nó chỉ lộ khi chạy thật, nên phải tìm bằng lý lẽ.
-- **Hỏi vendor danh sách feature và thời điểm ghi nhận** của từng feature là yêu cầu hợp lý.
+- **Thời điểm ghi nhận.** Khi duyệt khoản vay, bạn chưa biết khoản đó sẽ quá hạn bao nhiêu ngày. Khi dự đoán gian lận, tránh dùng trạng thái khoá tài khoản được cập nhật sau điều tra.
+- **Cách tính.** Dự báo tháng 3 bằng doanh số trung bình của cả năm đó là đã dùng doanh số tháng 3 và các tháng 4 đến 12.
+- **Cách chia.** Một giao dịch có bản sao trong cả train và test có thể làm điểm tăng. Nếu dự đoán cho khách mới, hãy giữ toàn bộ dữ liệu của mỗi khách trong một tập.
+- Nếu cả hai tập đều có cột rò rỉ, điểm test vẫn rất cao. Hãy hỏi người cung cấp dữ liệu từng cột có từ lúc nào.
 
 #### Ví dụ minh hoạ
 
-Dự đoán khách sẽ huỷ hợp đồng (churn) với feature "ngày huỷ hợp đồng". Chỉ khách **đã huỷ** mới có ngày huỷ, nên model đoán đúng gần 100%. Nhưng lúc cần dự đoán (trước khi khách huỷ), feature này chưa tồn tại.
+**Bước 1.** Trong 100 khách, 20 người huỷ trong tháng 4 và 80 người tiếp tục dùng dịch vụ.
+
+**Bước 2.** Ghi ngày huỷ cho 20 khách đã huỷ và 0 cho 80 khách còn lại. Quy tắc "lớn hơn 0 thì huỷ" đoán đúng (20 + 80) / 100 = **100%**.
+
+**Bước 3. Kiểm tra lại.** Ngày 31/3, chưa ai có ngày huỷ trong tháng 4. Cột này toàn số 0, nên quy tắc đoán mọi người "Không huỷ": đúng 80 / 100 = **80%** nhưng bỏ sót cả 20 khách huỷ.
 
 #### Ví dụ nghiệp vụ
 
-Model dự đoán khách có đặt thêm suất ăn trên chuyến bay dùng feature "tổng tiền dịch vụ bổ sung của booking". Feature này đã **bao gồm** tiền suất ăn, nên model đoán gần như hoàn hảo. Sửa: chỉ dùng dịch vụ bổ sung mua **trước** thời điểm cần chào bán suất ăn.
+Lúc 9 giờ, hãng bay muốn dự đoán khách có mua thêm suất ăn không. Khách đã trả 200.000 đồng tiền hành lý. Lúc 10 giờ, khách mua suất ăn 80.000 đồng. Mô hình lúc 9 giờ chỉ được dùng con số 200.000 đồng, không dùng tổng 280.000 đồng vì tổng này đã gồm tiền suất ăn.
 
 </Concept>
+
+Ô Python mô phỏng 3.000 khách. Cột `churn` bằng 1 nếu khách huỷ và 0 nếu không huỷ. Cột `ngay_huy` chứa ngày huỷ hoặc 0.
 
 <PythonCell client:visible id="w12-py-leakage" title="Mô phỏng: feature rò rỉ trong bài churn" code={`import numpy as np
 import pandas as pd
@@ -490,32 +522,44 @@ tests={[
   { code: "assert acc_sach < 0.85", message: "Bỏ rò rỉ: accuracy thật thấp hơn nhiều, chỉ nhỉnh hơn baseline" },
 ]} />
 
-<Concept id="c-time-split" title="Chia theo thời gian khi dự báo tương lai" summary="Model dùng để dự báo tương lai thì phải được chấm trên tương lai: train bằng giai đoạn trước, test bằng giai đoạn sau. Chia ngẫu nhiên lén cho model nhìn thấy tương lai.">
+So sánh **accuracy** (tỷ lệ dự đoán đúng) trên cùng 900 khách trong tập test.
+
+- Baseline luôn đoán "Không huỷ", đúng 656 / 900 ≈ **72,9%**.
+- Có `ngay_huy`, mô hình đoán đúng 900 / 900 = **100%**.
+- Bỏ `ngay_huy`, mô hình đoán đúng 662 / 900 ≈ **73,6%**. So với baseline, mô hình chỉ đoán đúng thêm 6 khách.
+
+<Concept id="c-time-split" title="Chia theo thời gian khi dự báo tương lai" summary="Dùng giai đoạn trước để học và giai đoạn sau để kiểm tra dự báo.">
 
 #### Khái niệm
 
-**Chia theo thời gian** (time-based split): train bằng dữ liệu **trước** một mốc, test bằng dữ liệu **sau** mốc đó. Đây là cách chia đúng khi model sẽ dùng để dự báo tương lai.
+**Chia theo thời gian** (time-based split) là dùng dữ liệu đến ngày chốt để học, và giữ kết quả sau ngày đó để kiểm tra dự báo.
 
 #### Mô tả
 
-Chia ngẫu nhiên trộn các ngày với nhau: model được học từ tháng 6 rồi đoán tháng 5. Với dữ liệu có trend và mùa vụ (Tuần 11), việc "nhìn thấy" các ngày lân cận làm điểm test đẹp hơn thực tế. Đây là một dạng leakage.
+**Tìm hiểu cách chia theo thời gian qua việc dự báo số suất cơm trưa.**
 
-Chia theo thời gian mô phỏng đúng tình huống thật: hôm nay chỉ biết quá khứ, phải đoán ngày mai.
+Cuối tháng 4, chủ quán cần đặt nguyên liệu cho tháng 5. Nếu chia ngẫu nhiên, mô hình có thể học từ số suất bán trong tháng 6 rồi dự đoán cho tháng 5. Khi đặt hàng, chủ quán chưa có số liệu tháng 6.
 
 #### Đặc điểm
 
-- **Áp dụng cho mọi bài toán mà nhãn xảy ra theo thời gian:** churn, doanh số, gian lận, nhu cầu.
-- **Điểm theo thời gian thường thấp hơn điểm chia ngẫu nhiên.** Đó là con số trung thực hơn.
-- **Hành vi thay đổi theo thời gian** (thị trường, sản phẩm, chính sách) nên model cần được chấm lại và học lại định kỳ.
-- **Kết hợp với baseline theo thời gian** ("bằng cùng kỳ năm trước") để so cho công bằng.
+- Doanh số có thể tăng dần theo thời gian (**xu hướng**) hoặc lặp lại vào những dịp nhất định (**mùa vụ**, Tuần 11).
+- Chỉ dùng ví dụ đã biết kết quả khi cho mô hình học. Một vé đã bán vẫn có thể bị huỷ sau ngày chốt dữ liệu.
+- So sánh trên cùng giai đoạn với baseline, chẳng hạn doanh số cùng kỳ năm trước.
+- Khi thị trường thay đổi, hãy đánh giá lại và cho mô hình học lại nếu cần.
 
 #### Ví dụ minh hoạ
 
-Dữ liệu 2022–2025. Train: 2022–2024. Test: 2025. Điểm test cho biết model làm tốt thế nào trên **một năm chưa từng thấy**.
+**Bước 1.** Xếp doanh số từ tháng 1/2022 đến tháng 12/2025 theo thứ tự thời gian, mỗi tháng một dòng.
+
+**Bước 2.** Dùng 36 tháng từ năm 2022 đến hết năm 2024 làm train. Giữ 12 tháng năm 2025 làm test.
+
+**Bước 3. Kiểm tra trong Excel.** Nếu A2 chứa ngày đầu tháng, nhập `=IF(YEAR(A2)<2025,"Train","Test")` ở B2. Hàm `YEAR` lấy năm. Kéo công thức xuống B49. Kiểm tra 36 + 12 = 48 tháng. Tháng 12/2024 thuộc train, tháng 1/2025 thuộc test.
 
 #### Ví dụ nghiệp vụ
 
-Model dự báo khách huỷ vé đạt accuracy 91% khi chia ngẫu nhiên, nhưng 84% khi train bằng 2023–2024 và test bằng 2025. Báo cáo gửi ban giám đốc dùng con số 84%, vì đó là thứ gần nhất với hiệu quả khi chạy năm 2026.
+Mô hình dự đoán khách huỷ vé đúng 91% khi chia ngẫu nhiên. Khi học từ dữ liệu năm 2023 và 2024 rồi kiểm tra trên năm 2025, mô hình đúng 84%.
+
+Chênh lệch là 91% − 84% = **7 điểm phần trăm**. Khi lập kế hoạch năm 2026, hãy báo cáo mức 84% kèm giai đoạn kiểm tra. Kết quả năm 2026 có thể khác.
 
 </Concept>
 
