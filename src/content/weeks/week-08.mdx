@@ -1,7 +1,7 @@
 ---
 week: 8
 title: Xác suất có điều kiện và base rate
-minutes: 200
+minutes: 210
 goals:
   - "Phân biệt P(A|B) và P(B|A), cho được ví dụ hai giá trị khác nhau."
   - "Giải bài toán base rate bằng bảng tần suất trên 1.000 người, không cần công thức Bayes."
@@ -75,7 +75,7 @@ Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự v�
 
 | Phần | Thời gian dự kiến |
 | --- | --- |
-| Đọc 3 bài lý thuyết (8 khối), tự lập bảng tần suất | 40 đến 50 phút |
+| Đọc 3 bài lý thuyết (8 khối), tự lập bảng tần suất | 50 đến 60 phút |
 | Câu hỏi nhanh | 5 phút |
 | Đọc phần nền Python (2 khối) và làm 4 ô code (1 bài thêm Telco churn) | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
@@ -84,7 +84,7 @@ Mẹo học: với mỗi ví dụ xác suất có điều kiện, hãy **tự v�
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Ôn cho Checkpoint 3 (Sổ tay Phase 3) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 25 phút đến 3 giờ 40 phút** |
+| **Tổng** | **khoảng 3 giờ 35 phút đến 3 giờ 50 phút** |
 
 </div>
 
@@ -378,28 +378,35 @@ tests={[
 
 ## Bài 8.3. Luật số lớn và định lý giới hạn trung tâm <span class="badge" title="Chỉ cần đọc hiểu và giải thích được, không cần tự tính tay">Đọc hiểu</span>
 
-Hai kết quả nền tảng của xác suất, ở mức đọc hiểu (hiểu và giải thích được, không cần tự tính tay). Chúng trả lời hai câu: vì sao mẫu nhỏ đánh lừa ta, và vì sao trung bình của mẫu lại đủ tin cậy để ra quyết định.
+Một cửa hàng có 30 khách, cửa hàng khác có 3.000 khách. Nếu mỗi nơi có một người khiếu nại, tỷ lệ ở đâu cao hơn? Khi đọc một tỷ lệ hay điểm trung bình, hãy xem con số ấy được tính từ bao nhiêu người.
 
-<Concept id="c-lln" title="Luật số lớn (LLN)" summary="Càng lặp lại nhiều lần, tỷ lệ quan sát được càng tiến gần xác suất thật. Mẫu lớn ổn định, mẫu nhỏ dao động mạnh.">
+<Concept id="c-lln" title="Luật số lớn (LLN)" summary="Khi số lần thử tăng, tỷ lệ quan sát được có xu hướng tiến gần xác suất thật.">
 
 #### Khái niệm
 
-**Luật số lớn** (law of large numbers, LLN): khi số lần lặp lại (cỡ mẫu) **càng lớn**, **tỷ lệ hoặc trung bình quan sát được** càng **tiến gần giá trị thật** (xác suất thật, mean thật của tổng thể).
+**Mẫu** là nhóm bạn quan sát để tìm hiểu một nhóm lớn hơn, gọi là **tổng thể**. Số quan sát trong mẫu gọi là **cỡ mẫu**.
+
+Giả sử các lần quan sát **độc lập**. Biết kết quả này không giúp bạn đoán kết quả khác. Chúng cùng tuân theo một quy luật xác suất và có giá trị trung bình hữu hạn.
+
+**Luật số lớn** (law of large numbers, viết tắt LLN) cho biết khi cỡ mẫu tăng, trung bình của mẫu có xu hướng tiến gần trung bình của tổng thể. Tỷ lệ quan sát được cũng tiến gần xác suất thật.
 
 #### Mô tả
 
-Cỡ mẫu càng lớn, tỷ lệ quan sát được càng dao động hẹp quanh tỷ lệ thật; với mẫu nhỏ, lệch xa là chuyện thường. Ô code cuối tuần cho bạn tự thấy điều này. LLN là lý do ta tin vào tỷ lệ tính từ dữ liệu lớn, và là lý do **không tin** vào tỷ lệ tính từ vài quan sát.
+**Tìm hiểu luật số lớn qua việc tung đồng xu để chọn đội giao bóng.**
+
+Với đồng xu cân đối, mỗi lần tung có 50% khả năng ra mặt ngửa. Các lần tung độc lập với nhau.
+
+Nếu 3 trong 10 lần tung ra mặt ngửa, bạn quan sát được 30%. Khi tung nhiều hơn, bạn ít gặp tỷ lệ lệch xa 50% đến thế.
 
 #### Đặc điểm
 
-- **"Tiến gần" về tỷ lệ, không về số tuyệt đối:** tung 10.000 lần, chênh lệch giữa số ngửa và 5.000 có thể vẫn vài chục, nhưng tỷ lệ thì rất sát 50%.
-- **Độ dao động của tỷ lệ giảm theo căn bậc hai của cỡ mẫu:** tăng mẫu 100 lần thì dao động giảm 10 lần (xem CLT).
-- **Cần các lần thử độc lập và cùng điều kiện;** dữ liệu business thay đổi theo thời gian nên "mẫu lớn" từ 3 năm trước chưa chắc phản ánh hiện tại.
-- Là nền của khoảng tin cậy và cỡ mẫu A/B test (Tuần 10).
+- **Tỷ lệ có thể sát 50%** dù số lần ngửa vẫn lệch vài chục lần so với dự kiến. Tỷ lệ không nhất thiết gần 50% hơn sau mỗi lần tung.
+- Tăng số lần tung trong mỗi loạt lên gấp 100 lần thì mức dao động của tỷ lệ ngửa giữa các loạt giảm còn 1/10.
+- **Mẫu lớn vẫn có thể sai lệch.** Dữ liệu của 3 năm trước có thể phản ánh đúng khách hàng khi ấy nhưng ít phù hợp với hiện tại.
 
 #### Ví dụ minh hoạ
 
-Tung đồng xu cân đối:
+**Bước 1. Đọc bảng.** Bảng cho biết các khoảng thường gặp. Kết quả vẫn có thể nằm ngoài khoảng.
 
 | Số lần tung | Tỷ lệ ngửa có thể quan sát |
 | --- | --- |
@@ -407,99 +414,138 @@ Tung đồng xu cân đối:
 | 100 | thường trong 40% đến 60% |
 | 10.000 | thường trong 49% đến 51% |
 
+**Bước 2. Đối chiếu với mô phỏng.** Ô Python cuối tuần dùng máy tính để giả lập 3 loạt tung. Kết quả lần lượt là 6 / 10 = **60%**, 46 / 100 = **46%** và 5.021 / 10.000 = **50,21%**.
+
+**Bước 3. Kiểm tra lại.** Trong 10.000 lần tung, số lần ngửa dự kiến là 10.000 × 50% = 5.000. Chênh lệch là 5.021 − 5.000 = 21 lần. Tỷ lệ chỉ cao hơn 50% đúng 0,21 điểm phần trăm.
+
 #### Ví dụ nghiệp vụ
 
-Một quảng cáo mới có 3 lượt nhấp trên 20 lượt hiển thị (15%), quảng cáo cũ ổn định ở 2% trên 500.000 lượt. Chưa thể nói quảng cáo mới tốt gấp 7 lần: 20 lượt hiển thị quá ít để tỷ lệ ổn định. Cần chạy thêm vài nghìn lượt.
+Quảng cáo mới có 3 lượt nhấp trên 20 lượt hiển thị, đạt 15%. Quảng cáo cũ đạt 2% trên 500.000 lượt. Tỷ lệ nhấp của quảng cáo mới cao gấp 15% / 2% = **7,5 lần**.
+
+Chỉ cần bớt 1 lượt nhấp, tỷ lệ mới còn 2 / 20 = 10%. Chưa thể kết luận hiệu quả lâu dài sẽ cao gấp hơn 7 lần. Hãy xác định trước cỡ mẫu và so sánh trong điều kiện tương đương.
 
 </Concept>
 
-<Concept id="c-small-sample" title="Mẫu nhỏ dao động mạnh: bẫy bảng xếp hạng" summary="Nhóm nhỏ hay xuất hiện ở cả top tốt nhất lẫn top tệ nhất, chỉ vì dao động ngẫu nhiên. Xếp hạng phải kèm cỡ mẫu.">
+<Concept id="c-small-sample" title="Mẫu nhỏ dao động mạnh: bẫy bảng xếp hạng" summary="Cửa hàng ít khách dễ đứng đầu hoặc cuối bảng do may rủi. Hãy xem số khách bên cạnh tỷ lệ.">
 
 #### Khái niệm
 
-Hệ quả trực tiếp của luật số lớn: **các nhóm có cỡ mẫu nhỏ có tỷ lệ dao động mạnh hơn**, nên chúng **chiếm cả hai đầu** của mọi bảng xếp hạng theo tỷ lệ, dù thực chất không tốt hay tệ hơn.
+**Bẫy bảng xếp hạng** là vội kết luận nhóm đứng đầu giỏi nhất hoặc nhóm đứng cuối kém nhất khi chưa xem cỡ mẫu.
+
+Giả sử mọi khách có cùng xác suất khiếu nại và quyết định độc lập. Tỷ lệ ở cửa hàng ít khách thường dao động mạnh hơn. Các cửa hàng nhỏ có thể xuất hiện ở cả hai đầu bảng.
 
 #### Mô tả
 
-Xếp hạng 200 cửa hàng theo tỷ lệ khách khiếu nại. Top 10 "tốt nhất" (0% khiếu nại) và top 10 "tệ nhất" (khiếu nại cao bất thường) đều toàn cửa hàng **nhỏ**: cửa hàng chỉ có 30 khách mỗi tháng thì một tháng không ai khiếu nại hay 3 người khiếu nại (10%) đều dễ xảy ra. Cửa hàng lớn có 3.000 khách thì tỷ lệ ổn định quanh mức trung bình.
+**Tìm hiểu ảnh hưởng của cỡ mẫu qua bảng xếp hạng 200 cửa hàng theo tỷ lệ khách khiếu nại.**
+
+- Cửa hàng có 30 khách. Nếu không ai khiếu nại, tỷ lệ là 0%. Nếu 3 người khiếu nại, tỷ lệ là 3 / 30 = **10%**.
+- Cửa hàng có 3.000 khách. Cũng với 3 người khiếu nại, tỷ lệ là 3 / 3.000 = **0,1%**.
+
+Với 1 người khiếu nại ở mỗi nơi, tỷ lệ ở cửa hàng nhỏ vẫn cao gấp 100 lần. Hãy xem số khách của cả 10 cửa hàng đứng đầu và 10 cửa hàng đứng cuối.
 
 #### Đặc điểm
 
-- **Luôn kèm cỡ mẫu** (count) bên cạnh tỷ lệ (rate) trong bảng xếp hạng (Tuần 6).
-- **Đặt ngưỡng cỡ mẫu tối thiểu** trước khi xếp hạng (ví dụ chỉ xếp cửa hàng có trên 300 khách).
-- **Theo dõi qua nhiều kỳ:** nhóm nhỏ "tốt nhất" tháng này thường về gần trung bình tháng sau. Đây là hiện tượng regression to the mean (Tuần 9).
-- **Kết hợp với long tail** (Tuần 7) thì càng dao động.
+- **Ghi cả số khách và tỷ lệ** (Tuần 6). Điều này đặc biệt hữu ích khi chuỗi có vài cửa hàng đông khách và rất nhiều cửa hàng ít khách, tạo thành **đuôi dài** (Tuần 7).
+- **Chọn ngưỡng theo mục đích.** Chẳng hạn, bạn có thể quy định trước rằng chỉ cửa hàng có trên 300 khách mới được xếp hạng.
+- **Xem nhiều kỳ.** Nếu kết quả cực cao hoặc cực thấp một phần do may rủi, kỳ sau thường bớt cực đoan hơn. Đây là **hiện tượng hồi quy về trung bình** (regression to the mean, Tuần 9).
 
 #### Ví dụ minh hoạ
 
-Ví dụ kinh điển: các trường học nhỏ vừa có mặt nhiều trong nhóm điểm thi cao nhất, vừa có mặt nhiều trong nhóm thấp nhất. Một chương trình từng đầu tư lớn vào "trường nhỏ vì trường nhỏ học tốt hơn" mà chỉ nhìn một đầu của bảng xếp hạng.
+**Bước 1. So sánh hai trường.** Trường nhỏ có 10 học sinh dự thi, trường lớn có 100. Cả hai cùng đạt trung bình 7 điểm.
+
+**Bước 2. Tính mức tăng.** Mỗi trường có một bài được chấm lại từ 7 lên 9 điểm. Trung bình trường nhỏ tăng 2 / 10 = 0,2 điểm. Trường lớn tăng 2 / 100 = 0,02 điểm.
+
+**Bước 3. Kiểm tra lại.** Tính lại từ tổng điểm, trường nhỏ đạt (70 + 2) / 10 = **7,2**. Trường lớn đạt (700 + 2) / 100 = **7,02**. Mức tăng ở trường nhỏ lớn gấp **10 lần**.
 
 #### Ví dụ nghiệp vụ
 
-Trưởng phòng muốn thưởng cho 5 nhân viên có tỷ lệ chốt đơn cao nhất quý. Ba người trong top 5 là nhân viên mới, mỗi người chỉ gặp dưới 15 khách. Bạn đề xuất: chỉ xếp hạng người có từ 50 khách trở lên, hoặc dùng số đơn chốt kèm tỷ lệ.
+Phòng kinh doanh định thưởng 5 người có tỷ lệ chốt đơn cao nhất quý. Tỷ lệ này bằng số khách mua chia cho số khách đã gặp. Trong nhóm dẫn đầu có 3 nhân viên mới. Mỗi người gặp dưới 15 khách.
+
+Bạn đề xuất ghi thêm số khách đã gặp bên cạnh tỷ lệ. Kỳ sau, phòng có thể đặt trước ngưỡng tối thiểu là 50 khách đã gặp.
 
 </Concept>
 
-<Concept id="c-gambler" title="Gambler's fallacy (ngụy biện con bạc)" summary="Tin rằng kết quả ngẫu nhiên sẽ 'cân bằng lại' sau một chuỗi. Các lần độc lập không nhớ gì: sau 5 lần ngửa, lần sau vẫn 50%.">
+<Concept id="c-gambler" title="Gambler's fallacy (ngụy biện con bạc)" summary="Sau 5 lần ngửa liên tiếp, đồng xu cân đối vẫn có 50% khả năng ra mặt sấp ở lần tung độc lập tiếp theo.">
 
 #### Khái niệm
 
-**Gambler's fallacy** (ngụy biện con bạc) là niềm tin sai rằng **sau một chuỗi kết quả giống nhau, kết quả ngược lại "đến lượt" sẽ xảy ra** để cân bằng. Phiên bản ngược lại là **hot hand fallacy**: tin rằng chuỗi sẽ tiếp tục vì "đang hên".
+**Ngụy biện con bạc** (gambler's fallacy) là tin rằng sau một chuỗi kết quả giống nhau, kết quả ngược lại dễ xảy ra hơn vì đã "đến lượt".
+
+Với các lần thử độc lập có xác suất không đổi, tin rằng chuỗi sẽ tiếp tục vì "đang hên" cũng là một sai lầm (hot hand fallacy).
 
 #### Mô tả
 
-Luật số lớn **không** có nghĩa là đồng xu "nhớ" và tự cân bằng. Sau 5 lần ngửa liên tiếp, lần tiếp theo vẫn là 50%: các lần tung **độc lập**.
+**Tìm hiểu ngụy biện con bạc qua trò đoán mặt đồng xu khi chơi cùng bạn bè.**
 
-Vậy vì sao tỷ lệ vẫn tiến về 50% về lâu dài? Không phải vì có thêm nhiều lần sấp để "bù", mà vì 5 lần ngửa đầu tiên bị **pha loãng** giữa hàng nghìn lần tung sau đó. 5 lần lệch trong 10.000 lần là không đáng kể.
+**Bước 1. Đoán lần tiếp theo.** Đồng xu cân đối vừa ra mặt ngửa 5 lần liền. Các lần tung độc lập nên lần thứ 6 vẫn có 50% khả năng ra mặt sấp.
+
+**Bước 2. Thử tung thêm 10.000 lần.** Giả sử bạn được đúng 5.000 lần ngửa và 5.000 lần sấp. Tính cả 5 lần đầu, tỷ lệ ngửa là 5.005 / 10.005 ≈ **50,025%**.
+
+**Bước 3. Kiểm tra lại.** Số lần ngửa vẫn nhiều hơn số lần sấp đúng 5 lần. Tỷ lệ đã rất gần 50% vì 5 lần đầu chỉ chiếm phần rất nhỏ trong 10.005 lần tung.
 
 #### Đặc điểm
 
-- **Chỉ áp dụng cho các sự kiện thực sự độc lập** (đồng xu, xúc xắc, nhiều quá trình ngẫu nhiên).
-- **Nhiều chuỗi trong kinh doanh không độc lập:** doanh số thấp 3 tháng liền có thể do nguyên nhân thật (mất khách lớn, đối thủ mới) và sẽ tiếp diễn. Khi đó câu hỏi là "nguyên nhân là gì?", không phải "đến lượt tăng chưa?".
-- **Cả hai ngụy biện đều dẫn tới quyết định sai:** chờ "cân bằng lại" mà không hành động, hoặc dồn thêm nguồn lực vì "đang hên".
-- Tình huống "5 lần ngửa liên tiếp" cuối tuần luyện đúng điểm này.
+- Luật số lớn nói về **tỷ lệ sau nhiều lần thử**. Nó không dự đoán mặt nào sẽ xuất hiện **ở lần tiếp theo**.
+- Doanh số các tháng có thể liên quan với nhau. Nếu doanh số thấp 3 tháng liền vì mất khách lớn, nguyên nhân ấy có thể tiếp tục ảnh hưởng đến tháng sau.
 
 #### Ví dụ nghiệp vụ
 
-"Ba tháng liền không có sự cố an toàn, tháng này chắc sắp có." Nếu sự cố là ngẫu nhiên độc lập, xác suất tháng này không đổi. Câu hỏi hữu ích hơn: tỷ lệ sự cố trung bình là bao nhiêu, và các biện pháp phòng ngừa có đang được duy trì không?
+Một xưởng đã 3 tháng không có sự cố an toàn. Nếu rủi ro ổn định và các tháng độc lập, xác suất có sự cố tháng tới vẫn giữ nguyên. Hãy kiểm tra xem xưởng có duy trì các biện pháp phòng ngừa hay không.
 
 </Concept>
 
-<Concept id="c-clt" title="Định lý giới hạn trung tâm (CLT)" summary="Trung bình của nhiều mẫu có phân phối gần normal, kể cả khi dữ liệu gốc lệch. Độ phân tán của trung bình mẫu là sd / √n.">
+<Concept id="c-clt" title="Định lý giới hạn trung tâm (CLT)" summary="Khi mỗi mẫu đủ lớn, các trung bình mẫu thường phân bố gần hình chuông. Mẫu càng lớn, trung bình mẫu thường càng ít dao động.">
 
 #### Khái niệm
 
-**Định lý giới hạn trung tâm** (central limit theorem, CLT): lấy **rất nhiều mẫu**, mỗi mẫu cỡ n, tính **trung bình của từng mẫu**. Khi n đủ lớn, **các trung bình mẫu** có phân phối **gần normal**, **kể cả khi dữ liệu gốc lệch** (long tail). Độ phân tán của trung bình mẫu, gọi là **sai số chuẩn** (standard error), bằng:
+**Trung bình mẫu** là tổng các giá trị trong mẫu chia cho cỡ mẫu n. Giả sử bạn lấy nhiều mẫu cùng cỡ n và tính trung bình từng mẫu.
+
+**Định lý giới hạn trung tâm** (central limit theorem, viết tắt CLT) cho biết khi n đủ lớn, các trung bình mẫu có **phân phối gần chuẩn**. Nghĩa là chúng tập trung quanh trung bình tổng thể và thưa dần về hai phía, tạo hình gần giống chiếc chuông.
+
+Ở đây, các quan sát độc lập và cùng tuân theo một quy luật xác suất. **Độ lệch chuẩn** (sd) đo mức phân tán của các giá trị quanh trung bình. Giả sử sd hữu hạn và lớn hơn 0.
+
+#### Mô tả
+
+**Tìm hiểu định lý giới hạn trung tâm qua tiền ăn trưa tại một quán cơm văn phòng.**
+
+Giả sử phần lớn đơn chỉ có một suất cơm. Vài đơn đặt cho cả phòng có giá trị rất cao. Dữ liệu **lệch phải**, tức có đuôi dài về phía các giá trị lớn.
+
+Hãy vẽ **histogram** (biểu đồ đếm số giá trị trong từng khoảng) cho các trung bình mẫu. Bạn có thể thấy hình chuông dù giá trị từng đơn lệch phải.
+
+#### Đặc điểm
+
+**Sai số chuẩn** (standard error, SE) cho biết trung bình mẫu dao động nhiều hay ít quanh trung bình tổng thể.
 
 > SE = sd / √n
 
-#### Mô tả
+Trong công thức, sd là độ lệch chuẩn tổng thể. √n là căn bậc hai của n. Nếu chưa biết sd, bạn có thể dùng độ lệch chuẩn mẫu để ước tính SE.
 
-Dù dữ liệu gốc có hình dạng gì, trung bình của các mẫu đủ lớn sẽ phân phối gần **hình chuông** quanh mean thật, và độ rộng của chuông (sai số chuẩn = sd / √n) hẹp lại khi mẫu lớn lên. Ô code cuối tuần mô phỏng đúng quá trình này: dữ liệu gốc lệch phải, nhưng histogram các trung bình mẫu thành hình chuông.
-
-#### Đặc điểm
-
-- **Đây là lý do normal quan trọng** dù dữ liệu business hiếm khi normal: ta thường ra quyết định dựa trên **trung bình**, và trung bình thì gần normal.
-- **Cho phép dùng quy tắc 68–95–99,7 cho trung bình mẫu:** khoảng 95% trung bình mẫu nằm trong mean thật ± 2 SE. Đây chính là ý tưởng của **khoảng tin cậy 95%** (Tuần 10).
-- **"n đủ lớn" tuỳ độ lệch:** dữ liệu gần đối xứng thì n = 30 đã ổn; dữ liệu rất lệch cần vài trăm.
-- **Muốn giảm sai số một nửa, cần gấp 4 lần dữ liệu** (vì căn bậc hai). Đây là lý do A/B test cần cỡ mẫu lớn.
+- **Không có ngưỡng chung.** Cỡ mẫu 30 có thể đủ với dữ liệu ít lệch. Dữ liệu rất lệch có thể cần vài trăm quan sát hoặc hơn.
+- Khi phân phối gần chuẩn, khoảng **95%** trung bình mẫu cách trung bình tổng thể không quá **2 SE**. Với 1 SE và 3 SE, tỷ lệ tương ứng là 68% và 99,7%.
+- Muốn giảm SE một nửa, bạn cần tăng cỡ mẫu gấp 4 lần. Điều này hữu ích khi lập kế hoạch thử nghiệm A/B, tức so sánh hai phương án (Tuần 10).
 
 #### Ví dụ minh hoạ
 
-Doanh thu mỗi đơn là long tail (Tuần 7). Nhưng nếu mỗi ngày bạn lấy ngẫu nhiên 100 đơn và tính doanh thu trung bình, sau 1.000 ngày, histogram của 1.000 con số trung bình đó sẽ có **hình chuông**, tập trung quanh mean thật.
+**Bước 1. Lấy mẫu.** Giả sử điều kiện bán hàng ổn định. Mỗi ngày, bạn chọn ngẫu nhiên 100 đơn độc lập và tính giá trị trung bình. Sau 1.000 ngày, bạn có 1.000 số trung bình. Cỡ mỗi mẫu vẫn là 100.
 
-Và độ rộng của chuông thu hẹp theo √n: mẫu 100 đơn cho trung bình dao động gấp **2 lần** mẫu 400 đơn (√400 / √100 = 2), gấp **10 lần** mẫu 10.000 đơn.
+**Bước 2. Tính SE.** Giả sử độ lệch chuẩn của giá trị đơn là 100.000 đồng. Với 100 đơn, SE = 100.000 / √100 = **10.000 đồng**. Trong Excel, nhập `=100000/SQRT(100)`.
+
+**Bước 3. Kiểm tra lại.** Với 400 đơn, SE là 5.000 đồng. Với 10.000 đơn, SE là 1.000 đồng. Lấy 10.000 chia lần lượt cho hai mức này, bạn được **2 lần** và **10 lần**.
 
 #### Ví dụ nghiệp vụ
 
-Khảo sát 400 khách cho điểm hài lòng trung bình 7,6, sd 2. SE = 2 / √400 = 0,1. Khoảng 95%: 7,6 ± 0,2, tức 7,4 đến 7,8. Kỳ trước 7,5 thì nằm trong khoảng: chưa thể nói hài lòng đã tăng. Muốn phát hiện thay đổi 0,1 điểm, cần mẫu lớn hơn nhiều.
+Khảo sát ngẫu nhiên 400 khách cho điểm hài lòng trung bình 7,6 và độ lệch chuẩn mẫu 2. SE ước tính là 2 / √400 = **0,1 điểm**.
+
+Hai lần SE bằng 2 × 0,1 = 0,2 điểm. **Khoảng tin cậy 95%** cho điểm trung bình tổng thể xấp xỉ 7,6 ± 0,2, tức **7,4 đến 7,8**. Nếu lặp lại cách làm này nhiều lần, khoảng 95% các khoảng lập được sẽ chứa trung bình thật.
+
+Kỳ trước đạt 7,5 điểm. Mức tăng 0,1 điểm có thể do dao động ngẫu nhiên khi lấy mẫu. Bạn cần xét sai số của cả hai kỳ trước khi kết luận.
 
 </Concept>
 
 <Quiz client:visible id="w08-q-cond" questions={[
   { q: "80% khách huỷ gói đã từng gọi tổng đài phàn nàn. Có thể kết luận 80% khách gọi phàn nàn sẽ huỷ gói không?", options: ["Có", "Không: đó là P(phàn nàn | huỷ), không phải P(huỷ | phàn nàn)", "Chỉ khi có đủ dữ liệu"], answer: 1, explain: "Đảo điều kiện là đổi mẫu số. Cần biết trong tất cả khách gọi phàn nàn, bao nhiêu % huỷ." },
-  { q: "Một hệ thống cảnh báo gian lận đúng 95%, nhưng chỉ 0,1% giao dịch là gian lận. Phần lớn cảnh báo là gì?", options: ["Gian lận thật", "Báo nhầm", "Không xác định được"], answer: 1, explain: "Base rate rất thấp: số giao dịch bình thường bị báo nhầm lớn hơn nhiều số gian lận thật." },
-  { q: "Cửa hàng có ít khách nhất xuất hiện ở cả top 5 tốt nhất và top 5 tệ nhất về tỷ lệ chuyển đổi. Vì sao?", options: ["Quản lý thất thường", "Mẫu nhỏ dao động mạnh (luật số lớn)", "Lỗi dữ liệu"], answer: 1, explain: "Ít quan sát thì tỷ lệ dao động nhiều. Cửa hàng lớn có tỷ lệ ổn định hơn." },
+  { q: "Một hệ thống cảnh báo gian lận đúng 95%, nhưng chỉ 0,1% giao dịch là gian lận. Phần lớn cảnh báo là gì?", options: ["Gian lận thật", "Báo nhầm", "Không xác định được"], answer: 1, explain: "Ở đây, 95% là tỷ lệ phân loại đúng trên toàn bộ giao dịch. Trong 1.000 giao dịch có 50 lần phân loại sai. Chỉ có 1 giao dịch gian lận nên tối đa 1 lần là bỏ sót. Ít nhất 49 lần là báo nhầm, trong khi cảnh báo đúng nhiều nhất là 1." },
+  { q: "Cửa hàng có ít khách nhất xuất hiện ở cả top 5 tốt nhất và top 5 tệ nhất về tỷ lệ chuyển đổi. Vì sao?", options: ["Quản lý thất thường", "Mẫu nhỏ dao động mạnh (luật số lớn)", "Lỗi dữ liệu"], answer: 1, explain: "Chỉ một khách đổi ý cũng làm tỷ lệ của cửa hàng ít khách thay đổi nhiều. Cửa hàng có thể đứng đầu kỳ này và đứng cuối kỳ khác." },
 ]} />
 
 ## Thực hành Python <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
