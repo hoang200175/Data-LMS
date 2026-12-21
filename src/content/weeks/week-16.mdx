@@ -74,7 +74,9 @@ Mẹo học: **chia capstone thành nhiều buổi**, mỗi buổi một bước
 
 ### Chọn đề bài
 
-Chọn **một** trong năm hướng, hoặc dùng dữ liệu công việc của bạn (đã ẩn thông tin nhạy cảm):
+**Capstone là bài thực hành cuối khoá.** Chọn **một** trong 5 đề dưới đây, hoặc dùng dữ liệu công việc của bạn (đã ẩn thông tin nhạy cảm). Khung Python bên dưới minh hoạ đề chiết khấu (mức giảm giá).
+
+Trong bảng, **Category** là ngành hàng. **Baseline** là cách dự đoán đơn giản dùng làm mốc so sánh.
 
 | Đề bài | Dữ liệu | Câu hỏi gợi ý |
 | --- | --- | --- |
@@ -88,65 +90,68 @@ Chọn **một** trong năm hướng, hoặc dùng dữ liệu công việc củ
 
 #### Khái niệm
 
-**Phạm vi** (scope) của capstone: một câu hỏi business, một quyết định, một bộ dữ liệu chính. Ôn lại Tuần 15: câu hỏi gắn quyết định, giả thuyết viết trước.
+Giới hạn **phạm vi** bài làm ở một quyết định, một câu hỏi và một bộ dữ liệu chính. Ôn cách đặt câu hỏi ở Tuần 15.
 
 #### Mô tả
 
-Ba dòng cần viết trước khi chạy dòng code đầu tiên: **câu hỏi** gắn với một quyết định, **giả thuyết** có thể sai, và **bằng chứng cần tìm** để xác nhận hoặc bác bỏ nó. Ba dòng mẫu cho đề bài chiết khấu nằm trong khung Ví dụ bên dưới.
+**Tìm hiểu cách thu hẹp đề bài qua quyết định giảm giá tại cửa hàng.**
 
-Ô code khung đã có sẵn câu hỏi và giả thuyết cho đề bài chiết khấu. Nếu chọn đề bài khác, viết lại hai biến `cau_hoi` và `gia_thuyet` trước tiên.
+Trước khi mở dữ liệu, viết 3 dòng. Dòng đầu nêu việc cần quyết định. Dòng thứ hai ghi **giả thuyết**, tức một dự đoán có thể kiểm tra. Dòng cuối ghi kết quả nào sẽ khiến bạn đổi ý.
+
+Điền hai dòng đầu vào `cau_hoi` và `gia_thuyet` trong khung Python. Nếu chọn đề khác, thay cả tên tệp và các cột dùng trong bài mẫu.
 
 #### Đặc điểm
 
-- **Câu hỏi có phương án trả lời rõ:** có/không, chọn mức nào, chọn nhóm nào.
-- **Giả thuyết có thể sai:** nếu không có kết quả nào bác bỏ được, giả thuyết quá chung chung.
-- **Ghi phần dữ liệu không trả lời được** (khách có mua ở mức chiết khấu thấp hơn không?) để xử lý bằng kịch bản ở bước 4.
-- **Thời gian:** bước này khoảng 30 phút. Đừng bỏ qua dù vội.
+- **Đạt khi** câu hỏi có các phương án trả lời rõ (có/không, chọn mức nào, chọn nhóm nào) và bạn nêu được bằng chứng có thể bác bỏ giả thuyết (dòng 1 của checklist tự chấm). Nếu không kết quả nào bác bỏ được, giả thuyết đang quá chung chung.
+- Ghi lại điều dữ liệu không trả lời được (nếu giảm giá ít hơn, khách còn mua bao nhiêu?) để thử bằng kịch bản ở Bước 4.
+- Dành khoảng 30 phút cho bước này. Đừng bỏ qua dù vội.
 
 #### Ví dụ minh hoạ
 
-1. **Câu hỏi:** "Có nên giới hạn chiết khấu tối đa ở 20% không?"
-2. **Giả thuyết:** "Các dòng chiết khấu từ 30% trở lên đang lỗ; giới hạn ở 20% sẽ tăng lợi nhuận dù mất một phần doanh thu."
-3. **Bằng chứng cần tìm:** lợi nhuận theo mức chiết khấu; lỗ tập trung ở đâu; lợi nhuận dự kiến dưới các kịch bản giữ khách.
+1. **Đặt câu hỏi.** Cửa hàng có nên thử giới hạn chiết khấu tối đa ở 20% không?
+2. **Viết giả thuyết.** Tổng lợi nhuận của các dòng hàng giảm từ 30% trở lên là số âm. Nếu mức giảm tối đa là 20%, lợi nhuận có thể tăng dù mất một phần doanh thu.
+3. **Chọn bằng chứng.** Cộng lợi nhuận nhóm giảm sâu: nếu tổng bằng 0 hoặc dương, vế đầu sai. Với vế sau, so lợi nhuận từng kịch bản với hiện tại.
 
 #### Ví dụ nghiệp vụ
 
-Một học viên phòng thương mại chọn dữ liệu thật: doanh thu theo đường bay 2 năm. Đề bài ban đầu "phân tích mạng đường bay" quá rộng. Sau khi thu hẹp: "Có nên giảm tần suất đường bay X trong mùa thấp điểm không?", với giả thuyết "hệ số ghế tháng 9–11 dưới mức hoà vốn".
+Một học viên phòng thương mại dùng dữ liệu thật: doanh thu theo đường bay trong 2 năm. Đề "phân tích mạng đường bay" quá rộng. Sau khi thu hẹp, câu hỏi thành "Có nên giảm số chuyến đường bay X từ tháng 9 đến tháng 11 không?", với giả thuyết "hệ số sử dụng ghế các tháng này thấp hơn mức hoà vốn". Để kiểm tra, học viên xin thêm số khách, số ghế và ngưỡng hoà vốn.
 
 </Concept>
 
 ### Bốn bước bắt buộc
 
-1. **Mô tả** (Phase 1–2): grain, data quality, đối soát tổng, metric có tử số và mẫu số rõ ràng.
-2. **Chẩn đoán** (Phase 4): ít nhất một driver tree hoặc PVM; mỗi kết luận nhân quả nêu confounder hoặc giới hạn.
-3. **Dự báo** (Phase 5): có baseline, model thắng baseline, chia train/test đúng cách, dự báo kèm khoảng.
-4. **Đề xuất** (Phase 6): ít nhất 2 kịch bản what-if có số; so-what 3 dòng ở đầu.
+Khung Python có sẵn bảng tổng hợp. Phần còn lại bạn tự làm: tách chỉ số thành các phần, kiểm tra dự báo trên dữ liệu cũ và vẽ biểu đồ độ nhạy. Bài đạt cần đủ cả 4 bước.
+
+1. **Mô tả** (Phase 1–2): grain, chất lượng dữ liệu, đối soát tổng, metric có tử số và mẫu số rõ ràng.
+2. **Chẩn đoán** (Phase 4): ít nhất một driver tree hoặc PVM; mỗi kết luận về nguyên nhân nêu confounder đã xét hoặc giới hạn.
+3. **Dự báo** (Phase 5): có baseline, chia train/test theo thời gian, chỉ dùng model nếu thắng baseline, dự báo kèm khoảng.
+4. **Đề xuất** (Phase 6): ít nhất 2 kịch bản what-if có số, và so-what 3 dòng ở đầu.
 
 <Concept id="c-cap-describe" title="Bước 1: mô tả, nền móng của mọi con số" summary="Xác định grain, kiểm tra trùng và thiếu, đối soát tổng sau mỗi bước biến đổi, định nghĩa metric có tử số và mẫu số. Sai ở đây thì mọi bước sau sai theo.">
 
 #### Khái niệm
 
-**Bước mô tả** trả lời: dữ liệu này là gì, có sạch không, và con số chính được định nghĩa thế nào. Ôn lại Tuần 2 (grain), Tuần 5 (data quality, đối soát), Tuần 6 (metric).
+**Bước mô tả** trả lời ba câu: mỗi dòng ghi gì (**grain**, Tuần 2), dữ liệu có sạch không (Tuần 5), và chỉ số chính (**metric**, Tuần 6) được tính thế nào.
 
 #### Mô tả
 
-Việc cần làm, theo thứ tự:
+**Tìm hiểu cách kiểm tra dữ liệu qua bảng bán hàng Superstore.**
 
-1. **Grain:** viết một câu "một dòng là …". Với Superstore: một sản phẩm trong một đơn.
-2. **Data quality:** đếm dòng trùng, ô trống theo cột, giá trị bất thường (Sales âm, Discount trên 1).
-3. **Đối soát:** ghi tổng Sales ban đầu; sau mỗi groupby, merge, lọc, kiểm tra tổng bằng `assert`.
-4. **Metric:** viết rõ tử số và mẫu số. Margin = tổng Profit / tổng Sales của nhóm, **không** phải trung bình margin từng dòng (average of averages, Tuần 5).
+1. **Xác định grain.** Viết một câu "một dòng là …". Với Superstore: một sản phẩm trong một đơn. Vì vậy, muốn đếm đơn thì đếm số mã `Order ID` khác nhau, không đếm số dòng.
+2. **Kiểm tra dữ liệu.** Sau dòng đọc tệp vào `tho`, thêm `print(tho.duplicated().sum())` để đếm dòng trùng hoàn toàn và `print(tho.isna().sum())` để đếm ô trống từng cột. Xem thêm giá trị bất thường: doanh thu (`Sales`) âm, chiết khấu (`Discount`) trên 1, tức trên 100%. Ghi cách xử lý và số dòng bị ảnh hưởng, ví dụ "xoá 1 dòng trùng hoàn toàn".
+3. **Đối soát tổng.** Ghi tổng doanh thu ban đầu. Sau mỗi lần gom nhóm (`groupby`), ghép bảng (`merge`) hoặc lọc, dùng `assert` để Python báo lỗi nếu tổng lệch. Khi lọc, phần giữ lại cộng phần bị loại phải bằng tổng trước khi lọc.
+4. **Định nghĩa metric.** Viết rõ tử số và mẫu số. Biên lợi nhuận = tổng `Profit` / tổng `Sales` của nhóm, **không** phải trung bình biên lợi nhuận từng dòng (bẫy "trung bình của trung bình", Tuần 5). Nếu tổng doanh thu bằng 0, để trống tỷ lệ.
 
 #### Đặc điểm
 
-- **Ghi lại mọi thao tác làm sạch** và số dòng bị ảnh hưởng: "xoá 1 dòng trùng hoàn toàn".
-- **Đối soát là bằng chứng,** không phải thủ tục: khi bị hỏi "vì sao tin con số này?", đây là câu trả lời đầu tiên.
-- **Tiêu chí đạt:** grain viết ra, assert đối soát pass, metric định nghĩa rõ (dòng 2 của checklist tự chấm).
-- **Thời gian:** 1 giờ đến 1 giờ 30 phút.
+- **Đạt khi** grain được viết ra, các `assert` đối soát đều chạy qua, và người khác tính lại được metric của bạn (dòng 2 của checklist tự chấm).
+- Đối soát là bằng chứng, không phải thủ tục: khi bị hỏi "vì sao tin con số này?", đây là câu trả lời đầu tiên.
+- Kiểm tra trong Excel: sau khi bỏ 1 dòng trùng, Superstore còn 3.038 dòng. Giữ nguyên thứ tự cột, nhập `=SUM(Q2:Q3039)/SUM(N2:N3039)` vào ô trống rồi chọn định dạng % với 2 chữ số thập phân. Biên lợi nhuận cả 3 năm là **14,35%**.
+- Dành 1 giờ đến 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
-Học viên dùng dữ liệu đường bay phát hiện mỗi chuyến xuất hiện 2 dòng (một cho mỗi hạng ghế). Nếu không xác định grain, đếm số chuyến sẽ gấp đôi. Câu grain "một dòng = một hạng ghế của một chuyến" cứu cả bài.
+Dữ liệu chuyến bay ghi mỗi hạng ghế một dòng, nên một chuyến có 2 dòng. Nếu đếm dòng, bạn sẽ đếm gấp đôi số chuyến. Lọc riêng một chuyến để kiểm tra: 2 dòng có cùng mã chuyến bay phải được đếm là 1 chuyến.
 
 </Concept>
 
@@ -154,26 +159,26 @@ Học viên dùng dữ liệu đường bay phát hiện mỗi chuyến xuất h
 
 #### Khái niệm
 
-**Bước chẩn đoán** trả lời: kết quả chính đến từ đâu, và có bằng chứng nhân quả không. Ôn lại Tuần 9 (confounder, bias), Tuần 11 (driver tree, PVM).
+**Bước chẩn đoán** tìm phần đóng góp nhiều nhất vào kết quả (phân rã, Tuần 11), rồi kiểm tra **yếu tố gây nhiễu** (confounder, Tuần 9), tức yếu tố có thể ảnh hưởng cùng lúc tới mức giảm giá và lợi nhuận.
 
 #### Mô tả
 
-Việc cần làm:
+**Tìm hiểu cách xác định khoản lỗ theo nhóm qua bảng chiết khấu của cửa hàng.**
 
-1. **Phân rã:** chọn driver tree (doanh thu = số đơn × dòng/đơn × giá trị/dòng) hoặc PVM theo Category. Assert tổng các phần bằng tổng chênh lệch.
-2. **Tách nhóm theo confounder:** chiết khấu sâu có tập trung ở một Category không? Ô code khung có sẵn `pivot_table` theo Category × chiết khấu sâu.
-3. **Ghi mức độ kết luận:** "chiết khấu sâu **đi kèm** lợi nhuận âm" (tương quan) hay "chiết khấu sâu **gây** lỗ" (cần lý lẽ: giá bán dưới giá vốn).
+1. **Phân rã.** Vẽ sơ đồ phân rã (driver tree) với 2 nhánh lợi nhuận: nhóm giảm sâu (từ 30% trở lên) và nhóm còn lại. Với mỗi nhóm, lợi nhuận = doanh thu × biên lợi nhuận. Kiểm tra tổng: 399.444,90 + (−47.431,90) = 352.013 USD, khớp tổng toàn bảng.
+2. **Tách nhóm theo confounder.** Chiết khấu sâu có tập trung ở một ngành hàng không? Khung Python có sẵn `pivot_table` theo ngành × nhóm giảm sâu: cột `True` là nhóm giảm sâu, cột `False` là nhóm còn lại. Đọc ngang từng hàng để xem trong cùng ngành, nhóm nào lãi, nhóm nào lỗ.
+3. **Ghi mức độ kết luận.** Viết "chiết khấu sâu **đi kèm** lợi nhuận âm" (tương quan) hay "chiết khấu sâu **gây** lỗ" (cần thêm lý lẽ, ví dụ giá bán thấp hơn giá vốn).
 
 #### Đặc điểm
 
-- **Một phân rã là đủ** cho capstone. Chọn cái trả lời trực tiếp câu hỏi.
-- **Mỗi câu "vì" trong slide** cần đi kèm confounder đã xét hoặc giới hạn.
-- **Tiêu chí đạt:** dòng 3 của checklist tự chấm.
-- **Thời gian:** 1 giờ 30 phút.
+- Một phép phân rã là đủ cho capstone; chọn phép trả lời trực tiếp câu hỏi. Nếu cần giải thích chênh lệch giữa hai kỳ, dùng PVM (giá, lượng, cơ cấu) và kiểm tra tổng ba phần bằng chênh lệch thực tế.
+- Mỗi chữ "vì" trong slide cần đi kèm confounder đã xét hoặc giới hạn.
+- **Đạt khi** có ít nhất một phép phân rã khớp tổng và bạn nêu được điều chưa thể kết luận về nguyên nhân (dòng 3 của checklist tự chấm).
+- Dành 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
-Bảng Category × chiết khấu sâu cho thấy phần lỗ tập trung ở Furniture và Technology. Kết luận viết: "Lỗ từ chiết khấu sâu tập trung ở Furniture và Technology; trong cùng Category, dòng chiết khấu sâu vẫn lỗ còn dòng khác có lãi, nên Category không giải thích hết phần lỗ."
+Trong Superstore, nhóm giảm sâu lỗ ở cả 3 ngành hàng, phần lớn ở Furniture (nội thất, −23.484 USD) và Technology (công nghệ, −22.537 USD), trong khi nhóm còn lại của cùng ngành đều có lãi. Như vậy, giảm sâu **đi kèm** lỗ ngay trong từng ngành, nên ngành hàng không phải confounder. Nhưng vẫn chưa đủ để nói giảm sâu **gây** lỗ: hàng khó bán có thể vừa cần giảm sâu, vừa có lãi thấp.
 
 </Concept>
 
@@ -181,28 +186,26 @@ Bảng Category × chiết khấu sâu cho thấy phần lỗ tập trung ở Fu
 
 #### Khái niệm
 
-**Bước dự báo** trả lời: nếu giữ nguyên hiện trạng, kết quả tới sẽ thế nào, và chắc đến đâu. Ôn lại Tuần 12 (train/test, baseline, leakage), Tuần 14 (chuỗi thời gian, khoảng dự báo).
+**Bước dự báo** ước tính kết quả nếu giữ chính sách hiện tại. Ôn Tuần 12 (chia dữ liệu), Tuần 13 (phân loại) và Tuần 14 (dự báo theo thời gian).
 
 #### Mô tả
 
-Việc cần làm:
+**Tìm hiểu cách dự báo qua bài toán lập kế hoạch lợi nhuận năm sau.**
 
-1. **Baseline:** lợi nhuận năm sau bằng năm gần nhất (naive), hoặc seasonal naive nếu dùng dữ liệu tháng.
-2. **Khoảng:** dùng biến động trong quá khứ (ô code khung dùng mức thay đổi năm thấp nhất và cao nhất) hoặc sai số backtest.
-3. **Model** (không bắt buộc với dữ liệu 3 năm): nếu có, phải chia theo thời gian và thắng baseline trên test.
-
-Với Superstore chỉ có 3 năm, một baseline kèm khoảng trung thực có giá trị hơn một model phức tạp không kiểm chứng được.
+1. **Baseline.** Lấy lợi nhuận năm gần nhất làm dự báo cho năm sau (naive). Nếu dùng dữ liệu tháng có mùa vụ, lấy cùng tháng năm trước (seasonal naive).
+2. **Thử lại với quá khứ.** Dùng dữ liệu đến hết năm 2024 làm `train`, giữ năm 2025 làm `test`. Lấy lợi nhuận năm 2024 làm dự báo, bạn dự báo cao hơn thực tế 113.522,23 − 112.485,94 = **1.036,29 USD**.
+3. **Model** (không bắt buộc với dữ liệu 3 năm). Nếu dùng, phải chia theo thời gian, chỉ dùng thông tin đã có lúc dự báo, và chỉ chọn model khi sai số tuyệt đối thấp hơn baseline trên cùng kỳ test.
+4. **Khoảng.** Dùng biến động trong quá khứ (khung Python dùng mức thay đổi năm thấp nhất và cao nhất) hoặc sai số backtest qua nhiều kỳ.
 
 #### Đặc điểm
 
-- **Nói rõ giới hạn dữ liệu:** 3 điểm năm là rất ít; khoảng dự báo chỉ mang tính tham khảo.
-- **Không feature nào được biết sau thời điểm dự báo** (leakage).
-- **Tiêu chí đạt:** dòng 4 của checklist tự chấm.
-- **Thời gian:** 1 giờ 30 phút.
+- **Đạt khi** có baseline, cách kiểm tra và nêu rõ giới hạn dự báo (dòng 4 của checklist tự chấm).
+- Khung Python dự báo **112.486 USD** cho năm sau. Lợi nhuận đã giảm 2 năm liên tiếp; lặp lại từng tỷ lệ giảm đó, bạn được **101.343 USD** và **111.459 USD**. Đây là hai kịch bản tham khảo: 3 điểm dữ liệu năm là quá ít để có khoảng dự báo đáng tin cậy, và bạn cần nói rõ điều này.
+- Dành 1 giờ 30 phút.
 
 #### Ví dụ nghiệp vụ
 
-Học viên đề bài Wine Quality biến dự báo thành bài phân loại "đạt 7 điểm trở lên hay không": baseline "luôn không đạt" có accuracy khoảng 86%, nên họ báo precision và recall của lớp "đạt" (Tuần 13) thay vì accuracy.
+Với Wine Quality, học viên biến dự báo thành bài phân loại: mẫu rượu đạt (từ 7 điểm) hay chưa đạt. Đoán tất cả "chưa đạt" đã đúng 1.382/1.599 ≈ 86% nhưng bỏ sót mọi mẫu đạt, nên accuracy không có ý nghĩa. Trên tập kiểm tra, học viên báo hai con số: trong các mẫu được dự đoán đạt, bao nhiêu phần trăm thật sự đạt (**precision**); trong các mẫu thật sự đạt, tìm được bao nhiêu phần trăm (**recall**).
 
 </Concept>
 
@@ -210,30 +213,35 @@ Học viên đề bài Wine Quality biến dự báo thành bài phân loại "�
 
 #### Khái niệm
 
-**Bước đề xuất** biến phân tích thành hành động. Ôn lại Tuần 15 (kịch bản, độ nhạy, điểm hoà vốn, so-what).
+**Bước đề xuất** thử thay giả định rồi tính lại kết quả. Mỗi lần thử là một **kịch bản** (what-if). Ôn Tuần 15 về cách so sánh kịch bản và viết đề xuất.
 
 #### Mô tả
 
-Việc cần làm:
+**Tìm hiểu cách thử một chính sách mới qua phương án giới hạn chiết khấu ở 20%.**
 
-1. **Kịch bản:** ô code khung tính lợi nhuận khi giữ lại 0%, 30%, 60%, 90% doanh thu chiết khấu sâu, so với hiện tại.
-2. **Độ nhạy:** giả định nào làm kết luận đổi chiều? Có điểm hoà vốn không?
-3. **So-what 3 dòng:** biến `so_what` đã có sẵn một bản mẫu lấy số trực tiếp từ kết quả. Khi làm đề của bạn, viết lại 3 dòng này bằng số của bạn.
+1. **Ghi giả định.** Lợi nhuận của nhóm chiết khấu dưới 30% giữ nguyên. Phần doanh thu giữ được từ nhóm giảm sâu có biên lợi nhuận bằng nhóm đang giảm 20%.
+2. **Tính lại trên cùng 3 năm.** Lần lượt giữ 0%, 30%, 60% và 90% **doanh thu** nhóm giảm sâu. Với mỗi mức, lấy doanh thu giữ được nhân biên lợi nhuận giả định rồi cộng lợi nhuận nhóm còn lại.
+3. **Vẽ biểu đồ độ nhạy.** Trục ngang là tỷ lệ doanh thu giữ được, trục dọc là tổng lợi nhuận. Kẻ đường ngang ở mức hiện tại 352.013 USD và xem đường lợi nhuận có cắt đường này không.
+4. **Thử tình huống bất lợi.** Cả 4 điểm đều cao hơn hiện tại. Nhưng nếu khách bỏ cả đơn, lợi nhuận từ mặt hàng khác cũng giảm theo. Trừ thêm khoản này để xem đề xuất còn có lợi không.
 
 #### Đặc điểm
 
-- **Kịch bản xấu phải thật sự xấu.** Đề xuất mạnh nhất là đề xuất vẫn tốt trong kịch bản xấu.
-- **Đề xuất kèm cách đo:** thử ở một vùng, có nhóm so sánh (Tuần 9, 10).
-- **Tiêu chí đạt:** dòng 5 của checklist tự chấm.
-- **Thời gian:** 1 giờ 30 phút.
+- **Đạt khi** có ít nhất 2 kịch bản kèm số, giả định ghi rõ, biểu đồ độ nhạy và cách đo kết quả khi thử thật (dòng 5 của checklist tự chấm).
+- Dành 1 giờ 30 phút. Ôn Tuần 9 và 10 để chọn nhóm so sánh khi thử thật.
 
 #### Ví dụ minh hoạ
 
-So-what mẫu: "Kết luận: chiết khấu từ 30% làm lỗ khoảng 47 nghìn USD trong 3 năm. Đề xuất: giới hạn ở 20%, thử ở một vùng trong 1 quý. Tác động: lợi nhuận tăng 13–19% tuỳ số khách giữ lại."
+**Bước 1. Kiểm tra kết quả.** Khi giữ 0%, lợi nhuận là 399.444,90 USD; chia cho 352.013 rồi trừ 1 được +13,47%. Khi giữ 60%, lợi nhuận là 420.008,47 USD, tức +19,32%.
+
+**Bước 2. Viết `so_what`.** Đặt 3 dòng sau ở đầu bài:
+
+1. **Kết luận.** Trong 3 năm, nhóm giảm từ 30% trở lên lỗ tổng cộng khoảng 47 nghìn USD.
+2. **Đề xuất.** Thử mức giảm tối đa 20% tại một vùng trong 1 quý, so doanh thu và lợi nhuận với nhóm tương tự vẫn áp dụng chính sách cũ.
+3. **Tác động.** Theo mô phỏng trên 3 năm, lợi nhuận tăng khoảng 13% nếu mất hết doanh thu nhóm giảm sâu, và khoảng 19% nếu giữ được 60% doanh thu này.
 
 #### Ví dụ nghiệp vụ
 
-Học viên đề bài Category kết thúc bằng: "Đề xuất: tăng 20% ngân sách quảng cáo cho Technology trong 2 quý, đo bằng so sánh với 2 vùng không tăng. Hoà vốn nếu doanh thu Technology tăng ít nhất 4%; năm ngoái tăng 7% khi có chương trình tương tự."
+Học viên đề Category kết thúc bằng: "Tăng 20% ngân sách quảng cáo cho Technology trong 2 quý, đo bằng cách so với 2 vùng không tăng ngân sách. Hoà vốn nếu doanh thu Technology tăng ít nhất 4%; năm ngoái tăng 7% khi có chương trình tương tự." Đối soát: giả sử ngân sách là 50 triệu đồng, tăng 20% tốn thêm 10 triệu; nếu mỗi 100 đồng bán thêm còn 25 đồng để bù quảng cáo, cần thêm 40 triệu doanh thu, tức 4% của 1 tỷ đồng. Mức 7% năm ngoái có thể một phần do mùa vụ.
 
 </Concept>
 
@@ -241,31 +249,29 @@ Học viên đề bài Category kết thúc bằng: "Đề xuất: tăng 20% ng�
 
 #### Khái niệm
 
-**Bài trình bày capstone**: 15 phút trước team, gồm khoảng 10 phút trình bày và 5 phút hỏi đáp. Ôn lại Tuần 15 (storytelling, storyline).
+Bạn có **15 phút**: khoảng 10 phút trình bày và 5 phút trả lời câu hỏi. Ôn Tuần 15 về mạch trình bày.
 
 #### Mô tả
 
-Khung 6 slide:
+**Tìm hiểu cách trình bày đề xuất qua buổi họp duyệt chính sách chiết khấu.**
 
-1. So-what 3 dòng.
-2. Bằng chứng chính (một chart, title là kết luận).
-3. Bằng chứng phụ: phân rã hoặc tách nhóm.
-4. Dự báo kèm khoảng.
-5. Kịch bản và độ nhạy; giới hạn.
-6. Đề xuất và bước tiếp theo.
+Chuẩn bị 5 đến 7 trang trình chiếu (slide). Mẫu 6 slide:
 
-Câu hỏi chắc chắn sẽ gặp: **"Vì sao tin con số này?"** Ba lớp câu trả lời đã có sẵn trong bài: (1) đối soát tổng khớp với số gốc; (2) so với baseline; (3) kết luận đứng vững khi thay giả định chính.
+1. **So-what.** 3 dòng tóm tắt của Bước 4.
+2. **Bằng chứng chính.** Một biểu đồ, tiêu đề là kết luận.
+3. **Chẩn đoán.** Ngành hàng nào đóng góp nhiều nhất vào khoản lỗ.
+4. **Dự báo.** Baseline, khoảng (nếu đủ dữ liệu) và giới hạn.
+5. **Kịch bản và độ nhạy.** Lợi nhuận thay đổi thế nào khi thay giả định.
+6. **Hành động.** Thử ở đâu, trong bao lâu, theo dõi chỉ số nào.
 
 #### Đặc điểm
 
-- **Tập nói thử một lần** có bấm giờ. 15 phút trôi rất nhanh.
-- **Để phụ lục** cho bảng chi tiết, phương pháp làm sạch, các phân tích không đưa vào slide chính.
-- **Nhờ một người trong team đóng vai người hoài nghi:** hỏi về confounder, mẫu, giả định.
-- **Ghi lại câu hỏi nhận được:** đó là danh sách những gì cần làm rõ hơn lần sau.
+- **Đạt khi** bạn nói đúng giờ và trả lời được câu hỏi "Vì sao tin con số này?" bằng phép đối soát, kết quả so với baseline và điều kiện khiến bạn đổi đề xuất.
+- Đưa bảng chi tiết và cách làm sạch vào phụ lục. Bấm giờ khi tập nói, nhờ đồng nghiệp hỏi về dữ liệu còn thiếu hoặc giả định dễ sai, và ghi lại câu hỏi để sửa bài.
 
 #### Ví dụ nghiệp vụ
 
-Một người trong team hỏi: "Lỗ 47 nghìn có phải do vài đơn bất thường không?" Học viên mở phụ lục: phần lỗ trải trên hàng trăm dòng ở nhiều tháng, không có dòng nào chiếm quá 2% tổng lỗ. Câu hỏi được trả lời trong 30 giây nhờ đã chuẩn bị.
+Một người hỏi: "Lỗ 47 nghìn USD có phải do vài đơn bất thường không?" Học viên mở phụ lục đã chuẩn bị và trả lời trong 30 giây: nhóm giảm sâu có 700 dòng lỗ trải đều trên 36 tháng; dòng lỗ lớn nhất (656 USD) chỉ chiếm khoảng 1,3% tổng các khoản lỗ; bỏ thử 5 đơn lỗ nhiều nhất, nhóm vẫn lỗ khoảng 44.268 USD.
 
 </Concept>
 
