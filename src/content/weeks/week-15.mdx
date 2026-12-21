@@ -1,7 +1,7 @@
 ---
 week: 15
 title: Từ phân tích tới đề xuất
-minutes: 215
+minutes: 225
 goals:
   - "Đi đủ vòng câu hỏi → giả thuyết → phân tích → so-what."
   - "Xây kịch bản what-if có số, nêu rõ giả định của từng kịch bản."
@@ -66,25 +66,25 @@ Mẹo học: chọn **một báo cáo hoặc slide gần đây của chính bạ
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Lật slide tóm tắt 80/20 (trang Tổng quan) | 5 phút |
-| Đọc 4 bài lý thuyết (11 khối), áp vào một báo cáo của bạn | 55 đến 65 phút |
+| Đọc 4 bài lý thuyết (11 khối), áp vào một báo cáo của bạn | 65 đến 75 phút |
 | Đọc phần nền Python (2 khối) và làm 3 ô code | 45 đến 55 phút |
 | Câu hỏi nhanh | 5 phút |
 | 3 tình huống (viết so-what, góp ý slide, sửa đề xuất marketing) | 50 phút |
 | Ôn 15 thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 10 phút đến 3 giờ 30 phút** (video và podcast tuần này sẽ bổ sung sau) |
+| **Tổng** | **khoảng 3 giờ 20 phút đến 3 giờ 40 phút** (video và podcast tuần này sẽ bổ sung sau) |
 
 </div>
 
 ## Bài 15.1. Câu hỏi → giả thuyết → phân tích → so-what <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
 
-Bốn bước này là khung chung cho mọi phân tích trong khoá học. Bài này đi qua từng bước với ví dụ chiết khấu.
+Nếu cửa hàng giảm giá ít hơn, lợi nhuận sẽ thay đổi thế nào? Với dữ liệu bán hàng Superstore, bạn sẽ đặt câu hỏi, viết giả thuyết (nhận định cần kiểm tra), phân tích rồi đề xuất cách làm.
 
-<Concept id="c-four-analytics" title="Bốn loại phân tích: bản đồ của cả khoá" summary="Mô tả: chuyện gì đã xảy ra. Chẩn đoán: vì sao. Dự báo: sắp tới thế nào. Đề xuất: nên làm gì. Mỗi loại dựa trên loại trước, và đề xuất là đích đến.">
+<Concept id="c-four-analytics" title="Bốn loại phân tích: bản đồ của cả khoá" summary="Bạn muốn biết điều gì đã xảy ra, tìm nguyên nhân, dự báo tương lai hay chọn cách hành động? Câu hỏi sẽ giúp bạn chọn loại phân tích.">
 
 #### Khái niệm
 
-Mọi bài phân tích dữ liệu thuộc một trong bốn loại, xếp theo độ khó và giá trị tăng dần:
+Bốn loại phân tích dưới đây phục vụ bốn mục đích khác nhau, và một báo cáo có thể kết hợp nhiều loại. **Phase** nghĩa là giai đoạn của khoá học.
 
 | Loại | Trả lời câu hỏi | Học ở |
 | --- | --- | --- |
@@ -95,42 +95,56 @@ Mọi bài phân tích dữ liệu thuộc một trong bốn loại, xếp theo 
 
 #### Mô tả
 
-Bốn loại nối tiếp nhau: không mô tả đúng thì chẩn đoán sai; không hiểu vì sao thì dự báo chỉ là kéo dài đường cũ; không có dự báo kèm khoảng thì đề xuất không có số. Ví dụ với một cây ATM: **mô tả** "năm 2025 rút ít hơn 2023 khoảng 48%"; **chẩn đoán** "giảm đều mọi tháng, không do một sự kiện, phù hợp với việc chuyển sang thanh toán QR"; **dự báo** "8 tuần tới mỗi ngày khoảng 315 triệu, sai số trung bình khoảng 50 triệu"; **đề xuất** "giảm mức nạp mỗi lần, giữ lịch nạp trước thứ Sáu, dự phòng 50 triệu mỗi ngày".
+**Tìm hiểu bốn loại phân tích qua việc nạp tiền cho một máy rút tiền tự động (ATM) ở Việt Nam.**
+
+**Bước 1. Mô tả.** Năm 2023, khách rút tổng cộng 209.790,38 triệu đồng. Năm 2025, con số này là 109.174,85 triệu đồng, giảm khoảng **48%**.
+
+**Bước 2. Chẩn đoán.** Cả 12 tháng năm 2025 đều có số tiền rút thấp hơn cùng tháng năm 2023, nên mức giảm không do một vài tháng bất thường. Có thể khách chuyển sang thanh toán bằng mã QR; cần thêm dữ liệu thanh toán để kiểm tra giả thuyết này.
+
+**Bước 3. Dự báo.** Để dự báo một ngày thứ Sáu, bạn có thể lấy trung bình 4 thứ Sáu gần nhất như ở Tuần 14. Trong 58 ngày kiểm tra, khách thực rút trung bình khoảng 315 triệu đồng/ngày, còn dự báo lệch trung bình khoảng 50 triệu đồng/ngày.
+
+**Bước 4. Đề xuất.** Thử giảm số tiền nạp mỗi lần, giữ lịch nạp trước thứ Sáu và theo dõi số lần máy hết tiền. Để chọn mức dự phòng, hãy xem những ngày khách rút vượt dự báo bao nhiêu.
+
+**Bước 5. Kiểm tra lại.** Trong Excel, nhập tổng tiền năm 2023 vào A2 và năm 2025 vào B2. Dùng `=(B2-A2)/A2` rồi chọn định dạng % với 2 chữ số thập phân. Kết quả là −47,96%.
 
 #### Đặc điểm
 
-- **Phần lớn báo cáo dừng ở mô tả.** Giá trị tăng mạnh khi đi tiếp tới chẩn đoán và đề xuất.
-- **Đề xuất kế thừa mọi lỗi của các bước trước:** một con số mô tả sai (fan-out, average of averages) làm sai cả đề xuất.
-- **Không phải câu hỏi nào cũng cần đủ bốn bước.** Câu hỏi "tháng trước bán bao nhiêu" chỉ cần mô tả; câu hỏi "có nên mở thêm cửa hàng" cần cả bốn.
+- "Tháng trước bán bao nhiêu?" chỉ cần mô tả. Quyết định mở thêm cửa hàng có thể cần cả bốn loại phân tích.
+- Sai ở bước mô tả sẽ kéo sai cả các bước sau. Ví dụ, nếu ghép bảng khiến một giao dịch xuất hiện hai lần, bạn sẽ tính thừa doanh thu và đề xuất sai.
 
 #### Ví dụ nghiệp vụ
 
-Một báo cáo chiến dịch marketing ghi: "tỷ lệ đăng ký tháng 12 là 42%, tháng 5 là 5%" (mô tả), rồi nhảy thẳng tới "chỉ chạy chiến dịch vào tháng 12" (đề xuất), bỏ qua bước chẩn đoán vì sao tháng 12 cao. Tình huống cuối tuần cho bạn sửa lại báo cáo này.
+Một báo cáo chiến dịch mời khách mở sổ tiết kiệm ghi: tỷ lệ đăng ký tháng 12 là 42%, tháng 5 là 5%, rồi đề xuất "chỉ gọi vào tháng 12". Báo cáo đã nhảy từ mô tả sang đề xuất, bỏ qua bước chẩn đoán.
+
+Kiểm tra trên mẫu 8.000 khách ở Tuần 9, nhóm theo tháng gọi lần cuối: tháng 12 chỉ có 12/49 khách đăng ký (24,5%), tháng 5 có 124/2.451 khách (5,1%). Tháng 5 có tỷ lệ thấp hơn nhưng số người đăng ký gấp 10 lần. Hãy hỏi báo cáo dùng mẫu nào, và vì sao tháng 12 chỉ gọi 49 người, trước khi đổi lịch gọi.
 
 </Concept>
 
-<Concept id="c-question" title="Câu hỏi business gắn với một quyết định" summary="Câu hỏi tốt chỉ ra quyết định nào sẽ được đưa ra và ai đưa ra. 'Có nên giới hạn chiết khấu tối đa không?' tốt hơn 'Phân tích chiết khấu'.">
+<Concept id="c-question" title="Câu hỏi business gắn với một quyết định" summary="Nêu rõ ai cần quyết định, đang cân nhắc những phương án nào và khi nào cần câu trả lời.">
 
 #### Khái niệm
 
-**Câu hỏi business** tốt là câu hỏi mà câu trả lời sẽ **thay đổi một quyết định** cụ thể. Nó trả lời được ba điều: quyết định gì, ai quyết định, khi nào.
+**Câu hỏi business** (câu hỏi kinh doanh) nêu vấn đề cần giải quyết để người phụ trách chọn cách hành động.
 
 #### Mô tả
 
-**Câu hỏi business:** cụ thể, gắn với một quyết định. "Có nên giới hạn mức chiết khấu tối đa không?" tốt hơn "Phân tích chiết khấu".
+**Tìm hiểu cách đặt câu hỏi kinh doanh qua việc giảm giá tại cửa hàng văn phòng phẩm.**
 
-Câu hỏi mơ hồ dẫn tới báo cáo dài, nhiều chart, không ai biết làm gì tiếp. Câu hỏi gắn quyết định cho biết phải tìm bằng chứng gì và khi nào thì dừng.
+Quản lý nhờ bạn "phân tích chiết khấu". **Chiết khấu** là phần giảm so với giá ban đầu. Bạn hỏi lại: "Chị sẽ dùng kết quả để quyết định việc gì?", và biết quản lý đang cân nhắc mức giảm tối đa cho quý sau.
 
 #### Đặc điểm
 
-- **Hỏi lại người yêu cầu:** "Anh/chị sẽ quyết định gì dựa trên phân tích này?" Đây là câu hỏi quan trọng nhất trước khi mở dữ liệu.
-- **Một phân tích, một câu hỏi chính.** Câu hỏi phụ để ở phụ lục hoặc phân tích sau.
-- **Câu hỏi nên có các phương án trả lời rõ:** có/không, chọn A/B/C, mức bao nhiêu.
-- **Ghi lại câu hỏi ở đầu file phân tích** để tự kiểm tra mình có đi lạc không.
+- Ghi một câu hỏi chính ở đầu tệp phân tích.
+- Nêu các phương án có thể chọn và tiêu chí so sánh, chẳng hạn lợi nhuận.
+- Để các bảng số liệu phụ ở phần cuối báo cáo.
 
 #### Ví dụ minh hoạ
 
-So sánh:
+**Bước 1.** Quản lý cần chốt chính sách trước khi quý sau bắt đầu.
+
+**Bước 2.** Viết câu hỏi: "Quý sau, cửa hàng nên giữ chính sách hiện tại hay giới hạn chiết khấu ở 20%?"
+
+**Bước 3. Kiểm tra lại.** Câu hỏi đã nói rõ ai quyết định, khi nào và có những lựa chọn nào. Việc tiếp theo là so lợi nhuận và doanh thu của hai phương án.
 
 | Câu hỏi mơ hồ | Câu hỏi gắn quyết định |
 | --- | --- |
@@ -140,131 +154,155 @@ So sánh:
 
 #### Ví dụ nghiệp vụ
 
-Giám đốc nhắn: "Xem giúp anh số liệu đường bay Hà Nội – Bangkok." Thay vì kéo 30 chart, bạn hỏi lại và biết anh đang cân nhắc giảm từ 14 xuống 10 chuyến/tuần cho mùa thấp điểm. Câu hỏi trở thành: "Giảm xuống 10 chuyến/tuần trong tháng 9–11 thì doanh thu và chi phí thay đổi thế nào?"
+Trước khi vẽ 30 biểu đồ về đường bay Hà Nội đi Bangkok, bạn hỏi giám đốc đang cân nhắc việc gì. Câu hỏi cần trả lời là: "Từ tháng 9 đến tháng 11, giảm từ 14 xuống 10 chuyến mỗi tuần sẽ làm doanh thu và chi phí thay đổi thế nào?"
 
 </Concept>
 
-<Concept id="c-hypothesis" title="Viết giả thuyết trước khi phân tích" summary="Ghi ra điều bạn nghĩ là đúng và bằng chứng nào sẽ xác nhận hoặc bác bỏ nó, trước khi mở dữ liệu. Chống confirmation bias và giúp phân tích có hướng.">
+<Concept id="c-hypothesis" title="Viết giả thuyết trước khi phân tích" summary="Ghi trước điều bạn muốn kiểm tra và kết quả nào sẽ khiến bạn thay đổi nhận định.">
 
 #### Khái niệm
 
-**Giả thuyết** (hypothesis): một câu khẳng định **có thể kiểm tra được** về câu trả lời, viết ra **trước** khi phân tích. Đi kèm là **bằng chứng nào sẽ xác nhận, bằng chứng nào sẽ bác bỏ**.
+**Giả thuyết** (hypothesis) là một nhận định có thể kiểm tra bằng bằng chứng. Trước khi xem kết quả, hãy ghi rõ kết quả nào sẽ ủng hộ và kết quả nào sẽ bác bỏ nhận định đó.
 
 #### Mô tả
 
-Viết trước để tránh confirmation bias (Tuần 9): bạn biết mình đang kiểm tra điều gì, và chấp nhận kết quả bác bỏ.
+**Tìm hiểu cách viết giả thuyết qua đợt giảm giá bàn ghế văn phòng.**
 
-Tách giả thuyết thành các phần kiểm tra riêng:
+Bạn nghi cửa hàng lỗ vì giảm giá sâu. Nếu chỉ đi tìm những lần bán lỗ để chứng minh mình đúng, bạn dễ mắc **thiên kiến xác nhận** (confirmation bias), tức ưu tiên bằng chứng hợp với điều mình đã tin.
 
-1. Đơn chiết khấu từ 30% trở lên có lợi nhuận âm không? → groupby theo Discount.
-2. Phần lỗ có lớn so với tổng lợi nhuận không? → so tổng lỗ với tổng lợi nhuận.
-3. Khách có mua nếu chiết khấu thấp hơn không? → dữ liệu hiện có **không trả lời được**; cần giả định (bài 15.2) hoặc thử nghiệm (Tuần 10).
+Có thể nhóm giảm sâu toàn là bàn ghế cồng kềnh, tốn phí vận chuyển. Hãy so các sản phẩm tương tự và kiểm tra chi phí.
 
 #### Đặc điểm
 
-- **Giả thuyết phải có thể sai.** "Chiết khấu có ảnh hưởng đến lợi nhuận" không thể sai nên vô dụng.
-- **Nhiều giả thuyết cạnh tranh** tốt hơn một: "lỗ do chiết khấu" và "lỗ do một vài sản phẩm cồng kềnh, chi phí vận chuyển cao".
-- **Ghi rõ phần nào dữ liệu trả lời được, phần nào cần giả định:** đây là nguồn gốc của phân tích kịch bản.
-- **Bị bác bỏ cũng là kết quả tốt:** tiết kiệm được một quyết định sai.
+- Nêu rõ nhóm cần xem, con số cần tính và điều kiện bác bỏ.
+- Một nhóm bán lỗ chưa đủ để kết luận chiết khấu là nguyên nhân.
+- Giả thuyết bị bác bỏ vẫn có ích: nó giúp bạn tránh một quyết định sai.
 
 #### Ví dụ minh hoạ
 
-Với câu hỏi chiết khấu: "Các đơn chiết khấu sâu đang lỗ, và phần lớn khách vẫn mua nếu chiết khấu thấp hơn."
+**Bước 1.** Trong Superstore, mỗi dòng ghi một sản phẩm trong đơn, và một đơn có thể có nhiều mức giảm. Bạn đặt giả thuyết: "Các dòng được giảm từ 30% trở lên có tổng lợi nhuận âm". Nếu tổng từ 0 trở lên, giả thuyết bị bác bỏ.
+
+**Bước 2.** Mở bản sao `superstore_sample.csv` trong Excel. Chọn toàn bảng, vào **Data → Remove Duplicates**, chọn tất cả các cột để bỏ dòng trùng hoàn toàn. Còn 3.038 dòng dữ liệu.
+
+**Bước 3.** Cột P (`Discount`) là tỷ lệ giảm giá, cột Q (`Profit`) là lợi nhuận tính bằng USD. Dùng `=SUMIF(P2:P3039,">="&30%,Q2:Q3039)` để cộng lợi nhuận của các dòng giảm từ 30% trở lên. Kết quả là **−47.431,90 USD**: giả thuyết được ủng hộ.
+
+**Bước 4. Kiểm tra lại.** Nhóm giảm 30% lỗ 5.014,43 USD, nhóm giảm 50% lỗ 42.417,47 USD, cộng lại là 47.431,90 USD. Trong 862 dòng này, vẫn có 161 dòng có lãi.
+
+Khách có còn mua nếu chỉ được giảm 20%? Tệp hiện tại chưa trả lời được. Bạn cần thử nghiệm hoặc tính theo giả định (Bài 15.2).
 
 #### Ví dụ nghiệp vụ
 
-Doanh thu phụ trợ giảm. Ba giả thuyết viết trước: (a) website đổi giao diện làm giảm tỷ lệ mua hành lý; (b) cơ cấu khách chuyển sang khách đoàn ít mua thêm; (c) đối thủ bán hành lý rẻ hơn. Mỗi giả thuyết kèm một bảng số cần xem. Sau 2 ngày, (b) được xác nhận bằng PVM (Tuần 11), (a) bị bác bỏ.
+Doanh thu phụ trợ, tức tiền bán thêm dịch vụ như hành lý, đang giảm. Bạn viết ra ba giả thuyết: trang web mới khiến khách khó mua thêm; tỷ trọng khách đoàn (ít mua thêm) tăng; đối thủ bán hành lý rẻ hơn.
+
+Sau 2 ngày, bạn hoàn thành phân tích PVM (tách ảnh hưởng của giá, số lượng và cơ cấu, Tuần 11). Giả sử kết quả ủng hộ giả thuyết về cơ cấu khách. Hai giả thuyết còn lại vẫn cần kiểm tra riêng.
 
 </Concept>
 
-<Concept id="c-sowhat" title="So-what: kết luận, đề xuất, tác động" summary="Kết thúc mọi phân tích bằng 'vậy thì sao': ai cần làm gì, tác động bao nhiêu. Đặt so-what 3 dòng ở đầu bài trình bày, không phải cuối.">
+<Concept id="c-sowhat" title="So-what: kết luận, đề xuất, tác động" summary="Mở đầu báo cáo bằng ba dòng. Nêu kết luận, người cần hành động và tác động dự kiến kèm điều kiện.">
 
 #### Khái niệm
 
-**So-what** ("vậy thì sao?"): bước biến phát hiện thành hành động. Kết luận này nghĩa là **ai cần làm gì, khi nào, tác động bao nhiêu**.
+**So-what** nghĩa là "Vậy thì sao?". Sau khi có một kết quả, bạn giải thích kết quả đó có ý nghĩa gì với quyết định đang cân nhắc.
 
 #### Mô tả
 
-**Phân tích:** dùng đúng công cụ của các phase trước: mô tả (Phase 2), chẩn đoán (Phase 4), dự báo (Phase 5). Xong phân tích, viết so-what.
+**Tìm hiểu cách viết so-what qua email đề xuất đổi chính sách giảm giá.**
+
+Nhóm giảm giá 50% đang lỗ. Quản lý cần biết nên thử mức nào và có thể mất bao nhiêu doanh thu. Bạn viết phần trả lời sau khi phân tích, nhưng đặt nó lên đầu email.
 
 <div class="callout">**Ý chính bắt buộc:** bắt đầu từ câu hỏi gắn với quyết định, viết giả thuyết trước, và kết thúc bằng so-what: ai làm gì, tác động bao nhiêu. Bài trình bày mở đầu bằng so-what, không bằng quy trình.</div>
 
-**So-what 3 dòng** đặt ở đầu mọi bài trình bày: một dòng **kết luận**, một dòng **đề xuất** (ai làm gì), một dòng **tác động** (bao nhiêu, khi nào).
-
 #### Đặc điểm
 
-- **Trả lời trước, giải thích sau** (answer first): người bận chỉ đọc 3 dòng đầu.
-- **Phát hiện không phải so-what:** "chiết khấu 50% có lợi nhuận âm" là phát hiện; "nên giới hạn ở 20%, lợi nhuận tăng 13–19%" là so-what.
-- **Tác động có số và có khoảng,** kèm cả mặt trái (doanh thu giảm).
-- **Không mở đầu bằng quy trình:** "Em đã lấy dữ liệu 3 năm, làm sạch, rồi…" để ở phần phương pháp hoặc phụ lục.
+- Tách điều đã xảy ra khỏi điều bạn ước tính có thể xảy ra.
+- Nêu cả lợi ích, rủi ro và điều kiện để đạt kết quả.
+- Đưa cách xử lý dữ liệu 3 năm và các phép tính chi tiết xuống phần sau.
 
 #### Ví dụ minh hoạ
 
-> 1. **Kết luận:** chiết khấu từ 30% trở lên đang làm lỗ khoảng 47 nghìn USD trong 3 năm.
-> 2. **Đề xuất:** giới hạn chiết khấu tối đa ở 20%.
-> 3. **Tác động:** lợi nhuận tăng khoảng 13–19% tuỳ số khách giữ lại; doanh thu giảm tối đa 19%.
+Ba dòng mở đầu email cho quản lý cửa hàng:
+
+> 1. **Kết luận:** trong 3 năm, các dòng được giảm từ 30% trở lên lỗ tổng cộng khoảng 47 nghìn USD.
+> 2. **Đề xuất:** phòng kinh doanh thử giới hạn chiết khấu tối đa ở 20% từ quý sau.
+> 3. **Tác động:** tính lại trên dữ liệu cũ, lợi nhuận tăng khoảng 13% đến 19% tuỳ phần doanh thu giữ lại (0% hoặc 60%); doanh thu giảm nhiều nhất khoảng 19%.
+
+**Kiểm tra lại.** Đối chiếu các con số với Bài 15.2. Tỷ lệ giữ lại tính theo **doanh thu**, không cho biết bao nhiêu khách tiếp tục mua.
 
 #### Ví dụ nghiệp vụ
 
-Email cho trưởng phòng mở đầu: "Đề xuất giảm tần suất HAN–BKK từ 14 xuống 10 chuyến/tuần trong tháng 9–11. Lợi nhuận tăng ước tính 2,1 đến 3,4 tỷ; hệ số sử dụng ghế tăng từ 68% lên khoảng 82%. Rủi ro: mất khoảng 5% khách sang hãng khác do ít lựa chọn giờ bay." Chi tiết ở phần sau và file đính kèm.
+Một email đề xuất giảm số chuyến Hà Nội (HAN) đi Bangkok (BKK) từ 14 xuống 10 chuyến/tuần trong các tháng 9 đến 11. Lợi nhuận dự kiến tăng 2,1 đến 3,4 tỷ đồng. **Hệ số sử dụng ghế**, tức tỷ lệ ghế có khách, tăng từ 68% lên khoảng 82%. Rủi ro: 5% khách chuyển sang hãng khác.
+
+Đối soát trước khi gửi: nếu số ghế mỗi chuyến không đổi, lượng khách còn (10 × 82%) / (14 × 68%) ≈ 86,1% mức cũ, tức giảm 13,9%. Nếu chỉ 5% khách chuyển hãng, bạn cần giải thích phần chênh lệch còn lại.
 
 </Concept>
 
 ## Bài 15.2. What-if và kịch bản <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Phần lớn đề xuất cần một giả định mà dữ liệu chưa trả lời được. Kịch bản là cách trung thực để làm việc với giả định đó.
+Nếu cửa hàng chỉ giảm tối đa 20%, khách còn mua bao nhiêu? Bạn chưa biết câu trả lời, nhưng có thể tính lợi nhuận sẽ ra sao trong từng trường hợp.
 
-<Concept id="c-scenario" title="Phân tích kịch bản (what-if)" summary="Đặt các giả định về tương lai thành vài phiên bản có số: gốc, xấu, trung bình hoặc tốt. Người quyết định thấy được phạm vi kết quả, không chỉ một con số.">
+<Concept id="c-scenario" title="Phân tích kịch bản (what-if)" summary="Thử thay đổi điều bạn chưa biết, tính lại kết quả và so với phương án giữ nguyên chính sách.">
 
 #### Khái niệm
 
-**Phân tích kịch bản** (scenario analysis, what-if): tính kết quả của một quyết định dưới **vài bộ giả định khác nhau** về tương lai.
+**Phân tích kịch bản** (what-if, nghĩa là "nếu… thì sao?") là tính kết quả theo các **giả định** khác nhau. Giả định là điều bạn tạm coi là đúng để tính.
 
 #### Mô tả
 
-Quyết định nào cũng dựa trên giả định về tương lai. **Phân tích kịch bản** đặt các giả định đó thành vài phiên bản có số:
+**Tìm hiểu phân tích kịch bản qua việc giảm giá tại cửa hàng văn phòng phẩm.**
 
-- **Kịch bản gốc:** giữ nguyên như hiện tại.
-- **Kịch bản xấu:** giả định bất lợi (mất toàn bộ khách đang hưởng chiết khấu sâu).
-- **Kịch bản trung bình / tốt:** giả định hợp lý hơn (giữ được một phần khách).
+Trong Superstore, nhóm giảm sâu gồm các dòng được giảm 30% hoặc 50%; tệp không có mức giảm nào nằm giữa 20% và 30%. Ô Python cuối bài so sánh ba trường hợp.
+
+- **Gốc.** Giữ nguyên chính sách và kết quả bán hàng đã ghi nhận.
+- **Xấu về doanh thu.** Giới hạn chiết khấu ở 20% và mất toàn bộ doanh thu của nhóm giảm sâu.
+- **Trung bình.** Cũng giới hạn ở 20%, nhưng giữ được 60% doanh thu cũ của nhóm giảm sâu.
+
+Cả hai kịch bản mới đều giữ nguyên doanh thu và lợi nhuận của các dòng còn lại. Giả định này cần kiểm tra, vì có 561 đơn chứa cả dòng giảm sâu lẫn dòng giảm ít hơn.
 
 #### Đặc điểm
 
-- **3 kịch bản là đủ** cho hầu hết quyết định. Nhiều hơn làm người đọc rối.
-- **Kịch bản xấu phải thật sự xấu,** không phải "hơi kém hơn trung bình". Nếu đề xuất vẫn tốt trong kịch bản xấu, quyết định rất dễ.
-- **Kịch bản khác dự báo:** dự báo nói điều gì **có khả năng** xảy ra; kịch bản nói điều gì **sẽ xảy ra nếu** giả định đúng.
-- **Kết hợp với EV** (Tuần 7) nếu ước lượng được xác suất của từng kịch bản.
+- Bắt đầu với 3 kịch bản rồi bổ sung khi cần.
+- Dự báo cho biết điều gì có khả năng xảy ra. Kịch bản cho biết kết quả **nếu** giả định đúng.
+- Khi biết xác suất của các kịch bản (bao quát mọi khả năng và không trùng nhau), bạn có thể tính **giá trị kỳ vọng** (EV, Tuần 7): nhân từng kết quả với xác suất tương ứng rồi cộng lại.
 
 #### Ví dụ minh hoạ
 
-Với chiết khấu: giả định chưa biết là "nếu giới hạn ở 20%, bao nhiêu phần doanh thu đang hưởng chiết khấu sâu sẽ ở lại?". Kịch bản xấu: 0%. Kịch bản trung bình: 60%. Ô code dưới đây tính cả ba.
+Dùng số liệu 3 năm của Superstore, đơn vị USD.
+
+**Bước 1.** Ghi mức gốc: tổng doanh thu (`Sales`) là 2.453.758,12, tổng lợi nhuận là 352.013.
+
+**Bước 2.** Nhóm giảm sâu có doanh thu 472.508,94 và đang lỗ 47.431,90. Nếu bỏ toàn bộ nhóm này, doanh thu còn 1.981.249,18, lợi nhuận là 352.013 − (−47.431,90) = **399.444,90**.
+
+**Bước 3.** Phần doanh thu giữ lại là 472.508,94 × 60% ≈ **283.505,36**, cộng với 1.981.249,18 được 2.264.754,54. Theo cách tính ở mục tiếp theo, tổng lợi nhuận đạt khoảng **420.008,47**.
+
+**Bước 4. Kiểm tra lại.** Lấy kết quả mới chia cho mức gốc rồi trừ 1. Khi giữ lại 0% và 60%, lợi nhuận tăng lần lượt 13,5% và 19,3%; doanh thu giảm lần lượt 19,3% và 7,7%. Lợi nhuận tăng ngay cả khi giữ lại 0% vì mô hình giả sử khoản lỗ của nhóm giảm sâu cũng biến mất.
 
 #### Ví dụ nghiệp vụ
 
-Đề xuất mở đường bay mới: kịch bản xấu (hệ số ghế 55%, lỗ 40 tỷ/năm), trung bình (70%, hoà vốn), tốt (82%, lời 35 tỷ). Ban giám đốc thấy rủi ro lỗ tối đa và quyết định thử 1 năm với điều kiện dừng nếu sau 6 tháng hệ số ghế dưới 60%.
+Hãng bay cân nhắc mở đường bay mới. Giả sử ở hệ số sử dụng ghế 55%, hãng lỗ 40 tỷ đồng/năm. Ở 70%, doanh thu vừa đủ bù chi phí, gọi là **hoà vốn**. Ở 82%, hãng lãi 35 tỷ đồng/năm.
+
+Hãng có thể khai thác thử 1 năm, kèm điều kiện dừng nếu sau 6 tháng hệ số sử dụng ghế dưới 60%. Khoản lỗ 40 tỷ chỉ là kết quả của một kịch bản; thực tế vẫn có thể lỗ nhiều hơn.
 
 </Concept>
 
-<Concept id="c-assumptions" title="Giả định minh bạch" summary="Ghi rõ từng giả định, con số, và nguồn hoặc lý do chọn nó. Người đọc tự đánh giá và tự thay số của mình, thay vì phải tin hoặc bác cả phân tích.">
+<Concept id="c-assumptions" title="Giả định minh bạch" summary="Ghi rõ con số nào lấy từ dữ liệu, con số nào là ước đoán và vì sao bạn chọn chúng.">
 
 #### Khái niệm
 
-**Giả định** (assumption): con số hoặc điều kiện ta **chấp nhận là đúng** để tính, dù chưa kiểm chứng được. **Minh bạch** nghĩa là viết rõ giả định, giá trị, và lý do chọn.
+**Giả định minh bạch** là giả định được ghi rõ giá trị, nguồn và cách dùng. Người đọc có thể thay con số đó để xem kết luận có đổi không.
 
 #### Mô tả
 
-Mỗi kịch bản phải ghi rõ **giả định**, để người đọc tự đánh giá và tự thay số của mình.
+**Tìm hiểu cách ghi giả định qua việc lập bảng tính lợi nhuận cho cửa hàng.**
+
+Phòng kinh doanh ước đoán sẽ giữ được 60% doanh thu nhóm giảm sâu. Bạn còn cần **biên lợi nhuận** (margin), tức tỷ lệ lợi nhuận trên doanh thu. Bài này dùng biên lợi nhuận của nhóm đang được giảm đúng 20% để ước tính cho phần doanh thu giữ lại.
 
 #### Đặc điểm
 
-- **Tách giả định khỏi tính toán:** đặt các giả định thành biến ở đầu file (như `giu_lai = 0.6`), để thay một chỗ là cả bảng đổi theo.
-- **Ghi nguồn:** dữ liệu nội bộ, báo cáo ngành, ý kiến chuyên gia, hay ước đoán. Người đọc tin mỗi loại ở mức khác nhau.
-- **Giả định quan trọng nhất** là giả định làm kết luận đổi chiều khi thay đổi; tìm nó bằng độ nhạy (bài 15.3).
-- **Giả định có thể kiểm chứng bằng thử nghiệm** (A/B test, thử ở một vùng) trước khi triển khai rộng.
+- Đặt mỗi giả định ở một ô Excel riêng. Trong Python, `giu_lai = 0.6` lưu tỷ lệ 60% để dùng trong công thức.
+- **Phân tích độ nhạy** là thay đổi giả định để xem kết quả thay đổi bao nhiêu (Bài 15.3).
+- Có thể kiểm chứng chính sách bằng **thử nghiệm A/B**: chia ngẫu nhiên khách đủ điều kiện thành hai nhóm, một nhóm áp dụng chính sách cũ, nhóm kia áp dụng chính sách mới.
 
 #### Ví dụ minh hoạ
-
-Bảng giả định cho đề xuất chiết khấu:
 
 | Giả định | Giá trị | Lý do / nguồn |
 | --- | --- | --- |
@@ -272,9 +310,19 @@ Bảng giả định cho đề xuất chiết khấu:
 | Margin khi bán ở chiết khấu 20% | Như nhóm 20% hiện tại | Dữ liệu 3 năm của Superstore |
 | Khách bỏ đi không mua sản phẩm khác | Có | Giả định thận trọng |
 
+**Bước 1.** Trên trang tính Excel mới, nhập tổng lợi nhuận của nhóm giảm 20% vào A2 (23.421,43 USD) và tổng doanh thu nhóm này vào B2 (322.905,97 USD). Tại D5, nhập `=A2/B2` rồi chọn định dạng %. Biên lợi nhuận xấp xỉ **7,25%**.
+
+**Bước 2.** Nhập lợi nhuận của các dòng giảm dưới 30% vào D2 (399.444,90), doanh thu nhóm giảm sâu vào D3 (472.508,94) và tỷ lệ giữ lại 60% vào D4.
+
+**Bước 3.** Tại D6, nhập `=D2+D3*D4*D5`. Phần doanh thu giữ lại đóng góp khoảng 20.563,57 USD lợi nhuận, nên tổng lợi nhuận là **420.008,47 USD**.
+
+**Bước 4. Kiểm tra lại.** Đổi D4 thành 0%: D6 phải trở về 399.444,90 USD. Đổi lại thành 60% rồi đối chiếu với ô Python bên dưới (ô này làm tròn đến USD).
+
 #### Ví dụ nghiệp vụ
 
-Slide đề xuất tăng giá vé 5% có một bảng giả định ở góc: "độ co giãn giá −0,8 (theo đợt tăng giá 2024); đối thủ không tăng giá; không có thay đổi lịch bay". Trong cuộc họp, giám đốc kinh doanh nói đối thủ sẽ tăng theo; bạn thay ngay giả định đó và cập nhật kết quả, thay vì bảo vệ một con số.
+Hãng dự kiến tăng giá vé 5%. Giả sử, dựa trên đợt tăng giá năm 2024, hãng ước tính **độ co giãn của cầu theo giá** là −0,8: khi các yếu tố khác giữ nguyên, giá tăng 1% thì lượng vé bán ra giảm khoảng 0,8%.
+
+Nếu đối thủ giữ giá và lịch bay không đổi, lượng vé bán ra ước giảm 5% × 0,8 = **4%**. Nếu đối thủ cũng tăng giá, hãy tính thêm một kịch bản.
 
 </Concept>
 
@@ -309,35 +357,41 @@ tests={[
 
 ## Bài 15.3. Độ nhạy: giả định nào quyết định kết luận? <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Kịch bản trung bình phụ thuộc giả định "giữ lại 60%". Nếu sai thì sao? Bài này trả lời câu hỏi đó.
+Ở Bài 15.2, cửa hàng muốn giới hạn chiết khấu (mức giảm giá) ở 20%, và phòng kinh doanh ước tính sẽ giữ được 60% doanh thu của nhóm giảm sâu. Nếu chỉ giữ được 30%, bạn còn muốn thử chính sách này không?
 
-<Concept id="c-sensitivity" title="Phân tích độ nhạy" summary="Thay đổi từng giả định trong một khoảng hợp lý, xem kết luận có đổi không. Đứng vững với mọi giá trị hợp lý thì đề xuất chắc chắn.">
+<Concept id="c-sensitivity" title="Phân tích độ nhạy" summary="Thay đổi một giả định rồi tính lại kết quả. Xem thay đổi đó có khiến bạn chọn phương án khác không.">
 
 #### Khái niệm
 
-**Phân tích độ nhạy** (sensitivity analysis): thay đổi **từng giả định** trong một khoảng hợp lý, giữ các giả định khác cố định, và xem kết quả thay đổi thế nào.
+**Giả định** là điều bạn tạm coi là đúng để tính toán. **Phân tích độ nhạy** (sensitivity analysis) cho biết kết quả thay đổi bao nhiêu khi giả định thay đổi. Cách đơn giản nhất là thay từng giả định một và giữ nguyên các giả định còn lại.
 
 #### Mô tả
 
-Phân tích độ nhạy cho giả định chính chạy qua cả dải giá trị hợp lý, rồi xem kết luận có đổi không. Hai khả năng:
+**Tìm hiểu độ nhạy qua việc đặt cơm trưa cho văn phòng.**
 
-- **Kết luận đứng vững** với mọi giá trị hợp lý: đề xuất **chắc chắn**. Ví dụ chiết khấu: giới hạn 20% tốt hơn hiện tại dù giữ lại 0% hay 100%.
-- **Kết luận đổi chiều** ở một giá trị nào đó: phải nói rõ "đề xuất này đúng nếu giữ được ít nhất X% khách" (khối tiếp theo).
+Bạn đặt 100 suất, giá 40.000 đồng/suất, và quán tính tiền theo số suất đã đặt. Nếu 90 người đến ăn, bạn thừa 10 suất. Nếu chỉ 80 người đến, bạn thừa 20 suất.
+
+Số người đến ăn chỉ giảm khoảng 11%, nhưng số suất thừa tăng gấp đôi, trong khi tiền trả quán vẫn là 100 × 40.000 = 4 triệu đồng. Số suất thừa "nhạy" với số người đến ăn.
 
 #### Đặc điểm
 
-- **Khoảng "hợp lý"** phải rộng đủ để thuyết phục người hoài nghi nhất trong phòng họp.
-- **Bảng độ nhạy nhiều giả định:** mỗi hàng là một giả định, ghi kết quả ở giá trị thấp và cao. Hàng nào làm kết quả dao động mạnh nhất là giả định cần kiểm chứng trước (biểu đồ tornado).
-- **Độ nhạy cho biết nên tốn công thu thập dữ liệu ở đâu:** giả định không ảnh hưởng kết luận thì không cần đo chính xác.
-- **Một chart độ nhạy** thường thuyết phục hơn ba trang lập luận.
+- Chọn khoảng giá trị để thử dựa trên số liệu cũ, thử nghiệm hoặc ý kiến người phụ trách.
+- **Biểu đồ tornado** dùng thanh ngang để so sánh độ nhạy: mỗi thanh là khoảng dao động của kết quả khi thay một giả định, thanh dài nhất đặt trên cùng.
+- Ưu tiên kiểm tra giả định có thể làm bạn đổi quyết định. Thử riêng từng yếu tố có thể bỏ sót rủi ro khi nhiều yếu tố cùng thay đổi.
 
 #### Ví dụ minh hoạ
 
-Với chiết khấu: thay tỷ lệ giữ lại từ 0% đến 100% (11 mức), tính lợi nhuận ở mỗi mức, vẽ thành đường. So đường đó với lợi nhuận hiện tại.
+**Bước 1.** Dùng bảng Excel ở Bài 15.2, đơn vị USD. D2 là lợi nhuận của các dòng giảm dưới 30% (399.444,90). D3 là doanh thu của các dòng giảm từ 30% trở lên (472.508,94). D5 là **biên lợi nhuận** của nhóm giảm đúng 20%. Giữ công thức ở D5 để tránh làm tròn sớm.
+
+**Bước 2.** Nhập 0% vào A8 và 10% vào A9, chọn hai ô rồi kéo xuống A18. Bạn có 11 mức giữ lại doanh thu từ 0% đến 100%.
+
+**Bước 3.** Nhập `=$D$2+$D$3*A8*$D$5` vào B8 rồi kéo xuống B18. Dấu `$` giữ cố định D2, D3 và D5, nên chỉ tỷ lệ giữ lại thay đổi theo dòng.
+
+**Bước 4. Kiểm tra lại.** Ở mức giữ lại 30% (B11), lợi nhuận ước tính là 409.726,69 USD. Ở mức 60%, ô B14 phải khớp với Bài 15.2, tức 420.008,47 USD. `=MIN(B8:B18)` cho 399.444,90 USD, vẫn cao hơn lợi nhuận hiện tại 352.013 USD.
 
 #### Ví dụ nghiệp vụ
 
-Đề xuất đầu tư hệ thống check-in tự động có 4 giả định. Bảng độ nhạy cho thấy lợi nhuận gần như không phụ thuộc vào giá điện hay chi phí bảo trì, nhưng thay đổi mạnh theo tỷ lệ khách dùng máy (30% đến 70%). Nhóm dự án tập trung thử nghiệm tại một sân bay để đo đúng giả định này.
+Dự án máy làm thủ tục tự động (check-in) có 4 giả định: giá điện, phí bảo trì, số khách và tỷ lệ khách dùng máy. Giả sử lợi nhuận ít thay đổi theo giá điện và phí bảo trì, nhưng thay đổi mạnh khi tỷ lệ sử dụng đi từ 30% lên 70%. Khi đó, nhóm dự án nên đặt thử máy tại một sân bay để đo đúng tỷ lệ này trước.
 
 </Concept>
 
@@ -364,62 +418,69 @@ tests={[
   { code: "assert (np.asarray(loi_nhuan) > loi_nhuan_goc).all()", message: "Kết luận đứng vững với mọi tỷ lệ giữ lại" },
 ]} />
 
-Lưu ý giới hạn: mô hình này giả định khách bỏ đi không mua sản phẩm khác, và margin ở chiết khấu 20% giữ nguyên. Ghi các giới hạn này vào phần phụ lục của bài trình bày.
+**Cách đọc biểu đồ.** Tiêu đề nói "mất bao nhiêu khách", nhưng trục ngang thực ra đo **tỷ lệ doanh thu giữ lại**. Trục dọc là lợi nhuận tính bằng nghìn USD. Cả 11 điểm đều nằm trên đường nét đứt biểu thị lợi nhuận hiện tại.
 
-<Concept id="c-breakeven" title="Điểm hoà vốn của giả định" summary="Tìm giá trị của giả định mà tại đó đề xuất chỉ vừa bằng hiện tại. Đề xuất viết thành 'đúng nếu giả định vượt X', và người quyết định chỉ cần đánh giá X.">
+Khi trình bày, hãy ghi rõ hai giả định: phần doanh thu giữ lại có cùng biên lợi nhuận với nhóm đang giảm 20%, và các dòng bán hàng còn lại không bị ảnh hưởng.
+
+<Concept id="c-breakeven" title="Điểm hoà vốn của giả định" summary="Tìm mức mà hai phương án cho kết quả bằng nhau. Xác định khi nào phương án mới có lợi hơn.">
 
 #### Khái niệm
 
-**Điểm hoà vốn** (break-even) của một giả định: giá trị mà tại đó đề xuất cho kết quả **bằng đúng** phương án hiện tại. Trên điểm đó đề xuất tốt hơn, dưới thì tệ hơn (hoặc ngược lại).
+**Điểm hoà vốn** (break-even) của một giả định là giá trị khiến hai phương án cho kết quả bằng nhau. Khi so lợi nhuận, đây là lúc **lợi nhuận tăng thêm bằng 0**; doanh nghiệp nói chung vẫn có thể đang có lãi.
 
 #### Mô tả
 
-Điểm hoà vốn là giá trị của giả định mà tại đó đề xuất **không lời không lỗ**. Biết nó, ta không cần đoán chính xác giả định, chỉ cần đoán nó nằm bên nào của điểm hoà vốn. Với chương trình khách hàng thân thiết ở ví dụ bên dưới, điểm đó là 250 khách.
+**Tìm hiểu điểm hoà vốn qua chương trình tích điểm của siêu thị.**
 
-Thay vì tranh cãi "chương trình giữ được 200 hay 400 khách?", câu hỏi trở thành: "**có tin chương trình giữ được trên 250 khách không?**" Câu hỏi này dễ trả lời hơn nhiều, và thường đã có ý kiến rõ.
+Siêu thị chưa biết chương trình sẽ giữ thêm được 200 hay 400 khách mỗi năm. Thay vì đoán, bạn tính xem cần giữ thêm bao nhiêu khách để bù chi phí. Chỉ tính những khách tiếp tục mua nhờ chương trình.
 
 #### Đặc điểm
 
-- **Viết đề xuất có điều kiện:** "Nên triển khai nếu tin rằng giữ được ít nhất 250 khách."
-- **So điểm hoà vốn với bằng chứng sẵn có:** thử nghiệm trước đây giữ được 180 khách → điểm hoà vốn khó đạt.
-- **Điểm hoà vốn gần giá trị kỳ vọng** nghĩa là quyết định sát nút; nên thử nghiệm nhỏ trước.
-- **Áp dụng được cho mọi giả định:** giá, tỷ lệ chuyển đổi, chi phí, thời gian.
+- Có thể tìm điểm hoà vốn theo giá bán, chi phí, số khách hoặc tỷ lệ khách mua hàng.
+- Nếu mức dự kiến sát điểm hoà vốn, hãy cân nhắc thử ở quy mô nhỏ.
+- Đặt câu hỏi ngược: nếu lần thử trước chỉ giữ thêm 180 khách, điều gì khiến bạn kỳ vọng lần này vượt 250 khách?
 
 #### Ví dụ minh hoạ
 
-Chương trình khách hàng thân thiết tốn 500 triệu/năm; mỗi khách được giữ lại mang về 2 triệu lợi nhuận/năm. Điểm hoà vốn: 500 / 2 = **250 khách** được giữ lại nhờ chương trình.
+**Bước 1.** Chương trình tốn 500 triệu đồng/năm. Mỗi khách giữ thêm mang lại 2 triệu đồng lợi nhuận/năm (đã trừ chi phí phục vụ khách, chưa trừ chi phí chương trình).
 
-Với ví dụ chiết khấu, không có điểm hoà vốn trong khoảng 0% đến 100%: ngay cả mất toàn bộ khách, đề xuất vẫn tốt hơn. Đó là trường hợp hiếm và rất mạnh.
+**Bước 2.** Lấy 500 / 2 = **250 khách**. Trong Excel, nhập 500 vào A2, 2 vào B2 và `=A2/B2` vào C2 trên trang tính mới.
+
+**Bước 3. Kiểm tra lại.** Giữ thêm 250 khách thì 250 × 2 − 500 = 0. Với 200 khách, chương trình lỗ 100 triệu đồng; với 400 khách, lãi 300 triệu đồng. Muốn có lãi, cần giữ thêm **ít nhất 251 khách**.
+
+Trong ví dụ chiết khấu, lợi nhuận đã cao hơn hiện tại ngay ở mức giữ lại 0% và còn tăng dần theo tỷ lệ giữ lại. Theo mô hình này, hai phương án không có điểm hoà vốn trong khoảng 0% đến 100%.
 
 #### Ví dụ nghiệp vụ
 
-Đề xuất mở thêm 2 chuyến/tuần: hoà vốn khi hệ số sử dụng ghế đạt 64%. Đường bay tương tự năm ngoái đạt 71% ở cùng mùa. Đề xuất viết: "Hoà vốn ở 64%, thấp hơn 7 điểm so với đường bay tương tự; rủi ro lỗ thấp."
+Hãng bay dự tính mở thêm 2 chuyến/tuần. Hai chuyến này hoà vốn khi **hệ số sử dụng ghế** (tỷ lệ ghế có khách) đạt 64%. Cùng mùa năm ngoái, một đường bay tương tự đạt 71%, cao hơn 7 điểm phần trăm. Trước khi kết luận rủi ro lỗ thấp, cần kiểm tra thêm giá vé, chi phí và số khách chỉ chuyển từ chuyến cũ sang chuyến mới.
 
 </Concept>
 
 ## Bài 15.4. Storytelling với chart <span class="badge" title="Cần hiểu và áp dụng được">Nên biết</span>
 
-Phân tích tốt có thể thất bại vì cách trình bày. Bài cuối nối tiếp phần chọn chart ở Tuần 4, nhưng tập trung vào **thuyết phục** thay vì mô tả.
+**Storytelling với chart** là dùng biểu đồ để trình bày kết luận, bằng chứng và đề xuất theo một mạch dễ hiểu.
 
-<Concept id="c-one-message" title="Một chart, một thông điệp, title là kết luận" summary="Mỗi chart nói đúng một điều. Title viết thành câu kết luận ('Chiết khấu từ 30% trở lên làm lỗ'), không phải mô tả ('Lợi nhuận theo chiết khấu').">
+<Concept id="c-one-message" title="Một chart, một thông điệp, title là kết luận" summary="Chọn một điều người xem cần nhớ. Viết thành tiêu đề rồi kiểm tra xem biểu đồ có đủ bằng chứng hay chưa.">
 
 #### Khái niệm
 
-- **Mỗi chart một thông điệp.** Muốn nói hai điều thì vẽ hai chart.
-- **Title là kết luận** (action title), không phải mô tả.
+**Thông điệp chính** là điều bạn muốn người xem nhớ khi nhìn biểu đồ (chart). **Tiêu đề** (title) nêu kết luận đó, giúp người xem biết cần nhìn vào đâu.
 
 #### Mô tả
 
-Người xem đọc title trước, rồi nhìn chart để kiểm chứng. Title kết luận cho họ biết **nhìn vào đâu**. Title mô tả bắt họ tự tìm thông điệp, và mỗi người có thể tìm ra một thông điệp khác.
+**Tìm hiểu cách viết tiêu đề qua báo cáo doanh thu cửa hàng văn phòng phẩm.**
+
+"Doanh thu theo tháng" chỉ cho biết biểu đồ vẽ gì. "Doanh thu tăng trở lại trong tháng 11" hướng người xem đến hai cột tháng 10 và tháng 11 để tự kiểm chứng.
 
 #### Đặc điểm
 
-- **Test nhanh:** chỉ đọc title của các slide theo thứ tự, người nghe có hiểu toàn bộ câu chuyện không? Nếu có, slide đã đúng.
-- **Title kết luận phải đúng với chart:** nói "giảm 3 tháng liên tiếp" thì chart phải cho thấy rõ 3 tháng đó.
-- **Chart chứa quá nhiều chiều** (vùng × quý × kênh) thường là dấu hiệu chưa biết mình muốn nói gì.
-- **Chú thích nguồn và đơn vị** ở dưới chart, nhỏ.
+- Nếu cần trả lời hai câu hỏi khác nhau, hãy tách thành hai biểu đồ.
+- Ghi rõ đơn vị, thời gian và nguồn dữ liệu.
+- Thử đọc riêng tiêu đề các trang trình chiếu (slide) theo thứ tự: chỉ đọc tiêu đề, bạn có hiểu vì sao dẫn đến đề xuất không?
 
 #### Ví dụ minh hoạ
+
+**Bước 1.** Đọc 3 cặp tiêu đề mẫu dưới đây. Các câu bên phải là ví dụ về cách viết; hãy kiểm chứng trước khi dùng.
 
 | Title mô tả | Title kết luận |
 | --- | --- |
@@ -427,67 +488,88 @@ Người xem đọc title trước, rồi nhìn chart để kiểm chứng. Titl
 | Doanh thu theo tháng 2025 | Doanh thu giảm 3 tháng liên tiếp từ tháng 9 |
 | Hệ số ghế theo đường bay | 3 đường bay dưới mức hoà vốn 64% |
 
+**Bước 2.** Kiểm tra dòng đầu với Superstore. Dữ liệu chỉ cho thấy hai nhóm giảm sâu đang lỗ, chưa chứng minh giảm giá là nguyên nhân. Tiêu đề chính xác hơn là "Hai nhóm giảm giá 30% và 50% đều ghi nhận lỗ".
+
+**Bước 3. Kiểm tra lại.** Để viết "giảm 3 tháng liên tiếp từ tháng 9", cần xem 4 tháng. Doanh thu Superstore từ tháng 8 đến tháng 11/2025 lần lượt là 71.650,55; 39.549,77; 36.641,40 và 96.792,20 USD. Chỉ có 2 tháng giảm, nên tiêu đề đúng là "Doanh thu giảm trong tháng 9 và tháng 10 rồi tăng mạnh trở lại vào tháng 11".
+
 #### Ví dụ nghiệp vụ
 
-Slide báo cáo tháng có 6 chart với title "Doanh thu", "Khách", "Giá vé"… Bạn viết lại title: "Doanh thu +4%, chủ yếu nhờ giá", "Số khách đi ngang so với cùng kỳ", "Giá vé trung bình +5% do mix hạng thương gia". Giám đốc đọc 3 title đã nắm được tháng này.
+Báo cáo hãng bay có 6 biểu đồ. Giả sử doanh thu vé tăng 4% và giá vé trung bình tăng 5% so với cùng kỳ. Vì doanh thu vé bằng số khách nhân giá vé trung bình, số khách thay đổi 1,04 / 1,05 − 1 ≈ −0,95%.
+
+Ba tiêu đề có thể là "Doanh thu vé tăng 4%", "Số khách giảm gần 1%" và "Giá vé trung bình tăng 5%". Muốn biết giá vé trung bình tăng có phải do tỷ trọng khách hạng thương gia tăng hay không, hãy xem số khách và giá vé của từng hạng.
 
 </Concept>
 
-<Concept id="c-declutter" title="Làm nổi bật và bỏ thứ thừa" summary="Dùng màu để chỉ chỗ cần nhìn, phần còn lại để xám. Bỏ 3D, lưới đậm, viền, chú thích không cần thiết.">
+<Concept id="c-declutter" title="Làm nổi bật và bỏ thứ thừa" summary="Hướng người xem đến điểm quan trọng bằng màu và nhãn. Giữ những chi tiết cần để đọc đúng số liệu.">
 
 #### Khái niệm
 
-- **Làm nổi bật** (highlight): dùng màu, độ đậm hoặc chú thích để kéo mắt vào phần mang thông điệp.
-- **Bỏ thứ thừa** (declutter): bỏ mọi thứ không giúp đọc thông điệp.
+**Làm nổi bật** (highlight) là dùng màu, chữ đậm hoặc chú thích để hướng sự chú ý. **Bỏ thứ thừa** (declutter) là lược bớt chi tiết khiến biểu đồ khó đọc.
 
 #### Mô tả
 
-- **Làm nổi bật** phần cần chú ý (màu khác cho cột lỗ), làm mờ phần còn lại.
-- **Bỏ thứ thừa:** đường lưới đậm, 3D, chú thích không cần thiết.
+**Tìm hiểu cách làm nổi bật qua biểu đồ lợi nhuận theo mức giảm giá của cửa hàng.**
+
+Trong 5 cột, hãy tô đậm 2 cột lỗ. Giữ đường ngang ở mức 0 và ghi số âm trên cột, để người xem vẫn nhận ra khoản lỗ khi in đen trắng.
 
 #### Đặc điểm
 
-- **Màu là công cụ đắt:** mỗi màu thêm vào là một thứ người xem phải giải mã. Mặc định xám, chỉ tô màu cho điều quan trọng.
-- **3D làm sai lệch độ dài cột** và khó đọc giá trị: không bao giờ dùng cho chart kinh doanh.
-- **Ghi số trực tiếp trên cột** thường tốt hơn bắt người xem dò trục.
-- **Bảng số lớn để ở phụ lục,** slide chính chỉ giữ chart và vài con số then chốt.
+- Tránh hiệu ứng ba chiều (3D) vì góc nhìn làm khó so sánh độ dài cột.
+- Làm nhạt đường lưới, bỏ viền thừa và ghi số trực tiếp khi đủ chỗ.
+- Nếu đã ghi tên lên từng đường, có thể bỏ bảng chú giải màu (legend).
+- Đưa bảng số lớn vào phụ lục.
 
 #### Ví dụ minh hoạ
 
-Chart chiết khấu: các cột lỗ (30%, 50%) màu đỏ, các cột khác màu xám. Người xem không cần đọc legend vẫn biết cột đỏ là vấn đề. Bỏ khung viền trên và phải, thêm đường 0 để thấy rõ cột nào dưới 0.
+**Bước 1.** Dùng bảng Superstore đã bỏ dòng trùng ở Bài 15.1. Trong Excel, chọn **Insert → PivotTable**. Kéo `Discount` vào **Rows** để nhóm theo mức giảm, kéo `Profit` vào **Values** và chọn **Sum**.
+
+**Bước 2.** Vẽ biểu đồ cột cho 5 mức giảm (0%, 10%, 20%, 30%, 50%), bỏ dòng tổng cộng. Tô xám cả dãy cột. Bấm vào dãy rồi bấm riêng cột 30%, nhấp chuột phải, chọn **Format Data Point → Fill** để tô đỏ. Làm tương tự với cột 50%.
+
+**Bước 3. Kiểm tra lại.** Hai cột đỏ phải nằm dưới đường 0: nhóm 30% lỗ 5.014,43 USD, nhóm 50% lỗ 42.417,47 USD, tổng lỗ ròng 47.431,90 USD.
 
 #### Ví dụ nghiệp vụ
 
-Chart 12 đường bay với 12 màu khác nhau được vẽ lại: 9 đường bay xám nhạt, 3 đường bay dưới hoà vốn màu cam đậm, có nhãn tên ở cuối mỗi đường. Không cần legend; người xem thấy ngay 3 đường bay cần bàn.
+Trong biểu đồ hệ số sử dụng ghế của 12 đường bay, tô cam đậm 3 đường dưới mức hoà vốn, để 9 đường còn lại màu xám và ghi tên ở cuối mỗi đường. Người xem thấy ngay 3 đường cần bàn.
 
 </Concept>
 
-<Concept id="c-storyline" title="Thứ tự trình bày: so-what, bằng chứng, giới hạn, đề xuất" summary="Mở bằng kết luận, đưa bằng chứng đủ để tin, nói thẳng giới hạn, rồi kết bằng đề xuất và bước tiếp theo. Chi tiết để phụ lục.">
+<Concept id="c-storyline" title="Thứ tự trình bày: so-what, bằng chứng, giới hạn, đề xuất" summary="Mở bằng kết luận, đưa bằng chứng, nêu giới hạn rồi chốt ai làm gì và khi nào đánh giá kết quả.">
 
 #### Khái niệm
 
-**Storyline** (mạch trình bày): thứ tự các phần của bài trình bày, sao cho người nghe đi từ "điều gì" đến "vì sao tin" đến "làm gì".
+**Storyline** (mạch trình bày) là cách sắp xếp báo cáo để người nghe hiểu căn cứ của đề xuất.
 
 #### Mô tả
 
-Thứ tự trình bày: **so-what → bằng chứng → giới hạn → đề xuất và bước tiếp theo**.
+**Tìm hiểu mạch trình bày qua cuộc họp xét lại chính sách giảm giá của cửa hàng.**
 
-1. **So-what** (1 slide): 3 dòng kết luận, đề xuất, tác động.
-2. **Bằng chứng** (2–4 slide): mỗi slide một chart, title là kết luận, ủng hộ so-what.
-3. **Giới hạn** (1 slide): giả định chính, độ nhạy, điều dữ liệu chưa trả lời được.
+1. **So-what** (1 slide): trả lời "Vậy thì sao?" bằng 3 dòng kết luận, đề xuất và tác động dự kiến.
+2. **Bằng chứng** (2 đến 4 slide): mỗi slide một biểu đồ, tiêu đề là kết luận, ủng hộ so-what.
+3. **Giới hạn** (1 slide): giả định chính, độ nhạy và điều dữ liệu chưa trả lời được.
 4. **Đề xuất và bước tiếp theo** (1 slide): ai làm gì, khi nào, đo kết quả bằng chỉ số nào.
-5. **Phụ lục:** bảng chi tiết, phương pháp, các phân tích phụ.
+5. **Phụ lục:** bảng số chi tiết, cách tính và các phân tích phụ.
 
 #### Đặc điểm
 
-- **Nói giới hạn trước khi bị hỏi** làm tăng độ tin cậy, không làm giảm.
-- **Bằng chứng chỉ cần đủ để tin,** không cần mọi thứ đã làm. Công sức phân tích không phải là thước đo giá trị của slide.
-- **Bước tiếp theo nên có cách đo:** "triển khai thử ở vùng West trong 1 quý, so với các vùng khác" (nhóm control, Tuần 9).
-- **Viết so-what cuối cùng nhưng đặt đầu tiên:** chỉ viết được khi đã xong phân tích.
+- Viết kết luận sau khi phân tích xong, rồi đặt lên đầu bài trình bày.
+- Nêu cả bằng chứng có thể khiến người nghe đổi quyết định.
+- Khi thử chính sách mới, cần một **nhóm đối chứng**, tức nhóm vẫn giữ chính sách cũ để so sánh.
 
 #### Ví dụ nghiệp vụ
 
-Bài trình bày đề xuất chiết khấu 6 slide: so-what; chart "chiết khấu từ 30% làm lỗ"; chart "lỗ tập trung ở 3 sub-category"; chart độ nhạy "giới hạn 20% luôn tốt hơn hiện tại"; giới hạn (khách có thể mua chỗ khác); đề xuất thử ở 1 vùng trong 1 quý. Bảng 96 ô để ở phụ lục.
+**Bước 1.** Mở đầu bài trình bày 6 slide bằng đề xuất thử giới hạn chiết khấu ở 20%, kèm khả năng tăng lợi nhuận và rủi ro giảm doanh thu.
+
+**Bước 2.** Dùng 3 slide tiếp theo trình bày bằng chứng từ Superstore.
+
+- **Slide 2.** Các dòng được giảm từ 30% trở lên lỗ ròng 47.431,90 USD.
+- **Slide 3.** Trong nhóm giảm sâu, bàn (Tables), máy móc (Machines) và điện thoại (Phones) lỗ ròng 33.999,79 USD, chiếm 71,7% khoản lỗ của nhóm này.
+- **Slide 4.** Lợi nhuận ước tính cao hơn hiện tại ở cả 11 mức giữ lại doanh thu đã thử.
+
+**Bước 3.** Ở slide 5, nêu giới hạn: khách có thể chuyển sang mua ở nơi khác, và cửa hàng có thể mất cả doanh thu của những mặt hàng ít giảm giá.
+
+**Bước 4.** Ở slide 6, đề xuất phòng kinh doanh thử tại vùng West trong 1 quý: chia ngẫu nhiên khách đủ điều kiện thành hai nhóm, một nhóm áp dụng mức trần 20%, nhóm đối chứng giữ chính sách cũ.
+
+**Bước 5. Kiểm tra lại.** Slide 6 cần nêu cách so lợi nhuận và doanh thu bình quân mỗi khách giữa hai nhóm, kể cả khách không mua. Bảng 96 ô để ở phụ lục.
 
 </Concept>
 
