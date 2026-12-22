@@ -1,7 +1,7 @@
 ---
 week: 1
 title: Dữ liệu là gì
-minutes: 235
+minutes: 240
 review: da-duyet
 goals:
   - "Phân biệt dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc, mỗi loại kể được 2 ví dụ trong công việc."
@@ -83,14 +83,14 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 3 bài lý thuyết (15 khối) | 65 đến 80 phút |
+| Đọc 3 bài lý thuyết (15 khối) | 70 đến 85 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 40 phút, cộng podcast là khoảng 4 giờ** |
+| **Tổng** | **khoảng 3 giờ 45 phút, cộng podcast là khoảng 4 giờ 5 phút** |
 
 </div>
 
@@ -394,13 +394,13 @@ Tháng 6, báo cáo tổng đài cho thấy số cuộc gọi giảm 30%. Khách
 
 Trước khi giải thích một con số, bạn hãy tìm hiểu **chuyện gì đã xảy ra và chuyện đó được ghi lại như thế nào**.
 
-<Concept id="c-dgp" title="Quá trình sinh dữ liệu (Data-generating process, DGP)" summary="Tìm hiểu sự việc nào tạo ra dữ liệu, ai ghi lại, ghi lúc nào và trường hợp nào bị bỏ qua.">
+<Concept id="c-dgp" title="Quá trình sinh dữ liệu (Data-generating process, DGP)" summary="Dữ liệu luôn mang dấu vết của cách con người thu thập, xử lý và lưu trữ nó. Hiểu dấu vết đó rồi mới đọc con số.">
 
 #### Khái niệm
 
 **Quá trình sinh dữ liệu** (Data-generating process, viết tắt là DGP) bao gồm những gì khiến một sự việc xảy ra và cách thông tin về sự việc đó được ghi lại.
 
-Điều gì khiến khách gọi đến tổng đài? Tổng đài đưa những cuộc gọi nào vào báo cáo?
+Có thể hình dung mỗi bộ dữ liệu đều in **dấu vân tay** của những người làm ra nó. Họ chọn hỏi ai, ghi mục nào, bỏ mục nào và lưu theo quy tắc gì. Con số bạn thấy là sự việc ngoài đời **sau khi đã đi qua** những lựa chọn đó.
 
 #### Mô tả
 
@@ -410,6 +410,14 @@ Bạn gọi cho quán cơm. Sau vài giây, cuộc gọi bị ngắt. Bạn gọ
 
 Điện thoại ghi **2 cuộc gọi**. Sổ bán hàng ghi **1 đơn**. Cả hai con số đều đúng vì mỗi nơi đếm một việc khác nhau.
 
+**Dấu vân tay nằm ở ba chỗ.** Khi nhận một bộ dữ liệu, hãy hỏi lần lượt:
+
+| Bước | Câu hỏi cần đặt | Dấu vết để lại trong con số |
+| --- | --- | --- |
+| **Thu thập** | Lấy dữ liệu của ai? Ai không có mặt? | Chỉ hỏi trường giỏi thì điểm trung bình cao |
+| **Xử lý** | Đã lọc, sửa hay gộp những gì? | Bỏ cuộc gọi ngắn thì số cuộc gọi giảm |
+| **Lưu trữ** | Quy tắc ghi là gì? Ô trống hay số 0 nghĩa là gì? | Ghi học sinh vắng thi là 0 điểm thì trung bình bị kéo xuống |
+
 #### Đặc điểm
 
 - **Mỗi dòng có ý nghĩa riêng.** Hãy hỏi một dòng ghi một cuộc gọi, một đơn hàng hay một món trong đơn.
@@ -418,6 +426,33 @@ Bạn gọi cho quán cơm. Sau vài giây, cuộc gọi bị ngắt. Bạn gọ
 - **Tệp dữ liệu thường chỉ cho biết một phần quy trình.** Hãy hỏi người nhập liệu, xem cách họ ghi đơn và đối chiếu vài đơn với báo cáo.
 
 #### Ví dụ minh hoạ
+
+**Ví dụ 1. Điểm trung bình 9,0 có nói đúng về học sinh cả tỉnh không?**
+
+Bạn nhận tệp điểm thi Toán, tính ra điểm trung bình là **9,0**. Nếu dừng ở đây, bạn sẽ báo cáo “Học sinh tỉnh này học Toán rất giỏi”. Các số liệu dưới đây là giả định.
+
+**Bước 1. Hỏi dữ liệu được thu thập thế nào.** Người gửi tệp cho biết mới có 3 trường nộp điểm. Cả 3 đều là trường chất lượng cao, tổng cộng 600 học sinh. Tỉnh có 6.000 học sinh dự thi.
+
+**Bước 2. Tính phần đã có.** 600 / 6.000 = **10%** số học sinh. Bạn chưa biết gì về 90% còn lại.
+
+**Bước 3. Bổ sung phần thiếu.** Sau đó, các trường khác nộp điểm của 5.400 học sinh còn lại, trung bình là 6,0.
+
+**Bước 4. Tính lại cho cả tỉnh.** Lấy tổng điểm chia cho tổng số học sinh:
+
+(600 × 9,0 + 5.400 × 6,0) / 6.000 = (5.400 + 32.400) / 6.000 = **6,3 điểm**.
+
+**Bước 5. Kiểm tra lại.** 600 + 5.400 = 6.000 học sinh, đủ cả tỉnh. Kết quả 6,3 gần với 6,0 vì phần lớn học sinh thuộc nhóm này.
+
+Phép tính ra 9,0 không sai. Cái sai là dùng số của 3 trường để nói về cả tỉnh. Câu đúng là: “Điểm trung bình của 3 trường đã nộp là 9,0. Chưa có dữ liệu của 90% học sinh còn lại.”
+
+**Quy tắc lưu trữ cũng làm đổi kết quả.** Một lớp có 40 học sinh, 38 em dự thi và được tổng cộng 304 điểm, 2 em vắng.
+
+- Nếu ô của 2 em vắng để trống, hàm `AVERAGE` trong Excel bỏ qua ô trống: 304 / 38 = **8,0**.
+- Nếu phần mềm ghi 2 em vắng là 0 điểm, Excel tính cả hai số 0: 304 / 40 = **7,6**.
+
+Cùng một lớp, cùng một bài thi, hai cách lưu cho hai điểm trung bình.
+
+**Ví dụ 2. Số cuộc gọi giảm 30%**
 
 Quay lại tổng đài ở đầu bài. Giả sử bạn có cả báo cáo tháng và nhật ký cuộc gọi, tức là danh sách từng cuộc gọi kèm thời lượng.
 
@@ -429,7 +464,7 @@ Quay lại tổng đài ở đầu bài. Giả sử bạn có cả báo cáo th�
 
 **Bước 4. Kiểm tra lại bằng cùng một quy tắc.** Nhật ký cho thấy mỗi tháng có 1.000 cuộc gọi, trong đó có 300 cuộc dưới 10 giây. Nếu cùng áp dụng quy tắc mới, mỗi tháng đều có **1.000 − 300 = 700 cuộc gọi**.
 
-Mức giảm 30% xuất hiện do cách đếm thay đổi. Các số liệu này chưa cho biết chất lượng dịch vụ có cải thiện hay không.
+Mức giảm 30% xuất hiện do cách đếm thay đổi, tức là dấu vết của bước xử lý. Các số liệu này chưa cho biết chất lượng dịch vụ có cải thiện hay không.
 
 #### Ví dụ nghiệp vụ
 
@@ -600,6 +635,7 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
 <Quiz client:visible id="w01-q-dgp" questions={[
   { q: "Bạn có dữ liệu khảo sát hài lòng chỉ gửi cho khách đã mua hàng 3 lần trở lên. Kết luận nào hợp lý nhất?", options: ["Kết quả đại diện cho toàn bộ khách hàng", "Kết quả chỉ đại diện cho khách trung thành, có thể cao hơn thực tế", "Không dùng được dữ liệu này"], answer: 1, explain: "DGP chỉ mời khách mua từ 3 lần trở lên, nên kết quả chỉ nói về nhóm này và có thể lệch so với toàn bộ khách (thường là cao hơn, nhưng cần kiểm chứng). Vẫn dùng được, nhưng phải nói rõ đại diện cho ai." },
   { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit được tính từ doanh thu trừ chi phí và phụ thuộc cách phân bổ chi phí. Order Date và Quantity thường được ghi trực tiếp khi đặt hàng." },
+  { q: "Tệp điểm thi của một tỉnh cho điểm trung bình 9,0. Việc nên làm trước khi báo cáo là gì?", options: ["Báo cáo ngay vì phép tính đúng", "Hỏi tệp gồm những trường nào, còn thiếu ai và học sinh vắng thi được ghi thế nào", "Làm tròn thành 9 cho gọn"], answer: 1, explain: "Con số mang dấu vết của cách thu thập và lưu trữ. Nếu chỉ vài trường chất lượng cao nộp điểm, 9,0 không đại diện cho cả tỉnh." },
 ]} />
 
 ## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
@@ -1242,7 +1278,7 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 ### Tóm tắt
 
 - Dữ liệu có 3 dạng; dạng có cấu trúc dễ lọc và tính nhất. Bán cấu trúc truy vấn trực tiếp được, chỉ làm phẳng khi cần một bảng. Phi cấu trúc chiếm phần lớn dữ liệu và phải trích xuất thông tin trước khi đếm.
-- Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
+- Dữ liệu mang **dấu vân tay** của cách thu thập, xử lý và lưu trữ. Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
 - Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau; hai nguồn lệch nhau thì kiểm tra định nghĩa trước.
 - Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
 - Phân loại một cột bằng các câu hỏi: có thứ tự không, khoảng cách đều không, số 0 có nghĩa thật không.
