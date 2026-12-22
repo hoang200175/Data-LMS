@@ -778,20 +778,20 @@ Hai nhân viên phòng Kinh doanh có mã 1024 và 512. Thu nhập tháng này l
 
 </Concept>
 
-<Concept id="c-scale-map" title="Kiểu biến và thang đo liên quan với nhau thế nào" summary="Kiểu biến và thang đo là hai cách mô tả cùng một cột. Biến phân loại dùng thang định danh hoặc thứ bậc, còn biến định lượng dùng thang khoảng hoặc tỷ lệ.">
+<Concept id="c-scale-map" title="Kiểu biến và thang đo liên quan với nhau thế nào" summary="Kiểu biến và thang đo cùng mô tả một cột dữ liệu. Với biến phân loại, bạn cần phân biệt thang định danh và thang thứ bậc. Với biến định lượng, bạn cần phân biệt thang khoảng và thang tỷ lệ.">
 
 #### Khái niệm
 
-**Kiểu biến** cho biết một cột ghi nhóm hay ghi số lượng. **Thang đo** (scale of measurement) chia nhỏ hơn nữa, để cho biết bạn được phép so sánh và tính toán gì với các giá trị trong cột đó. Mỗi kiểu biến có hai thang đo.
+**Kiểu biến** cho bạn biết một cột dùng để phân nhóm hay để ghi số đếm, số đo. Còn **thang đo** (scale of measurement) cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào và những phép tính nào có ý nghĩa. Với mỗi kiểu biến, bạn cần phân biệt hai thang đo.
 
-- **Biến phân loại** dùng thang **định danh** (nominal) khi các nhóm không có thứ tự, hoặc thang **thứ bậc** (ordinal) khi các nhóm có thứ tự.
-- **Biến định lượng** dùng thang **khoảng** (interval) khi mốc 0 chỉ là quy ước, hoặc thang **tỷ lệ** (ratio) khi mốc 0 nghĩa là không có gì.
+- **Biến phân loại** dùng thang **định danh** (nominal) nếu các nhóm không có thứ tự cao thấp. Nếu bạn có thể xếp các nhóm theo thứ tự từ thấp đến cao, biến ấy dùng thang **thứ bậc** (ordinal).
+- **Biến định lượng** dùng thang **khoảng** (interval) nếu mốc 0 được đặt ra theo quy ước. Nếu mốc 0 có nghĩa là không có chút nào của đại lượng đang đo, biến ấy dùng thang **tỷ lệ** (ratio).
 
 #### Mô tả
 
-**Tìm hiểu mối liên hệ qua phiếu khảo sát của một phòng tập.**
+**Vì sao hai cột trên cùng một phiếu khảo sát của phòng tập có thể cùng là biến phân loại mà lại dùng hai thang đo khác nhau?**
 
-Mỗi phiếu ghi năm thông tin. Hãy đi từ trái sang phải: trước hết xác định kiểu biến, sau đó mới xác định thang đo.
+Mỗi phiếu khảo sát ghi lại năm thông tin. Bạn hãy thử đọc từng dòng trong bảng sau từ trái sang phải. Trước hết, bạn xem cột trên phiếu ghi lại thông tin gì để xác định kiểu biến. Khi đã biết kiểu biến, bạn sẽ biết mình cần hỏi thêm điều gì để xác định thang đo.
 
 | Cột trên phiếu | Kiểu biến | Câu hỏi tiếp theo | Thang đo |
 | --- | --- | --- | --- |
@@ -801,7 +801,15 @@ Mỗi phiếu ghi năm thông tin. Hãy đi từ trái sang phải: trước h�
 | Số buổi tập trong tháng | Định lượng | 0 buổi có nghĩa là không tập buổi nào không? Có | Tỷ lệ |
 | Cân nặng (kg) | Định lượng | 0 kg có nghĩa là không có khối lượng không? Có | Tỷ lệ |
 
-**Bốn thang đo có phải là bốn loại của biến định lượng rời rạc không?** Không. Rời rạc và liên tục là một cách chia khác, chỉ áp dụng cho biến định lượng, và trả lời câu hỏi “các giá trị có liệt kê lần lượt được không”. Thang đo trả lời câu hỏi “được phép tính gì”. Hai cách chia này độc lập với nhau, như bảng dưới đây cho thấy.
+Chẳng hạn, cả Môn tập và Mức hài lòng đều giúp bạn chia những người tham gia khảo sát thành các nhóm. Bạn có thể xếp các mức hài lòng theo thứ tự thấp, vừa, cao, nhưng giữa các môn bơi, yoga và gym lại không có thứ tự cao thấp như vậy. Đó là lý do hai cột này cùng là biến phân loại mà lại dùng hai thang đo khác nhau.
+
+**Bốn thang đo có phải là bốn loại của biến định lượng rời rạc không?**
+
+Không phải. Bốn thang đo này dùng để mô tả cả biến phân loại lẫn biến định lượng. Còn cách chia thành rời rạc và liên tục chỉ áp dụng cho biến định lượng.
+
+Khi phân biệt biến rời rạc với biến liên tục, bạn muốn biết liệu mình có thể liệt kê lần lượt từng giá trị mà biến ấy có thể nhận hay không. Còn khi xác định thang đo, bạn muốn biết mình có thể thực hiện những phép tính nào với các giá trị ấy.
+
+Hai cách phân loại này độc lập với nhau. Chẳng hạn, dù là biến rời rạc hay biến liên tục, một biến định lượng đều có thể dùng thang khoảng hoặc thang tỷ lệ.
 
 | Biến định lượng | Thang khoảng | Thang tỷ lệ |
 | --- | --- | --- |
@@ -810,7 +818,7 @@ Mỗi phiếu ghi năm thông tin. Hãy đi từ trái sang phải: trước h�
 
 #### Đặc điểm
 
-- **Mỗi thang sau giữ lại những gì thang trước làm được và thêm một khả năng mới.** Vì vậy, bốn thang thường được xếp theo thứ tự từ định danh, thứ bậc, khoảng đến tỷ lệ.
+- **Ở mỗi thang đo tiếp theo, bạn vẫn làm được những gì đã làm ở thang trước và có thêm một cách so sánh hoặc tính toán.** Đó là lý do người ta thường xếp bốn thang đo theo thứ tự từ định danh, thứ bậc, khoảng đến tỷ lệ.
 
 | Bạn muốn làm gì? | Định danh | Thứ bậc | Khoảng | Tỷ lệ |
 | --- | --- | --- | --- | --- |
@@ -819,44 +827,46 @@ Mỗi phiếu ghi năm thông tin. Hãy đi từ trái sang phải: trước h�
 | Tính chênh lệch, trung bình | Không | Cần cẩn thận | Được | Được |
 | Nói gấp mấy lần, tăng bao nhiêu phần trăm | Không | Không | Không | Được |
 
-- **Giá trị viết bằng chữ số chưa chắc là biến định lượng.** Mã khách hàng 1024 là nhãn, nên vẫn là biến phân loại và dùng thang định danh.
-- **Bạn có thể chuyển từ thang chi tiết hơn sang thang ít chi tiết hơn, nhưng không chuyển ngược lại được.** Từ cân nặng 62 kg, bạn xếp được khách vào nhóm “60 đến 70 kg”. Nếu chỉ biết khách thuộc nhóm “60 đến 70 kg”, bạn không thể biết chính xác khách nặng bao nhiêu.
+Với thang thứ bậc, bảng ghi “Cần cẩn thận” vì bạn chỉ biết mức nào cao hơn, chưa biết khoảng cách giữa các mức có bằng nhau hay không. Bạn chỉ nên tính trung bình khi có cơ sở để coi các khoảng cách ấy là tương đương. Với thang tỷ lệ, bạn nói được gấp mấy lần hoặc tăng bao nhiêu phần trăm khi giá trị dùng làm mốc so sánh lớn hơn 0.
+
+- **Một cột mà các giá trị đều được viết bằng chữ số vẫn có thể là biến phân loại.** Chẳng hạn, khi nhìn thấy mã khách hàng 1024, bạn biết mình đang xem thông tin của khách hàng nào. Vì mã này chỉ là một nhãn dùng để phân biệt khách hàng, cột Mã khách hàng là biến phân loại và dùng thang định danh.
+- **Khi bạn gom các số đo thành nhóm, thang đo thay đổi và một phần thông tin bị mất.** Chẳng hạn, nếu biết một khách hàng nặng 62 kg, bạn có thể xếp người này vào nhóm “60 đến 70 kg”. Còn nếu thông tin duy nhất bạn có là khách hàng ấy thuộc nhóm “60 đến 70 kg”, bạn sẽ không biết chính xác người đó nặng bao nhiêu.
 
 #### Ví dụ nghiệp vụ
 
-Bạn nhận bảng đơn hàng gồm các cột `Region` (vùng), Mức ưu tiên (thấp, vừa, cao), `Order Date` (ngày đặt hàng) và `Sales` (doanh thu).
+Giả sử bạn nhận được một bảng đơn hàng, trong đó mỗi dòng là một đơn hàng. Bảng gồm các cột `Region` (vùng), Mức ưu tiên (thấp, vừa, cao), `Order Date` (ngày đặt hàng) và `Sales` (doanh thu).
 
-**Bước 1. Xác định kiểu biến.** `Region` và Mức ưu tiên cho biết đơn hàng thuộc nhóm nào, nên là biến phân loại. `Order Date` và `Sales` cho biết thời điểm và số tiền, nên trong bảng này được xem là biến định lượng.
+**Bước 1. Xác định kiểu biến.** Khi đọc hai cột `Region` và Mức ưu tiên, bạn biết đơn hàng thuộc vùng nào và được xếp vào mức ưu tiên nào. Vì cả hai cột đều dùng để chia nhóm đơn hàng nên chúng là biến phân loại. Còn `Order Date` cho biết thời điểm khách đặt hàng và `Sales` cho biết số tiền thu được. Trong bảng này, hai cột ấy được xem là biến định lượng.
 
-**Bước 2. Xác định thang đo.** `Region` không có thứ tự nên thuộc thang định danh. Mức ưu tiên có thứ tự nên thuộc thang thứ bậc. `Order Date` tính theo lịch, mốc bắt đầu của lịch là quy ước, nên thuộc thang khoảng. `Sales` bằng 0 nghĩa là không có doanh thu, nên thuộc thang tỷ lệ.
+**Bước 2. Xác định thang đo.** Các vùng trong cột `Region` không có thứ tự cao thấp nên cột này dùng thang định danh. Với cột Mức ưu tiên, bạn có thể xếp các mức từ thấp đến cao nên cột này dùng thang thứ bậc. Cột `Order Date` dùng thang khoảng vì mốc bắt đầu của lịch được đặt ra theo quy ước. Còn cột `Sales` dùng thang tỷ lệ vì giá trị 0 ở cột này có nghĩa là không có doanh thu.
 
-**Bước 3. Chọn phép tính.** Bạn đếm số đơn theo `Region`, tính tỷ lệ đơn có mức ưu tiên cao, tính số ngày giữa hai ngày đặt hàng và tính phần trăm tăng của `Sales`.
+**Bước 3. Chọn phép tính.** Bạn có thể đếm số đơn theo từng vùng trong cột `Region` và tính tỷ lệ đơn có mức ưu tiên cao. Khi biết ngày đặt hàng, bạn có thể tính xem hai lần đặt hàng cách nhau bao nhiêu ngày. Với cột `Sales`, bạn có thể tính phần trăm tăng của doanh thu.
 
 </Concept>
 
-<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Các giá trị là nhãn dùng để phân biệt nhóm hoặc đối tượng. Bản thân các nhãn không có thứ tự cao thấp.">
+<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Với thang đo định danh, mỗi giá trị là một nhãn giúp bạn phân biệt các nhóm hoặc đối tượng. Bản thân các nhãn ấy không có thứ tự cao thấp.">
 
 #### Khái niệm
 
-**Thang đo định danh** (nominal) dùng để phân biệt các đối tượng hoặc nhóm mà không xếp chúng theo thứ bậc. Ví dụ, tên tỉnh cho biết một địa chỉ thuộc tỉnh nào. Đây là thang đo của những **biến phân loại** mà các nhóm không có thứ tự cao thấp.
+**Thang đo định danh** (nominal) dùng các nhãn để phân biệt các đối tượng hoặc các nhóm mà không xếp chúng theo thứ bậc. Chẳng hạn, khi đọc tên tỉnh trong một địa chỉ, bạn biết địa chỉ ấy thuộc tỉnh nào. Vì tên các tỉnh không có thứ tự cao thấp nên tên tỉnh là một **biến phân loại** dùng thang định danh.
 
 #### Mô tả
 
-**Tìm hiểu thang đo định danh qua địa chỉ nhận hàng của khách.**
+**Khi đếm số khách theo nơi nhận hàng, bạn cần lưu ý điều gì trong cách khách ghi địa chỉ?**
 
-Ba khách ghi nơi nhận là “HN”, “Ha Noi” và “Hà Nội”. Nếu cả ba cùng chỉ thành phố Hà Nội, bạn nên đổi về một cách viết trước khi đếm. Việc đưa các cách ghi cùng nghĩa về một dạng thống nhất gọi là **chuẩn hoá cách ghi**.
+Giả sử ba khách hàng lần lượt ghi nơi nhận hàng là “HN”, “Ha Noi” và “Hà Nội”. Nếu cả ba cách ghi đều chỉ thành phố Hà Nội, bạn nên thống nhất cách viết trước khi đếm để cả ba khách hàng được tính vào cùng một nhóm. Việc đưa những cách ghi có cùng ý nghĩa về một dạng thống nhất được gọi là **chuẩn hoá cách ghi**.
 
-Bạn có thể sắp tên tỉnh theo bảng chữ cái để dễ tìm. Thứ tự đó không cho biết tỉnh nào có nhiều khách hơn.
+Khi cần tra cứu địa chỉ, bạn có thể sắp xếp tên các tỉnh theo bảng chữ cái cho dễ tìm. Tuy nhiên, thứ tự xuất hiện của các tỉnh trong danh sách ấy không cho bạn biết tỉnh nào có nhiều khách hàng hơn.
 
 #### Đặc điểm
 
-- Nhãn xuất hiện nhiều nhất gọi là **mốt** (mode). Có thể có nhiều nhãn cùng đứng đầu.
-- **Tỷ trọng** cho biết một phần chiếm bao nhiêu trong tổng. Bạn có thể tính tỷ trọng số đơn hoặc tỷ trọng doanh thu của mỗi nhóm.
-- Mã khách hàng (`Customer ID`), mã sản phẩm và mã bưu điện đều thuộc thang định danh. Tính trung bình các mã này không giúp bạn mô tả khách hàng hay sản phẩm.
+- Khi đếm số lần xuất hiện của từng nhãn, bạn sẽ biết nhãn nào xuất hiện nhiều nhất. Nhãn ấy được gọi là **mốt** (mode). Nếu nhiều nhãn cùng có số lần xuất hiện cao nhất, bạn sẽ có nhiều mốt.
+- **Tỷ trọng** cho bạn biết một phần chiếm bao nhiêu trong tổng số. Chẳng hạn, với mỗi nhóm đơn hàng, bạn có thể tính xem số đơn của nhóm ấy chiếm bao nhiêu trong tổng số đơn, hoặc doanh thu của nhóm ấy chiếm bao nhiêu trong tổng doanh thu.
+- Mã khách hàng (`Customer ID`), mã sản phẩm và mã bưu điện đều dùng thang định danh. Dù trong mã có chữ số, việc tính trung bình các mã cũng không giúp bạn mô tả đặc điểm của khách hàng hay sản phẩm.
 
 #### Ví dụ minh hoạ
 
-Một cửa hàng bán qua 3 kênh. Bạn cần biết mỗi kênh đóng góp bao nhiêu phần trăm doanh thu.
+Một cửa hàng bán hàng qua 3 kênh. Nếu muốn biết mỗi kênh đóng góp bao nhiêu phần trăm vào tổng doanh thu của cửa hàng, bạn sẽ tính như thế nào?
 
 **Bước 1. Nhập bảng vào Excel từ ô A1.**
 
@@ -866,17 +876,21 @@ Một cửa hàng bán qua 3 kênh. Bạn cần biết mỗi kênh đóng góp b
 | Trực tuyến | 35 |
 | Đại lý | 20 |
 
-**Bước 2. Tính tổng.** Tại B5, nhập `=SUM(B2:B4)`. Hàm `SUM` cộng các số trong vùng đã chọn. Tổng doanh thu là 45 + 35 + 20 = 100 triệu đồng.
+**Bước 2. Tính tổng.** Bạn nhập `=SUM(B2:B4)` vào ô B5. Hàm `SUM` cộng các số trong vùng bạn đã chọn. Trong trường hợp này, tổng doanh thu của cửa hàng là 45 + 35 + 20 = 100 triệu đồng.
 
-**Bước 3. Tính tỷ trọng.** Nhập `=B2/$B$5` vào C2. Dấu `$` giữ cố định ô B5 khi bạn sao chép công thức xuống C3 và C4. Chọn định dạng phần trăm (`%`). Ba kênh lần lượt chiếm **45%, 35% và 20%**.
+**Bước 3. Tính tỷ trọng.** Để biết doanh thu của kênh Cửa hàng chiếm bao nhiêu trong tổng doanh thu, bạn nhập `=B2/$B$5` vào ô C2. Dấu `$` giúp bạn giữ cố định ô B5 khi sao chép công thức xuống các ô C3 và C4. Nhờ vậy, doanh thu của từng kênh đều được chia cho cùng một tổng doanh thu. Khi chọn định dạng phần trăm (`%`), bạn sẽ thấy tỷ trọng doanh thu của ba kênh lần lượt là **45%, 35% và 20%**.
 
-**Bước 4. Kiểm tra lại.** Ba kênh chiếm 45% + 35% + 20% = 100% doanh thu. Muốn biết kênh nào có nhiều đơn nhất, bạn cần thêm số đơn của mỗi kênh.
+**Bước 4. Kiểm tra lại.** Khi cộng tỷ trọng doanh thu của cả ba kênh, bạn được 45% + 35% + 20% = 100% doanh thu của cửa hàng. Nếu muốn biết thêm kênh nào có nhiều đơn hàng nhất, bạn cần có số đơn của từng kênh.
 
-Thử gán mã 1, 2, 3 cho ba kênh theo thứ tự trên. Nhân từng mã với tỷ trọng doanh thu rồi cộng lại, bạn được 1 × 45% + 2 × 35% + 3 × 20% = 1,75. Đổi chỗ mã 1 và 3, kết quả thành 2,25. Doanh thu từng kênh vẫn y nguyên. “Kênh trung bình” không có ý nghĩa.
+Bây giờ, bạn hãy thử gán mã 1, 2, 3 cho ba kênh theo thứ tự trong bảng. Nếu lấy từng mã nhân với tỷ trọng doanh thu của kênh tương ứng rồi cộng các kết quả lại, bạn sẽ được 1 × 45% + 2 × 35% + 3 × 20% = 1,75.
+
+Bạn thử đổi chỗ mã 1 và 3 rồi thực hiện lại phép tính ấy. Lần này, kết quả là 2,25. Bạn chỉ thay đổi cách ghi mã, còn doanh thu của từng kênh vẫn giữ nguyên. Vậy mà kết quả tính trung bình đã thay đổi. Đó là lý do con số mà bạn vừa tính không có ý nghĩa khi dùng để mô tả một “kênh trung bình”.
 
 #### Ví dụ nghiệp vụ
 
-Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `South`. Cột `Category` (nhóm sản phẩm) gồm `Furniture` (nội thất), `Office Supplies` (văn phòng phẩm) và `Technology` (công nghệ). Cả hai cột đều dùng để chia nhóm.
+Trong Superstore, khi đọc dọc cột `Region`, bạn sẽ gặp 4 giá trị là `East`, `West`, `Central` và `South`. Còn cột `Category` (nhóm sản phẩm) gồm các giá trị `Furniture` (nội thất), `Office Supplies` (văn phòng phẩm) và `Technology` (công nghệ).
+
+Bạn có thể dựa vào cột `Region` để chia các dòng dữ liệu theo vùng hoặc dựa vào cột `Category` để chia theo nhóm sản phẩm. Cả hai cột đều là biến phân loại dùng thang định danh vì các nhóm trong mỗi cột không có thứ tự cao thấp.
 
 </Concept>
 
@@ -886,7 +900,7 @@ Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `S
 
 **Thang đo thứ bậc** (ordinal) dùng các mức có thứ tự rõ ràng. Chỉ biết thứ tự thì chưa đủ để đo mức chênh lệch giữa hai bậc.
 
-Giống thang định danh, thang thứ bậc dùng cho **biến phân loại**. Điểm khác là các nhóm có thứ tự, nên ngoài việc đếm, bạn còn xếp được cao thấp và tìm được trung vị.
+Giống thang định danh, thang thứ bậc cũng dùng cho **biến phân loại**. Điểm khác biệt là các nhóm trên thang thứ bậc có thứ tự cao thấp. Vì vậy, ngoài việc đếm số quan sát trong từng nhóm, bạn còn có thể sắp xếp các quan sát theo thứ tự từ thấp đến cao để tìm trung vị.
 
 #### Mô tả
 
@@ -939,7 +953,7 @@ Hai cửa hàng đều nhận 10 phiếu. Cửa hàng A có cả 10 khách chọ
 
 **Thang đo khoảng** (interval) có hai đặc điểm. Mỗi đơn vị biểu thị cùng một mức thay đổi ở mọi vị trí trên thang. Mốc 0 được chọn theo quy ước.
 
-Từ thang này trở đi, bạn làm việc với **biến định lượng**. So với thang thứ bậc, bạn biết thêm hai mức cách nhau bao nhiêu, nên tính được chênh lệch và trung bình.
+Thang khoảng dùng cho **biến định lượng**. Với thang thứ bậc, bạn biết mức nào cao hơn mức nào. Còn với thang khoảng, bạn biết thêm hai mức ấy cách nhau bao nhiêu. Nhờ vậy, bạn có thể tính chênh lệch giữa các giá trị cũng như tính giá trị trung bình.
 
 #### Mô tả
 
@@ -977,7 +991,7 @@ Trong Superstore, lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngà
 
 **Thang đo tỷ lệ** (ratio) có đơn vị đo đều nhau và **mốc 0 thực**. Mốc này cho biết lượng đang đo bằng 0. Ví dụ, quãng đường đã đi là 0 km khi bạn chưa di chuyển.
 
-Thang tỷ lệ cũng dùng cho **biến định lượng**, giống thang khoảng. Nhờ có mốc 0 thực, bạn làm thêm được một việc mà thang khoảng không làm được, đó là nói giá trị này gấp mấy lần giá trị kia.
+Thang tỷ lệ cũng dùng cho **biến định lượng**, giống như thang khoảng. Điểm khác biệt giữa hai thang đo này nằm ở ý nghĩa của mốc 0. Nhờ có mốc 0 thực, khi so sánh hai giá trị trên thang tỷ lệ, bạn còn có thể cho biết giá trị này gấp mấy lần giá trị kia.
 
 #### Mô tả
 
@@ -1024,7 +1038,7 @@ Chi phí vận chuyển quý 2 là 50 triệu đồng. Quý 3 là 80 triệu đ�
 
 #### Khái niệm
 
-**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị. Nếu cột dừng ở câu hỏi 2 hoặc 3 dưới đây, đó là biến phân loại. Nếu đi tới câu hỏi 4, đó là biến định lượng.
+**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị. Nếu bạn đã xác định được thang đo khi trả lời câu hỏi 2 hoặc 3, cột ấy ghi một biến phân loại. Nếu bạn cần trả lời thêm câu hỏi 4 để xác định thang đo, cột ấy ghi một biến định lượng.
 
 #### Mô tả
 
