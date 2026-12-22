@@ -72,8 +72,8 @@ const SKILLS = [
           <span class="resume-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={ICON.chart} /></svg></span>
           <div class="resume-body">
             <p class="muted small" data-r-phase>Bắt đầu</p>
-            <p class="resume-title" data-r-title>Tuần 0: Kiểm tra đầu vào</p>
-            <p class="muted small" data-r-next>Làm bài kiểm tra đầu vào để biết mức xuất phát, rồi sang Tuần 1.</p>
+            <p class="resume-title" data-r-title>Tuần 0: Kiểm tra đầu vào và bài mở đầu</p>
+            <p class="muted small" data-r-next>Làm bài kiểm tra đầu vào, đọc bài mở đầu, rồi sang Tuần 1.</p>
             <div class="resume-bar" data-r-barwrap hidden><div class="bar"><span data-r-bar></span></div><span class="small" data-r-pct></span></div>
           </div>
           <a class="btn" href={`${base}tuan/00/`} data-r-link2><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICON.play} /></svg> <span data-r-btn>Bắt đầu</span></a>
@@ -237,7 +237,7 @@ const SKILLS = [
     const open = weeks.filter((w) => w.ready);
     const cur = open.find((w) => w.week === last && !complete(w))
       ?? (nRead ? open.find((w) => w.concepts.length && !complete(w)) : undefined);
-    const skillWeek = cur && cur.concepts.length ? cur.week : 1;
+    const skillWeek = cur && cur.week > 0 && cur.concepts.length ? cur.week : 1;
     document.querySelectorAll<HTMLAnchorElement>('[data-skill]').forEach((a) => { a.href = `${weekUrl(skillWeek)}#${a.dataset.skill}`; });
     $('[data-sk-note]').textContent = `Mở trong Tuần ${skillWeek}`;
     if (cur) {

@@ -20,7 +20,7 @@ export const PHASES: Record<number, { name: string; kind: string }> = {
 };
 
 export const WEEKS: Week[] = [
-  { week: 0, phase: 0, title: 'Kiểm tra đầu vào', theory: 'Làm toàn bộ phần C của 5 phase, chỉ ghi log', python: 'Làm quen ô code trên web' },
+  { week: 0, phase: 0, title: 'Kiểm tra đầu vào và bài mở đầu', theory: '12 tình huống đo mức xuất phát; vì sao dữ liệu quan trọng, tư duy số liệu', python: 'Làm quen ô code trên web' },
   { week: 1, phase: 1, title: 'Dữ liệu là gì', theory: 'Cấu trúc dữ liệu, data-generating process, kiểu biến và thang đo', python: 'Python core' },
   { week: 2, phase: 1, title: 'Grain và cách tổ chức dữ liệu', theory: 'Grain, measure/dimension, fact/dimension, PK/FK, star schema, normalization', python: 'pandas: đọc, chọn, lọc, sắp xếp' },
   { week: 3, phase: 1, title: 'Number sense', theory: 'Fermi, % và pp, base effect; cross-sectional và time series', python: 'Đọc JSON', checkpoint: true },
