@@ -46,7 +46,7 @@ slides:
     title: "Kiểu biến và thang đo"
     points:
       - "Categorical để chia nhóm, numerical để tính. **Mã số không phải con số.**"
-      - "Bốn thang đo: nominal → ordinal → interval → ratio, mỗi bậc cho phép thêm phép tính."
+      - "Biến phân loại dùng thang **nominal** hoặc **ordinal**. Biến định lượng dùng thang **interval** hoặc **ratio**. Mỗi thang sau cho phép thêm phép tính."
       - "Có thứ tự **chưa chắc** khoảng cách đều: cẩn thận khi lấy trung bình điểm hài lòng."
     takeaway: "Phân loại cột bằng câu hỏi: có thứ tự? khoảng cách đều? số 0 có nghĩa thật?"
   - lesson: "Python"
@@ -83,14 +83,14 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 3 bài lý thuyết (15 khối) | 70 đến 85 phút |
+| Đọc 3 bài lý thuyết (16 khối) | 75 đến 90 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 45 phút, cộng podcast là khoảng 4 giờ 5 phút** |
+| **Tổng** | **khoảng 3 giờ 50 phút, cộng podcast là khoảng 4 giờ 10 phút** |
 
 </div>
 
@@ -778,29 +778,95 @@ Hai nhân viên phòng Kinh doanh có mã 1024 và 512. Thu nhập tháng này l
 
 </Concept>
 
-<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Các giá trị là nhãn dùng để phân biệt nhóm hoặc đối tượng. Bản thân các nhãn không có thứ tự cao thấp.">
+<Concept id="c-scale-map" title="Kiểu biến và thang đo liên quan với nhau thế nào" summary="Kiểu biến và thang đo cùng mô tả một cột dữ liệu. Với biến phân loại, bạn cần phân biệt thang định danh và thang thứ bậc. Với biến định lượng, bạn cần phân biệt thang khoảng và thang tỷ lệ.">
 
 #### Khái niệm
 
-**Thang đo định danh** (nominal) dùng để phân biệt các đối tượng hoặc nhóm mà không xếp chúng theo thứ bậc. Ví dụ, tên tỉnh cho biết một địa chỉ thuộc tỉnh nào.
+**Kiểu biến** cho bạn biết một cột dùng để phân nhóm hay để ghi số đếm, số đo. Còn **thang đo** (scale of measurement) cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào và những phép tính nào có ý nghĩa. Với mỗi kiểu biến, bạn cần phân biệt hai thang đo.
+
+- **Biến phân loại** dùng thang **định danh** (nominal) nếu các nhóm không có thứ tự cao thấp. Nếu bạn có thể xếp các nhóm theo thứ tự từ thấp đến cao, biến ấy dùng thang **thứ bậc** (ordinal).
+- **Biến định lượng** dùng thang **khoảng** (interval) nếu mốc 0 được đặt ra theo quy ước. Nếu mốc 0 có nghĩa là không có chút nào của đại lượng đang đo, biến ấy dùng thang **tỷ lệ** (ratio).
 
 #### Mô tả
 
-**Tìm hiểu thang đo định danh qua địa chỉ nhận hàng của khách.**
+**Vì sao hai cột trên cùng một phiếu khảo sát của phòng tập có thể cùng là biến phân loại mà lại dùng hai thang đo khác nhau?**
 
-Ba khách ghi nơi nhận là “HN”, “Ha Noi” và “Hà Nội”. Nếu cả ba cùng chỉ thành phố Hà Nội, bạn nên đổi về một cách viết trước khi đếm. Việc đưa các cách ghi cùng nghĩa về một dạng thống nhất gọi là **chuẩn hoá cách ghi**.
+Mỗi phiếu khảo sát ghi lại năm thông tin. Bạn hãy thử đọc từng dòng trong bảng sau từ trái sang phải. Trước hết, bạn xem cột trên phiếu ghi lại thông tin gì để xác định kiểu biến. Khi đã biết kiểu biến, bạn sẽ biết mình cần hỏi thêm điều gì để xác định thang đo.
 
-Bạn có thể sắp tên tỉnh theo bảng chữ cái để dễ tìm. Thứ tự đó không cho biết tỉnh nào có nhiều khách hơn.
+| Cột trên phiếu | Kiểu biến | Câu hỏi tiếp theo | Thang đo |
+| --- | --- | --- | --- |
+| Môn tập (bơi, yoga, gym) | Phân loại | Các môn có thứ tự cao thấp không? Không | Định danh |
+| Mức hài lòng (thấp, vừa, cao) | Phân loại | Các mức có thứ tự không? Có | Thứ bậc |
+| Nhiệt độ phòng (°C) | Định lượng | 0 °C có nghĩa là không có nhiệt độ không? Không | Khoảng |
+| Số buổi tập trong tháng | Định lượng | 0 buổi có nghĩa là không tập buổi nào không? Có | Tỷ lệ |
+| Cân nặng (kg) | Định lượng | 0 kg có nghĩa là không có khối lượng không? Có | Tỷ lệ |
+
+Chẳng hạn, cả Môn tập và Mức hài lòng đều giúp bạn chia những người tham gia khảo sát thành các nhóm. Bạn có thể xếp các mức hài lòng theo thứ tự thấp, vừa, cao, nhưng giữa các môn bơi, yoga và gym lại không có thứ tự cao thấp như vậy. Đó là lý do hai cột này cùng là biến phân loại mà lại dùng hai thang đo khác nhau.
+
+**Bốn thang đo có phải là bốn loại của biến định lượng rời rạc không?**
+
+Không phải. Bốn thang đo này dùng để mô tả cả biến phân loại lẫn biến định lượng. Còn cách chia thành rời rạc và liên tục chỉ áp dụng cho biến định lượng.
+
+Khi phân biệt biến rời rạc với biến liên tục, bạn muốn biết liệu mình có thể liệt kê lần lượt từng giá trị mà biến ấy có thể nhận hay không. Còn khi xác định thang đo, bạn muốn biết mình có thể thực hiện những phép tính nào với các giá trị ấy.
+
+Hai cách phân loại này độc lập với nhau. Chẳng hạn, dù là biến rời rạc hay biến liên tục, một biến định lượng đều có thể dùng thang khoảng hoặc thang tỷ lệ.
+
+| Biến định lượng | Thang khoảng | Thang tỷ lệ |
+| --- | --- | --- |
+| **Rời rạc** | Năm sinh theo dương lịch | Số buổi tập trong tháng |
+| **Liên tục** | Nhiệt độ phòng (°C) | Cân nặng (kg) |
 
 #### Đặc điểm
 
-- Nhãn xuất hiện nhiều nhất gọi là **mốt** (mode). Có thể có nhiều nhãn cùng đứng đầu.
-- **Tỷ trọng** cho biết một phần chiếm bao nhiêu trong tổng. Bạn có thể tính tỷ trọng số đơn hoặc tỷ trọng doanh thu của mỗi nhóm.
-- Mã khách hàng (`Customer ID`), mã sản phẩm và mã bưu điện đều thuộc thang định danh. Tính trung bình các mã này không giúp bạn mô tả khách hàng hay sản phẩm.
+- **Ở mỗi thang đo tiếp theo, bạn vẫn làm được những gì đã làm ở thang trước và có thêm một cách so sánh hoặc tính toán.** Đó là lý do người ta thường xếp bốn thang đo theo thứ tự từ định danh, thứ bậc, khoảng đến tỷ lệ.
+
+| Bạn muốn làm gì? | Định danh | Thứ bậc | Khoảng | Tỷ lệ |
+| --- | --- | --- | --- | --- |
+| Đếm số dòng từng nhóm, tính tỷ trọng số dòng | Được | Được | Được | Được |
+| Xếp cao thấp, tìm trung vị | Không | Được | Được | Được |
+| Tính chênh lệch, trung bình | Không | Cần cẩn thận | Được | Được |
+| Nói gấp mấy lần, tăng bao nhiêu phần trăm | Không | Không | Không | Được |
+
+Với thang thứ bậc, bảng ghi “Cần cẩn thận” vì bạn chỉ biết mức nào cao hơn, chưa biết khoảng cách giữa các mức có bằng nhau hay không. Bạn chỉ nên tính trung bình khi có cơ sở để coi các khoảng cách ấy là tương đương. Với thang tỷ lệ, bạn nói được gấp mấy lần hoặc tăng bao nhiêu phần trăm khi giá trị dùng làm mốc so sánh lớn hơn 0.
+
+- **Một cột mà các giá trị đều được viết bằng chữ số vẫn có thể là biến phân loại.** Chẳng hạn, khi nhìn thấy mã khách hàng 1024, bạn biết mình đang xem thông tin của khách hàng nào. Vì mã này chỉ là một nhãn dùng để phân biệt khách hàng, cột Mã khách hàng là biến phân loại và dùng thang định danh.
+- **Khi bạn gom các số đo thành nhóm, thang đo thay đổi và một phần thông tin bị mất.** Chẳng hạn, nếu biết một khách hàng nặng 62 kg, bạn có thể xếp người này vào nhóm “60 đến 70 kg”. Còn nếu thông tin duy nhất bạn có là khách hàng ấy thuộc nhóm “60 đến 70 kg”, bạn sẽ không biết chính xác người đó nặng bao nhiêu.
+
+#### Ví dụ nghiệp vụ
+
+Giả sử bạn nhận được một bảng đơn hàng, trong đó mỗi dòng là một đơn hàng. Bảng gồm các cột `Region` (vùng), Mức ưu tiên (thấp, vừa, cao), `Order Date` (ngày đặt hàng) và `Sales` (doanh thu).
+
+**Bước 1. Xác định kiểu biến.** Khi đọc hai cột `Region` và Mức ưu tiên, bạn biết đơn hàng thuộc vùng nào và được xếp vào mức ưu tiên nào. Vì cả hai cột đều dùng để chia nhóm đơn hàng nên chúng là biến phân loại. Còn `Order Date` cho biết thời điểm khách đặt hàng và `Sales` cho biết số tiền thu được. Trong bảng này, hai cột ấy được xem là biến định lượng.
+
+**Bước 2. Xác định thang đo.** Các vùng trong cột `Region` không có thứ tự cao thấp nên cột này dùng thang định danh. Với cột Mức ưu tiên, bạn có thể xếp các mức từ thấp đến cao nên cột này dùng thang thứ bậc. Cột `Order Date` dùng thang khoảng vì mốc bắt đầu của lịch được đặt ra theo quy ước. Còn cột `Sales` dùng thang tỷ lệ vì giá trị 0 ở cột này có nghĩa là không có doanh thu.
+
+**Bước 3. Chọn phép tính.** Bạn có thể đếm số đơn theo từng vùng trong cột `Region` và tính tỷ lệ đơn có mức ưu tiên cao. Khi biết ngày đặt hàng, bạn có thể tính xem hai lần đặt hàng cách nhau bao nhiêu ngày. Với cột `Sales`, bạn có thể tính phần trăm tăng của doanh thu.
+
+</Concept>
+
+<Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Với thang đo định danh, mỗi giá trị là một nhãn giúp bạn phân biệt các nhóm hoặc đối tượng. Bản thân các nhãn ấy không có thứ tự cao thấp.">
+
+#### Khái niệm
+
+**Thang đo định danh** (nominal) dùng các nhãn để phân biệt các đối tượng hoặc các nhóm mà không xếp chúng theo thứ bậc. Chẳng hạn, khi đọc tên tỉnh trong một địa chỉ, bạn biết địa chỉ ấy thuộc tỉnh nào. Vì tên các tỉnh không có thứ tự cao thấp nên tên tỉnh là một **biến phân loại** dùng thang định danh.
+
+#### Mô tả
+
+**Khi đếm số khách theo nơi nhận hàng, bạn cần lưu ý điều gì trong cách khách ghi địa chỉ?**
+
+Giả sử ba khách hàng lần lượt ghi nơi nhận hàng là “HN”, “Ha Noi” và “Hà Nội”. Nếu cả ba cách ghi đều chỉ thành phố Hà Nội, bạn nên thống nhất cách viết trước khi đếm để cả ba khách hàng được tính vào cùng một nhóm. Việc đưa những cách ghi có cùng ý nghĩa về một dạng thống nhất được gọi là **chuẩn hoá cách ghi**.
+
+Khi cần tra cứu địa chỉ, bạn có thể sắp xếp tên các tỉnh theo bảng chữ cái cho dễ tìm. Tuy nhiên, thứ tự xuất hiện của các tỉnh trong danh sách ấy không cho bạn biết tỉnh nào có nhiều khách hàng hơn.
+
+#### Đặc điểm
+
+- Khi đếm số lần xuất hiện của từng nhãn, bạn sẽ biết nhãn nào xuất hiện nhiều nhất. Nhãn ấy được gọi là **mốt** (mode). Nếu nhiều nhãn cùng có số lần xuất hiện cao nhất, bạn sẽ có nhiều mốt.
+- **Tỷ trọng** cho bạn biết một phần chiếm bao nhiêu trong tổng số. Chẳng hạn, với mỗi nhóm đơn hàng, bạn có thể tính xem số đơn của nhóm ấy chiếm bao nhiêu trong tổng số đơn, hoặc doanh thu của nhóm ấy chiếm bao nhiêu trong tổng doanh thu.
+- Mã khách hàng (`Customer ID`), mã sản phẩm và mã bưu điện đều dùng thang định danh. Dù trong mã có chữ số, việc tính trung bình các mã cũng không giúp bạn mô tả đặc điểm của khách hàng hay sản phẩm.
 
 #### Ví dụ minh hoạ
 
-Một cửa hàng bán qua 3 kênh. Bạn cần biết mỗi kênh đóng góp bao nhiêu phần trăm doanh thu.
+Một cửa hàng bán hàng qua 3 kênh. Nếu muốn biết mỗi kênh đóng góp bao nhiêu phần trăm vào tổng doanh thu của cửa hàng, bạn sẽ tính như thế nào?
 
 **Bước 1. Nhập bảng vào Excel từ ô A1.**
 
@@ -810,17 +876,21 @@ Một cửa hàng bán qua 3 kênh. Bạn cần biết mỗi kênh đóng góp b
 | Trực tuyến | 35 |
 | Đại lý | 20 |
 
-**Bước 2. Tính tổng.** Tại B5, nhập `=SUM(B2:B4)`. Hàm `SUM` cộng các số trong vùng đã chọn. Tổng doanh thu là 45 + 35 + 20 = 100 triệu đồng.
+**Bước 2. Tính tổng.** Bạn nhập `=SUM(B2:B4)` vào ô B5. Hàm `SUM` cộng các số trong vùng bạn đã chọn. Trong trường hợp này, tổng doanh thu của cửa hàng là 45 + 35 + 20 = 100 triệu đồng.
 
-**Bước 3. Tính tỷ trọng.** Nhập `=B2/$B$5` vào C2. Dấu `$` giữ cố định ô B5 khi bạn sao chép công thức xuống C3 và C4. Chọn định dạng phần trăm (`%`). Ba kênh lần lượt chiếm **45%, 35% và 20%**.
+**Bước 3. Tính tỷ trọng.** Để biết doanh thu của kênh Cửa hàng chiếm bao nhiêu trong tổng doanh thu, bạn nhập `=B2/$B$5` vào ô C2. Dấu `$` giúp bạn giữ cố định ô B5 khi sao chép công thức xuống các ô C3 và C4. Nhờ vậy, doanh thu của từng kênh đều được chia cho cùng một tổng doanh thu. Khi chọn định dạng phần trăm (`%`), bạn sẽ thấy tỷ trọng doanh thu của ba kênh lần lượt là **45%, 35% và 20%**.
 
-**Bước 4. Kiểm tra lại.** Ba kênh chiếm 45% + 35% + 20% = 100% doanh thu. Muốn biết kênh nào có nhiều đơn nhất, bạn cần thêm số đơn của mỗi kênh.
+**Bước 4. Kiểm tra lại.** Khi cộng tỷ trọng doanh thu của cả ba kênh, bạn được 45% + 35% + 20% = 100% doanh thu của cửa hàng. Nếu muốn biết thêm kênh nào có nhiều đơn hàng nhất, bạn cần có số đơn của từng kênh.
 
-Thử gán mã 1, 2, 3 cho ba kênh theo thứ tự trên. Nhân từng mã với tỷ trọng doanh thu rồi cộng lại, bạn được 1 × 45% + 2 × 35% + 3 × 20% = 1,75. Đổi chỗ mã 1 và 3, kết quả thành 2,25. Doanh thu từng kênh vẫn y nguyên. “Kênh trung bình” không có ý nghĩa.
+Bây giờ, bạn hãy thử gán mã 1, 2, 3 cho ba kênh theo thứ tự trong bảng. Nếu lấy từng mã nhân với tỷ trọng doanh thu của kênh tương ứng rồi cộng các kết quả lại, bạn sẽ được 1 × 45% + 2 × 35% + 3 × 20% = 1,75.
+
+Bạn thử đổi chỗ mã 1 và 3 rồi thực hiện lại phép tính ấy. Lần này, kết quả là 2,25. Bạn chỉ thay đổi cách ghi mã, còn doanh thu của từng kênh vẫn giữ nguyên. Vậy mà kết quả tính trung bình đã thay đổi. Đó là lý do con số mà bạn vừa tính không có ý nghĩa khi dùng để mô tả một “kênh trung bình”.
 
 #### Ví dụ nghiệp vụ
 
-Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `South`. Cột `Category` (nhóm sản phẩm) gồm `Furniture` (nội thất), `Office Supplies` (văn phòng phẩm) và `Technology` (công nghệ). Cả hai cột đều dùng để chia nhóm.
+Trong Superstore, khi đọc dọc cột `Region`, bạn sẽ gặp 4 giá trị là `East`, `West`, `Central` và `South`. Còn cột `Category` (nhóm sản phẩm) gồm các giá trị `Furniture` (nội thất), `Office Supplies` (văn phòng phẩm) và `Technology` (công nghệ).
+
+Bạn có thể dựa vào cột `Region` để chia các dòng dữ liệu theo vùng hoặc dựa vào cột `Category` để chia theo nhóm sản phẩm. Cả hai cột đều là biến phân loại dùng thang định danh vì các nhóm trong mỗi cột không có thứ tự cao thấp.
 
 </Concept>
 
@@ -829,6 +899,8 @@ Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `S
 #### Khái niệm
 
 **Thang đo thứ bậc** (ordinal) dùng các mức có thứ tự rõ ràng. Chỉ biết thứ tự thì chưa đủ để đo mức chênh lệch giữa hai bậc.
+
+Giống thang định danh, thang thứ bậc cũng dùng cho **biến phân loại**. Điểm khác biệt là các nhóm trên thang thứ bậc có thứ tự cao thấp. Vì vậy, ngoài việc đếm số quan sát trong từng nhóm, bạn còn có thể sắp xếp các quan sát theo thứ tự từ thấp đến cao để tìm trung vị.
 
 #### Mô tả
 
@@ -881,6 +953,8 @@ Hai cửa hàng đều nhận 10 phiếu. Cửa hàng A có cả 10 khách chọ
 
 **Thang đo khoảng** (interval) có hai đặc điểm. Mỗi đơn vị biểu thị cùng một mức thay đổi ở mọi vị trí trên thang. Mốc 0 được chọn theo quy ước.
 
+Thang khoảng dùng cho **biến định lượng**. Với thang thứ bậc, bạn biết mức nào cao hơn mức nào. Còn với thang khoảng, bạn biết thêm hai mức ấy cách nhau bao nhiêu. Nhờ vậy, bạn có thể tính chênh lệch giữa các giá trị cũng như tính giá trị trung bình.
+
 #### Mô tả
 
 **Tìm hiểu thang đo khoảng qua nhiệt độ hiển thị trên điều hoà.**
@@ -911,25 +985,27 @@ Trong Superstore, lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngà
 
 </Concept>
 
-<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ), mức đọc hiểu" summary="Thang đo có đơn vị đều và mốc 0 thể hiện lượng đang đo bằng 0. Bạn có thể so sánh gấp mấy lần khi số dùng làm mốc lớn hơn 0.">
+<Concept id="c-ratio" title="Thang đo ratio (tỷ lệ), mức đọc hiểu" summary="Trên thang đo tỷ lệ, các đơn vị đo đều nhau và mốc 0 cho biết lượng bạn đang đo bằng 0. Khi giá trị dùng làm mốc so sánh lớn hơn 0, bạn có thể cho biết giá trị này gấp mấy lần giá trị kia.">
 
 #### Khái niệm
 
-**Thang đo tỷ lệ** (ratio) có đơn vị đo đều nhau và **mốc 0 thực**. Mốc này cho biết lượng đang đo bằng 0. Ví dụ, quãng đường đã đi là 0 km khi bạn chưa di chuyển.
+**Thang đo tỷ lệ** (ratio) có các đơn vị đo đều nhau và có **mốc 0 thực**. Mốc này cho biết lượng bạn đang đo bằng 0. Chẳng hạn, khi bạn chưa di chuyển, quãng đường bạn đã đi là 0 km.
+
+Cả thang tỷ lệ và thang khoảng đều dùng cho **biến định lượng**. Điều giúp bạn phân biệt hai thang đo này là ý nghĩa của mốc 0. Vì thang tỷ lệ có mốc 0 thực nên khi so sánh hai giá trị trên thang đo này, bạn còn có thể cho biết giá trị này gấp mấy lần giá trị kia.
 
 #### Mô tả
 
-**Tìm hiểu thang đo tỷ lệ qua hai lần chờ xe buýt.**
+**Vì sao bạn có thể nói hôm nay mình chờ xe buýt lâu gấp đôi hôm qua?**
 
-Hôm qua bạn chờ 2 phút. Hôm nay bạn chờ 4 phút. Bạn có thể nói hôm nay chờ lâu gấp đôi vì 4 / 2 = 2. Nếu xe tới ngay lúc bạn ra bến, thời gian chờ là 0 phút.
+Giả sử hôm qua bạn chờ xe buýt 2 phút, còn hôm nay bạn chờ 4 phút. Khi lấy thời gian chờ hôm nay chia cho thời gian chờ hôm qua, bạn được 4 / 2 = 2. Như vậy, hôm nay bạn chờ xe buýt lâu gấp đôi hôm qua. Còn nếu xe buýt đến đúng lúc bạn vừa ra tới bến thì bạn không phải chờ chút nào. Khi ấy, thời gian chờ của bạn là 0 phút.
 
-Hãy phân biệt **thời điểm** xe đến với **thời lượng** bạn chờ. Bạn không thể nói 8 giờ sáng muộn gấp đôi 4 giờ sáng.
+Khi bạn hỏi “Xe đến lúc mấy giờ?”, câu trả lời cho bạn biết **thời điểm** xe đến. Còn khi bạn hỏi “Mình đã chờ xe bao lâu?”, câu trả lời cho bạn biết **thời lượng** bạn chờ xe. Bạn có thể nói mình chờ xe lâu gấp đôi hôm qua, nhưng bạn không thể nói 8 giờ sáng muộn gấp đôi 4 giờ sáng.
 
 #### Đặc điểm
 
-- Khi so sánh hai số tiền dương, bạn lấy số mới chia cho số cũ để biết gấp mấy lần. Muốn tính phần trăm tăng, hãy lấy phần tăng chia cho số cũ.
-- Nếu giá trị cũ bằng 0, phép chia không xác định. Hãy báo mức thay đổi bằng số đơn, số tiền hoặc đơn vị đang dùng.
-- Khi chuyển từ lỗ sang lãi, hãy nêu số tiền thay đổi. Ví dụ, từ lỗ 10 triệu sang lãi 5 triệu là cải thiện 5 − (−10) = 15 triệu đồng. Kiểm tra lại, −10 + 15 = 5 triệu đồng.
+- Khi so sánh hai số tiền dương, nếu muốn biết số tiền mới gấp mấy lần số tiền cũ, bạn lấy số tiền mới chia cho số tiền cũ. Còn nếu muốn biết số tiền ấy tăng bao nhiêu phần trăm, bạn chỉ lấy phần tăng thêm chia cho số tiền cũ.
+- Nếu giá trị cũ bằng 0 thì phép chia cho giá trị ấy không xác định. Khi đó, bạn có thể cho biết số đơn hay số tiền đã thay đổi bao nhiêu, tuỳ theo đơn vị bạn đang dùng.
+- Khác với thời gian chờ hay quãng đường, lợi nhuận có thể là số âm. Vì vậy, khi cửa hàng chuyển từ lỗ sang lãi, bạn nên cho biết lợi nhuận đã thay đổi bao nhiêu tiền thay vì báo phần trăm tăng trưởng của lợi nhuận. Chẳng hạn, nếu cửa hàng chuyển từ lỗ 10 triệu đồng sang lãi 5 triệu đồng thì mức cải thiện là 5 − (−10) = 15 triệu đồng. Bạn có thể kiểm tra lại bằng cách cộng mức cải thiện vào lợi nhuận kỳ trước. Kết quả là −10 + 15 = 5 triệu đồng.
 
 | Thang đo | Có thứ tự? | Đo được khoảng cách theo đơn vị đều? | Mốc 0 thực? | Ví dụ |
 | --- | --- | --- | --- | --- |
@@ -940,21 +1016,43 @@ Hãy phân biệt **thời điểm** xe đến với **thời lượng** bạn c
 
 #### Ví dụ minh hoạ
 
-Một cửa hàng tính doanh thu theo cùng một cách trong ba tháng. Kết quả lần lượt là 100 triệu, 150 triệu và 200 triệu đồng.
+Giả sử một cửa hàng tính doanh thu theo cùng một cách trong cả ba tháng. Doanh thu của từng tháng lần lượt là 100 triệu, 150 triệu và 200 triệu đồng.
 
-**Bước 1. Chọn tháng đầu làm mốc.** Nhập lần lượt `100`, `150`, `200` vào B2, B3, B4.
+**Bước 1. Chọn tháng đầu làm mốc.** Bạn nhập lần lượt `100`, `150`, `200` vào các ô B2, B3, B4 trong Excel.
 
-**Bước 2. Tính phần trăm tăng.** Tại C3, nhập `=(B3-B2)/B2` rồi chọn định dạng phần trăm. Tháng thứ hai tăng **(150 − 100) / 100 = 50%** so với tháng đầu.
+**Bước 2. Tính phần trăm tăng.** Để biết doanh thu tháng thứ hai tăng bao nhiêu phần trăm so với tháng đầu, tại ô C3, bạn nhập `=(B3-B2)/B2` rồi chọn định dạng phần trăm. Khi lấy phần doanh thu tăng thêm chia cho doanh thu tháng đầu, bạn được **(150 − 100) / 100 = 50%**.
 
-**Bước 3. Tính số lần.** Tại D4, nhập `=B4/B2`. Doanh thu tháng thứ ba gấp **200 / 100 = 2 lần** tháng đầu.
+**Bước 3. Tính số lần.** Để biết doanh thu tháng thứ ba gấp mấy lần doanh thu tháng đầu, tại ô D4, bạn nhập `=B4/B2`. Kết quả cho thấy doanh thu tháng thứ ba gấp **200 / 100 = 2 lần** doanh thu tháng đầu.
 
-**Bước 4. Kiểm tra lại.** Tháng thứ hai có 100 + 100 × 50% = 150 triệu đồng. Tháng thứ ba có 100 × 2 = 200 triệu đồng.
+**Bước 4. Kiểm tra lại.** Bạn hãy thử dùng doanh thu tháng đầu để tính lại doanh thu của hai tháng còn lại. Với tháng thứ hai, bạn cộng thêm phần doanh thu tăng lên và được 100 + 100 × 50% = 150 triệu đồng. Với tháng thứ ba, bạn lấy doanh thu tháng đầu nhân đôi và được 100 × 2 = 200 triệu đồng.
 
 #### Ví dụ nghiệp vụ
 
-Chi phí vận chuyển quý 2 là 50 triệu đồng. Quý 3 là 80 triệu đồng. Chi phí quý 3 gấp 80 / 50 = 1,6 lần quý 2, tức tăng (80 − 50) / 50 = 60%. Kiểm tra lại, 50 × 1,6 = 80 triệu đồng.
+Giả sử chi phí vận chuyển trong quý 2 là 50 triệu đồng và trong quý 3 là 80 triệu đồng. Như vậy, chi phí vận chuyển quý 3 gấp 80 / 50 = 1,6 lần chi phí vận chuyển quý 2, tức là tăng (80 − 50) / 50 = 60%. Khi lấy chi phí vận chuyển của quý trước nhân với số lần vừa tính, bạn được 50 × 1,6 = 80 triệu đồng.
 
-Ở Tuần 3, bạn sẽ học cách phân biệt phần trăm thay đổi với **điểm phần trăm**, đơn vị dùng để biểu thị chênh lệch giữa hai tỷ lệ phần trăm.
+**Khi cửa hàng chuyển từ lỗ sang lãi, bạn sẽ trả lời thế nào nếu được hỏi lợi nhuận tăng bao nhiêu phần trăm?**
+
+Quý trước, cửa hàng A lỗ 10 triệu đồng. Quý này, cửa hàng lãi 5 triệu đồng. Sếp hỏi bạn lợi nhuận của cửa hàng tăng bao nhiêu phần trăm so với quý trước.
+
+Nếu áp dụng công thức tính phần trăm tăng như bạn vẫn dùng, bạn sẽ được (5 − (−10)) / (−10) = −150%. Vì lợi nhuận quý trước mà bạn dùng làm mốc so sánh là số âm nên kết quả mang dấu âm, dù lợi nhuận của cửa hàng đã tốt lên. Vì vậy, con số này không dùng được để nói về tốc độ tăng trưởng.
+
+Có nơi lấy mức cải thiện chia cho giá trị tuyệt đối của lợi nhuận quý trước, tức là bỏ dấu âm ở mẫu số. Khi tính theo cách này, bạn được 15 / 10 = 150%. Con số này chỉ cho biết mức cải thiện bằng 1,5 lần khoản lỗ cũ, không phải tốc độ tăng trưởng thông thường. Nó cũng dễ khiến bạn hiểu nhầm khi so sánh hai cửa hàng.
+
+| Cửa hàng | Quý trước (triệu đồng) | Quý này (triệu đồng) | Mức cải thiện (triệu đồng) | Phần trăm khi chia cho giá trị tuyệt đối |
+| --- | --- | --- | --- | --- |
+| A | −10 | 5 | 15 | 150% |
+| B | −1 | 5 | 6 | 600% |
+
+Khi đọc cột cuối, bạn sẽ thấy tỷ lệ của cửa hàng B cao gấp 4 lần tỷ lệ của cửa hàng A. Thế nhưng, khi nhìn sang cột Mức cải thiện, bạn sẽ thấy số tiền mà cửa hàng B cải thiện được lại ít hơn. Cả hai cột đều được tính đúng, nhưng vì quý trước cửa hàng B lỗ rất ít nên mẫu số rất nhỏ và đẩy tỷ lệ lên cao. Nếu chỉ đọc 600%, sếp có thể tưởng B kiếm thêm nhiều tiền hơn A. Do đó, khi lập báo cáo, bạn nên ghi “chuyển từ lỗ sang lãi” vào ô phần trăm tăng trưởng của lợi nhuận.
+
+Nếu vẫn cần một con số phần trăm để đánh giá hiệu quả kinh doanh của cửa hàng, bạn có thể so sánh biên lợi nhuận giữa hai quý hoặc so sánh lợi nhuận thực tế với kế hoạch.
+
+- **So biên lợi nhuận.** Để tính biên lợi nhuận, bạn lấy lợi nhuận chia cho doanh thu. Giả sử doanh thu của cửa hàng A trong quý trước là 200 triệu đồng và trong quý này là 250 triệu đồng. Biên lợi nhuận của cửa hàng tăng từ −10 / 200 = −5% lên 5 / 250 = 2%. Như vậy, biên lợi nhuận tăng 2 − (−5) = 7 điểm phần trăm. Trong ví dụ này, doanh thu dùng làm mẫu số ở cả hai quý đều dương. Bạn có thể so sánh hai quý với nhau, miễn là doanh thu và lợi nhuận được tính theo cùng một cách.
+- **So với kế hoạch.** Nếu kế hoạch quý này của cửa hàng A là lãi 4 triệu đồng thì với số lãi thực tế, cửa hàng đạt 5 / 4 = 125% kế hoạch. Con số này cho biết cửa hàng hoàn thành mục tiêu đến đâu, không có nghĩa là lợi nhuận tăng 125% so với quý trước. Bạn có thể tính theo cách này khi số kế hoạch lớn hơn 0.
+
+Trong báo cáo, bạn có thể viết “Cửa hàng A chuyển từ lỗ 10 triệu đồng sang lãi 5 triệu đồng. Lợi nhuận của cửa hàng cải thiện 15 triệu đồng. Biên lợi nhuận tăng từ −5% lên 2%, tương đương 7 điểm phần trăm.”
+
+Khi đọc báo cáo, bạn cần phân biệt phần trăm thay đổi với **điểm phần trăm**. Điểm phần trăm là đơn vị dùng để biểu thị mức chênh lệch giữa hai tỷ lệ phần trăm. Ở Tuần 3, bạn sẽ học kỹ hơn cách phân biệt này.
 
 </Concept>
 
@@ -962,7 +1060,7 @@ Chi phí vận chuyển quý 2 là 50 triệu đồng. Quý 3 là 80 triệu đ�
 
 #### Khái niệm
 
-**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị.
+**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị. Nếu bạn đã xác định được thang đo khi trả lời câu hỏi 2 hoặc 3, cột ấy ghi một biến phân loại. Nếu bạn cần trả lời thêm câu hỏi 4 để xác định thang đo, cột ấy ghi một biến định lượng.
 
 #### Mô tả
 
@@ -1000,6 +1098,7 @@ Với `Sales`, doanh thu bằng 0 cho biết số tiền ghi nhận bằng 0. Ch
 </Concept>
 
 <Quiz client:visible id="w01-q-scales" questions={[
+  { q: "Số khách đến cửa hàng mỗi ngày thuộc kiểu biến và thang đo nào?", options: ["Biến phân loại, thang định danh", "Biến định lượng rời rạc, thang tỷ lệ", "Biến định lượng liên tục, thang khoảng"], answer: 1, explain: "Số khách là số đếm nên là biến định lượng rời rạc. 0 khách nghĩa là không có khách nào, nên thang đo là tỷ lệ và bạn nói được ngày này đông gấp mấy lần ngày kia." },
   { q: "Đồng nghiệp mã hoá Region thành East=1, West=2, Central=3, South=4 rồi tính trung bình được 2,4. Con số này có ý nghĩa không?", options: ["Có, nghĩa là khách tập trung ở West", "Không, Region là nominal, mã số chỉ là nhãn", "Có, nếu số khách mỗi vùng bằng nhau"], answer: 1, explain: "Region là biến định danh. Đổi mã có thể làm số trung bình thay đổi dù khách vẫn ở nguyên vùng cũ. Muốn tìm vùng có nhiều khách nhất, hãy đếm số mã khách khác nhau trong từng vùng." },
   { q: "Mức độ hài lòng được hỏi theo thang 1 (rất tệ) đến 5 (rất tốt). Thống kê nào an toàn nhất để mô tả?", options: ["Trung bình", "Median và tỷ lệ chọn 4–5", "Tổng điểm"], answer: 1, explain: "Đây là ordinal: có thứ tự nhưng khoảng cách giữa các mức không chắc đều. Median và tỷ lệ theo mức an toàn hơn trung bình." },
   { q: "Câu nào đúng?", options: ["Ngày 20 'gấp đôi' ngày 10", "Doanh thu 200 triệu gấp đôi 100 triệu", "Nhiệt độ 20 °C nóng gấp đôi 10 °C"], answer: 1, explain: "Khi cùng đơn vị tiền và cùng cách tính, 200 triệu gấp đôi 100 triệu. Ngày trên lịch và nhiệt độ theo độ C có mốc quy ước nên cách so sánh này không áp dụng được." },
