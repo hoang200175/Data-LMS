@@ -1,7 +1,7 @@
 ---
 week: 1
 title: Dữ liệu là gì
-minutes: 230
+minutes: 235
 review: da-duyet
 goals:
   - "Phân biệt dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc, mỗi loại kể được 2 ví dụ trong công việc."
@@ -24,7 +24,7 @@ media:
 slides:
   - title: "Tuần 1 trong một câu"
     points:
-      - "Dữ liệu có ba dạng; chỉ dạng **có cấu trúc** là phân tích được ngay."
+      - "Dữ liệu có ba dạng; dạng **có cấu trúc** dễ lọc và tính nhất."
       - "Trước khi tính, hỏi: **ai ghi, ghi khi nào, cái gì không được ghi?**"
       - "Loại biến quyết định **phép tính nào có nghĩa**."
     takeaway: "Hiểu dữ liệu sinh ra thế nào trước, rồi mới tính."
@@ -32,8 +32,8 @@ slides:
     title: "Ba loại dữ liệu"
     points:
       - "Có cấu trúc: bảng cột cố định (CSV, Excel). Dùng ngay."
-      - "Bán cấu trúc: có tên trường, lồng nhau (JSON). Phải **làm phẳng** trước."
-      - "Phi cấu trúc: văn bản, ảnh, ghi âm. Phải **trích xuất** thông tin trước."
+      - "Bán cấu trúc: có tên trường, có thể lồng nhau (JSON, XML, YAML). Truy vấn trực tiếp được; chỉ **làm phẳng** khi cần một bảng."
+      - "Phi cấu trúc: văn bản, ảnh, ghi âm, **chiếm phần lớn dữ liệu trên thế giới**. Phải **trích xuất** thông tin trước."
     takeaway: "Câu hỏi nghề: phải làm gì trước khi cộng được con số mình cần?"
   - lesson: "Bài 1.2"
     title: "Dữ liệu sinh ra từ đâu"
@@ -83,14 +83,14 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 3 bài lý thuyết (15 khối) | 60 đến 75 phút |
+| Đọc 3 bài lý thuyết (15 khối) | 65 đến 80 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 35 phút, cộng podcast là khoảng 3 giờ 55 phút** |
+| **Tổng** | **khoảng 3 giờ 40 phút, cộng podcast là khoảng 4 giờ** |
 
 </div>
 
@@ -170,13 +170,69 @@ Trong sổ Excel, bạn đã ghi đơn D01 thành hai dòng. Ứng dụng có th
 
 #### Đặc điểm
 
-- **Có dấu hiệu nhận biết từng mục.** JSON thường dùng cặp tên trường và giá trị. Một cách ghi khác là **XML**. XML dùng **thẻ** (tag) để đánh dấu nơi bắt đầu và kết thúc của một mục.
-- **Các trường có thể khác nhau.** Nếu một đơn thiếu trường Mã giảm giá, hãy kiểm tra quy ước của ứng dụng trước khi kết luận khách không dùng mã.
-- **Cách xử lý tuỳ câu hỏi.** Bạn có thể đọc mã đơn trực tiếp trong JSON. Để lọc theo mặt hàng trong Excel, bạn có thể **làm phẳng dữ liệu** (flatten). Đó là cách đưa các mục lồng bên trong ra thành hàng và cột.
+- **Có dấu hiệu nhận biết từng mục.** JSON thường dùng cặp tên trường và giá trị. Một cách ghi khác là **XML**. XML dùng **thẻ** (tag) để đánh dấu nơi bắt đầu và kết thúc của một mục. **YAML** dùng cách thụt đầu dòng. Phần ví dụ bên dưới viết cùng một đơn cơm theo cả ba cách.
+- **Các đơn có thể có số trường khác nhau.** Đơn D01 có trường Mã giảm giá, đơn D02 không có trường này. Có thể khách của đơn D02 không dùng mã. Cũng có thể ứng dụng bị lỗi nên không lưu mã. Hãy hỏi người quản lý ứng dụng xem trường bị thiếu có nghĩa là gì, rồi mới đếm số đơn không dùng mã.
+- **Truy vấn được ngay ở dạng gốc.** Truy vấn là đặt câu hỏi để lấy ra đúng phần dữ liệu cần tìm. Nhiều cơ sở dữ liệu, chẳng hạn MongoDB hoặc PostgreSQL, có sẵn lệnh tìm trong dữ liệu dạng JSON, ví dụ “lấy các đơn có món Cơm gà”.
+- **Chỉ làm phẳng khi cần một bảng.** **Làm phẳng dữ liệu** (flatten) là đưa các mục lồng bên trong ra thành hàng và cột, tức là chuyển sang dữ liệu có cấu trúc. Bạn cần bước này khi muốn lọc, cộng hoặc dùng PivotTable trong Excel.
 
 #### Ví dụ minh hoạ
 
-Một công ty đặt mua ghế và giấy. Bạn cần lập bảng số lượng từng mặt hàng từ đơn sau.
+**Ví dụ 1. Một đơn cơm viết theo ba cách**
+
+Đơn D01 có hai món: 2 suất cơm gà và 1 suất cơm cá.
+
+**JSON** dùng dấu ngoặc và cặp tên trường, giá trị.
+
+```json
+{
+  "ma_don": "D01",
+  "mon": [
+    {"ten": "Cơm gà", "so_suat": 2},
+    {"ten": "Cơm cá", "so_suat": 1}
+  ]
+}
+```
+
+**XML** đặt mỗi giá trị giữa thẻ mở và thẻ đóng, chẳng hạn `<ten>` và `</ten>`.
+
+```xml
+<don>
+  <ma_don>D01</ma_don>
+  <mon>
+    <ten>Cơm gà</ten>
+    <so_suat>2</so_suat>
+  </mon>
+  <mon>
+    <ten>Cơm cá</ten>
+    <so_suat>1</so_suat>
+  </mon>
+</don>
+```
+
+**YAML** thụt đầu dòng để cho biết mục nào nằm trong mục nào. Mỗi dấu gạch ngang mở đầu một mục trong danh sách.
+
+```yaml
+ma_don: D01
+mon:
+  - ten: Cơm gà
+    so_suat: 2
+  - ten: Cơm cá
+    so_suat: 1
+```
+
+Cả ba đoạn chứa cùng một nội dung. Cộng số suất trong đoạn nào cũng được **2 + 1 = 3 suất**.
+
+| Cách viết | Thường gặp ở đâu |
+| --- | --- |
+| JSON | Dữ liệu các ứng dụng và trang web gửi cho nhau |
+| XML | Hoá đơn điện tử ở Việt Nam, dữ liệu trao đổi giữa các hệ thống lâu năm |
+| YAML | Tệp cấu hình, tức tệp ghi các thiết lập của phần mềm |
+
+YAML đúng là dữ liệu bán cấu trúc và dễ đọc. Trong thực tế, người ta chủ yếu dùng YAML để viết cấu hình, ít khi dùng để lưu lượng lớn dữ liệu như đơn hàng. Khi làm phân tích, bạn sẽ gặp JSON và XML nhiều hơn.
+
+**Ví dụ 2. Làm phẳng một đơn hàng để đưa vào Excel**
+
+Một công ty đặt mua ghế và giấy. Quản lý muốn có bảng Excel ghi số lượng từng mặt hàng, nên bạn cần làm phẳng đơn sau.
 
 ```json
 {"order_id": "OR-01", "customer": {"id": "CU-7", "segment": "Corporate"},
@@ -202,6 +258,7 @@ Câu hỏi “Mỗi dòng đại diện cho điều gì?” giúp bạn xác đ�
 
 - Sàn thương mại điện tử có thể gửi đơn hàng dạng JSON qua **API**. API là bộ quy tắc để một phần mềm gửi yêu cầu và nhận kết quả từ phần mềm khác.
 - Nhật ký truy cập là danh sách các lần người dùng truy cập ứng dụng. Mỗi lần truy cập có thể được ghi dưới dạng JSON với các trường khác nhau.
+- Hoá đơn điện tử người bán gửi cho bạn thường kèm một tệp XML. Phần mềm kế toán đọc các thẻ trong tệp này để lấy mã số thuế, tên hàng và số tiền.
 - Thư điện tử có các mục như người gửi, người nhận và chủ đề. Người viết có thể trình bày nội dung thư theo cách riêng.
 
 </Concept>
@@ -221,6 +278,20 @@ Khách nhắn “Hộp bánh móp mất một góc, may mà bánh bên trong v�
 Bạn đọc tin nhắn để biết hộp bị móp. Bạn xem ảnh để biết góc nào bị móp. Để đếm số phản hồi về bao bì, bạn cần ghi lại vấn đề được nhắc đến trong từng phản hồi.
 
 Việc lấy thông tin cần dùng từ nội dung gọi là **trích xuất thông tin**. Khi bạn đánh dấu tin nhắn trên là “Hộp bị móp”, bạn đang **gắn nhãn**, tức là dùng một tên gọi chung cho các phản hồi cùng nói về một vấn đề.
+
+**Phần lớn dữ liệu trên thế giới thuộc loại này.** Khoá Big Data của BKACAD dẫn con số **80 đến 90%** dữ liệu do các tổ chức tạo ra và thu thập. Hãng nghiên cứu thị trường IDC năm 2023 cũng ước tính tới 90%. Đây là số ước tính theo dung lượng, nên bạn chỉ cần nhớ ý “phần lớn”. Hãy nghĩ đến điện thoại của bạn: ảnh, video và tin nhắn thoại chiếm nhiều chỗ hơn hẳn danh bạ.
+
+**Loại dữ liệu này nhiều thông tin nhưng khó khai thác.** Bảng điểm cho biết khách chấm 2 sao. Lời bình luận cho biết vì sao khách chấm 2 sao. Muốn dùng lời bình luận, trước đây phải có người đọc từng câu, nên nhiều nơi lưu lại rồi bỏ đó. Vì vậy có người gọi đây là **dữ liệu tối** (dark data): có trong kho nhưng chưa ai dùng tới.
+
+**Nhiều công nghệ, trong đó có AI (trí tuệ nhân tạo), đang tập trung vào phần này.** Chúng giúp biến nội dung tự do thành cột dữ liệu để đếm và so sánh.
+
+| Nội dung gốc | Công nghệ có thể làm gì | Cột dữ liệu thu được |
+| --- | --- | --- |
+| Ảnh chụp hoá đơn | Nhận dạng chữ trong ảnh (OCR) | Ngày, tên hàng, số tiền |
+| Ghi âm cuộc gọi tổng đài | Chuyển giọng nói thành văn bản | Lý do gọi, thời lượng |
+| Bình luận của khách | AI đọc và gắn nhãn | Vấn đề được nhắc đến, khen hay chê |
+
+Máy vẫn có thể đọc sai hoặc gắn nhầm nhãn. Vì vậy bạn cần lấy một số dòng ra đọc lại và so với nhãn của máy trước khi dùng kết quả.
 
 #### Đặc điểm
 
@@ -1170,7 +1241,7 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 
 ### Tóm tắt
 
-- Dữ liệu có 3 dạng; chỉ dạng có cấu trúc là phân tích ngay được. Bán cấu trúc phải làm phẳng, phi cấu trúc phải trích xuất.
+- Dữ liệu có 3 dạng; dạng có cấu trúc dễ lọc và tính nhất. Bán cấu trúc truy vấn trực tiếp được, chỉ làm phẳng khi cần một bảng. Phi cấu trúc chiếm phần lớn dữ liệu và phải trích xuất thông tin trước khi đếm.
 - Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
 - Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau; hai nguồn lệch nhau thì kiểm tra định nghĩa trước.
 - Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
@@ -1182,7 +1253,7 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 2; dưới 8, đọc lại các khối có câu sai rồi làm lại.
 
 <Quiz client:visible id="w01-review" title="Bài test review Tuần 1 (10 câu)" questions={[
-  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "JSON có tên trường và lồng nhau: bán cấu trúc. Làm phẳng để mỗi sản phẩm thành một dòng rồi mới cộng." },
+  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi dùng PivotTable trong Excel để tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "JSON có tên trường và lồng nhau: bán cấu trúc. PivotTable cần một bảng, nên phải làm phẳng để mỗi sản phẩm thành một dòng. Nếu dùng cơ sở dữ liệu hỗ trợ JSON, bạn có thể truy vấn trực tiếp." },
   { q: "Phòng CSKH muốn biết bao nhiêu khách phàn nàn về giao hàng từ 5.000 bình luận tự do. Việc đầu tiên cần làm là gì?", options: ["Đếm số dòng của file bình luận", "Trích xuất chủ đề của từng bình luận thành một cột rồi mới đếm", "Tính độ dài trung bình của bình luận"], answer: 1, explain: "Dữ liệu phi cấu trúc: thông tin nằm trong nội dung, phải trích xuất ra cột trước khi đếm." },
   { q: "File bán hàng chỉ ghi các đơn đã thanh toán. Câu kết luận nào vượt quá phạm vi dữ liệu?", options: ["Doanh thu tháng này tăng 8% so với tháng trước", "Tỷ lệ khách vào web rồi bỏ đi đã giảm", "Sản phẩm A bán nhiều nhất tháng này"], answer: 1, explain: "Khách xem mà không mua không đi qua quy trình ghi nhận, nên file bán hàng không nói gì về họ." },
   { q: "Hai báo cáo cùng tháng cho hai con số Profit khác nhau. Bước kiểm tra đầu tiên hợp lý nhất?", options: ["Kiểm tra định nghĩa và quy tắc phân bổ chi phí của mỗi bên", "Lấy trung bình hai con số", "Tin báo cáo có con số lớn hơn"], answer: 0, explain: "Profit là cột tính ra theo quy tắc. Đổi quy tắc phân bổ là đổi con số, nên kiểm tra định nghĩa trước." },
@@ -1203,6 +1274,8 @@ Bài học trên đã đủ cho checkpoint. Các link dưới đây bằng tiế
 <ul class="further">
 <li><a href="https://en.wikipedia.org/wiki/Level_of_measurement" target="_blank" rel="noopener">Wikipedia: Level of measurement</a>: bốn thang đo nominal, ordinal, interval, ratio và các tranh luận quanh chúng.</li>
 <li><a href="https://www.json.org/json-en.html" target="_blank" rel="noopener">json.org</a>: mô tả ngắn gọn cú pháp JSON, có hình minh hoạ.</li>
+<li><a href="https://aws.amazon.com/compare/the-difference-between-yaml-and-json" target="_blank" rel="noopener">AWS: YAML và JSON khác nhau thế nào</a>: khi nào dùng cách viết nào.</li>
+<li><a href="https://blog.box.com/90-your-data-unstructured-and-its-full-untapped-value" target="_blank" rel="noopener">Box dẫn báo cáo của IDC (2023)</a>: nguồn của ước tính 90% dữ liệu là phi cấu trúc.</li>
 <li><a href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener">Python Tutorial, mục 3 "An Informal Introduction to Python"</a>: số, chuỗi, list trong tài liệu chính thức của Python.</li>
 <li><a href="https://www.py4e.com/lessons" target="_blank" rel="noopener">Python for Everybody</a>: khoá học miễn phí cho người mới, có video; chương 1 đến 9 tương ứng phần Python tuần này.</li>
 </ul>
