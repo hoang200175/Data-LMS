@@ -1,7 +1,7 @@
 ---
 week: 0
 title: Kiểm tra đầu vào và bài mở đầu
-minutes: 80
+minutes: 85
 goals:
   - "Ghi lại cách bạn đang nghĩ về 12 tình huống data hay gặp, trước khi học."
   - "Có mốc để so sánh ở Tuần 16: bạn đã thay đổi cách suy nghĩ thế nào."
@@ -12,12 +12,7 @@ import Concept from '../../components/Concept.astro';
 import Quiz from '../../components/Quiz.tsx';
 import Situation from '../../components/Situation.tsx';
 
-Tuần 0 có hai phần. Hãy làm theo đúng thứ tự, vì bài mở đầu có thể làm thay đổi câu trả lời của bạn.
-
-1. **Bài kiểm tra đầu vào** (khoảng 45 phút), ngay trên trang này.
-2. **Bài mở đầu: vì sao cần học dữ liệu** (khoảng 35 phút), ở các trang tiếp theo.
-
-Bài kiểm tra đo **mức xuất phát** của bạn. Có 12 tình huống, mỗi tình huống đại diện cho một cái bẫy chính của một phase trong lộ trình.
+Trước khi bắt đầu học, bạn hãy làm bài kiểm tra đầu vào ngay trên trang này để biết **mức xuất phát** của mình. Bài kiểm tra gồm 12 tình huống thường gặp khi làm việc với số liệu. Bạn nên làm xong bài kiểm tra rồi mới đọc bài mở đầu ở các trang sau, vì nội dung bài mở đầu có thể làm thay đổi câu trả lời của bạn.
 
 **Cách làm:**
 
@@ -31,17 +26,19 @@ Câu trả lời được lưu trên trình duyệt của máy này, nên hãy d
 
 ## Bài mở đầu. Vì sao cần học dữ liệu
 
-Sáng nay bạn đã tạo ra bao nhiêu dữ liệu? Bài này gồm 5 khối đọc, 1 bộ câu hỏi nhanh và 1 tình huống. Chưa cần biết công thức hay phần mềm nào.
+Mỗi ngày, chúng ta vừa tạo ra dữ liệu vừa sử dụng dữ liệu do người khác tạo ra, dù nhiều khi không để ý. Hiểu được dữ liệu đến từ đâu và có thể giúp gì cho công việc là bước đầu tiên trước khi học cách phân tích.
 
-<Concept id="c-intro-life" title="Dữ liệu trong cuộc sống hằng ngày" summary="Mỗi lần bạn trả tiền, gọi xe hay xem bản đồ, một hệ thống ghi lại việc đó. Những gì được ghi lại là dữ liệu.">
+<Concept id="c-intro-life" title="Dữ liệu trong cuộc sống hằng ngày" summary="Khi bạn thanh toán bằng điện thoại, gọi xe hoặc mở bản đồ tìm đường, các ứng dụng đều lưu lại thông tin về việc bạn vừa làm, và những thông tin được lưu lại đó chính là dữ liệu.">
 
 #### Khái niệm
 
-**Dữ liệu** là những gì được ghi lại về một sự việc, một người hoặc một vật. Dữ liệu có thể là con số, chữ viết, hình ảnh hoặc âm thanh.
+**Dữ liệu** là những gì được ghi lại về một sự việc, một người hoặc một vật. Dữ liệu không chỉ gồm các con số mà còn có thể là chữ viết, hình ảnh hoặc âm thanh, miễn là nó giúp chúng ta biết thêm về điều đã xảy ra.
 
 #### Mô tả
 
 **Tìm hiểu dữ liệu qua một buổi sáng đi làm.**
+
+Hãy thử nhớ lại một buổi sáng bình thường, từ lúc bạn thức dậy đến lúc bắt đầu làm việc. Bảng dưới đây liệt kê một vài việc quen thuộc và cho thấy mỗi việc để lại dữ liệu gì.
 
 | Việc bạn làm | Dữ liệu được ghi lại | Dữ liệu đó giúp gì |
 | --- | --- | --- |
@@ -50,43 +47,45 @@ Sáng nay bạn đã tạo ra bao nhiêu dữ liệu? Bài này gồm 5 khối �
 | 7:40 Quét mã QR mua cà phê | Giờ mua, số tiền, tên quán | Bạn biết mỗi tháng chi bao nhiêu cho cà phê |
 | 8:00 Quẹt thẻ vào công ty | Mã nhân viên, giờ vào | Phòng nhân sự tính công |
 
-Mới 8 giờ sáng, bạn đã để lại dữ liệu ở ít nhất bốn hệ thống.
+Như vậy, dù ngày làm việc mới chỉ bắt đầu, thông tin về bạn đã được lưu ở ít nhất bốn hệ thống khác nhau, và mỗi hệ thống dùng thông tin đó cho một mục đích riêng.
 
 #### Đặc điểm
 
-- **Dữ liệu thường là sản phẩm phụ.** Bạn quét mã để trả tiền. Dữ liệu tự sinh ra theo.
-- **Một dòng riêng lẻ ít giá trị.** Một ly cà phê 35 nghìn đồng không nói lên điều gì. Sáu tháng mua cà phê cho thấy một thói quen.
-- **Dữ liệu chỉ ghi một phần sự việc.** Nếu bạn trả tiền mặt, ứng dụng ngân hàng không biết bạn đã mua cà phê.
+- **Dữ liệu thường được sinh ra trong lúc chúng ta làm một việc khác.** Khi quét mã, mục đích của bạn là trả tiền cho ly cà phê, nhưng ngân hàng đồng thời lưu lại thời gian, số tiền và nơi nhận tiền của giao dịch đó.
+- **Dữ liệu có ích hơn khi được tích luỹ theo thời gian.** Một lần mua cà phê giá 35 nghìn đồng không cho biết nhiều điều, nhưng nếu xem lại các lần mua trong sáu tháng, bạn sẽ nhận ra thói quen chi tiêu của mình.
+- **Dữ liệu chỉ phản ánh phần sự việc đã được ghi lại.** Nếu hôm nay bạn trả bằng tiền mặt, lịch sử giao dịch của ngân hàng sẽ không có lần mua này, mặc dù bạn vẫn mua cà phê như mọi ngày.
 
 #### Ví dụ minh hoạ
 
-Bạn mua cà phê 22 ngày trong tháng, mỗi ngày một ly 35 nghìn đồng.
+Giả sử lịch sử giao dịch cho thấy tháng vừa rồi bạn mua cà phê vào 22 ngày đi làm, mỗi ngày một ly giá 35 nghìn đồng. Bạn muốn biết mình đang chi bao nhiêu tiền cho cà phê và có nên thay đổi thói quen này hay không.
 
-**Bước 1. Tính tiền một tháng.** 22 × 35 nghìn = **770 nghìn đồng**.
+**Bước 1. Tính tiền một tháng.** Lấy số ngày mua nhân với giá một ly, bạn có 22 × 35 nghìn = **770 nghìn đồng**.
 
-**Bước 2. Tính tiền một năm.** 770 nghìn × 12 = 9.240 nghìn, tức **9,24 triệu đồng**.
+**Bước 2. Tính tiền một năm.** Nếu tháng nào cũng mua như vậy, số tiền trong một năm là 770 nghìn × 12 = 9.240 nghìn, tức **9,24 triệu đồng**.
 
-**Bước 3. Dùng con số để quyết định.** Nếu tự pha 2 ngày mỗi tuần, tức khoảng 8 ngày mỗi tháng, bạn bớt được 8 × 35 nghìn = **280 nghìn đồng mỗi tháng**, chưa trừ tiền cà phê tự pha.
+**Bước 3. Dùng con số để quyết định.** Nếu bạn tự pha cà phê 2 ngày mỗi tuần, tức là khoảng 8 ngày mỗi tháng, thì số tiền mua ngoài giảm được 8 × 35 nghìn = **280 nghìn đồng mỗi tháng**, chưa trừ chi phí mua cà phê về tự pha.
 
-Từ những lần quét mã, bạn đã có căn cứ để chọn. Cả khoá học lặp lại đúng việc này với dữ liệu lớn hơn.
+Nhờ những lần quét mã được lưu lại, bạn có căn cứ cụ thể để quyết định thay vì chỉ có cảm giác rằng mình đang tiêu hơi nhiều. Công việc phân tích dữ liệu ở công ty cũng đi theo trình tự này, chỉ khác là lượng dữ liệu lớn hơn và câu hỏi phức tạp hơn.
 
 #### Ví dụ nghiệp vụ
 
-- Hãng bay ghi lại mỗi lượt đặt chỗ: ngày đặt, chặng bay, hạng vé, giá vé.
-- Siêu thị ghi lại từng món trong mỗi hoá đơn.
-- Tổng đài ghi lại giờ gọi, thời lượng và lý do khách gọi.
+- Hãng hàng không lưu thông tin của từng lượt đặt chỗ, gồm ngày đặt, chặng bay, hạng vé và giá vé, để biết chặng nào đang bán tốt và chặng nào còn nhiều ghế trống.
+- Siêu thị lưu từng mặt hàng trong mỗi hoá đơn để biết khách thường mua những món nào cùng nhau và khi nào cần nhập thêm hàng.
+- Tổng đài lưu giờ gọi, thời lượng và lý do khách gọi để bố trí đủ nhân viên vào những khung giờ đông khách.
 
 </Concept>
 
-<Concept id="c-intro-oil" title="Vì sao dữ liệu được ví như dầu mỏ của thời đại mới" summary="Dầu thô phải qua lọc mới dùng được. Dữ liệu cũng phải được làm sạch và phân tích thì mới sinh ra giá trị.">
+<Concept id="c-intro-oil" title="Vì sao dữ liệu được ví như dầu mỏ của thời đại mới" summary="Dầu thô phải được lọc và chế biến thì mới trở thành xăng, và dữ liệu cũng vậy: chỉ khi được làm sạch và phân tích, dữ liệu mới giúp con người ra quyết định hoặc tạo ra doanh thu.">
 
 #### Khái niệm
 
-Câu **“Dữ liệu là dầu mỏ mới”** (data is the new oil) được cho là của nhà toán học người Anh Clive Humby, nói năm 2006. Câu này có hai ý: dữ liệu là một nguồn tài nguyên quý, và nó chỉ có giá trị sau khi được xử lý.
+Câu **“Dữ liệu là dầu mỏ mới”** (data is the new oil) được cho là của nhà toán học người Anh Clive Humby, nói năm 2006. Câu nói này muốn nhấn mạnh rằng dữ liệu là một nguồn tài nguyên quý, nhưng giống như dầu thô, dữ liệu chỉ thực sự có giá trị sau khi được xử lý.
 
 #### Mô tả
 
 **Tìm hiểu câu ví von này qua đường đi của một thùng dầu.**
+
+Dầu vừa khai thác từ lòng đất chưa thể đổ vào xe để chạy, mà phải trải qua nhiều công đoạn mới thành sản phẩm bán được. Dữ liệu cũng đi qua những công đoạn tương tự, như bảng so sánh dưới đây.
 
 | Dầu mỏ | Dữ liệu |
 | --- | --- |
@@ -95,38 +94,38 @@ Câu **“Dữ liệu là dầu mỏ mới”** (data is the new oil) được c
 | Chế biến thành xăng, nhựa | Phân tích thành báo cáo, dự báo, gợi ý |
 | Bán cho người cần | Dùng để ra quyết định hoặc tạo dịch vụ mới |
 
-Phép ví von có một chỗ không khớp. Dầu đốt xong là hết. Một bộ dữ liệu có thể được nhiều phòng ban dùng nhiều lần cho nhiều câu hỏi khác nhau.
+Tuy vậy, dữ liệu khác dầu mỏ ở một điểm quan trọng. Dầu đốt xong thì không còn nữa, trong khi cùng một bộ dữ liệu có thể được nhiều phòng ban sử dụng nhiều lần để trả lời những câu hỏi khác nhau.
 
 #### Đặc điểm
 
-- **Dữ liệu thô chưa tạo ra tiền.** Một kho đầy tệp không ai mở chỉ tốn chỗ lưu.
-- **Giá trị đến từ việc trả lời được câu hỏi.** Càng gắn với một quyết định cụ thể, dữ liệu càng có ích.
-- **Đi kèm trách nhiệm.** Dữ liệu về khách hàng là thông tin riêng tư. Thu thập và sử dụng phải đúng luật và đúng mục đích đã báo với khách.
+- **Dữ liệu chưa được khai thác thì chưa tạo ra giá trị.** Nếu công ty lưu rất nhiều tệp dữ liệu nhưng không ai mở ra sử dụng, công ty chỉ tốn thêm chi phí lưu trữ mà không thu được lợi ích gì.
+- **Dữ liệu có giá trị khi giúp trả lời một câu hỏi cụ thể.** Cùng một bảng bán hàng sẽ có ích hơn nhiều nếu người xem biết mình đang cần quyết định điều gì, chẳng hạn nên nhập thêm mặt hàng nào cho tháng sau.
+- **Sử dụng dữ liệu luôn đi kèm trách nhiệm.** Thông tin về khách hàng là thông tin riêng tư, vì vậy doanh nghiệp phải thu thập và sử dụng theo đúng quy định của pháp luật và đúng mục đích đã thông báo với khách.
 
 #### Ví dụ minh hoạ
 
-**Một công ty kiếm tiền nhờ dữ liệu như thế nào?** Facebook và Instagram cho dùng miễn phí. Công ty mẹ là Meta dùng dữ liệu về sở thích và hành vi để đưa quảng cáo đến đúng nhóm người, rồi thu tiền của bên quảng cáo.
+**Một công ty kiếm tiền nhờ dữ liệu như thế nào?** Hầu hết mọi người dùng Facebook và Instagram mà không phải trả tiền. Meta, công ty mẹ của hai mạng xã hội này, dựa vào dữ liệu về sở thích và hành vi của người dùng để đưa quảng cáo đến đúng nhóm người có khả năng quan tâm, rồi thu tiền từ các doanh nghiệp muốn quảng cáo.
 
 **Bước 1. Lấy số liệu.** Năm 2025, Meta có tổng doanh thu khoảng 201,0 tỷ USD. Trong đó, quảng cáo mang về khoảng 196,2 tỷ USD.
 
-**Bước 2. Tính tỷ trọng.** 196,2 / 201,0 ≈ **97,6%**.
+**Bước 2. Tính tỷ trọng.** Lấy doanh thu quảng cáo chia cho tổng doanh thu, ta được 196,2 / 201,0 ≈ **97,6%**.
 
-**Bước 3. Đọc kết quả.** Cứ 100 USD doanh thu của Meta thì gần 98 USD đến từ quảng cáo. Dữ liệu người dùng giúp quảng cáo đó nhắm đúng người hơn, nên đáng tiền hơn.
+**Bước 3. Đọc kết quả.** Trong mỗi 100 USD doanh thu của Meta, có gần 98 USD đến từ quảng cáo. Các doanh nghiệp sẵn sàng trả tiền vì dữ liệu người dùng giúp quảng cáo của họ đến được với đúng người cần xem.
 
-Google cũng theo cách này: quảng cáo chiếm khoảng 73% doanh thu năm 2025 của công ty mẹ Alphabet.
+Google cũng có cách kiếm tiền tương tự, với quảng cáo chiếm khoảng 73% doanh thu năm 2025 của công ty mẹ Alphabet.
 
-**Các công ty này giàu đến mức nào?** Danh sách 500 người giàu nhất thế giới năm 2026 trong khoá Big Data của BKACAD cho thấy **7 trong 10 người đứng đầu** thuộc ngành công nghệ. Vị trí thứ 2 đến thứ 5 lần lượt là hai nhà sáng lập Google, người sáng lập Amazon và người sáng lập Facebook. Cả ba công ty đều dựa nhiều vào dữ liệu người dùng để bán quảng cáo hoặc gợi ý hàng. Danh sách này không chứng minh rằng cứ có dữ liệu là giàu. Họ còn có sản phẩm tốt, vốn lớn và nhiều năm đầu tư.
+**Các công ty này giàu đến mức nào?** Danh sách 500 người giàu nhất thế giới năm 2026 trong khoá Big Data của BKACAD cho thấy **7 trong 10 người đứng đầu** thuộc ngành công nghệ. Vị trí thứ 2 đến thứ 5 lần lượt là hai nhà sáng lập Google, người sáng lập Amazon và người sáng lập Facebook. Cả ba công ty đều dựa nhiều vào dữ liệu người dùng để bán quảng cáo hoặc gợi ý hàng. Tuy nhiên, danh sách này không chứng minh rằng cứ có dữ liệu là sẽ giàu, vì những công ty đó còn có sản phẩm tốt, nguồn vốn lớn và nhiều năm đầu tư.
 
 #### Ví dụ nghiệp vụ
 
 - **Bán lẻ:** chuỗi siêu thị Tesco ở Anh ra mắt thẻ khách hàng Clubcard năm 1995. Dữ liệu từ thẻ cho biết ai hay mua gì, nhờ đó siêu thị gửi phiếu giảm giá hợp với từng nhóm khách.
-- **Gọi xe:** Uber và Grab lớn lên từ dịch vụ chở khách, dù phần lớn xe là của tài xế. Thứ họ làm tốt là dùng dữ liệu vị trí và nhu cầu để ghép khách với tài xế gần đó và ước tính giá, giờ đến.
-- **AI (trí tuệ nhân tạo):** các công cụ như ChatGPT hay Gemini học từ lượng văn bản khổng lồ. Slide của khoá Big Data có câu: nếu dữ liệu là dầu mỏ thì AI là động cơ.
+- **Gọi xe:** Uber và Grab lớn lên từ dịch vụ chở khách, dù phần lớn xe là của tài xế. Hai công ty này sử dụng dữ liệu về vị trí và nhu cầu đi lại để ghép khách với tài xế ở gần, đồng thời ước tính giá cước và thời gian đến nơi.
+- **AI (trí tuệ nhân tạo):** các công cụ như ChatGPT hay Gemini học từ lượng văn bản khổng lồ. Tài liệu khoá Big Data ví dữ liệu như dầu mỏ, còn AI như động cơ chạy bằng nguồn dầu đó.
 - **Cả nền kinh tế:** theo cơ quan thống kê quốc gia, kinh tế số ước đạt **14,02% GDP** của Việt Nam năm 2025, tăng từ 12,87% năm 2021. GDP là tổng giá trị hàng hoá và dịch vụ cuối cùng làm ra trong nước. Kinh tế số rộng hơn dữ liệu, vì còn gồm cả thiết bị, phần mềm và viễn thông.
 
 </Concept>
 
-<Concept id="c-intro-ddd" title="Quyết định dựa trên dữ liệu thay cho chỉ dựa vào kinh nghiệm" summary="Kinh nghiệm giúp đặt câu hỏi và đoán câu trả lời. Dữ liệu giúp kiểm tra xem phỏng đoán đó có đúng không.">
+<Concept id="c-intro-ddd" title="Quyết định dựa trên dữ liệu thay cho chỉ dựa vào kinh nghiệm" summary="Kinh nghiệm giúp chúng ta đặt đúng câu hỏi và đưa ra phỏng đoán ban đầu, còn dữ liệu giúp kiểm tra xem phỏng đoán đó có đúng với thực tế hay không.">
 
 #### Khái niệm
 
@@ -136,55 +135,55 @@ Google cũng theo cách này: quảng cáo chiếm khoảng 73% doanh thu năm 2
 
 **Tìm hiểu cách quyết định này qua việc nạp tiền cho một máy ATM.**
 
-Bạn phụ trách nạp tiền cho một máy ATM. Nạp ít thì khách không rút được. Nạp nhiều thì tiền nằm không trong máy.
+Giả sử bạn phụ trách nạp tiền cho một máy ATM. Nếu nạp quá ít, máy sẽ hết tiền và khách không rút được. Nếu nạp quá nhiều, một khoản tiền lớn sẽ nằm trong máy mà không sinh lời. Bạn có thể quyết định số tiền cần nạp theo một trong hai cách sau.
 
-- **Theo thói quen:** “Trước giờ ngày nào cũng nạp 300 triệu đồng.”
-- **Theo dữ liệu:** xem mỗi thứ trong tuần khách thường rút bao nhiêu, rồi nạp theo mức đó.
+- **Quyết định theo thói quen:** bạn nạp 300 triệu đồng mỗi ngày vì từ trước đến nay mọi người vẫn làm như vậy.
+- **Quyết định theo dữ liệu:** bạn xem lại lịch sử rút tiền để biết khách thường rút bao nhiêu vào từng ngày trong tuần, rồi điều chỉnh số tiền nạp cho phù hợp với từng ngày.
 
 #### Đặc điểm
 
-- **Kinh nghiệm vẫn cần.** Người có kinh nghiệm biết nên hỏi gì và nhận ra con số vô lý.
-- **Trí nhớ hay thiên về chuyện nổi bật.** Bạn nhớ hôm máy hết tiền. Bạn khó nhớ 50 hôm máy còn thừa.
-- **Người khác kiểm tra lại được.** Hai người cùng xem một bảng số sẽ dễ thống nhất hơn hai người cùng kể kinh nghiệm.
-- **Dữ liệu cũng có thể sai hoặc thiếu.** Phần lớn khoá học dạy bạn phát hiện điều đó.
+- **Kinh nghiệm vẫn rất cần thiết.** Người làm lâu năm biết nên đặt câu hỏi nào và thường nhận ra ngay khi một con số có vẻ vô lý.
+- **Trí nhớ của con người thường thiên về những chuyện nổi bật.** Bạn sẽ nhớ rất rõ hôm máy hết tiền và khách phàn nàn, nhưng khó nhớ được những hôm máy còn thừa nhiều tiền, vì vậy cảm nhận của bạn có thể khác với thực tế.
+- **Quyết định dựa trên dữ liệu dễ kiểm tra và dễ trao đổi hơn.** Khi cùng xem một bảng số liệu, mọi người có thể chỉ ra chỗ chưa hợp lý, trong khi rất khó xác định kinh nghiệm của ai đúng hơn.
+- **Dữ liệu cũng có thể sai hoặc thiếu.** Vì vậy, trong khoá học này bạn sẽ học cả cách kiểm tra chất lượng dữ liệu trước khi dựa vào đó để kết luận.
 
 #### Ví dụ minh hoạ
 
-Bảng dưới lấy từ bộ dữ liệu ATM Việt Nam trong khoá Big Data của BKACAD. Mỗi số là số tiền khách rút **trung bình một ngày** trong năm 2025 tại một máy, tính bằng triệu đồng.
+Bảng dưới đây được tính từ bộ dữ liệu ATM Việt Nam trong khoá Big Data của BKACAD. Mỗi con số cho biết số tiền khách rút **trung bình một ngày** trong năm 2025 tại một máy, tính bằng triệu đồng.
 
 | Hai | Ba | Tư | Năm | Sáu | Bảy | Chủ nhật |
 | --- | --- | --- | --- | --- | --- | --- |
 | 274 | 293 | 292 | 306 | 343 | 366 | 221 |
 
-**Bước 1. So với thói quen.** Trung bình cả năm là khoảng 299 triệu đồng mỗi ngày. Mức nạp 300 triệu nghe có vẻ vừa đủ.
+**Bước 1. So với thói quen.** Trung bình cả năm là khoảng 299 triệu đồng mỗi ngày. Nếu chỉ nhìn con số này, mức nạp 300 triệu đồng mỗi ngày có vẻ vừa đủ.
 
-**Bước 2. Xem từng thứ.** Thứ Bảy, khách rút trung bình 366 triệu, nên máy thiếu khoảng 366 − 300 = **66 triệu**. Chủ nhật, khách rút 221 triệu, nên máy thừa khoảng 300 − 221 = **79 triệu**.
+**Bước 2. Xem riêng từng ngày trong tuần.** Vào thứ Bảy, khách rút trung bình 366 triệu đồng, nên máy thiếu khoảng 366 − 300 = **66 triệu đồng**. Ngược lại, vào Chủ nhật khách chỉ rút trung bình 221 triệu đồng, nên máy thừa khoảng 300 − 221 = **79 triệu đồng**.
 
-**Bước 3. Đổi cách làm.** Bạn đề xuất nạp nhiều hơn cho thứ Sáu và thứ Bảy, ít hơn cho Chủ nhật.
+**Bước 3. Đổi cách làm.** Từ kết quả trên, bạn có thể đề xuất nạp nhiều tiền hơn cho thứ Sáu và thứ Bảy, đồng thời giảm số tiền nạp cho Chủ nhật.
 
-**Bước 4. Kiểm tra lại.** Đây mới là số trung bình. Có những ngày khách rút nhiều hơn hẳn: ngày cao nhất năm 2025 là khoảng 673 triệu đồng. Vì vậy bạn cần thêm tiền dự phòng. Tuần 4 và Tuần 14 sẽ dạy cách tính.
+**Bước 4. Kiểm tra lại.** Các con số trên chỉ là mức trung bình, trong khi có những ngày khách rút nhiều hơn hẳn, chẳng hạn ngày cao nhất của năm 2025 lên tới khoảng 673 triệu đồng. Vì vậy, bạn vẫn cần thêm một khoản dự phòng, và cách ước tính khoản này sẽ được học ở Tuần 4 và Tuần 14.
 
 #### Ví dụ nghiệp vụ
 
 Nghiên cứu của Brynjolfsson, Hitt và Kim (2011) khảo sát 179 công ty lớn. Nhóm công ty ra quyết định dựa trên dữ liệu có năng suất **cao hơn 5 đến 6%** so với mức dự kiến từ vốn đầu tư và công nghệ họ đang có.
 
-Một công ty cụ thể có thể không đạt mức này. Tuần 9 sẽ chỉ cách đọc những kết quả kiểu “nhóm A cao hơn nhóm B”.
+Kết quả này nói về mức chung của cả nhóm, nên không có nghĩa là công ty nào dùng dữ liệu cũng tăng được năng suất như vậy. Ở Tuần 9, bạn sẽ học cách đọc những kết quả so sánh giữa hai nhóm như thế này.
 
 </Concept>
 
-<Concept id="c-intro-mindset" title="Tư duy về số liệu quan trọng hơn công cụ" summary="Excel, SQL hay Python giúp tính nhanh. Bạn vẫn phải tự biết cần tính gì, so với gì và con số gắn với sự việc nào.">
+<Concept id="c-intro-mindset" title="Tư duy về số liệu quan trọng hơn công cụ" summary="Excel, SQL hay Python giúp bạn tính toán nhanh hơn, nhưng bạn vẫn phải tự xác định cần tính con số nào, so sánh với điều gì và con số đó phản ánh sự việc nào ngoài thực tế.">
 
 #### Khái niệm
 
-**Tư duy về số liệu** là thói quen đi từ câu hỏi đến con số, rồi từ con số quay lại sự việc ngoài đời. **Công cụ** như Excel, SQL hay Python chỉ giúp bước tính toán ở giữa nhanh hơn.
+**Tư duy về số liệu** là thói quen bắt đầu từ một câu hỏi, tìm con số có thể trả lời câu hỏi đó, rồi giải thích con số bằng những gì đang diễn ra ngoài thực tế. Các **công cụ** như Excel, SQL hay Python chỉ giúp phần tính toán nhanh và chính xác hơn, còn việc đặt câu hỏi và giải thích kết quả vẫn thuộc về người phân tích.
 
 #### Mô tả
 
 **Tìm hiểu sự khác nhau qua chuyện nấu ăn.**
 
-Mua một bộ dao tốt không làm bạn nấu ngon hơn ngay. Bạn cần biết món đó cần gì, nếm thử và chỉnh lại. Dữ liệu cũng vậy: biết dùng hàm `SUMIF` là biết dùng dao. Biết nên cộng cột nào và kết quả có hợp lý không là biết nấu.
+Một bộ dao tốt không giúp bạn nấu ngon hơn ngay, vì bạn còn phải biết món ăn cần nguyên liệu gì, nếm thử và điều chỉnh gia vị. Làm việc với dữ liệu cũng tương tự như vậy. Biết dùng hàm `SUMIF` trong Excel giống như biết dùng dao, còn biết nên cộng cột nào và nhận ra kết quả có hợp lý hay không mới giống như biết nấu ăn.
 
-Khi nói một điều dựa trên dữ liệu, hãy đi đủ bốn bước.
+Khi muốn trình bày một ý kiến dựa trên dữ liệu, bạn nên đi đủ bốn bước sau.
 
 1. **Nhận định:** bạn muốn nói điều gì?
 2. **Dẫn chứng:** con số nào cho thấy điều đó?
@@ -193,51 +192,53 @@ Khi nói một điều dựa trên dữ liệu, hãy đi đủ bốn bước.
 
 #### Đặc điểm
 
-- **Con số đứng một mình không có nghĩa.** “Doanh thu 5 tỷ” là nhiều hay ít còn tuỳ tháng trước và mục tiêu.
-- **Tách điều đã biết khỏi điều đang đoán.** Con số là điều đã biết. Nguyên nhân thường là phỏng đoán cho đến khi được kiểm tra.
-- **Công cụ thay đổi, cách nghĩ ở lại.** Đổi từ Excel sang phần mềm khác, bạn vẫn dùng bốn câu hỏi trên.
+- **Một con số chỉ có ý nghĩa khi được so sánh.** Nếu chỉ nghe “doanh thu tháng này là 5 tỷ đồng”, bạn chưa thể biết đó là cao hay thấp cho đến khi so với tháng trước hoặc so với mục tiêu.
+- **Cần phân biệt điều đã biết với điều đang phỏng đoán.** Mức tăng hay giảm là điều bạn tính được từ dữ liệu, còn nguyên nhân thường mới chỉ là phỏng đoán cho đến khi được kiểm tra.
+- **Cách suy nghĩ này dùng được với mọi công cụ.** Khi chuyển từ Excel sang một phần mềm khác, bạn phải học lại thao tác, nhưng bốn bước ở trên vẫn giữ nguyên.
 
 #### Ví dụ minh hoạ
 
-Đồng nghiệp nói: “Dạo này người ta ít rút tiền mặt lắm.” Bạn kiểm tra bằng số tiền rút trung bình mỗi ngày của máy ATM ở khối trước.
+Một đồng nghiệp nhận xét rằng dạo này mọi người ít rút tiền mặt hơn trước. Để kiểm tra nhận xét này, bạn xem lại số tiền rút trung bình mỗi ngày tại máy ATM trong bài trước.
 
 | Năm | 2019 | 2020 | 2023 | 2024 |
 | --- | --- | --- | --- | --- |
 | Triệu đồng mỗi ngày | 609,6 | 429,9 | 574,8 | 402,8 |
 
-**Bước 1. Nhận định.** Tiền rút tại máy này đã giảm.
+**Bước 1. Nhận định.** Số tiền khách rút tại máy ATM này đã giảm so với trước.
 
 **Bước 2. Dẫn chứng và so sánh.**
 
 - Năm 2020 so với 2019: (429,9 − 609,6) / 609,6 ≈ **−29,5%**.
 - Năm 2024 so với 2023: (402,8 − 574,8) / 574,8 ≈ **−29,9%**.
 
-**Bước 3. Liên kết với sự việc.** Hai lần giảm gần bằng nhau nhưng bối cảnh khác nhau. Năm 2020 có dịch COVID-19, người dân ít ra ngoài. Năm 2024 không có giãn cách. Một khả năng là nhiều người chuyển sang quét mã QR.
+**Bước 3. Liên kết với sự việc.** Hai lần giảm có mức gần bằng nhau nhưng diễn ra trong bối cảnh rất khác nhau. Năm 2020, dịch COVID-19 khiến người dân ít ra ngoài. Năm 2024 không còn giãn cách xã hội, nên một khả năng là nhiều người đã chuyển sang thanh toán bằng mã QR.
 
-**Bước 4. Kiểm tra lại.** Đây là dữ liệu của **một** máy. Có thể gần đó mới mở thêm một máy khác. Bạn nên nói: “Tại máy này, tiền rút trung bình mỗi ngày năm 2024 giảm khoảng 30% so với 2023. Có thể do khách chuyển sang thanh toán không tiền mặt, cần xem thêm các máy khác.”
+**Bước 4. Kiểm tra lại.** Bộ dữ liệu này chỉ có **một** máy ATM, và số tiền rút cũng có thể giảm vì gần đó vừa có thêm một máy khác. Vì vậy, bạn nên trình bày như sau: “Tại máy này, số tiền rút trung bình mỗi ngày của năm 2024 giảm khoảng 30% so với năm 2023. Nguyên nhân có thể là khách chuyển sang thanh toán không dùng tiền mặt, nhưng cần xem thêm dữ liệu của các máy khác để khẳng định.”
 
-Phần mềm tính hai phép chia trên trong một giây. Việc tìm ra bối cảnh và nói đúng mức là phần của bạn.
+Phần mềm có thể tính hai phép chia ở trên gần như ngay lập tức, nhưng không thể thay bạn tìm hiểu bối cảnh và cân nhắc nên kết luận đến mức nào.
 
 #### Ví dụ nghiệp vụ
 
 | Cách nói thường gặp | Cách nói có dẫn chứng |
 | --- | --- |
-| “Chiến dịch chạy tốt lắm.” | “Chiến dịch mang về 480 đơn, so với 400 đơn của tháng trước, tăng 20%. Tháng này có thêm ngày lễ nên cần tách ảnh hưởng của ngày lễ.” |
+| “Chiến dịch tháng này chạy rất tốt.” | “Chiến dịch mang về 480 đơn, so với 400 đơn của tháng trước, tăng 20%. Tháng này có thêm ngày lễ nên cần tách ảnh hưởng của ngày lễ.” |
 | “Khách toàn chê giao chậm.” | “Trong 200 phản hồi tháng này, 58 phản hồi chê giao chậm, chiếm 29%.” |
 
-Số liệu trong bảng này là số giả định.
+Các số liệu trong bảng này là số giả định để minh hoạ.
 
 </Concept>
 
-<Concept id="c-intro-map" title="Bốn câu hỏi của người làm dữ liệu và bản đồ khoá học" summary="Chuyện gì đã xảy ra? Vì sao? Sắp tới sẽ thế nào? Nên làm gì? Lộ trình 16 tuần đi lần lượt qua bốn câu hỏi này.">
+<Concept id="c-intro-map" title="Bốn câu hỏi của người làm dữ liệu và bản đồ khoá học" summary="Người làm dữ liệu thường phải cho biết chuyện gì đã xảy ra, vì sao xảy ra, sắp tới sẽ thế nào và nên làm gì. Lộ trình 16 tuần được sắp xếp để bạn lần lượt học cách trả lời bốn câu hỏi này.">
 
 #### Khái niệm
 
-Người làm dữ liệu thường trả lời bốn loại câu hỏi, từ dễ đến khó. Mỗi loại ứng với một kiểu phân tích.
+Hầu hết các câu hỏi trong công việc phân tích dữ liệu thuộc một trong bốn loại, thường được sắp xếp từ dễ đến khó. Mỗi loại câu hỏi ứng với một kiểu phân tích riêng.
 
 #### Mô tả
 
 **Tìm hiểu bốn câu hỏi qua một lần đi khám bệnh.**
+
+Khi bạn đi khám vì bị sốt, bác sĩ cũng lần lượt trả lời bốn câu hỏi này trước khi kê đơn thuốc.
 
 | Câu hỏi | Ở phòng khám | Kiểu phân tích |
 | --- | --- | --- |
@@ -248,18 +249,18 @@ Người làm dữ liệu thường trả lời bốn loại câu hỏi, từ d�
 
 #### Đặc điểm
 
-- **Câu sau dựa vào câu trước.** Đo nhầm nhiệt độ thì chẩn đoán dễ sai theo.
-- **Mô tả tốt đã rất có ích.** Nhiều câu hỏi hằng ngày chỉ cần biết đúng chuyện gì đã xảy ra.
-- **Câu “vì sao” dễ sai nhất.** Hai việc xảy ra cùng lúc chưa chắc việc này gây ra việc kia.
+- **Câu trả lời sau thường dựa vào câu trả lời trước.** Nếu nhiệt độ đo được đã sai thì chẩn đoán và cách điều trị cũng dễ sai theo.
+- **Chỉ riêng việc mô tả đúng cũng đã rất có ích.** Nhiều câu hỏi hằng ngày trong công việc chỉ cần biết chính xác chuyện gì đã xảy ra, chưa cần đến dự báo hay đề xuất.
+- **Câu hỏi “vì sao” là câu dễ trả lời sai nhất.** Khi hai việc xảy ra cùng một lúc, chúng ta dễ cho rằng việc này gây ra việc kia, trong khi có thể cả hai đều do một nguyên nhân khác.
 
 #### Ví dụ nghiệp vụ
 
 **Bốn câu hỏi với máy ATM:**
 
-1. **Mô tả:** thứ Bảy khách rút nhiều nhất, Chủ nhật ít nhất.
-2. **Chẩn đoán:** vì sao năm 2024 giảm gần 30%?
-3. **Dự báo:** tuần sau mỗi ngày khách rút khoảng bao nhiêu?
-4. **Đề xuất:** nạp bao nhiêu tiền, vào ngày nào?
+1. **Mô tả:** Khách rút tiền nhiều nhất và ít nhất vào ngày nào trong tuần?
+2. **Chẩn đoán:** Vì sao số tiền rút của năm 2024 giảm gần 30% so với năm 2023?
+3. **Dự báo:** Trong tuần tới, mỗi ngày khách sẽ rút khoảng bao nhiêu tiền?
+4. **Đề xuất:** Ngân hàng nên nạp bao nhiêu tiền vào máy và nạp vào những ngày nào?
 
 **Bạn sẽ học gì trong 16 tuần:**
 
