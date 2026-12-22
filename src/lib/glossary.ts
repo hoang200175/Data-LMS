@@ -2,8 +2,9 @@
 export type Term = { en: string; vi: string; def: string; week: number };
 
 export const GLOSSARY: Term[] = [
+  { en: 'Data-driven decision', vi: 'Quyết định dựa trên dữ liệu', def: 'Dùng dữ liệu để kiểm tra kinh nghiệm và chọn phương án, thay vì chỉ dựa vào cảm nhận.', week: 0 },
   { en: 'Structured data', vi: 'Dữ liệu có cấu trúc', def: 'Dữ liệu dạng bảng với các cột cố định, mỗi cột một kiểu.', week: 1 },
-  { en: 'Semi-structured data', vi: 'Dữ liệu bán cấu trúc', def: 'Có tên trường (key) nhưng cấu trúc linh hoạt, có thể lồng nhau. Ví dụ JSON.', week: 1 },
+  { en: 'Semi-structured data', vi: 'Dữ liệu bán cấu trúc', def: 'Có tên trường (key) nhưng cấu trúc linh hoạt, có thể lồng nhau. Ví dụ JSON, XML, YAML.', week: 1 },
   { en: 'Unstructured data', vi: 'Dữ liệu phi cấu trúc', def: 'Không có cấu trúc định sẵn: văn bản tự do, ảnh, âm thanh.', week: 1 },
   { en: 'Data-generating process (DGP)', vi: 'Quá trình sinh dữ liệu', def: 'Chuỗi sự kiện, người và hệ thống tạo ra dữ liệu; quyết định dữ liệu đại diện cho ai.', week: 1 },
   { en: 'Data lifecycle', vi: 'Vòng đời dữ liệu', def: 'Phát sinh → ghi nhận → lưu trữ → xử lý → sử dụng → lưu trữ dài hạn hoặc xoá.', week: 1 },
