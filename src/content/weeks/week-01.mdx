@@ -24,7 +24,7 @@ media:
 slides:
   - title: "Tuần 1 trong một câu"
     points:
-      - "Dữ liệu có ba dạng; dạng **có cấu trúc** dễ lọc và tính nhất."
+      - "Trong ba dạng dữ liệu, dữ liệu **có cấu trúc** là dạng dễ lọc và tính toán nhất."
       - "Trước khi tính, hỏi: **ai ghi, ghi khi nào, cái gì không được ghi?**"
       - "Loại biến quyết định **phép tính nào có nghĩa**."
     takeaway: "Hiểu dữ liệu sinh ra thế nào trước, rồi mới tính."
@@ -32,8 +32,8 @@ slides:
     title: "Ba loại dữ liệu"
     points:
       - "Có cấu trúc: bảng cột cố định (CSV, Excel). Dùng ngay."
-      - "Bán cấu trúc: có tên trường, có thể lồng nhau (JSON, XML, YAML). Truy vấn trực tiếp được; chỉ **làm phẳng** khi cần một bảng."
-      - "Phi cấu trúc: văn bản, ảnh, ghi âm, **chiếm phần lớn dữ liệu trên thế giới**. Phải **trích xuất** thông tin trước."
+      - "Dữ liệu bán cấu trúc (JSON, XML, YAML) có các trường được đặt tên và có thể lồng nhau. Bạn có thể truy vấn trực tiếp và chỉ cần **làm phẳng** khi muốn có một bảng."
+      - "Dữ liệu phi cấu trúc như văn bản, ảnh và bản ghi âm **chiếm phần lớn dữ liệu trên thế giới**. Bạn cần **trích xuất** thông tin trước khi sử dụng."
     takeaway: "Câu hỏi nghề: phải làm gì trước khi cộng được con số mình cần?"
   - lesson: "Bài 1.2"
     title: "Dữ liệu sinh ra từ đâu"
@@ -154,34 +154,34 @@ Một trang tính Excel có thể chứa nhiều bảng và cả ghi chú. Hãy 
 
 </Concept>
 
-<Concept id="c-semi" title="Dữ liệu bán cấu trúc (semi-structured)" summary="Các bản ghi có thể có những trường khác nhau. Một trường có thể chứa cả danh sách, chẳng hạn danh sách món trong một đơn.">
+<Concept id="c-semi" title="Dữ liệu bán cấu trúc (semi-structured)" summary="Các bản ghi có thể có những trường khác nhau. Một trường có thể chứa cả một danh sách, chẳng hạn như danh sách các món trong đơn cơm bạn đặt.">
 
 #### Khái niệm
 
-**Dữ liệu bán cấu trúc** thường có tên trường đi kèm giá trị. Các bản ghi không nhất thiết phải có cùng một bộ trường. Một trường có thể chứa cả nhóm thông tin hoặc một danh sách. Cách đặt nhóm thông tin này bên trong nhóm khác gọi là **lồng dữ liệu**.
+Với **dữ liệu bán cấu trúc**, bạn thường thấy tên trường đi kèm với giá trị của trường đó. Các bản ghi không nhất thiết phải có cùng một bộ trường. Một trường có thể chứa cả một nhóm thông tin hoặc một danh sách. Cách đặt một nhóm thông tin bên trong một nhóm khác như vậy được gọi là **lồng dữ liệu**.
 
 #### Mô tả
 
-**Tìm hiểu dữ liệu bán cấu trúc qua đơn đặt cơm trên ứng dụng.**
+**Ứng dụng đặt cơm lưu đơn hàng của bạn như thế nào?**
 
-Trong sổ Excel, bạn đã ghi đơn D01 thành hai dòng. Ứng dụng có thể ghi mã D01 một lần rồi lưu danh sách hai món bên trong đơn đó. Danh sách của đơn D02 chỉ có một món là cơm gà. Nếu người đặt dùng mã giảm giá, ứng dụng có thể lưu thêm trường Mã giảm giá trong đơn đó.
+Trong sổ Excel, bạn đã dùng hai dòng để ghi đơn D01. Ứng dụng đặt cơm có thể ghi mã D01 một lần rồi lưu danh sách hai món ngay trong đơn. Với đơn D02, danh sách chỉ có một món là cơm gà. Nếu người đặt dùng mã giảm giá, ứng dụng có thể lưu thêm trường Mã giảm giá trong đơn đó.
 
-Ứng dụng có thể lưu đơn dưới dạng **JSON**, một cách viết dữ liệu bằng văn bản để các phần mềm trao đổi với nhau. Trong `"qty": 2`, `qty` là **tên trường** (key). Tên này viết tắt từ *quantity*, nghĩa là số lượng. Số `2` là **giá trị** (value) của trường đó.
+Ứng dụng có thể lưu đơn dưới dạng **JSON**. Đây là cách ghi dữ liệu bằng văn bản để các phần mềm trao đổi thông tin với nhau. Khi đọc `"qty": 2`, bạn sẽ thấy `qty` là **tên trường** (key). Tên này là dạng viết tắt của từ *quantity*, nghĩa là số lượng. Số `2` là **giá trị** (value) của trường đó.
 
 #### Đặc điểm
 
-- **Có dấu hiệu nhận biết từng mục.** JSON thường dùng cặp tên trường và giá trị. Một cách ghi khác là **XML**. XML dùng **thẻ** (tag) để đánh dấu nơi bắt đầu và kết thúc của một mục. **YAML** dùng cách thụt đầu dòng. Phần ví dụ bên dưới viết cùng một đơn cơm theo cả ba cách.
-- **Các đơn có thể có số trường khác nhau.** Đơn D01 có trường Mã giảm giá, đơn D02 không có trường này. Có thể khách của đơn D02 không dùng mã. Cũng có thể ứng dụng bị lỗi nên không lưu mã. Hãy hỏi người quản lý ứng dụng xem trường bị thiếu có nghĩa là gì, rồi mới đếm số đơn không dùng mã.
-- **Truy vấn được ngay ở dạng gốc.** Truy vấn là đặt câu hỏi để lấy ra đúng phần dữ liệu cần tìm. Nhiều cơ sở dữ liệu, chẳng hạn MongoDB hoặc PostgreSQL, có sẵn lệnh tìm trong dữ liệu dạng JSON, ví dụ “lấy các đơn có món Cơm gà”.
-- **Chỉ làm phẳng khi cần một bảng.** **Làm phẳng dữ liệu** (flatten) là đưa các mục lồng bên trong ra thành hàng và cột, tức là chuyển sang dữ liệu có cấu trúc. Bạn cần bước này khi muốn lọc, cộng hoặc dùng PivotTable trong Excel.
+- **Mỗi cách ghi đều có dấu hiệu giúp bạn nhận ra từng mục.** JSON thường ghép tên trường với giá trị tương ứng. Một cách ghi khác là **XML**. Với XML, bạn có thể dựa vào các **thẻ** (tag) để biết một mục bắt đầu và kết thúc ở đâu. Với **YAML**, bạn có thể nhìn vào cách thụt đầu dòng. Cùng một đơn cơm có thể được ghi theo cả ba cách này.
+- **Các đơn có thể có số trường khác nhau.** Đơn D01 có trường Mã giảm giá, còn đơn D02 lại thiếu trường này. Có thể khách đặt đơn D02 không dùng mã. Cũng có thể ứng dụng gặp lỗi nên không lưu mã. Trước khi đếm số đơn không dùng mã, bạn nên hỏi người quản lý ứng dụng xem việc thiếu trường này có ý nghĩa gì.
+- **Bạn có thể truy vấn dữ liệu ngay ở dạng gốc.** Khi truy vấn, bạn đặt câu hỏi để lấy ra đúng phần dữ liệu mình cần. Nhiều cơ sở dữ liệu như MongoDB hoặc PostgreSQL có sẵn lệnh tìm kiếm trong dữ liệu dạng JSON. Chẳng hạn, bạn có thể yêu cầu “lấy các đơn có món Cơm gà”.
+- **Bạn chỉ cần làm phẳng dữ liệu khi muốn có một bảng.** **Làm phẳng dữ liệu** (flatten) là đưa các mục lồng bên trong ra thành hàng và cột. Khi làm như vậy, bạn chuyển dữ liệu sang dạng có cấu trúc. Bạn cần thực hiện việc này khi muốn lọc, cộng hoặc dùng PivotTable trong Excel.
 
 #### Ví dụ minh hoạ
 
 **Ví dụ 1. Một đơn cơm viết theo ba cách**
 
-Đơn D01 có hai món: 2 suất cơm gà và 1 suất cơm cá.
+Trong đơn D01, khách đặt hai món gồm 2 suất cơm gà và 1 suất cơm cá.
 
-**JSON** dùng dấu ngoặc và cặp tên trường, giá trị.
+**JSON** dùng các dấu ngoặc và ghi tên trường đi kèm với giá trị tương ứng.
 
 ```json
 {
@@ -193,7 +193,7 @@ Trong sổ Excel, bạn đã ghi đơn D01 thành hai dòng. Ứng dụng có th
 }
 ```
 
-**XML** đặt mỗi giá trị giữa thẻ mở và thẻ đóng, chẳng hạn `<ten>` và `</ten>`.
+Trong **XML**, mỗi giá trị nằm giữa thẻ mở và thẻ đóng. Chẳng hạn, bạn sẽ thấy tên món nằm giữa `<ten>` và `</ten>`.
 
 ```xml
 <don>
@@ -209,7 +209,7 @@ Trong sổ Excel, bạn đã ghi đơn D01 thành hai dòng. Ứng dụng có th
 </don>
 ```
 
-**YAML** thụt đầu dòng để cho biết mục nào nằm trong mục nào. Mỗi dấu gạch ngang mở đầu một mục trong danh sách.
+Với **YAML**, cách thụt đầu dòng cho bạn biết mục nào nằm trong mục nào. Mỗi dấu gạch ngang đánh dấu nơi bắt đầu một mục trong danh sách.
 
 ```yaml
 ma_don: D01
@@ -220,7 +220,7 @@ mon:
     so_suat: 1
 ```
 
-Cả ba đoạn chứa cùng một nội dung. Cộng số suất trong đoạn nào cũng được **2 + 1 = 3 suất**.
+Dù cách ghi khác nhau, cả ba đoạn đều chứa cùng một nội dung. Với bất kỳ cách ghi nào, khi cộng số suất của từng món, bạn cũng được **2 + 1 = 3 suất**.
 
 | Cách viết | Thường gặp ở đâu |
 | --- | --- |
@@ -228,84 +228,91 @@ Cả ba đoạn chứa cùng một nội dung. Cộng số suất trong đoạn 
 | XML | Hoá đơn điện tử ở Việt Nam, dữ liệu trao đổi giữa các hệ thống lâu năm |
 | YAML | Tệp cấu hình, tức tệp ghi các thiết lập của phần mềm |
 
-YAML đúng là dữ liệu bán cấu trúc và dễ đọc. Trong thực tế, người ta chủ yếu dùng YAML để viết cấu hình, ít khi dùng để lưu lượng lớn dữ liệu như đơn hàng. Khi làm phân tích, bạn sẽ gặp JSON và XML nhiều hơn.
+YAML là một dạng dữ liệu bán cấu trúc dễ đọc. Trong thực tế, người ta chủ yếu dùng YAML để viết cấu hình và ít khi dùng để lưu một lượng lớn dữ liệu như đơn hàng. Khi phân tích dữ liệu, bạn sẽ gặp JSON và XML nhiều hơn.
 
 **Ví dụ 2. Làm phẳng một đơn hàng để đưa vào Excel**
 
-Một công ty đặt mua ghế và giấy. Quản lý muốn có bảng Excel ghi số lượng từng mặt hàng, nên bạn cần làm phẳng đơn sau.
+Một công ty đặt mua ghế và giấy. Người quản lý muốn xem số lượng từng mặt hàng trong một bảng Excel. Để lập bảng, bạn cần làm phẳng dữ liệu của đơn hàng này.
 
 ```json
 {"order_id": "OR-01", "customer": {"id": "CU-7", "segment": "Corporate"},
 "items": [{"product": "Chair", "qty": 2}, {"product": "Paper", "qty": 5}]}
 ```
 
-**Bước 1. Đọc thông tin chung của đơn.** `order_id` là mã đơn, ở đây là `OR-01`. Trong nhóm thông tin khách hàng (`customer`), `id` là mã khách `CU-7`. Trường `segment` cho biết nhóm khách hàng. `Corporate` nghĩa là khách hàng doanh nghiệp.
+**Bước 1. Đọc thông tin chung của đơn.** Trường `order_id` cho bạn biết mã đơn là `OR-01`. Trong nhóm thông tin khách hàng (`customer`), trường `id` cho biết mã khách là `CU-7`. Trường `segment` cho biết khách thuộc nhóm nào. Ở đây, `Corporate` có nghĩa là khách hàng doanh nghiệp.
 
-**Bước 2. Đọc danh sách mặt hàng.** Trường `items` chứa danh sách hàng đã đặt. Danh sách bắt đầu bằng `[` và kết thúc bằng `]`. Mỗi mục có tên sản phẩm (`product`) và số lượng (`qty`). Ghế (`Chair`) có số lượng 2. Giấy (`Paper`) có số lượng 5. Đơn này không ghi rõ giấy được tính theo tờ hay theo gói.
+**Bước 2. Đọc danh sách mặt hàng.** Bạn sẽ tìm thấy danh sách hàng đã đặt trong trường `items`. Danh sách bắt đầu bằng `[` và kết thúc bằng `]`. Mỗi mục ghi tên sản phẩm (`product`) và số lượng (`qty`). Với ghế (`Chair`), số lượng là 2. Với giấy (`Paper`), số lượng là 5. Đơn hàng không ghi rõ giấy được tính theo tờ hay theo gói.
 
-**Bước 3. Đưa mỗi mặt hàng ra một dòng.** Bạn chép mã đơn và thông tin khách hàng vào cả hai dòng. Dấu chấm trong `customer.id` cho biết `id` nằm trong nhóm `customer`.
+**Bước 3. Đưa mỗi mặt hàng ra một dòng.** Vì ghế và giấy thuộc cùng một đơn, bạn chép mã đơn và thông tin khách hàng vào cả hai dòng. Khi đọc tên cột `customer.id`, bạn có thể dựa vào dấu chấm để biết `id` nằm trong nhóm `customer`.
 
 | order_id | customer.id | customer.segment | product | qty |
 | --- | --- | --- | --- | --- |
 | OR-01 | CU-7 | Corporate | Chair | 2 |
 | OR-01 | CU-7 | Corporate | Paper | 5 |
 
-**Bước 4. Kiểm tra lại.** Danh sách có 2 mục nên bảng có 2 dòng. Số lượng vẫn là 2 ở dòng ghế và 5 ở dòng giấy. Cả hai dòng cùng mang mã `OR-01` nên bạn chỉ có **1 đơn hàng**.
+**Bước 4. Kiểm tra lại.** Danh sách ban đầu có 2 mục nên bảng của bạn có 2 dòng. Số lượng ở dòng ghế vẫn là 2 và ở dòng giấy vẫn là 5. Cả hai dòng đều mang mã `OR-01`, nên bạn chỉ có **1 đơn hàng**.
 
-Câu hỏi “Mỗi dòng đại diện cho điều gì?” giúp bạn xác định **mức độ chi tiết của dữ liệu** (grain). Ở đây, mỗi dòng đại diện cho một mặt hàng trong đơn. Bạn sẽ gặp lại khái niệm này ở Tuần 2.
+Câu hỏi “Mỗi dòng đại diện cho điều gì?” giúp bạn xác định **mức độ chi tiết của dữ liệu** (grain). Trong bảng này, mỗi dòng đại diện cho một mặt hàng trong đơn. Bạn sẽ gặp lại khái niệm này ở Tuần 2.
 
 #### Ví dụ nghiệp vụ
 
-- Sàn thương mại điện tử có thể gửi đơn hàng dạng JSON qua **API**. API là bộ quy tắc để một phần mềm gửi yêu cầu và nhận kết quả từ phần mềm khác.
-- Nhật ký truy cập là danh sách các lần người dùng truy cập ứng dụng. Mỗi lần truy cập có thể được ghi dưới dạng JSON với các trường khác nhau.
-- Hoá đơn điện tử người bán gửi cho bạn thường kèm một tệp XML. Phần mềm kế toán đọc các thẻ trong tệp này để lấy mã số thuế, tên hàng và số tiền.
-- Thư điện tử có các mục như người gửi, người nhận và chủ đề. Người viết có thể trình bày nội dung thư theo cách riêng.
+- Sàn thương mại điện tử có thể gửi đơn hàng dạng JSON qua **API**. API là bộ quy tắc giúp một phần mềm gửi yêu cầu đến phần mềm khác và nhận kết quả trả về.
+- Nhật ký truy cập liệt kê những lần người dùng truy cập ứng dụng. Ứng dụng có thể ghi lại từng lần truy cập dưới dạng JSON với các trường khác nhau.
+- Khi người bán gửi hoá đơn điện tử cho bạn, họ thường gửi kèm một tệp XML. Phần mềm kế toán đọc các thẻ trong tệp để lấy mã số thuế, tên hàng và số tiền.
+- Thư điện tử có các mục như người gửi, người nhận và chủ đề. Riêng phần nội dung thư, người viết có thể trình bày theo cách của mình.
 
 </Concept>
 
-<Concept id="c-unstructured" title="Dữ liệu phi cấu trúc (unstructured)" summary="Thông tin bạn cần tìm nằm trong câu chữ, hình ảnh, âm thanh hoặc video. Chẳng hạn, một tin nhắn có thể chứa cả lời khen và lời chê.">
+<Concept id="c-unstructured" title="Dữ liệu phi cấu trúc (unstructured)" summary="Thông tin bạn cần tìm nằm trong câu chữ, hình ảnh, âm thanh hoặc video. Chẳng hạn, trong cùng một tin nhắn, khách có thể vừa khen vừa chê.">
 
 #### Khái niệm
 
-**Dữ liệu phi cấu trúc** có phần nội dung không được chia sẵn thành các trường cho từng ý. Chẳng hạn, khi đọc một bình luận, bạn phải tự tìm xem khách khen điều gì và chê điều gì.
+Với **dữ liệu phi cấu trúc**, các ý trong nội dung chưa được tách sẵn thành từng trường riêng. Chẳng hạn, khi đọc một bình luận, bạn cần tự tìm xem khách khen điều gì và chê điều gì.
 
 #### Mô tả
 
-**Tìm hiểu dữ liệu phi cấu trúc qua tin nhắn Zalo gửi cho một tiệm bánh.**
+**Một tin nhắn Zalo có thể cho tiệm bánh biết những gì?**
 
-Khách nhắn “Hộp bánh móp mất một góc, may mà bánh bên trong vẫn nguyên”. Khách gửi kèm một bức ảnh.
+Một vị khách gửi cho tiệm bánh lời nhắn “Hộp bánh móp mất một góc, may mà bánh bên trong vẫn nguyên”. Khách còn gửi kèm một bức ảnh.
 
-Bạn đọc tin nhắn để biết hộp bị móp. Bạn xem ảnh để biết góc nào bị móp. Để đếm số phản hồi về bao bì, bạn cần ghi lại vấn đề được nhắc đến trong từng phản hồi.
+Khi đọc tin nhắn, bạn biết hộp bánh bị móp. Khi xem ảnh, bạn biết cụ thể góc nào bị móp. Nếu muốn đếm xem có bao nhiêu phản hồi về bao bì, bạn cần ghi lại vấn đề mà khách nhắc đến trong từng phản hồi.
 
-Việc lấy thông tin cần dùng từ nội dung gọi là **trích xuất thông tin**. Khi bạn đánh dấu tin nhắn trên là “Hộp bị móp”, bạn đang **gắn nhãn**, tức là dùng một tên gọi chung cho các phản hồi cùng nói về một vấn đề.
+Việc tìm và lấy ra thông tin bạn cần từ nội dung khách gửi được gọi là **trích xuất thông tin**. Khi đánh dấu tin nhắn này là “Hộp bị móp”, bạn đang **gắn nhãn**. Nhờ vậy, những phản hồi cùng nói về một vấn đề sẽ có chung một tên gọi.
 
-**Phần lớn dữ liệu trên thế giới thuộc loại này.** Khoá Big Data của BKACAD dẫn con số **80 đến 90%** dữ liệu do các tổ chức tạo ra và thu thập. Hãng nghiên cứu thị trường IDC năm 2023 cũng ước tính tới 90%. Đây là số ước tính theo dung lượng, nên bạn chỉ cần nhớ ý “phần lớn”. Hãy nghĩ đến điện thoại của bạn: ảnh, video và tin nhắn thoại chiếm nhiều chỗ hơn hẳn danh bạ.
+**Phần lớn dữ liệu trên thế giới thuộc loại này.** Theo số liệu mà khoá Big Data của BKACAD trích dẫn, dữ liệu phi cấu trúc chiếm **80 đến 90%** lượng dữ liệu mà các tổ chức tạo ra và thu thập. Năm 2023, hãng nghiên cứu thị trường IDC cũng ước tính tỷ lệ này lên tới 90%. Vì đây là những con số ước tính theo dung lượng, bạn chỉ cần nhớ rằng dữ liệu phi cấu trúc chiếm phần lớn. Bạn có thể hình dung điều này ngay trên điện thoại của mình. Ảnh, video và tin nhắn thoại chiếm nhiều chỗ hơn hẳn danh bạ.
 
-**Loại dữ liệu này nhiều thông tin nhưng khó khai thác.** Bảng điểm cho biết khách chấm 2 sao. Lời bình luận cho biết vì sao khách chấm 2 sao. Muốn dùng lời bình luận, trước đây phải có người đọc từng câu, nên nhiều nơi lưu lại rồi bỏ đó. Vì vậy có người gọi đây là **dữ liệu tối** (dark data): có trong kho nhưng chưa ai dùng tới.
+**Dữ liệu phi cấu trúc chứa nhiều thông tin nhưng lại khó khai thác.** Nhìn vào bảng điểm, bạn biết khách chấm 2 sao. Đọc lời bình luận, bạn biết vì sao khách chấm 2 sao. Trước đây, muốn khai thác những lời bình luận này, người ta phải đọc từng câu. Vì thế, nhiều nơi đã lưu các bình luận lại mà chưa dùng đến. Có người gọi những dữ liệu nằm trong kho mà chưa ai dùng tới là **dữ liệu tối** (dark data).
 
-**Nhiều công nghệ, trong đó có AI (trí tuệ nhân tạo), đang tập trung vào phần này.** Chúng giúp biến nội dung tự do thành cột dữ liệu để đếm và so sánh.
+**Nhiều công nghệ, trong đó có AI (trí tuệ nhân tạo), đang giúp con người khai thác dữ liệu phi cấu trúc.** Nhờ những công nghệ này, bạn có thể đưa thông tin từ nội dung tự do vào các cột dữ liệu để đếm và so sánh.
 
 | Nội dung gốc | Công nghệ có thể làm gì | Cột dữ liệu thu được |
 | --- | --- | --- |
-| Ảnh chụp hoá đơn | Nhận dạng chữ trong ảnh (OCR) | Ngày, tên hàng, số tiền |
-| Ghi âm cuộc gọi tổng đài | Chuyển giọng nói thành văn bản | Lý do gọi, thời lượng |
+| Ảnh chụp hoá đơn | Nhận dạng chữ trong ảnh (OCR) rồi tách từng thông tin | Ngày, tên hàng, số tiền |
+| Ghi âm cuộc gọi tổng đài | Chuyển giọng nói thành văn bản rồi phân tích nội dung | Lý do gọi, thời lượng |
 | Bình luận của khách | AI đọc và gắn nhãn | Vấn đề được nhắc đến, khen hay chê |
 
-Máy vẫn có thể đọc sai hoặc gắn nhầm nhãn. Vì vậy bạn cần lấy một số dòng ra đọc lại và so với nhãn của máy trước khi dùng kết quả.
+Trong lĩnh vực AI, nhánh chuyên giúp máy tính làm việc với tiếng nói và chữ viết của con người được gọi là **xử lý ngôn ngữ tự nhiên** (Natural Language Processing, viết tắt là NLP). Khi bạn dùng máy tính để đọc văn bản và rút ra thông tin có ích từ email, mạng xã hội hay câu trả lời khảo sát, công việc đó được gọi là **phân tích văn bản** (Text Analytics).
+
+**Vì sao máy tính khó hiểu câu chữ?** Khoá Big Data của BKACAD nêu hai lý do và minh hoạ mỗi lý do bằng một câu.
+
+- **Một câu có thể được hiểu theo nhiều nghĩa.** Khi nghe câu “Ông già đi nhanh quá!”, bạn có thể hình dung một ông cụ đang bước đi rất nhanh. Bạn cũng có thể hiểu rằng người nói thấy một người ông trông già hơn trước nhiều.
+- **Người đọc cần có kiến thức nền để hiểu đúng câu văn.** Khi đọc câu “Bạn Thái Bình quê ở Thái Bình!”, người Việt hiểu ngay rằng “Thái Bình” đầu tiên là tên người, còn “Thái Bình” thứ hai là tên địa phương. Máy tính phải học mới phân biệt được hai cách dùng này.
+
+Máy tính vẫn có thể đọc sai hoặc gắn nhầm nhãn. Vì vậy, trước khi dùng kết quả, bạn cần đọc lại một số dòng rồi đối chiếu nội dung từng dòng với nhãn mà máy đã gắn.
 
 #### Đặc điểm
 
-- **Một nội dung có thể có nhiều ý.** Bạn có thể gắn nhiều nhãn cho cùng một bình luận.
-- **Cùng một ý có nhiều cách diễn đạt.** Nếu chỉ tìm cụm “giao chậm”, bạn có thể bỏ sót câu “Hàng đến trễ hai hôm”.
-- **Thông tin đi kèm có thể có cấu trúc.** Ngày gửi và mã người gửi là ví dụ về **siêu dữ liệu** (metadata), tức là thông tin mô tả một tin nhắn hoặc một tệp.
+- **Một nội dung có thể có nhiều ý.** Vì vậy, bạn có thể gắn nhiều nhãn cho cùng một bình luận.
+- **Cùng một ý có nhiều cách diễn đạt.** Nếu chỉ tìm cụm từ “giao chậm”, bạn có thể bỏ sót lời phàn nàn “Hàng đến trễ hai hôm”.
+- **Thông tin đi kèm có thể có cấu trúc.** Chẳng hạn, ngày gửi và mã người gửi là **siêu dữ liệu** (metadata). Đây là những thông tin mô tả một tin nhắn hoặc một tệp.
 
 #### Ví dụ minh hoạ
 
-Cửa hàng nhận 4 bình luận. Có bao nhiêu **bình luận** chê giao chậm? Có bao nhiêu **khách khác nhau** chê giao chậm?
+Cửa hàng nhận được 4 bình luận. Trong số đó, có bao nhiêu **bình luận** chê giao chậm? Những lời phàn nàn này đến từ bao nhiêu **khách khác nhau**?
 
-**Bước 1. Quy ước cách ghi.** Mỗi dòng ghi một bình luận. Mỗi khách có một mã riêng. Ở cột Chê giao chậm, ghi `1` nếu khách phàn nàn về việc giao trễ. Ghi `0` nếu bình luận không có lời phàn nàn này.
+**Bước 1. Quy ước cách ghi.** Bạn ghi mỗi bình luận trên một dòng và dùng một mã riêng cho mỗi khách. Ở cột Chê giao chậm, bạn ghi `1` nếu khách phàn nàn về việc giao trễ. Nếu bình luận không có lời phàn nàn này, bạn ghi `0`.
 
-**Bước 2. Đọc và gắn nhãn.** Trên một trang tính mới, nhập bảng dưới đây từ ô A1. Trong bình luận đầu tiên, khách khen nhân viên nhưng vẫn chê giao chậm. Bạn ghi `1` vào ô C2.
+**Bước 2. Đọc và gắn nhãn.** Bạn mở một trang tính mới rồi nhập bảng dưới đây, bắt đầu từ ô A1. Trong bình luận đầu tiên, khách khen nhân viên nhưng vẫn chê giao chậm. Vì vậy, bạn ghi `1` vào ô C2.
 
 | Mã khách | Bình luận | Chê giao chậm |
 | --- | --- | --- |
@@ -314,17 +321,17 @@ Cửa hàng nhận 4 bình luận. Có bao nhiêu **bình luận** chê giao ch�
 | K01 | Đơn hôm nay lại đến muộn. | 1 |
 | K03 | Quá ngày hẹn mới nhận được bánh. | 1 |
 
-**Bước 3. Đếm bình luận.** Nhập `=SUM(C2:C5)` vào ô E2. Hàm `SUM` cộng các số trong vùng ô bạn chọn. Kết quả là **1 + 0 + 1 + 1 = 3 bình luận**.
+**Bước 3. Đếm bình luận.** Bạn nhập `=SUM(C2:C5)` vào ô E2. Hàm `SUM` cộng các số trong vùng ô bạn chọn. Kết quả bạn nhận được là **1 + 0 + 1 + 1 = 3 bình luận**.
 
-**Bước 4. Kiểm tra lại và đếm khách.** Chọn vùng A1:C5. Vào **Data (Dữ liệu) > Filter (Bộ lọc)**. Ở cột Chê giao chậm, chỉ chọn `1`. Bạn thấy 3 dòng. Mã K01 xuất hiện 2 lần, mã K03 xuất hiện 1 lần. Có **2 khách khác nhau** chê giao chậm.
+**Bước 4. Kiểm tra lại và đếm khách.** Bạn chọn vùng A1:C5 rồi vào **Data (Dữ liệu) > Filter (Bộ lọc)**. Ở cột Chê giao chậm, bạn chỉ chọn giá trị `1`. Trong 3 dòng còn lại, mã K01 xuất hiện 2 lần và mã K03 xuất hiện 1 lần. Như vậy, có **2 khách khác nhau** chê giao chậm.
 
 #### Ví dụ nghiệp vụ
 
-- Lời khách viết trên trang Facebook của cửa hàng (fanpage) hoặc trong thư khiếu nại.
-- Ảnh chụp hoá đơn và bản chụp hợp đồng lưu dưới dạng PDF, một định dạng tệp giữ nguyên bố cục trang.
-- Bản ghi âm cuộc gọi đến tổng đài và video từ camera cửa hàng.
+- Khách có thể viết lời nhận xét trên trang Facebook của cửa hàng (fanpage) hoặc trình bày ý kiến trong thư khiếu nại.
+- Bạn có thể lưu ảnh chụp hoá đơn và bản chụp hợp đồng dưới dạng PDF. Đây là định dạng tệp giữ nguyên bố cục trang.
+- Bạn cũng có thể gặp dữ liệu phi cấu trúc trong bản ghi âm cuộc gọi đến tổng đài và video từ camera cửa hàng.
 
-Ngay trong bảng trên, cột Mã khách và cột Chê giao chậm có cấu trúc. Lời khách viết trong cột Bình luận vẫn là văn bản tự do.
+Ngay trong bảng bình luận của cửa hàng, hai cột Mã khách và Chê giao chậm đã có cấu trúc. Còn ở cột Bình luận, lời khách viết vẫn là văn bản tự do.
 
 </Concept>
 
@@ -394,87 +401,87 @@ Tháng 6, báo cáo tổng đài cho thấy số cuộc gọi giảm 30%. Khách
 
 Trước khi giải thích một con số, bạn hãy tìm hiểu **chuyện gì đã xảy ra và chuyện đó được ghi lại như thế nào**.
 
-<Concept id="c-dgp" title="Quá trình sinh dữ liệu (Data-generating process, DGP)" summary="Dữ liệu luôn mang dấu vết của cách con người thu thập, xử lý và lưu trữ nó. Hiểu dấu vết đó rồi mới đọc con số.">
+<Concept id="c-dgp" title="Quá trình sinh dữ liệu (Data-generating process, DGP)" summary="Dữ liệu luôn mang dấu vết của cách con người thu thập, xử lý và lưu trữ thông tin. Trước khi giải thích một con số, bạn cần hiểu những dấu vết ấy.">
 
 #### Khái niệm
 
-**Quá trình sinh dữ liệu** (Data-generating process, viết tắt là DGP) bao gồm những gì khiến một sự việc xảy ra và cách thông tin về sự việc đó được ghi lại.
+**Quá trình sinh dữ liệu** (Data-generating process, viết tắt là DGP) bao gồm cả những yếu tố khiến một sự việc xảy ra và cách người ta ghi lại thông tin về sự việc ấy.
 
-Có thể hình dung mỗi bộ dữ liệu đều in **dấu vân tay** của những người làm ra nó. Họ chọn hỏi ai, ghi mục nào, bỏ mục nào và lưu theo quy tắc gì. Con số bạn thấy là sự việc ngoài đời **sau khi đã đi qua** những lựa chọn đó.
+Bạn có thể hình dung mỗi bộ dữ liệu đều mang **dấu vân tay** của những người tạo ra nó. Họ quyết định sẽ hỏi ai, ghi lại mục nào, bỏ qua mục nào và lưu thông tin theo quy tắc nào. Con số bạn nhìn thấy phản ánh sự việc ngoài đời **sau khi đã đi qua** những lựa chọn ấy.
 
 #### Mô tả
 
-**Tìm hiểu quá trình sinh dữ liệu qua một đơn cơm đặt bằng điện thoại.**
+**Khi bạn gọi điện đặt cơm, điện thoại và quán cơm ghi lại những gì?**
 
-Bạn gọi cho quán cơm. Sau vài giây, cuộc gọi bị ngắt. Bạn gọi lại và đặt được cơm. Nhân viên chỉ ghi vào sổ bán hàng khi bạn chốt đơn.
+Bạn gọi cho quán cơm nhưng chỉ vài giây sau, cuộc gọi đã bị ngắt. Bạn gọi lại và lần này đặt được cơm. Nhân viên quán chỉ ghi vào sổ bán hàng khi bạn chốt đơn.
 
-Điện thoại ghi **2 cuộc gọi**. Sổ bán hàng ghi **1 đơn**. Cả hai con số đều đúng vì mỗi nơi đếm một việc khác nhau.
+Vì vậy, điện thoại của bạn ghi nhận **2 cuộc gọi**, còn sổ bán hàng của quán ghi nhận **1 đơn**. Cả hai con số đều đúng vì mỗi nơi đếm một việc khác nhau.
 
-**Dấu vân tay nằm ở ba chỗ.** Khi nhận một bộ dữ liệu, hãy hỏi lần lượt:
+**Bạn có thể nhận ra những dấu vân tay ấy ở ba khâu.** Khi nhận một bộ dữ liệu, bạn có thể lần lượt đặt câu hỏi về cách người ta thu thập, xử lý và lưu trữ thông tin.
 
 | Bước | Câu hỏi cần đặt | Dấu vết để lại trong con số |
 | --- | --- | --- |
-| **Thu thập** | Lấy dữ liệu của ai? Ai không có mặt? | Chỉ hỏi trường giỏi thì điểm trung bình cao |
+| **Thu thập** | Lấy dữ liệu của ai? Ai không có mặt? | Chỉ hỏi trường giỏi thì điểm trung bình có thể cao hơn thực tế |
 | **Xử lý** | Đã lọc, sửa hay gộp những gì? | Bỏ cuộc gọi ngắn thì số cuộc gọi giảm |
 | **Lưu trữ** | Quy tắc ghi là gì? Ô trống hay số 0 nghĩa là gì? | Ghi học sinh vắng thi là 0 điểm thì trung bình bị kéo xuống |
 
 #### Đặc điểm
 
-- **Mỗi dòng có ý nghĩa riêng.** Hãy hỏi một dòng ghi một cuộc gọi, một đơn hàng hay một món trong đơn.
-- **Mỗi nơi có quy tắc ghi nhận riêng.** Quán chỉ ghi đơn đã chốt nên bạn không thể dùng sổ bán hàng để đếm số người gọi hỏi giá.
-- **Quy tắc có thể thay đổi.** Khi số liệu tăng hoặc giảm đột ngột, hãy kiểm tra ngày đổi phần mềm hoặc đổi cách đếm.
-- **Tệp dữ liệu thường chỉ cho biết một phần quy trình.** Hãy hỏi người nhập liệu, xem cách họ ghi đơn và đối chiếu vài đơn với báo cáo.
+- **Mỗi dòng có ý nghĩa riêng.** Khi xem một dòng dữ liệu, bạn hãy tự hỏi dòng đó ghi lại một cuộc gọi, một đơn hàng hay một món trong đơn.
+- **Mỗi nơi có quy tắc ghi nhận riêng.** Vì quán chỉ ghi những đơn đã chốt, bạn không thể dựa vào sổ bán hàng để đếm số người gọi hỏi giá.
+- **Quy tắc có thể thay đổi.** Khi thấy số liệu tăng hoặc giảm đột ngột, bạn hãy kiểm tra xem thời điểm đó có trùng với ngày đổi phần mềm hoặc đổi cách đếm hay không.
+- **Tệp dữ liệu thường chỉ cho biết một phần quy trình.** Để hiểu rõ hơn, bạn hãy hỏi người nhập liệu, xem cách họ ghi đơn rồi đối chiếu một vài đơn với báo cáo.
 
 #### Ví dụ minh hoạ
 
 **Ví dụ 1. Điểm trung bình 9,0 có nói đúng về học sinh cả tỉnh không?**
 
-Bạn nhận tệp điểm thi Toán, tính ra điểm trung bình là **9,0**. Nếu dừng ở đây, bạn sẽ báo cáo “Học sinh tỉnh này học Toán rất giỏi”. Các số liệu dưới đây là giả định.
+Bạn nhận được một tệp điểm thi Toán và tính ra điểm trung bình là **9,0**. Nếu dừng lại ở con số này, bạn sẽ báo cáo rằng “Học sinh tỉnh này học Toán rất giỏi”. Các số liệu trong tình huống này đều là giả định.
 
-**Bước 1. Hỏi dữ liệu được thu thập thế nào.** Người gửi tệp cho biết mới có 3 trường nộp điểm. Cả 3 đều là trường chất lượng cao, tổng cộng 600 học sinh. Tỉnh có 6.000 học sinh dự thi.
+**Bước 1. Hỏi dữ liệu được thu thập thế nào.** Khi bạn hỏi, người gửi tệp cho biết mới có 3 trường nộp điểm. Cả 3 đều là trường chất lượng cao với tổng cộng 600 học sinh. Trong khi đó, cả tỉnh có 6.000 học sinh dự thi.
 
-**Bước 2. Tính phần đã có.** 600 / 6.000 = **10%** số học sinh. Bạn chưa biết gì về 90% còn lại.
+**Bước 2. Tính phần đã có.** Số học sinh đã có điểm trong tệp chiếm 600 / 6.000 = **10%** số học sinh dự thi. Bạn vẫn chưa biết kết quả của 90% còn lại.
 
-**Bước 3. Bổ sung phần thiếu.** Sau đó, các trường khác nộp điểm của 5.400 học sinh còn lại, trung bình là 6,0.
+**Bước 3. Bổ sung phần thiếu.** Sau đó, các trường khác nộp điểm của 5.400 học sinh còn lại. Điểm trung bình của nhóm này là 6,0.
 
-**Bước 4. Tính lại cho cả tỉnh.** Lấy tổng điểm chia cho tổng số học sinh:
+**Bước 4. Tính lại cho cả tỉnh.** Để tính điểm trung bình của cả tỉnh, bạn lấy tổng điểm của cả hai nhóm chia cho tổng số học sinh dự thi.
 
 (600 × 9,0 + 5.400 × 6,0) / 6.000 = (5.400 + 32.400) / 6.000 = **6,3 điểm**.
 
-**Bước 5. Kiểm tra lại.** 600 + 5.400 = 6.000 học sinh, đủ cả tỉnh. Kết quả 6,3 gần với 6,0 vì phần lớn học sinh thuộc nhóm này.
+**Bước 5. Kiểm tra lại.** Hai nhóm có tổng cộng 600 + 5.400 = 6.000 học sinh, vừa đủ số học sinh dự thi trong tỉnh. Kết quả 6,3 gần với 6,0 vì phần lớn học sinh thuộc nhóm nộp điểm sau.
 
-Phép tính ra 9,0 không sai. Cái sai là dùng số của 3 trường để nói về cả tỉnh. Câu đúng là: “Điểm trung bình của 3 trường đã nộp là 9,0. Chưa có dữ liệu của 90% học sinh còn lại.”
+Phép tính cho ra kết quả 9,0 là đúng. Sai sót nằm ở chỗ bạn dùng kết quả của 3 trường để nhận xét về học sinh cả tỉnh. Với thông tin có được lúc đầu, bạn có thể viết trong báo cáo rằng “Điểm trung bình của 600 học sinh ở 3 trường đã nộp là 9,0. Chúng ta chưa có dữ liệu của 90% học sinh còn lại.”
 
-**Quy tắc lưu trữ cũng làm đổi kết quả.** Một lớp có 40 học sinh, 38 em dự thi và được tổng cộng 304 điểm, 2 em vắng.
+**Quy tắc lưu trữ cũng làm thay đổi kết quả.** Một lớp có 40 học sinh. Trong đó, 38 em dự thi và đạt tổng cộng 304 điểm, còn 2 em vắng thi.
 
-- Nếu ô của 2 em vắng để trống, hàm `AVERAGE` trong Excel bỏ qua ô trống: 304 / 38 = **8,0**.
-- Nếu phần mềm ghi 2 em vắng là 0 điểm, Excel tính cả hai số 0: 304 / 40 = **7,6**.
+- Nếu bạn để trống ô điểm của 2 em vắng thi, hàm `AVERAGE` trong Excel sẽ bỏ qua các ô trống. Điểm trung bình khi đó là 304 / 38 = **8,0**.
+- Nếu phần mềm ghi 2 em vắng thi là 0 điểm, Excel sẽ tính cả hai số 0. Điểm trung bình khi đó là 304 / 40 = **7,6**.
 
-Cùng một lớp, cùng một bài thi, hai cách lưu cho hai điểm trung bình.
+Dù vẫn là cùng một lớp và cùng một bài thi, hai cách lưu điểm lại cho bạn hai kết quả trung bình khác nhau.
 
 **Ví dụ 2. Số cuộc gọi giảm 30%**
 
-Quay lại tổng đài ở đầu bài. Giả sử bạn có cả báo cáo tháng và nhật ký cuộc gọi, tức là danh sách từng cuộc gọi kèm thời lượng.
+Giả sử bạn có cả báo cáo tháng của tổng đài và nhật ký cuộc gọi. Nhật ký này liệt kê từng cuộc gọi kèm theo thời lượng.
 
-**Bước 1. Đọc báo cáo.** Báo cáo tháng 5 ghi 1.000 cuộc gọi. Báo cáo tháng 6 ghi 700 cuộc gọi.
+**Bước 1. Đọc báo cáo.** Báo cáo tháng 5 ghi nhận 1.000 cuộc gọi, còn báo cáo tháng 6 ghi nhận 700 cuộc gọi.
 
-**Bước 2. Tính mức giảm.** Số cuộc gọi trên báo cáo giảm 1.000 − 700 = 300 cuộc. Lấy số giảm chia cho số cuộc gọi tháng 5, bạn được **300 / 1.000 = 30%**.
+**Bước 2. Tính mức giảm.** Theo báo cáo, số cuộc gọi giảm 1.000 − 700 = 300 cuộc. Khi chia số cuộc gọi giảm đi cho số cuộc gọi tháng 5, bạn được **300 / 1.000 = 30%**.
 
-**Bước 3. Hỏi người lập báo cáo.** Tháng 5, báo cáo tính mọi cuộc gọi. Từ tháng 6, báo cáo chỉ tính cuộc gọi kéo dài từ 10 giây trở lên.
+**Bước 3. Hỏi người lập báo cáo.** Người lập báo cáo cho biết báo cáo tháng 5 tính tất cả các cuộc gọi. Từ tháng 6, báo cáo chỉ tính những cuộc gọi kéo dài từ 10 giây trở lên.
 
-**Bước 4. Kiểm tra lại bằng cùng một quy tắc.** Nhật ký cho thấy mỗi tháng có 1.000 cuộc gọi, trong đó có 300 cuộc dưới 10 giây. Nếu cùng áp dụng quy tắc mới, mỗi tháng đều có **1.000 − 300 = 700 cuộc gọi**.
+**Bước 4. Kiểm tra lại bằng cùng một quy tắc.** Khi xem nhật ký, bạn thấy mỗi tháng có 1.000 cuộc gọi, trong đó có 300 cuộc kéo dài dưới 10 giây. Nếu bạn áp dụng quy tắc mới cho cả hai tháng, mỗi tháng đều có **1.000 − 300 = 700 cuộc gọi**.
 
-Mức giảm 30% xuất hiện do cách đếm thay đổi, tức là dấu vết của bước xử lý. Các số liệu này chưa cho biết chất lượng dịch vụ có cải thiện hay không.
+Như vậy, mức giảm 30% trên báo cáo xuất hiện vì cách đếm đã thay đổi. Đó là dấu vết mà bước xử lý để lại trong số liệu. Với những con số này, bạn chưa thể kết luận chất lượng dịch vụ có cải thiện hay không.
 
 #### Ví dụ nghiệp vụ
 
-Tệp bán hàng Superstore có dạng CSV, tức là tệp văn bản thường dùng dấu phẩy để ngăn cách các cột.
+Tệp bán hàng Superstore có dạng CSV. Đây là dạng tệp văn bản thường dùng dấu phẩy để ngăn cách các cột.
 
-- `Order ID` là mã đơn hàng. Mỗi dòng ghi một mặt hàng trong đơn. Các dòng cùng mã đơn có thể ghi những mặt hàng khác nhau.
-- `Order Date` là ngày đặt hàng. `Ship Date` là ngày gửi hàng. Muốn biết ngày khách thực nhận, bạn cần thêm thông tin giao nhận.
-- `Quantity` là số lượng của mặt hàng trên dòng đó. `Discount` là tỷ lệ giảm giá. `Profit` là lợi nhuận.
+- `Order ID` là mã đơn hàng. Mỗi dòng ghi một mặt hàng trong đơn, nên các dòng có cùng mã đơn có thể ghi những mặt hàng khác nhau.
+- `Order Date` cho bạn biết ngày đặt hàng, còn `Ship Date` cho biết ngày gửi hàng. Để biết ngày khách thực sự nhận được hàng, bạn cần thêm thông tin giao nhận.
+- `Quantity` cho biết số lượng của mặt hàng trên dòng đó. `Discount` là tỷ lệ giảm giá, còn `Profit` là lợi nhuận.
 
-Chỉ nhìn tên cột, bạn chưa biết ai tính lợi nhuận, tính vào lúc nào hay đã trừ những chi phí nào. Hãy tìm tài liệu giải thích từng cột hoặc hỏi người tạo báo cáo.
+Chỉ nhìn vào tên cột, bạn chưa thể biết ai tính lợi nhuận, người đó tính vào lúc nào và đã trừ những chi phí nào. Để tìm câu trả lời, bạn hãy xem tài liệu giải thích từng cột hoặc hỏi người tạo báo cáo.
 
 </Concept>
 
@@ -635,7 +642,7 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
 <Quiz client:visible id="w01-q-dgp" questions={[
   { q: "Bạn có dữ liệu khảo sát hài lòng chỉ gửi cho khách đã mua hàng 3 lần trở lên. Kết luận nào hợp lý nhất?", options: ["Kết quả đại diện cho toàn bộ khách hàng", "Kết quả chỉ đại diện cho khách trung thành, có thể cao hơn thực tế", "Không dùng được dữ liệu này"], answer: 1, explain: "DGP chỉ mời khách mua từ 3 lần trở lên, nên kết quả chỉ nói về nhóm này và có thể lệch so với toàn bộ khách (thường là cao hơn, nhưng cần kiểm chứng). Vẫn dùng được, nhưng phải nói rõ đại diện cho ai." },
   { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit được tính từ doanh thu trừ chi phí và phụ thuộc cách phân bổ chi phí. Order Date và Quantity thường được ghi trực tiếp khi đặt hàng." },
-  { q: "Tệp điểm thi của một tỉnh cho điểm trung bình 9,0. Việc nên làm trước khi báo cáo là gì?", options: ["Báo cáo ngay vì phép tính đúng", "Hỏi tệp gồm những trường nào, còn thiếu ai và học sinh vắng thi được ghi thế nào", "Làm tròn thành 9 cho gọn"], answer: 1, explain: "Con số mang dấu vết của cách thu thập và lưu trữ. Nếu chỉ vài trường chất lượng cao nộp điểm, 9,0 không đại diện cho cả tỉnh." },
+  { q: "Tệp điểm thi của một tỉnh cho điểm trung bình 9,0. Việc nên làm trước khi báo cáo là gì?", options: ["Báo cáo ngay vì phép tính đúng", "Hỏi xem tệp đã có điểm của những trường nào, còn thiếu ai và học sinh vắng thi được ghi ra sao", "Làm tròn thành 9 cho gọn"], answer: 1, explain: "Mỗi con số đều mang dấu vết của cách người ta thu thập và lưu trữ dữ liệu. Nếu mới chỉ có vài trường chất lượng cao nộp điểm, mức điểm trung bình 9,0 không đại diện cho học sinh cả tỉnh." },
 ]} />
 
 ## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
@@ -1277,8 +1284,8 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 
 ### Tóm tắt
 
-- Dữ liệu có 3 dạng; dạng có cấu trúc dễ lọc và tính nhất. Bán cấu trúc truy vấn trực tiếp được, chỉ làm phẳng khi cần một bảng. Phi cấu trúc chiếm phần lớn dữ liệu và phải trích xuất thông tin trước khi đếm.
-- Dữ liệu mang **dấu vân tay** của cách thu thập, xử lý và lưu trữ. Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
+- Dữ liệu có 3 dạng, trong đó dữ liệu có cấu trúc dễ lọc và tính toán nhất. Với dữ liệu bán cấu trúc, bạn có thể truy vấn trực tiếp và chỉ cần làm phẳng khi muốn có một bảng. Dữ liệu phi cấu trúc chiếm phần lớn dữ liệu trên thế giới. Để đếm được những gì mình quan tâm, bạn cần trích xuất thông tin từ nội dung trước.
+- Mỗi bộ dữ liệu đều mang **dấu vân tay** của cách người ta thu thập, xử lý và lưu trữ thông tin. Trước khi phân tích, bạn cần tìm hiểu **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận của bạn chỉ nên nằm trong phạm vi mà dữ liệu cho phép.
 - Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau; hai nguồn lệch nhau thì kiểm tra định nghĩa trước.
 - Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
 - Phân loại một cột bằng các câu hỏi: có thứ tự không, khoảng cách đều không, số 0 có nghĩa thật không.
@@ -1289,7 +1296,7 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 2; dưới 8, đọc lại các khối có câu sai rồi làm lại.
 
 <Quiz client:visible id="w01-review" title="Bài test review Tuần 1 (10 câu)" questions={[
-  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi dùng PivotTable trong Excel để tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "JSON có tên trường và lồng nhau: bán cấu trúc. PivotTable cần một bảng, nên phải làm phẳng để mỗi sản phẩm thành một dòng. Nếu dùng cơ sở dữ liệu hỗ trợ JSON, bạn có thể truy vấn trực tiếp." },
+  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi dùng PivotTable trong Excel để tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "Trong dữ liệu JSON này, các trường có tên và được lồng vào nhau nên đây là dữ liệu bán cấu trúc. Vì PivotTable cần một bảng, bạn phải làm phẳng dữ liệu để mỗi sản phẩm nằm trên một dòng. Nếu dùng cơ sở dữ liệu có hỗ trợ JSON, bạn có thể truy vấn trực tiếp." },
   { q: "Phòng CSKH muốn biết bao nhiêu khách phàn nàn về giao hàng từ 5.000 bình luận tự do. Việc đầu tiên cần làm là gì?", options: ["Đếm số dòng của file bình luận", "Trích xuất chủ đề của từng bình luận thành một cột rồi mới đếm", "Tính độ dài trung bình của bình luận"], answer: 1, explain: "Dữ liệu phi cấu trúc: thông tin nằm trong nội dung, phải trích xuất ra cột trước khi đếm." },
   { q: "File bán hàng chỉ ghi các đơn đã thanh toán. Câu kết luận nào vượt quá phạm vi dữ liệu?", options: ["Doanh thu tháng này tăng 8% so với tháng trước", "Tỷ lệ khách vào web rồi bỏ đi đã giảm", "Sản phẩm A bán nhiều nhất tháng này"], answer: 1, explain: "Khách xem mà không mua không đi qua quy trình ghi nhận, nên file bán hàng không nói gì về họ." },
   { q: "Hai báo cáo cùng tháng cho hai con số Profit khác nhau. Bước kiểm tra đầu tiên hợp lý nhất?", options: ["Kiểm tra định nghĩa và quy tắc phân bổ chi phí của mỗi bên", "Lấy trung bình hai con số", "Tin báo cáo có con số lớn hơn"], answer: 0, explain: "Profit là cột tính ra theo quy tắc. Đổi quy tắc phân bổ là đổi con số, nên kiểm tra định nghĩa trước." },
