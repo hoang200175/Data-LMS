@@ -66,7 +66,7 @@ async function gh(env: Env, path: string, init: RequestInit = {}) {
   });
 }
 
-// Dấu ẩn trong nội dung issue/comment: trang, khối, tên người viết.
+// Dấu ẩn trong nội dung issue/comment: page = tuần, block = trang bài học trong tuần (rỗng: góp ý chung), tên người viết.
 const MARK = /<!-- gop-y page=([a-z0-9-]+) block=([a-z0-9-]*) name=(.*?) -->/;
 const RMARK = /<!-- gop-y-reply name=(.*?) -->/;
 
@@ -78,10 +78,17 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const page = slug(new URL(request.url).searchParams.get('page'));
   if (!page) return json({ enabled: true, items: [] });
 
-  const r = await gh(env, `/issues?labels=${LABEL}&state=all&per_page=100&sort=created&direction=asc`);
-  if (r.status === 503) return json({ enabled: false, items: [] }); // Worker chưa có token
-  if (!r.ok) return json({ enabled: true, items: [], error: `GitHub ${r.status}` }, 502);
-  const issues = ((await r.json()) as GhIssue[]).filter((i) => !i.pull_request && MARK.exec(i.body ?? '')?.[1] === page);
+  // Góp ý đã xử lý vẫn hiện mãi nên phải đọc hết các trang kết quả, không chỉ 100 issue đầu.
+  const all: GhIssue[] = [];
+  for (let n = 1; n <= 10; n++) {
+    const r = await gh(env, `/issues?labels=${LABEL}&state=all&per_page=100&sort=created&direction=asc&page=${n}`);
+    if (r.status === 503) return json({ enabled: false, items: [] }); // Worker chưa có token
+    if (!r.ok) return json({ enabled: true, items: [], error: `GitHub ${r.status}` }, 502);
+    const batch = (await r.json()) as GhIssue[];
+    all.push(...batch);
+    if (batch.length < 100) break;
+  }
+  const issues = all.filter((i) => !i.pull_request && MARK.exec(i.body ?? '')?.[1] === page);
 
   const items = await Promise.all(
     issues.map(async (i) => {
@@ -157,7 +164,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     body: JSON.stringify({
       title: `[Góp ý ${where}] ${blockTitle ? `${blockTitle}: ` : ''}${short}`,
       labels: [LABEL],
-      body: `<!-- gop-y page=${page} block=${block} name=${name} -->\n${text}\n\n_${name} góp ý tại ${where}${blockTitle ? `, khối "${blockTitle}"` : ''}._`,
+      body: `<!-- gop-y page=${page} block=${block} name=${name} -->\n${text}\n\n_${name} góp ý tại ${where}${blockTitle ? `, mục "${blockTitle}"` : ''}._`,
     }),
   });
   if (!r.ok) return json({ error: `GitHub ${r.status}` }, 502);
