@@ -588,7 +588,7 @@ Chênh lệch là **12,5 − 11,8 = 0,7 tỷ đồng**. Kiểm tra ngược, b�
 
 </Concept>
 
-<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Khi báo cáo có số liệu bất thường, hãy lần lại các bước từ lúc ghi nhận đến lúc sử dụng để tìm nguyên nhân.">
+<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Khi báo cáo có số liệu bất thường, hãy lần lại các bước từ lúc ghi nhận đến lúc sử dụng để tìm nguyên nhân. Bạn cũng cần quyết định nên giữ dữ liệu nào và giữ trong bao lâu, vì lưu thừa cũng gây tốn kém.">
 
 #### Khái niệm
 
@@ -602,10 +602,25 @@ Bạn gọi điện đặt 2 chiếc ghế. Nhân viên nhập đơn vào phần
 
 Bạn hãy so sánh đơn đã xác nhận với dữ liệu trong phần mềm và báo cáo. Số lượng bắt đầu đổi từ 2 thành 4 ở bước nào?
 
+**Dữ liệu đang lưu là vàng hay là rác?**
+
+Người làm dữ liệu có câu hỏi quen thuộc là “gold or garbage”, nghĩa là dữ liệu này là vàng hay là rác. Nhiều nơi có tâm lý tiếc rẻ nên muốn lưu lại tất cả những gì có thể lưu, vì nghĩ rằng biết đâu sau này sẽ cần. Tuy nhiên, dữ liệu không ai dùng đến vẫn chiếm chỗ lưu trữ, vẫn phải sao lưu và bảo mật. Khi kho có quá nhiều bảng thừa hoặc bảng trùng, người dùng mất nhiều thời gian hơn để tìm đúng bảng, và các câu lệnh truy vấn cũng có thể chạy chậm hơn.
+
+Vì vậy, ngay từ đầu vòng đời, bạn cần xác định **phạm vi lưu trữ** (giữ những dữ liệu nào) và **thời gian lưu trữ** (giữ trong bao lâu). Bốn câu hỏi dưới đây giúp bạn quyết định.
+
+| Câu hỏi | Ví dụ ở cửa hàng nội thất |
+| --- | --- |
+| Dữ liệu này giúp trả lời câu hỏi nào hoặc phục vụ công việc nào? | Đơn hàng giúp tính doanh thu và giải quyết bảo hành, nên cần giữ |
+| Có quy định nào yêu cầu giữ hoặc yêu cầu xoá không? | Hoá đơn, chứng từ và thông tin cá nhân của khách phải theo quy định riêng, cần hỏi bộ phận kế toán hoặc pháp chế |
+| Cần giữ chi tiết đến mức nào? | Sau vài năm, có thể chỉ cần tổng số lượt xem trang web theo ngày, không cần giữ từng lượt bấm chuột |
+| Khi hết thời hạn thì làm gì? | Chuyển sang nơi lưu trữ rẻ hơn hoặc xoá, và ghi rõ ai chịu trách nhiệm |
+
 #### Đặc điểm
 
 - **Lỗi có thể đi theo dữ liệu.** Nếu nhân viên nhập nhầm 20 thay cho 2, báo cáo có thể cộng cả 20 chiếc.
 - **Kiểm tra sau khi xử lý.** Lọc nhầm có thể loại mất dòng cần giữ. Khi **ghép bảng**, bạn nối thông tin từ hai bảng theo một giá trị chung. Một dòng có thể khớp với nhiều dòng ở bảng kia.
+- **Nhiều dữ liệu hơn chưa chắc đã có ích hơn.** Dữ liệu có giá trị khi có người dùng nó cho một mục đích rõ ràng. Phần dư thừa làm tăng chi phí hạ tầng và làm việc khai thác chậm lại.
+- **Không nên xoá vội khi chưa hỏi.** Dữ liệu gốc đã xoá thì thường không lấy lại được. Trước khi xoá, bạn cần hỏi những người đang dùng và kiểm tra quy định lưu giữ.
 - **Tìm đúng người để hỏi.** Nhân viên bán hàng có thể kiểm tra đơn gốc. Người lập báo cáo có thể giải thích cách lọc và ghép bảng.
 
 Việc so sánh số liệu giữa các bước để tìm chênh lệch gọi là **đối soát**. Bạn sẽ thực hành ở Tuần 5.
@@ -624,6 +639,16 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
 | **Bước 6. Lưu lâu dài hoặc xoá** | Cửa hàng xử lý đơn cũ theo quy định lưu giữ. | Bạn còn tra được đơn khi cần so sánh các năm không? |
 
 **Kiểm tra lại.** Lấy 1.000.000 đồng chia cho 500.000 đồng mỗi chiếc, bạn được đúng 2 chiếc như trên đơn.
+
+**Nên giữ hình ảnh từ camera trong bao lâu?** Cửa hàng có 10 camera. Giả sử mỗi camera tạo ra 20 GB mỗi ngày.
+
+**Bước 1. Tính dung lượng nếu giữ tất cả trong một năm.** 10 × 20 × 365 = **73.000 GB**.
+
+**Bước 2. Hỏi mục đích sử dụng.** Cửa hàng chỉ xem lại camera khi có mất mát hoặc khiếu nại, và các việc này thường được báo trong vòng 30 ngày.
+
+**Bước 3. Tính dung lượng nếu chỉ giữ 30 ngày gần nhất.** 10 × 20 × 30 = **6.000 GB**.
+
+**Bước 4. So sánh.** Cửa hàng bớt được 73.000 − 6.000 = 67.000 GB, tức là 67.000 / 73.000 ≈ **91,8%**. Đoạn nào liên quan đến một vụ khiếu nại đang giải quyết thì được tách riêng và giữ lâu hơn.
 
 #### Ví dụ nghiệp vụ
 
@@ -659,7 +684,7 @@ Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá
 - **Quan sát** (observation) là tập hợp thông tin ghi lại về một đối tượng hoặc sự việc. Chẳng hạn, bạn ghi số bàn, tên món và số suất cho một món khách gọi.
 - **Giá trị** (value) là thông tin cụ thể của một biến trong một quan sát. Ví dụ, số suất khách đặt là 3.
 
-Trong bảng dùng để phân tích, mỗi cột thường ghi một biến và mỗi dòng ghi một quan sát.
+Với dữ liệu có cấu trúc, bạn có thể hiểu đơn giản như sau: **biến là cột, quan sát là hàng, giá trị là ô** (cell) nơi cột và hàng gặp nhau. Cách hiểu này đúng khi bảng được sắp xếp theo quy tắc mỗi cột ghi một biến và mỗi hàng ghi một quan sát.
 
 #### Mô tả
 
@@ -678,7 +703,8 @@ Quán quy ước mỗi dòng ghi một món trong một lần gọi. Nếu khác
 #### Đặc điểm
 
 - **Xác định một dòng ghi gì trước khi đếm.** Sổ có 3 dòng dữ liệu. Chỉ có 2 bàn khác nhau là bàn 12 và bàn 15.
-- **Một cột có thể chỉ có một giá trị trong bảng đang xem.** Nếu cột `Country` (quốc gia) toàn là `United States` (Hoa Kỳ), bạn biết phạm vi của bảng. Bạn chưa thể so sánh giữa các quốc gia.
+- **Có những bảng mà cột chưa phải là biến.** Ví dụ, bảng doanh số có các cột Tháng 1, Tháng 2, Tháng 3. Cả ba cột cùng ghi một biến là doanh số, còn tháng là một biến khác đang nằm trên tên cột. Muốn phân tích, bạn thường chuyển thành hai cột Tháng và Doanh số.
+- **Khi mọi ô trong một cột đều giống nhau, cột đó không giúp so sánh.** Giả sử bạn nhận được một tệp bán hàng có cột `Country` (quốc gia) và dòng nào cũng ghi `United States` (Hoa Kỳ). Cột này vẫn có ích vì cho biết tệp chỉ gồm đơn hàng ở Hoa Kỳ. Tuy nhiên, bạn không thể dùng tệp này để trả lời câu hỏi “Hoa Kỳ bán tốt hơn Canada không?”, vì tệp không có đơn hàng nào của Canada.
 - **Kiểu biến** cho biết cột dùng để phân nhóm hay ghi số đo, số đếm. **Thang đo** cho biết bạn có thể so sánh các giá trị theo cách nào.
 
 #### Ví dụ minh hoạ
