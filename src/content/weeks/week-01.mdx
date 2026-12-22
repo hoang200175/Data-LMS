@@ -588,31 +588,48 @@ Chênh lệch là **12,5 − 11,8 = 0,7 tỷ đồng**. Kiểm tra ngược, b�
 
 </Concept>
 
-<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Khi báo cáo có số liệu bất thường, hãy lần lại các bước từ lúc ghi nhận đến lúc sử dụng để tìm nguyên nhân.">
+<Concept id="c-lifecycle" title="Vòng đời dữ liệu" summary="Khi thấy một con số bất thường trên báo cáo, bạn có thể lần lại từng bước từ lúc ghi nhận đến lúc sử dụng dữ liệu để tìm nguyên nhân. Vì việc lưu dữ liệu dư thừa cũng tốn kém, bạn cần xác định nên giữ những dữ liệu nào và giữ trong bao lâu.">
 
 #### Khái niệm
 
-**Vòng đời dữ liệu** gồm các giai đoạn phát sinh, ghi nhận, lưu trữ, xử lý, sử dụng và cuối cùng là lưu lâu dài hoặc xoá. Bạn có thể xử lý và sử dụng cùng một bộ dữ liệu nhiều lần.
+**Vòng đời dữ liệu** bắt đầu từ khi dữ liệu phát sinh. Sau đó, dữ liệu lần lượt được ghi nhận, lưu trữ, xử lý và sử dụng. Cuối cùng, người ta quyết định lưu dữ liệu lâu dài hoặc xoá đi. Trong suốt vòng đời ấy, bạn có thể xử lý và sử dụng cùng một bộ dữ liệu nhiều lần.
 
 #### Mô tả
 
-**Tìm hiểu vòng đời dữ liệu qua một đơn mua ghế tại cửa hàng nội thất.**
+**Vì sao báo cáo của cửa hàng nội thất lại ghi nhiều ghế hơn số ghế bạn đã đặt?**
 
-Bạn gọi điện đặt 2 chiếc ghế. Nhân viên nhập đơn vào phần mềm. Cuối tuần, quản lý mở báo cáo và thấy đơn này có tới 4 chiếc ghế.
+Bạn gọi điện đến một cửa hàng nội thất để đặt 2 chiếc ghế. Nhân viên bán hàng nhập đơn của bạn vào phần mềm. Thế nhưng, khi mở báo cáo vào cuối tuần, người quản lý lại thấy đơn của bạn có tới 4 chiếc ghế.
 
-Bạn hãy so sánh đơn đã xác nhận với dữ liệu trong phần mềm và báo cáo. Số lượng bắt đầu đổi từ 2 thành 4 ở bước nào?
+Để tìm nguyên nhân, bạn hãy xem lại số lượng trên đơn đã xác nhận, rồi lần lượt đối chiếu với số lượng trong phần mềm và trên báo cáo. Bạn thấy số ghế bắt đầu thay đổi từ 2 thành 4 ở bước nào?
+
+**Dữ liệu đang lưu là vàng hay là rác?**
+
+Khi cân nhắc có nên giữ lại một bộ dữ liệu hay không, những người làm dữ liệu thường hỏi nhau một câu quen thuộc là “gold or garbage”, nghĩa là dữ liệu này là vàng hay là rác.
+
+Ở nhiều nơi, mọi người muốn lưu lại tất cả những gì có thể lưu vì nghĩ rằng biết đâu sau này sẽ cần đến. Tuy nhiên, ngay cả khi không ai dùng đến, dữ liệu vẫn chiếm chỗ lưu trữ và vẫn cần được sao lưu, bảo mật. Khi kho dữ liệu có quá nhiều bảng thừa hoặc bảng trùng nhau, bạn sẽ mất nhiều thời gian hơn để tìm đúng bảng mình cần. Nếu mỗi lần truy vấn, máy phải đọc qua cả những dòng dữ liệu cũ không cần đến, bạn cũng có thể phải chờ kết quả lâu hơn.
+
+Vì vậy, ngay từ đầu vòng đời, bạn cần xác định **phạm vi lưu trữ**, tức là bạn sẽ giữ những dữ liệu nào, và **thời gian lưu trữ**, tức là bạn sẽ giữ chúng trong bao lâu. Để quyết định, bạn có thể tự đặt cho mình bốn câu hỏi.
+
+| Câu hỏi | Ví dụ ở cửa hàng nội thất |
+| --- | --- |
+| Dữ liệu này giúp trả lời câu hỏi nào hoặc phục vụ công việc nào? | Đơn hàng giúp tính doanh thu và giải quyết bảo hành, nên cần giữ |
+| Có quy định nào yêu cầu giữ hoặc yêu cầu xoá không? | Hoá đơn, chứng từ và thông tin cá nhân của khách phải theo quy định riêng, cần hỏi bộ phận kế toán hoặc pháp chế |
+| Cần giữ chi tiết đến mức nào? | Sau vài năm, có thể chỉ cần tổng số lượt xem trang web theo ngày, không cần giữ từng lượt bấm chuột |
+| Khi hết thời hạn thì làm gì? | Chuyển sang nơi lưu trữ rẻ hơn hoặc xoá, và ghi rõ ai chịu trách nhiệm |
 
 #### Đặc điểm
 
-- **Lỗi có thể đi theo dữ liệu.** Nếu nhân viên nhập nhầm 20 thay cho 2, báo cáo có thể cộng cả 20 chiếc.
-- **Kiểm tra sau khi xử lý.** Lọc nhầm có thể loại mất dòng cần giữ. Khi **ghép bảng**, bạn nối thông tin từ hai bảng theo một giá trị chung. Một dòng có thể khớp với nhiều dòng ở bảng kia.
-- **Tìm đúng người để hỏi.** Nhân viên bán hàng có thể kiểm tra đơn gốc. Người lập báo cáo có thể giải thích cách lọc và ghép bảng.
+- **Một sai sót khi nhập liệu có thể theo dữ liệu đến tận báo cáo.** Chẳng hạn, nếu nhân viên nhập nhầm 20 thay cho 2, báo cáo có thể cộng cả 20 chiếc ghế vào tổng số ghế đã bán.
+- **Sau khi xử lý dữ liệu, bạn cần kiểm tra lại kết quả.** Nếu lọc nhầm, bạn có thể loại mất những dòng cần giữ. Khi **ghép bảng**, bạn nối thông tin từ hai bảng dựa vào một giá trị chung. Lúc này, một dòng ở bảng này có thể khớp với nhiều dòng ở bảng kia.
+- **Giữ lại nhiều dữ liệu hơn chưa chắc đã có ích hơn.** Dữ liệu có giá trị khi có người dùng nó cho một mục đích rõ ràng. Phần dữ liệu dư thừa làm tăng chi phí hạ tầng và có thể khiến việc khai thác dữ liệu chậm hơn.
+- **Trước khi xoá dữ liệu, bạn cần hỏi những người đang sử dụng dữ liệu ấy.** Một khi đã xoá dữ liệu gốc, bạn thường không thể lấy lại được. Bạn cũng cần kiểm tra xem có quy định nào về việc lưu giữ dữ liệu đó hay không.
+- **Bạn nên hỏi ai khi thấy số liệu không khớp?** Nhân viên bán hàng có thể kiểm tra lại đơn gốc, còn người lập báo cáo có thể giải thích họ đã lọc dữ liệu và ghép bảng như thế nào.
 
 Việc so sánh số liệu giữa các bước để tìm chênh lệch gọi là **đối soát**. Bạn sẽ thực hành ở Tuần 5.
 
 #### Ví dụ minh hoạ
 
-Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm giá và không thu thêm phí.
+Giả sử mỗi chiếc ghế bạn đặt mua có giá 500.000 đồng. Cửa hàng không giảm giá và cũng không thu thêm phí. Từ lúc bạn gọi điện đặt hàng cho đến khi cửa hàng xử lý những đơn cũ, thông tin về đơn mua ghế của bạn được ghi nhận và sử dụng như thế nào?
 
 | Giai đoạn | Điều xảy ra với đơn mua ghế | Điều cần kiểm tra |
 | --- | --- | --- |
@@ -623,17 +640,31 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
 | **Bước 5. Sử dụng** | Quản lý xem tổng số ghế và tiền hàng. | Riêng đơn này đóng góp bao nhiêu vào tổng? |
 | **Bước 6. Lưu lâu dài hoặc xoá** | Cửa hàng xử lý đơn cũ theo quy định lưu giữ. | Bạn còn tra được đơn khi cần so sánh các năm không? |
 
-**Kiểm tra lại.** Lấy 1.000.000 đồng chia cho 500.000 đồng mỗi chiếc, bạn được đúng 2 chiếc như trên đơn.
+**Kiểm tra lại.** Bạn có thể dựa vào tiền hàng để kiểm tra số ghế đã mua. Khi lấy 1.000.000 đồng chia cho 500.000 đồng mỗi chiếc, bạn được đúng 2 chiếc như trên đơn.
+
+**Nên giữ hình ảnh từ camera trong bao lâu?**
+
+Cửa hàng nội thất có 10 camera. Giả sử mỗi camera tạo ra 20 GB dữ liệu mỗi ngày.
+
+**Bước 1. Tính dung lượng nếu giữ tất cả trong một năm.** Để biết cửa hàng cần bao nhiêu dung lượng lưu trữ, bạn lấy số camera nhân với lượng dữ liệu mỗi camera tạo ra trong một ngày, rồi nhân với số ngày trong năm. Kết quả là 10 × 20 × 365 = **73.000 GB**.
+
+**Bước 2. Hỏi mục đích sử dụng.** Khi bạn hỏi cửa hàng thường xem lại hình ảnh từ camera vào lúc nào, bạn được biết cửa hàng chỉ xem lại khi có mất mát hoặc khiếu nại. Những việc này thường được báo trong vòng 30 ngày. Giả sử cửa hàng cũng đã kiểm tra và không có quy định nào yêu cầu giữ lâu hơn.
+
+**Bước 3. Tính dung lượng nếu chỉ giữ 30 ngày gần nhất.** Với cùng số camera và lượng dữ liệu tạo ra mỗi ngày, dung lượng cửa hàng cần để lưu hình ảnh là 10 × 20 × 30 = **6.000 GB**.
+
+**Bước 4. So sánh.** So với việc giữ hình ảnh trong cả năm, cửa hàng bớt được 73.000 − 6.000 = 67.000 GB dung lượng lưu trữ. Tính theo tỷ lệ, mức giảm là 67.000 / 73.000 ≈ **91,8%**. Riêng những đoạn hình ảnh liên quan đến một vụ khiếu nại đang giải quyết, cửa hàng sẽ tách ra và giữ lâu hơn, nên mức giảm thực tế sẽ thấp hơn con số này một chút.
 
 #### Ví dụ nghiệp vụ
 
-**Bước 1. Kiểm tra đơn gốc.** Trước khi ghép, đơn có 1 dòng ghi 2 chiếc ghế và 1.000.000 đồng tiền hàng.
+Bạn còn nhớ đơn mua ghế mà người quản lý thấy trên báo cáo cuối tuần không? Để tìm xem số ghế đã thay đổi ở đâu, bạn hãy đối chiếu đơn gốc với dữ liệu sau khi ghép bảng.
 
-**Bước 2. Tìm nguyên nhân.** Bạn đã lưu 2 địa chỉ, một ở nhà và một ở cơ quan. Người lập báo cáo ghép theo mã khách hàng nên cả hai địa chỉ đều khớp. Dòng bán hàng xuất hiện 2 lần.
+**Bước 1. Kiểm tra đơn gốc.** Trước khi ghép với bảng địa chỉ, đơn của bạn có 1 dòng ghi 2 chiếc ghế và 1.000.000 đồng tiền hàng.
 
-**Bước 3. Tính mức ảnh hưởng.** Báo cáo cộng thành 2 + 2 = 4 chiếc ghế. Tiền hàng cũng bị cộng hai lần thành 1.000.000 × 2 = 2.000.000 đồng.
+**Bước 2. Tìm nguyên nhân.** Bạn đã lưu 2 địa chỉ, một ở nhà và một ở cơ quan. Vì người lập báo cáo dùng mã khách hàng để ghép bảng nên cả hai địa chỉ đều khớp với cùng một dòng bán hàng. Kết quả là dòng bán hàng ấy xuất hiện 2 lần.
 
-**Bước 4. Sửa và kiểm tra lại.** Dùng thêm mã địa chỉ giao hàng ghi trên đơn để chọn đúng địa chỉ. Kết quả sau khi ghép phải khớp với đơn gốc gồm 1 dòng, 2 chiếc ghế và 1.000.000 đồng.
+**Bước 3. Tính mức ảnh hưởng.** Khi cộng số ghế trên cả hai dòng, báo cáo ghi nhận 2 + 2 = 4 chiếc ghế. Tiền hàng cũng bị cộng hai lần, thành 1.000.000 × 2 = 2.000.000 đồng.
+
+**Bước 4. Sửa và kiểm tra lại.** Để chọn đúng địa chỉ mà bạn đã yêu cầu giao hàng, người lập báo cáo cần dùng thêm mã địa chỉ giao hàng ghi trên đơn. Sau khi ghép, kết quả phải khớp với đơn gốc gồm 1 dòng, 2 chiếc ghế và 1.000.000 đồng.
 
 </Concept>
 
@@ -651,21 +682,21 @@ Phiếu gọi món ghi “Bàn 12, 3 suất cơm gà”. Cả 12 và 3 đều vi
 
 Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá trị trong cột có ý nghĩa gì**.
 
-<Concept id="c-variable" title="Biến, quan sát và giá trị" summary="Đọc theo dòng để hiểu một quan sát. Đọc theo cột để so sánh cùng một đặc điểm giữa các quan sát.">
+<Concept id="c-variable" title="Biến, quan sát và giá trị" summary="Khi đọc ngang một dòng, bạn biết những thông tin nào đã được ghi lại trong một quan sát. Khi đọc dọc một cột, bạn có thể so sánh cùng một đặc điểm giữa các quan sát.">
 
 #### Khái niệm
 
-- **Biến** (variable) là một đặc điểm có thể nhận những giá trị khác nhau, chẳng hạn số suất cơm khách đặt.
-- **Quan sát** (observation) là tập hợp thông tin ghi lại về một đối tượng hoặc sự việc. Chẳng hạn, bạn ghi số bàn, tên món và số suất cho một món khách gọi.
-- **Giá trị** (value) là thông tin cụ thể của một biến trong một quan sát. Ví dụ, số suất khách đặt là 3.
+- **Biến** (variable) là một đặc điểm có thể nhận những giá trị khác nhau. Chẳng hạn, số suất cơm khách đặt là một biến vì số suất có thể khác nhau giữa các lần gọi món.
+- **Quan sát** (observation) là tập hợp những thông tin bạn ghi lại về một đối tượng hoặc một sự việc. Chẳng hạn, với một món khách gọi, bạn ghi lại số bàn, tên món và số suất. Những thông tin ấy hợp thành một quan sát.
+- **Giá trị** (value) là thông tin cụ thể của một biến trong một quan sát. Chẳng hạn, nếu bạn muốn biết khách đã đặt bao nhiêu suất cơm trong lần gọi món ấy, câu trả lời có thể là 3.
 
-Trong bảng dùng để phân tích, mỗi cột thường ghi một biến và mỗi dòng ghi một quan sát.
+Khi nhìn vào một bảng dữ liệu có cấu trúc, bạn có thể hình dung đơn giản rằng **biến là cột, quan sát là hàng, giá trị là nội dung trong ô** (cell) ở nơi cột và hàng gặp nhau. Cách hình dung này đúng khi bảng được sắp xếp sao cho mỗi cột ghi một biến và mỗi hàng ghi một quan sát.
 
 #### Mô tả
 
-**Tìm hiểu biến, quan sát và giá trị qua sổ gọi món của một quán cơm.**
+**Một dòng trong sổ gọi món của quán cơm cho bạn biết điều gì?**
 
-Quán quy ước mỗi dòng ghi một món trong một lần gọi. Nếu khách gọi hai món khác nhau cùng lúc, nhân viên ghi hai dòng.
+Quán cơm quy ước rằng mỗi dòng trong sổ ghi lại một món trong một lần gọi. Vì vậy, nếu khách gọi hai món khác nhau cùng lúc, nhân viên sẽ ghi thành hai dòng.
 
 | Bàn | Món | Số suất |
 | --- | --- | --- |
@@ -673,29 +704,32 @@ Quán quy ước mỗi dòng ghi một món trong một lần gọi. Nếu khác
 | 12 | Cơm cá | 1 |
 | 15 | Cơm gà | 2 |
 
-Đọc ngang dòng đầu, bạn biết bàn 12 gọi 3 suất cơm gà. Đọc dọc cột Số suất, bạn thấy ba giá trị là 3, 1 và 2.
+Khi đọc ngang dòng đầu tiên, bạn biết khách ở bàn 12 đã gọi 3 suất cơm gà. Nếu muốn biết số suất khách gọi ở từng dòng, bạn hãy đọc dọc cột Số suất. Ba giá trị bạn nhìn thấy lần lượt là 3, 1 và 2.
 
 #### Đặc điểm
 
-- **Xác định một dòng ghi gì trước khi đếm.** Sổ có 3 dòng dữ liệu. Chỉ có 2 bàn khác nhau là bàn 12 và bàn 15.
-- **Một cột có thể chỉ có một giá trị trong bảng đang xem.** Nếu cột `Country` (quốc gia) toàn là `United States` (Hoa Kỳ), bạn biết phạm vi của bảng. Bạn chưa thể so sánh giữa các quốc gia.
-- **Kiểu biến** cho biết cột dùng để phân nhóm hay ghi số đo, số đếm. **Thang đo** cho biết bạn có thể so sánh các giá trị theo cách nào.
+- **Trước khi đếm, bạn cần biết mỗi dòng ghi lại điều gì.** Sổ gọi món có 3 dòng dữ liệu, nhưng khi đọc dọc cột Bàn, bạn sẽ thấy chỉ có 2 bàn khác nhau là bàn 12 và bàn 15.
+- **Có những bảng mà một biến được ghi ở nhiều cột.** Chẳng hạn, bạn nhận được một bảng doanh số có các cột Tháng 1, Tháng 2, Tháng 3. Cả ba cột đều ghi giá trị của cùng một biến là doanh số. Nếu để ý tên các cột, bạn sẽ thấy tháng cũng là một biến, nhưng giá trị của biến này lại nằm trong tên cột. Khi cần phân tích, bạn thường sắp xếp lại dữ liệu thành hai cột Tháng và Doanh số.
+- **Khi mọi ô trong một cột đều giống nhau, bạn không thể dựa vào cột đó để so sánh các dòng về đặc điểm ấy.** Giả sử bạn nhận được một tệp bán hàng có cột `Country` (quốc gia) và dòng nào cũng ghi `United States` (Hoa Kỳ). Cột này vẫn có ích vì cho bạn biết tệp chỉ gồm các đơn hàng ở Hoa Kỳ. Tuy nhiên, nếu có người hỏi “Hoa Kỳ bán tốt hơn Canada không?”, bạn sẽ không thể trả lời dựa vào tệp này vì trong đó không có đơn hàng nào của Canada.
+- **Kiểu biến** cho bạn biết một cột được dùng để phân nhóm hay để ghi số đo, số đếm. Còn **thang đo** cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào.
 
 #### Ví dụ minh hoạ
 
-Hãy thử đọc một ô trong tệp bán hàng Superstore.
+Khi mở tệp bán hàng Superstore, bạn có thể thử đọc một ô dữ liệu để xem ô ấy cho biết điều gì về mặt hàng mà khách đã mua.
 
-**Bước 1. Xác định quan sát.** Mỗi dòng ghi một mặt hàng trong một đơn. Tìm dòng dữ liệu thứ 5, bỏ qua hàng tiêu đề. Trong tệp gốc, đây là dòng có `Row ID` bằng 5.
+**Bước 1. Xác định quan sát.** Trong tệp Superstore, mỗi dòng ghi lại một mặt hàng trong một đơn hàng. Bạn hãy tìm dòng dữ liệu thứ 5, không tính hàng tiêu đề. Trong tệp gốc, đây là dòng có `Row ID` bằng 5.
 
-**Bước 2. Xác định biến.** Tìm cột `Region` (vùng). Ô ở dòng dữ liệu thứ 5 của cột `Region` ghi `West` (miền Tây).
+**Bước 2. Xác định biến.** Bạn hãy tìm cột `Region` (vùng). Khi đọc đến ô ở dòng dữ liệu thứ 5 của cột `Region`, bạn sẽ thấy ô này ghi `West` (miền Tây).
 
-**Bước 3. Kiểm tra lại.** `Region` là tên biến. `West` là giá trị trên dòng đang xem. Nếu kết quả khác, hãy kiểm tra xem bảng đã được sắp xếp lại chưa.
+**Bước 3. Kiểm tra lại.** Trong trường hợp này, `Region` là tên biến, còn `West` là giá trị của biến ấy trên dòng bạn đang xem. Nếu bạn thấy một giá trị khác, hãy kiểm tra xem bảng đã được sắp xếp lại hay chưa.
 
 #### Ví dụ nghiệp vụ
 
-Một bảng nhân sự có 200 dòng dữ liệu và 8 cột gồm Mã nhân viên, Họ tên, Phòng ban, Chức danh, Ngày vào làm, Lương, Bậc đánh giá và Giới tính.
+Giả sử bạn nhận được một bảng nhân sự có 200 dòng dữ liệu và 8 cột gồm Mã nhân viên, Họ tên, Phòng ban, Chức danh, Ngày vào làm, Lương, Bậc đánh giá và Giới tính.
 
-Nếu mỗi nhân viên xuất hiện đúng một lần, bảng có 200 quan sát về 200 nhân viên và 8 biến. Nếu mỗi nhân viên có một dòng lương cho từng tháng, bạn cần đếm các mã nhân viên khác nhau để biết có bao nhiêu người.
+Nếu mỗi nhân viên chỉ xuất hiện đúng một lần, bảng này có 200 quan sát về 200 nhân viên và có 8 biến.
+
+Còn nếu mỗi nhân viên có một dòng lương cho từng tháng thì cùng một người có thể xuất hiện trên nhiều dòng. Lúc này, để biết bảng có thông tin của bao nhiêu người, bạn cần đếm xem có bao nhiêu mã nhân viên khác nhau.
 
 </Concept>
 
