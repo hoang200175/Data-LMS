@@ -24,7 +24,7 @@ media:
 slides:
   - title: "Tuần 1 trong một câu"
     points:
-      - "Dữ liệu có ba dạng; dạng **có cấu trúc** dễ lọc và tính nhất."
+      - "Trong ba dạng dữ liệu, dữ liệu **có cấu trúc** là dạng dễ lọc và tính toán nhất."
       - "Trước khi tính, hỏi: **ai ghi, ghi khi nào, cái gì không được ghi?**"
       - "Loại biến quyết định **phép tính nào có nghĩa**."
     takeaway: "Hiểu dữ liệu sinh ra thế nào trước, rồi mới tính."
@@ -32,8 +32,8 @@ slides:
     title: "Ba loại dữ liệu"
     points:
       - "Có cấu trúc: bảng cột cố định (CSV, Excel). Dùng ngay."
-      - "Bán cấu trúc: có tên trường, có thể lồng nhau (JSON, XML, YAML). Truy vấn trực tiếp được; chỉ **làm phẳng** khi cần một bảng."
-      - "Phi cấu trúc: văn bản, ảnh, ghi âm, **chiếm phần lớn dữ liệu trên thế giới**. Phải **trích xuất** thông tin trước."
+      - "Dữ liệu bán cấu trúc (JSON, XML, YAML) có các trường được đặt tên và có thể lồng nhau. Bạn có thể truy vấn trực tiếp và chỉ cần **làm phẳng** khi muốn có một bảng."
+      - "Dữ liệu phi cấu trúc như văn bản, ảnh và bản ghi âm **chiếm phần lớn dữ liệu trên thế giới**. Bạn cần **trích xuất** thông tin trước khi sử dụng."
     takeaway: "Câu hỏi nghề: phải làm gì trước khi cộng được con số mình cần?"
   - lesson: "Bài 1.2"
     title: "Dữ liệu sinh ra từ đâu"
@@ -642,7 +642,7 @@ Giả sử mỗi chiếc ghế giá 500.000 đồng. Cửa hàng không giảm g
 <Quiz client:visible id="w01-q-dgp" questions={[
   { q: "Bạn có dữ liệu khảo sát hài lòng chỉ gửi cho khách đã mua hàng 3 lần trở lên. Kết luận nào hợp lý nhất?", options: ["Kết quả đại diện cho toàn bộ khách hàng", "Kết quả chỉ đại diện cho khách trung thành, có thể cao hơn thực tế", "Không dùng được dữ liệu này"], answer: 1, explain: "DGP chỉ mời khách mua từ 3 lần trở lên, nên kết quả chỉ nói về nhóm này và có thể lệch so với toàn bộ khách (thường là cao hơn, nhưng cần kiểm chứng). Vẫn dùng được, nhưng phải nói rõ đại diện cho ai." },
   { q: "Trong file bán hàng, cột nào nhiều khả năng là con số được tính ra theo quy tắc chứ không phải ghi trực tiếp?", options: ["Order Date", "Quantity", "Profit"], answer: 2, explain: "Profit được tính từ doanh thu trừ chi phí và phụ thuộc cách phân bổ chi phí. Order Date và Quantity thường được ghi trực tiếp khi đặt hàng." },
-  { q: "Tệp điểm thi của một tỉnh cho điểm trung bình 9,0. Việc nên làm trước khi báo cáo là gì?", options: ["Báo cáo ngay vì phép tính đúng", "Hỏi tệp gồm những trường nào, còn thiếu ai và học sinh vắng thi được ghi thế nào", "Làm tròn thành 9 cho gọn"], answer: 1, explain: "Con số mang dấu vết của cách thu thập và lưu trữ. Nếu chỉ vài trường chất lượng cao nộp điểm, 9,0 không đại diện cho cả tỉnh." },
+  { q: "Tệp điểm thi của một tỉnh cho điểm trung bình 9,0. Việc nên làm trước khi báo cáo là gì?", options: ["Báo cáo ngay vì phép tính đúng", "Hỏi xem tệp đã có điểm của những trường nào, còn thiếu ai và học sinh vắng thi được ghi ra sao", "Làm tròn thành 9 cho gọn"], answer: 1, explain: "Mỗi con số đều mang dấu vết của cách người ta thu thập và lưu trữ dữ liệu. Nếu mới chỉ có vài trường chất lượng cao nộp điểm, mức điểm trung bình 9,0 không đại diện cho học sinh cả tỉnh." },
 ]} />
 
 ## Bài 1.3. Kiểu biến và thang đo <span class="badge lvl7" title="Phần quan trọng nhất của tuần, cần nắm chắc và tự giải thích được">Trọng tâm</span>
@@ -1284,8 +1284,8 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 
 ### Tóm tắt
 
-- Dữ liệu có 3 dạng; dạng có cấu trúc dễ lọc và tính nhất. Bán cấu trúc truy vấn trực tiếp được, chỉ làm phẳng khi cần một bảng. Phi cấu trúc chiếm phần lớn dữ liệu và phải trích xuất thông tin trước khi đếm.
-- Dữ liệu mang **dấu vân tay** của cách thu thập, xử lý và lưu trữ. Trước khi phân tích, hỏi **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận không được vượt phạm vi dữ liệu.
+- Dữ liệu có 3 dạng, trong đó dữ liệu có cấu trúc dễ lọc và tính toán nhất. Với dữ liệu bán cấu trúc, bạn có thể truy vấn trực tiếp và chỉ cần làm phẳng khi muốn có một bảng. Dữ liệu phi cấu trúc chiếm phần lớn dữ liệu trên thế giới. Để đếm được những gì mình quan tâm, bạn cần trích xuất thông tin từ nội dung trước.
+- Mỗi bộ dữ liệu đều mang **dấu vân tay** của cách người ta thu thập, xử lý và lưu trữ thông tin. Trước khi phân tích, bạn cần tìm hiểu **ai ghi, ghi khi nào, cái gì không được ghi**. Kết luận của bạn chỉ nên nằm trong phạm vi mà dữ liệu cho phép.
 - Cột tính ra (Profit, khách VIP) luôn có một định nghĩa đằng sau; hai nguồn lệch nhau thì kiểm tra định nghĩa trước.
 - Loại biến quyết định phép tính: **mã số không phải con số**, **có thứ tự chưa chắc khoảng cách đều**.
 - Phân loại một cột bằng các câu hỏi: có thứ tự không, khoảng cách đều không, số 0 có nghĩa thật không.
@@ -1296,7 +1296,7 @@ Gán mã số cho Region không biến vùng địa lý thành biến định l�
 Làm không xem lại bài. Đạt **8/10 trở lên** là bạn sẵn sàng sang Tuần 2; dưới 8, đọc lại các khối có câu sai rồi làm lại.
 
 <Quiz client:visible id="w01-review" title="Bài test review Tuần 1 (10 câu)" questions={[
-  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi dùng PivotTable trong Excel để tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "JSON có tên trường và lồng nhau: bán cấu trúc. PivotTable cần một bảng, nên phải làm phẳng để mỗi sản phẩm thành một dòng. Nếu dùng cơ sở dữ liệu hỗ trợ JSON, bạn có thể truy vấn trực tiếp." },
+  { q: "Nhật ký giao dịch IT gửi ở dạng JSON, mỗi đơn có một danh sách sản phẩm lồng bên trong. Đây là loại dữ liệu nào và cần làm gì trước khi dùng PivotTable trong Excel để tính tổng số lượng theo sản phẩm?", options: ["Có cấu trúc, tính được ngay", "Bán cấu trúc, phải làm phẳng thành bảng trước", "Phi cấu trúc, phải đọc từng đơn bằng tay"], answer: 1, explain: "Trong dữ liệu JSON này, các trường có tên và được lồng vào nhau nên đây là dữ liệu bán cấu trúc. Vì PivotTable cần một bảng, bạn phải làm phẳng dữ liệu để mỗi sản phẩm nằm trên một dòng. Nếu dùng cơ sở dữ liệu có hỗ trợ JSON, bạn có thể truy vấn trực tiếp." },
   { q: "Phòng CSKH muốn biết bao nhiêu khách phàn nàn về giao hàng từ 5.000 bình luận tự do. Việc đầu tiên cần làm là gì?", options: ["Đếm số dòng của file bình luận", "Trích xuất chủ đề của từng bình luận thành một cột rồi mới đếm", "Tính độ dài trung bình của bình luận"], answer: 1, explain: "Dữ liệu phi cấu trúc: thông tin nằm trong nội dung, phải trích xuất ra cột trước khi đếm." },
   { q: "File bán hàng chỉ ghi các đơn đã thanh toán. Câu kết luận nào vượt quá phạm vi dữ liệu?", options: ["Doanh thu tháng này tăng 8% so với tháng trước", "Tỷ lệ khách vào web rồi bỏ đi đã giảm", "Sản phẩm A bán nhiều nhất tháng này"], answer: 1, explain: "Khách xem mà không mua không đi qua quy trình ghi nhận, nên file bán hàng không nói gì về họ." },
   { q: "Hai báo cáo cùng tháng cho hai con số Profit khác nhau. Bước kiểm tra đầu tiên hợp lý nhất?", options: ["Kiểm tra định nghĩa và quy tắc phân bổ chi phí của mỗi bên", "Lấy trung bình hai con số", "Tin báo cáo có con số lớn hơn"], answer: 0, explain: "Profit là cột tính ra theo quy tắc. Đổi quy tắc phân bổ là đổi con số, nên kiểm tra định nghĩa trước." },
