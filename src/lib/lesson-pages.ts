@@ -12,6 +12,11 @@ export type Lesson = { title: string; pages: LessonPage[] };
 
 const clean = (s?: string | null) => (s || '').replace(/\s*(\[\d\]|Trọng tâm|Nên biết|Đọc hiểu|,\s*mức (trọng tâm|nên biết|đọc hiểu))\s*$/, '').trim();
 
+/** Mã ngắn không dấu của một trang (tối đa 40 ký tự), dùng để gắn góp ý vào đúng trang. #c-grain giữ nguyên là c-grain. */
+export const pageKey = (slug: string) =>
+  slug.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+    .replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, '');
+
 /** id của ô tương tác (Quiz, PythonCell, Situation…) nằm trong thuộc tính props của astro-island. */
 function islandId(el: HTMLElement) {
   try { return String(JSON.parse(el.getAttribute('props') || '{}').id?.[1] || ''); } catch { return ''; }

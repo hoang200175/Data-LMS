@@ -1,15 +1,16 @@
 ---
 // Ô góp ý nội dung cho Tổ trưởng. Chỉ hiện khi máy chủ bật (/api/gop-y trả enabled: true),
 // tức là trên bản dev có token GitHub; bản chính không bao giờ hiện.
-// Mỗi khối khái niệm có nút "Góp ý" riêng, cuối trang có ô góp ý chung.
+// Mỗi trang bài học (xem lib/lesson-pages.ts) có góp ý riêng: ReadingTools báo trang đang mở qua
+// data-page-now và sự kiện data-lms:page. Góp ý luôn hiện, phần trả lời nằm trong dropdown.
 type Props = { page: string };
 const { page } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 <section id="gop-y-trang" class="gopy-page no-print" data-gopy-root data-page={page} data-api={`${base}api/gop-y`} hidden>
   <h2>Góp ý cho trang này</h2>
-  <p class="muted small">Bản dev dành cho Tổ trưởng. Góp ý được lưu lại, Claude đọc, sửa và ghi rõ đã sửa gì; nếu chưa rõ ý, Claude sẽ hỏi lại ngay dưới góp ý.</p>
-  <div data-gopy-slot data-block="" data-title=""></div>
+  <p class="muted small">Góp ý ở đây chỉ thuộc trang <strong data-gopy-title></strong>. Claude đọc, sửa bài và trả lời trong từng góp ý.</p>
+  <div data-gopy-list></div>
 </section>
 <script>
   type Reply = { who: string; mine: boolean; text: string; at: string };
@@ -19,6 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
   const fmt = (s: string) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\n/g, '<br>');
   const when = (s: string) => new Date(s).toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
+  const savedName = () => { try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; } };
 
   function status(it: Item) {
     if (it.state === 'closed') return ['good', 'Đã xử lý'];
@@ -28,109 +30,153 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   }
 
   async function init() {
-    if (!root) return;
+    const pagesEl = document.querySelector<HTMLElement>('[data-pages]');
+    if (!root || !pagesEl) return;
     const api = root.dataset.api!;
-    const page = root.dataset.page!;
+    const week = root.dataset.page!;
     let items: Item[] = [];
-    try {
-      const r = await fetch(`${api}?page=${encodeURIComponent(page)}`);
-      if (!r.ok) return;
+    async function load(): Promise<boolean> {
+      const r = await fetch(`${api}?page=${encodeURIComponent(week)}`);
+      if (!r.ok) return false;
       const d = await r.json();
-      if (!d.enabled) return;
-      items = d.items || [];
-    } catch { return; }
+      if (d.enabled) items = d.items || [];
+      return !!d.enabled;
+    }
+    try { if (!(await load())) return; } catch { return; }
     root.hidden = false;
 
-    // Hướng dẫn ngắn ở đầu trang và nút nổi "Góp ý" (chỉ trên bản dev)
-    const guide = document.createElement('aside');
-    guide.className = 'gopy-guide no-print';
-    guide.innerHTML = `
-      <p class="gopy-guide-title">💬 Bản dev: anh/chị góp ý nội dung ngay trên trang này</p>
-      <ol>
-        <li>Mở một mục bài đọc (mỗi mục một trang). Cuối mục có nút vàng <span class="gopy-chip">💬 Góp ý cho khối này</span>.</li>
-        <li>Bấm nút đó, ghi tên và nội dung góp ý (chỗ nào sai, khó hiểu, nên thêm gì), rồi bấm <strong>Gửi góp ý</strong>.</li>
-        <li>Claude trả lời ngay dưới góp ý, sửa bài và ghi rõ đã sửa gì. Muốn góp ý chung cho cả tuần: bấm nút <strong>Góp ý</strong> ở góc phải dưới màn hình.</li>
-      </ol>`;
-    const anchor = document.querySelector('.lesson .goals') ?? document.querySelector('.lesson h1');
-    anchor?.before(guide);
+    const list = root.querySelector<HTMLElement>('[data-gopy-list]')!;
+    const keys = (pagesEl.dataset.pageKeys || '').split(' ');
+    const now = () => pagesEl.dataset.pageNow || keys[0];
+    // Góp ý chung cho cả tuần, hoặc góp ý của trang đã đổi tên, hiện ở trang đầu tuần để không bị mất.
+    const isGeneral = (it: Item) => !keys.includes(it.block);
+    const homeOf = (it: Item) => (isGeneral(it) ? keys[0] : it.block);
+    // Chữ đang gõ dở được giữ lại khi chuyển trang.
+    const drafts = new Map<string, string>();
+
     const fab = document.createElement('a');
     fab.href = '#gop-y-trang';
     fab.className = 'gopy-fab no-print';
-    fab.textContent = '💬 Góp ý';
-    fab.title = 'Góp ý chung cho trang này';
+    fab.title = 'Góp ý cho trang này';
     fab.addEventListener('click', (e) => {
       e.preventDefault();
       root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(() => root.querySelector<HTMLTextAreaElement>('.gopy-new textarea')?.focus({ preventScroll: true }), 500);
+      if (!list.querySelector('.gopy-item')) {
+        setTimeout(() => list.querySelector<HTMLTextAreaElement>('.gopy-new textarea')?.focus({ preventScroll: true }), 500);
+      }
     });
     document.body.append(fab);
 
-    // Gắn một ô góp ý vào cuối mỗi khối khái niệm
-    for (const c of document.querySelectorAll<HTMLElement>('[data-concept]')) {
-      const slot = document.createElement('div');
-      slot.dataset.gopySlot = '';
-      slot.dataset.block = c.id;
-      slot.dataset.title = c.querySelector('.c-title')?.textContent ?? '';
-      slot.className = 'gopy-block no-print';
-      c.querySelector('.c-foot')?.after(slot);
+    // ===== Dropdown phần trả lời: mỗi lúc chỉ mở một cái, bấm ra ngoài hoặc Esc thì đóng =====
+    let opened: HTMLElement | null = null;
+    function setOpen(item: HTMLElement | null) {
+      for (const [el, on] of [[opened, false], [item, true]] as const) {
+        const btn = el?.querySelector<HTMLButtonElement>('.gopy-toggle');
+        if (!el || !btn) continue;
+        el.querySelector<HTMLElement>('.gopy-drop')!.hidden = !on;
+        btn.setAttribute('aria-expanded', String(on));
+        btn.textContent = on ? btn.dataset.hide! : btn.dataset.show!;
+      }
+      opened = item;
     }
-    for (const slot of document.querySelectorAll<HTMLElement>('[data-gopy-slot]')) render(slot);
+    document.addEventListener('click', (e) => {
+      if (opened && !e.composedPath().includes(opened)) setOpen(null);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !opened) return;
+      const btn = opened.querySelector<HTMLButtonElement>('.gopy-toggle');
+      setOpen(null);
+      btn?.focus();
+    });
 
-    function render(slot: HTMLElement) {
-      const block = slot.dataset.block!;
-      const mine = items.filter((i) => i.block === block);
-      const open = mine.filter((i) => i.state !== 'closed').length;
-      const label = block ? `💬 Góp ý cho khối này${mine.length ? ` (${mine.length}${open ? `, ${open} đang mở` : ''})` : ''}` : '';
-      slot.innerHTML = `
-        ${block ? `<button type="button" class="gopy-toggle">${label}</button>` : ''}
-        <div class="gopy-body"${block ? ' hidden' : ''}>
-          ${mine.map((it) => {
-            const [cls, txt] = status(it);
-            return `<div class="gopy-item">
-              <p class="gopy-meta"><strong>${esc(it.name)}</strong> <span class="muted">${when(it.at)}</span> <span class="badge ${cls}">${txt}</span></p>
-              <div class="gopy-text">${fmt(it.text)}</div>
-              ${it.replies.map((r) => `<div class="gopy-reply${r.mine ? ' mine' : ''}"><p class="gopy-meta"><strong>${esc(r.who)}</strong> <span class="muted">${when(r.at)}</span></p><div>${fmt(r.text)}</div></div>`).join('')}
-              <form class="gopy-form" data-number="${it.number}"><textarea rows="2" placeholder="Trả lời trong góp ý này…" required></textarea><button type="submit">Trả lời</button></form>
-            </div>`;
-          }).join('')}
-          <form class="gopy-form gopy-new">
-            <input type="text" placeholder="Tên của anh/chị" maxlength="60" />
-            <textarea rows="3" placeholder="${block ? 'Góp ý cho khối này: chỗ nào sai, khó hiểu, nên thêm ví dụ gì…' : 'Góp ý chung cho cả trang…'}" required></textarea>
-            <button type="submit" class="primary">Gửi góp ý</button>
-            <span class="gopy-msg muted small"></span>
-          </form>
-        </div>`;
-      const body = slot.querySelector<HTMLElement>('.gopy-body')!;
-      slot.querySelector('.gopy-toggle')?.addEventListener('click', () => (body.hidden = !body.hidden));
-      const nameInput = slot.querySelector<HTMLInputElement>('.gopy-new input')!;
-      try { nameInput.value = localStorage.getItem(NAME_KEY) || ''; } catch {}
-      for (const f of slot.querySelectorAll<HTMLFormElement>('form')) {
+    function card(it: Item) {
+      const [cls, txt] = status(it);
+      const n = it.replies.length;
+      const show = n ? `Xem trả lời (${n})` : 'Trả lời';
+      return `<div class="gopy-item" data-number="${it.number}">
+        <p class="gopy-meta"><strong>${esc(it.name)}</strong> <span class="muted">${when(it.at)}</span>${isGeneral(it) ? ' <span class="muted">· Góp ý chung cả tuần</span>' : ''} <span class="badge ${cls}">${txt}</span></p>
+        <div class="gopy-text">${fmt(it.text)}</div>
+        <button type="button" class="gopy-toggle" aria-expanded="false" aria-controls="gopy-drop-${it.number}" data-show="${show}" data-hide="${n ? 'Ẩn trả lời' : 'Đóng'}">${show}</button>
+        <div class="gopy-drop" id="gopy-drop-${it.number}" hidden>
+          ${it.replies.map((r) => `<div class="gopy-reply${r.mine ? ' mine' : ''}"><p class="gopy-meta"><strong>${esc(r.who)}</strong> <span class="muted">${when(r.at)}</span></p><div>${fmt(r.text)}</div></div>`).join('')}
+          <form class="gopy-form" data-number="${it.number}"><textarea rows="2" aria-label="Trả lời" placeholder="Trả lời trong góp ý này…" required></textarea><button type="submit">Gửi trả lời</button><span class="gopy-msg muted small" role="status"></span></form>
+        </div>
+      </div>`;
+    }
+
+    function render() {
+      setOpen(null);
+      const key = now();
+      const title = pagesEl!.dataset.pageTitle || '';
+      const mine = items.filter((it) => homeOf(it) === key);
+      root!.querySelector('[data-gopy-title]')!.textContent = title;
+      fab.textContent = `💬 Góp ý${mine.length ? ` (${mine.length})` : ''}`;
+      list.innerHTML = `${mine.map(card).join('')}
+        <form class="gopy-form gopy-new">
+          <input type="text" aria-label="Tên của anh/chị" placeholder="Tên của anh/chị" maxlength="60" />
+          <textarea rows="3" aria-label="Nội dung góp ý" placeholder="Góp ý mới cho trang này: chỗ nào sai, khó hiểu, nên thêm ví dụ gì…" required></textarea>
+          <button type="submit" class="primary">Gửi góp ý</button>
+          <span class="gopy-msg muted small" role="status"></span>
+        </form>`;
+      for (const btn of list.querySelectorAll<HTMLButtonElement>('.gopy-toggle')) {
+        const item = btn.closest<HTMLElement>('.gopy-item')!;
+        btn.addEventListener('click', () => setOpen(opened === item ? null : item));
+      }
+      const nameInput = list.querySelector<HTMLInputElement>('.gopy-new input')!;
+      nameInput.value = savedName();
+      for (const f of list.querySelectorAll<HTMLFormElement>('form')) {
+        const number = Number(f.dataset.number) || 0;
+        const draftKey = number ? `#${number}` : key;
+        const area = f.querySelector('textarea')!;
+        area.value = drafts.get(draftKey) || '';
+        area.addEventListener('input', () => drafts.set(draftKey, area.value));
         f.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const text = f.querySelector('textarea')!.value.trim();
-          const name = nameInput.value.trim() || (() => { try { return localStorage.getItem(NAME_KEY) || ''; } catch { return ''; } })();
-          try { if (nameInput.value.trim()) localStorage.setItem(NAME_KEY, nameInput.value.trim()); } catch {}
+          const text = area.value.trim();
+          const name = nameInput.value.trim() || savedName();
+          try { if (name) localStorage.setItem(NAME_KEY, name); } catch {}
           const btn = f.querySelector('button')!;
           btn.disabled = true;
-          const payload = f.dataset.number
-            ? { number: Number(f.dataset.number), name, text }
-            : { page, block, blockTitle: slot.dataset.title, name, text };
+          const payload = number ? { number, name, text } : { page: week, block: key, blockTitle: title, name, text };
           try {
             const r = await fetch(api, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
             const d = await r.json();
             if (!r.ok) throw new Error(d.error || `Lỗi ${r.status}`);
-            const g = await fetch(`${api}?page=${encodeURIComponent(page)}`).then((x) => x.json());
-            items = g.items || items;
-            render(slot);
-            slot.querySelector<HTMLElement>('.gopy-body')!.hidden = false;
+            drafts.delete(draftKey);
+            await load().catch(() => false);
+            // GitHub đôi khi chậm vài giây mới liệt kê góp ý vừa gửi: tự thêm vào để người gửi thấy ngay.
+            if (!number && !items.some((it) => it.number === d.number)) {
+              items.push({ number: d.number, block: key, name: name || 'Tổ trưởng', text, state: 'open', at: new Date().toISOString(), replies: [] });
+            }
+            render();
+            markToc();
+            if (number) setOpen(list.querySelector<HTMLElement>(`.gopy-item[data-number="${number}"]`));
           } catch (err) {
-            const m = f.querySelector('.gopy-msg');
-            if (m) m.textContent = `Chưa gửi được: ${(err as Error).message}`;
+            f.querySelector('.gopy-msg')!.textContent = `Chưa gửi được: ${(err as Error).message}`;
             btn.disabled = false;
           }
         });
       }
     }
+
+    // Mục lục ghi số góp ý của từng trang để biết trang nào có góp ý.
+    function markToc() {
+      document.querySelectorAll('.gopy-toc').forEach((x) => x.remove());
+      keys.forEach((k, i) => {
+        const n = items.filter((it) => homeOf(it) === k).length;
+        const a = n && document.querySelector<HTMLElement>(`#toc a[data-page-index="${i}"]`);
+        if (!a) return;
+        const s = document.createElement('span');
+        s.className = 'gopy-toc';
+        s.textContent = `💬 ${n}`;
+        s.title = `${n} góp ý`;
+        a.append(s);
+      });
+    }
+
+    window.addEventListener('data-lms:page', render);
+    render();
+    markToc();
   }
   init();
 </script>

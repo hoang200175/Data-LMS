@@ -28,7 +28,7 @@ const { week } = Astro.props;
 <script>
   import { loadProgress, update, LAST_WEEK_KEY } from '../lib/progress';
   import { startTracking } from '../lib/activity';
-  import { buildLessons, type LessonPage } from '../lib/lesson-pages';
+  import { buildLessons, pageKey, type LessonPage } from '../lib/lesson-pages';
 
   const WPM = 140; // tốc độ đọc để học (đọc kỹ, có bảng và ví dụ), tính theo số tiếng cách nhau bởi khoảng trắng
 
@@ -108,6 +108,7 @@ const { week } = Astro.props;
       list.appendChild(li);
     }
 
+    pages.forEach((p, i) => { const a = links.get(p)!; a[a.length - 1].dataset.pageIndex = String(i); });
     if (!concepts.length) toc.classList.add('no-concepts');
     const totalMin = concepts.reduce((s, c) => s + (mins.get(c.id) || 0), 0);
     function render() {
@@ -174,6 +175,7 @@ const { week } = Astro.props;
     const all = pages.flatMap((p) => p.els);
     const review = root.querySelector<HTMLElement>('.review');
     let cur = 0;
+    root.dataset.pageKeys = pages.map((p) => pageKey(p.slug)).join(' ');
 
     function show(i: number) {
       cur = i;
@@ -207,6 +209,10 @@ const { week } = Astro.props;
 
       document.title = i ? `${p.title} · ${baseTitle}` : baseTitle;
       try { localStorage.setItem(PAGE_KEY, p.slug); } catch {}
+      // Báo cho ô góp ý (GopY) biết đang ở trang nào.
+      root!.dataset.pageNow = pageKey(p.slug);
+      root!.dataset.pageTitle = p.title;
+      window.dispatchEvent(new CustomEvent('data-lms:page'));
     }
 
     function go(i: number) {
