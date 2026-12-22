@@ -680,7 +680,7 @@ Bạn còn nhớ đơn mua ghế mà người quản lý thấy trên báo cáo 
 
 Phiếu gọi món ghi “Bàn 12, 3 suất cơm gà”. Cả 12 và 3 đều viết bằng chữ số. Nhà bếp cộng số suất để biết cần chuẩn bị bao nhiêu phần cơm. Nhân viên nhìn số bàn để biết cần mang cơm đến đâu.
 
-Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá trị trong cột có ý nghĩa gì**.
+Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá trị trong cột có ý nghĩa gì**. Với mỗi cột, bạn hãy hỏi hai câu theo thứ tự. Cột này dùng để chia nhóm hay để ghi số lượng? Các giá trị trong cột so sánh và tính toán được đến mức nào? Câu thứ nhất cho bạn biết **kiểu biến**, câu thứ hai cho bạn biết **thang đo**.
 
 <Concept id="c-variable" title="Biến, quan sát và giá trị" summary="Khi đọc ngang một dòng, bạn biết những thông tin nào đã được ghi lại trong một quan sát. Khi đọc dọc một cột, bạn có thể so sánh cùng một đặc điểm giữa các quan sát.">
 
@@ -691,6 +691,13 @@ Muốn chọn đúng phép tính, trước hết bạn cần biết **mỗi giá
 - **Giá trị** (value) là thông tin cụ thể của một biến trong một quan sát. Chẳng hạn, nếu bạn muốn biết khách đã đặt bao nhiêu suất cơm trong lần gọi món ấy, câu trả lời có thể là 3.
 
 Khi nhìn vào một bảng dữ liệu có cấu trúc, bạn có thể hình dung đơn giản rằng **biến là cột, quan sát là hàng, giá trị là nội dung trong ô** (cell) ở nơi cột và hàng gặp nhau. Cách hình dung này đúng khi bảng được sắp xếp sao cho mỗi cột ghi một biến và mỗi hàng ghi một quan sát.
+
+Để hiểu và dùng đúng một biến, bạn cần xem **hai đặc tính** của biến ấy.
+
+- **Kiểu biến** cho biết biến dùng để phân nhóm hay để ghi số đếm, số đo. Có hai kiểu là **biến phân loại** và **biến định lượng**.
+- **Thang đo** cho biết bạn có thể so sánh và tính toán các giá trị đến mức nào. Có bốn thang là **định danh**, **thứ bậc**, **khoảng** và **tỷ lệ**.
+
+Hai đặc tính này đi cùng nhau. Khi biết kiểu biến, bạn chỉ còn phải chọn giữa hai thang đo. Biến phân loại dùng thang định danh hoặc thứ bậc. Biến định lượng dùng thang khoảng hoặc tỷ lệ.
 
 #### Mô tả
 
@@ -706,12 +713,19 @@ Quán cơm quy ước rằng mỗi dòng trong sổ ghi lại một món trong m
 
 Khi đọc ngang dòng đầu tiên, bạn biết khách ở bàn 12 đã gọi 3 suất cơm gà. Nếu muốn biết số suất khách gọi ở từng dòng, bạn hãy đọc dọc cột Số suất. Ba giá trị bạn nhìn thấy lần lượt là 3, 1 và 2.
 
+Bây giờ, hãy xem hai đặc tính của từng biến trong sổ.
+
+| Biến | Kiểu biến | Thang đo | Vì vậy bạn có thể |
+| --- | --- | --- | --- |
+| Bàn | Phân loại, vì số bàn chỉ là nhãn | Định danh, vì bàn 15 không cao hơn bàn 12 | Đếm số dòng của từng bàn |
+| Món | Phân loại | Định danh | Đếm số dòng của từng món |
+| Số suất | Định lượng | Tỷ lệ, vì 0 suất nghĩa là không có suất nào | Cộng được 3 + 1 + 2 = 6 suất |
+
 #### Đặc điểm
 
 - **Trước khi đếm, bạn cần biết mỗi dòng ghi lại điều gì.** Sổ gọi món có 3 dòng dữ liệu, nhưng khi đọc dọc cột Bàn, bạn sẽ thấy chỉ có 2 bàn khác nhau là bàn 12 và bàn 15.
 - **Có những bảng mà một biến được ghi ở nhiều cột.** Chẳng hạn, bạn nhận được một bảng doanh số có các cột Tháng 1, Tháng 2, Tháng 3. Cả ba cột đều ghi giá trị của cùng một biến là doanh số. Nếu để ý tên các cột, bạn sẽ thấy tháng cũng là một biến, nhưng giá trị của biến này lại nằm trong tên cột. Khi cần phân tích, bạn thường sắp xếp lại dữ liệu thành hai cột Tháng và Doanh số.
 - **Khi mọi ô trong một cột đều giống nhau, bạn không thể dựa vào cột đó để so sánh các dòng về đặc điểm ấy.** Giả sử bạn nhận được một tệp bán hàng có cột `Country` (quốc gia) và dòng nào cũng ghi `United States` (Hoa Kỳ). Cột này vẫn có ích vì cho bạn biết tệp chỉ gồm các đơn hàng ở Hoa Kỳ. Tuy nhiên, nếu có người hỏi “Hoa Kỳ bán tốt hơn Canada không?”, bạn sẽ không thể trả lời dựa vào tệp này vì trong đó không có đơn hàng nào của Canada.
-- **Kiểu biến** cho bạn biết một cột được dùng để phân nhóm hay để ghi số đo, số đếm. Còn **thang đo** cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào.
 
 #### Ví dụ minh hoạ
 
@@ -731,16 +745,20 @@ Nếu mỗi nhân viên chỉ xuất hiện đúng một lần, bảng này có 
 
 Còn nếu mỗi nhân viên có một dòng lương cho từng tháng thì cùng một người có thể xuất hiện trên nhiều dòng. Lúc này, để biết bảng có thông tin của bao nhiêu người, bạn cần đếm xem có bao nhiêu mã nhân viên khác nhau.
 
+Sau khi biết mỗi dòng ghi gì, bạn xét hai đặc tính của từng cột trước khi tính. Phòng ban là biến phân loại, thang định danh, nên bạn đếm số người theo phòng. Bậc đánh giá là biến phân loại, thang thứ bậc, nên bạn xếp được bậc nào cao hơn. Ngày vào làm là biến định lượng, thang khoảng, nên bạn tính được hai người vào làm cách nhau bao nhiêu ngày. Lương là biến định lượng, thang tỷ lệ, nên bạn tính được trung bình và nói được lương người này gấp mấy lần lương người kia.
+
 </Concept>
 
 <Concept id="c-cat-num" title="Biến phân loại và biến định lượng" summary="Biến phân loại cho biết đối tượng thuộc nhóm nào. Biến định lượng cho biết có bao nhiêu hoặc đo được bao nhiêu.">
 
 #### Khái niệm
 
+**Kiểu biến** là đặc tính đầu tiên bạn cần xác định ở mỗi biến. Có hai kiểu biến.
+
 - **Biến phân loại** (categorical) dùng nhãn để phân biệt các nhóm hoặc đối tượng. Nhãn có thể là tên, ký hiệu hoặc mã số.
 - **Biến định lượng** (numerical) ghi số đếm hoặc số đo, chẳng hạn số khách hoặc thời gian chờ.
 
-Biến định lượng có hai dạng.
+Riêng biến định lượng còn được chia thành hai dạng, tuỳ theo các giá trị có liệt kê lần lượt được không.
 
 - **Rời rạc** (discrete) nghĩa là bạn có thể liệt kê lần lượt từng giá trị có thể có. Số khách có thể là 1, 2 hoặc 3. Bạn không đếm được 2,5 khách.
 - **Liên tục** (continuous) nghĩa là về lý thuyết, đại lượng có thể nhận bất kỳ giá trị nào trong một khoảng. Thời gian chờ có thể là 2 phút, 2,5 phút hoặc 2,51 phút.
@@ -776,13 +794,15 @@ Hai nhân viên phòng Kinh doanh có mã 1024 và 512. Thu nhập tháng này l
 
 **Bước 3. Kiểm tra lại.** Tổng thu nhập là 14 × 2 = 28 triệu đồng, khớp với 12 + 16. Còn 1024 + 512 = 1536 chỉ là tổng hai mã, không cho biết điều gì về thu nhập.
 
+Kiểu biến giúp bạn loại ngay phép tính vô nghĩa như cộng mã nhân viên, nhưng chưa trả lời hết. Phòng ban và Bậc đánh giá đều là biến phân loại, nhưng chỉ Bậc đánh giá xếp được cao thấp. Để thấy sự khác nhau này, bạn cần xét thêm đặc tính thứ hai là **thang đo**.
+
 </Concept>
 
 <Concept id="c-scale-map" title="Kiểu biến và thang đo liên quan với nhau thế nào" summary="Kiểu biến và thang đo cùng mô tả một cột dữ liệu. Với biến phân loại, bạn cần phân biệt thang định danh và thang thứ bậc. Với biến định lượng, bạn cần phân biệt thang khoảng và thang tỷ lệ.">
 
 #### Khái niệm
 
-**Kiểu biến** cho bạn biết một cột dùng để phân nhóm hay để ghi số đếm, số đo. Còn **thang đo** (scale of measurement) cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào và những phép tính nào có ý nghĩa. Với mỗi kiểu biến, bạn cần phân biệt hai thang đo.
+Kiểu biến và thang đo là hai đặc tính của cùng một biến. **Kiểu biến** cho bạn biết một cột dùng để phân nhóm hay để ghi số đếm, số đo. Còn **thang đo** (scale of measurement) cho bạn biết bạn có thể so sánh các giá trị trong cột ấy theo những cách nào và những phép tính nào có ý nghĩa. Với mỗi kiểu biến, bạn cần phân biệt hai thang đo.
 
 - **Biến phân loại** dùng thang **định danh** (nominal) nếu các nhóm không có thứ tự cao thấp. Nếu bạn có thể xếp các nhóm theo thứ tự từ thấp đến cao, biến ấy dùng thang **thứ bậc** (ordinal).
 - **Biến định lượng** dùng thang **khoảng** (interval) nếu mốc 0 được đặt ra theo quy ước. Nếu mốc 0 có nghĩa là không có chút nào của đại lượng đang đo, biến ấy dùng thang **tỷ lệ** (ratio).
