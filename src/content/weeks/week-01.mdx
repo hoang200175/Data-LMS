@@ -46,7 +46,7 @@ slides:
     title: "Kiểu biến và thang đo"
     points:
       - "Categorical để chia nhóm, numerical để tính. **Mã số không phải con số.**"
-      - "Bốn thang đo: nominal → ordinal → interval → ratio, mỗi bậc cho phép thêm phép tính."
+      - "Biến phân loại dùng thang **nominal** hoặc **ordinal**. Biến định lượng dùng thang **interval** hoặc **ratio**. Mỗi thang sau cho phép thêm phép tính."
       - "Có thứ tự **chưa chắc** khoảng cách đều: cẩn thận khi lấy trung bình điểm hài lòng."
     takeaway: "Phân loại cột bằng câu hỏi: có thứ tự? khoảng cách đều? số 0 có nghĩa thật?"
   - lesson: "Python"
@@ -83,14 +83,14 @@ Bấm **Tiếp** là khối vừa đọc được đánh dấu đã đọc và t
 | Phần | Thời gian dự kiến |
 | --- | --- |
 | Xem video và slide tóm tắt (trang Tổng quan) | 15 phút |
-| Đọc 3 bài lý thuyết (15 khối) | 70 đến 85 phút |
+| Đọc 3 bài lý thuyết (16 khối) | 75 đến 90 phút |
 | Câu hỏi nhanh sau mỗi bài | 15 phút |
 | Đọc phần nền Python (5 khối) và làm 4 ô code | 50 đến 60 phút |
 | 2 tình huống | 25 phút |
 | Thẻ ghi nhớ | 10 phút |
 | Review cuối tuần (tóm tắt và bài test 10 câu) | 20 phút |
 | Podcast (nghe khi đi đường, không bắt buộc) | 20 phút |
-| **Tổng** | **khoảng 3 giờ 45 phút, cộng podcast là khoảng 4 giờ 5 phút** |
+| **Tổng** | **khoảng 3 giờ 50 phút, cộng podcast là khoảng 4 giờ 10 phút** |
 
 </div>
 
@@ -778,11 +778,67 @@ Hai nhân viên phòng Kinh doanh có mã 1024 và 512. Thu nhập tháng này l
 
 </Concept>
 
+<Concept id="c-scale-map" title="Kiểu biến và thang đo liên quan với nhau thế nào" summary="Kiểu biến và thang đo là hai cách mô tả cùng một cột. Biến phân loại dùng thang định danh hoặc thứ bậc, còn biến định lượng dùng thang khoảng hoặc tỷ lệ.">
+
+#### Khái niệm
+
+**Kiểu biến** cho biết một cột ghi nhóm hay ghi số lượng. **Thang đo** (scale of measurement) chia nhỏ hơn nữa, để cho biết bạn được phép so sánh và tính toán gì với các giá trị trong cột đó. Mỗi kiểu biến có hai thang đo.
+
+- **Biến phân loại** dùng thang **định danh** (nominal) khi các nhóm không có thứ tự, hoặc thang **thứ bậc** (ordinal) khi các nhóm có thứ tự.
+- **Biến định lượng** dùng thang **khoảng** (interval) khi mốc 0 chỉ là quy ước, hoặc thang **tỷ lệ** (ratio) khi mốc 0 nghĩa là không có gì.
+
+#### Mô tả
+
+**Tìm hiểu mối liên hệ qua phiếu khảo sát của một phòng tập.**
+
+Mỗi phiếu ghi năm thông tin. Hãy đi từ trái sang phải: trước hết xác định kiểu biến, sau đó mới xác định thang đo.
+
+| Cột trên phiếu | Kiểu biến | Câu hỏi tiếp theo | Thang đo |
+| --- | --- | --- | --- |
+| Môn tập (bơi, yoga, gym) | Phân loại | Các môn có thứ tự cao thấp không? Không | Định danh |
+| Mức hài lòng (thấp, vừa, cao) | Phân loại | Các mức có thứ tự không? Có | Thứ bậc |
+| Nhiệt độ phòng (°C) | Định lượng | 0 °C có nghĩa là không có nhiệt độ không? Không | Khoảng |
+| Số buổi tập trong tháng | Định lượng | 0 buổi có nghĩa là không tập buổi nào không? Có | Tỷ lệ |
+| Cân nặng (kg) | Định lượng | 0 kg có nghĩa là không có khối lượng không? Có | Tỷ lệ |
+
+**Bốn thang đo có phải là bốn loại của biến định lượng rời rạc không?** Không. Rời rạc và liên tục là một cách chia khác, chỉ áp dụng cho biến định lượng, và trả lời câu hỏi “các giá trị có liệt kê lần lượt được không”. Thang đo trả lời câu hỏi “được phép tính gì”. Hai cách chia này độc lập với nhau, như bảng dưới đây cho thấy.
+
+| Biến định lượng | Thang khoảng | Thang tỷ lệ |
+| --- | --- | --- |
+| **Rời rạc** | Năm sinh theo dương lịch | Số buổi tập trong tháng |
+| **Liên tục** | Nhiệt độ phòng (°C) | Cân nặng (kg) |
+
+#### Đặc điểm
+
+- **Mỗi thang sau giữ lại những gì thang trước làm được và thêm một khả năng mới.** Vì vậy, bốn thang thường được xếp theo thứ tự từ định danh, thứ bậc, khoảng đến tỷ lệ.
+
+| Bạn muốn làm gì? | Định danh | Thứ bậc | Khoảng | Tỷ lệ |
+| --- | --- | --- | --- | --- |
+| Đếm số dòng từng nhóm, tính tỷ trọng số dòng | Được | Được | Được | Được |
+| Xếp cao thấp, tìm trung vị | Không | Được | Được | Được |
+| Tính chênh lệch, trung bình | Không | Cần cẩn thận | Được | Được |
+| Nói gấp mấy lần, tăng bao nhiêu phần trăm | Không | Không | Không | Được |
+
+- **Giá trị viết bằng chữ số chưa chắc là biến định lượng.** Mã khách hàng 1024 là nhãn, nên vẫn là biến phân loại và dùng thang định danh.
+- **Bạn có thể chuyển từ thang chi tiết hơn sang thang ít chi tiết hơn, nhưng không chuyển ngược lại được.** Từ cân nặng 62 kg, bạn xếp được khách vào nhóm “60 đến 70 kg”. Nếu chỉ biết khách thuộc nhóm “60 đến 70 kg”, bạn không thể biết chính xác khách nặng bao nhiêu.
+
+#### Ví dụ nghiệp vụ
+
+Bạn nhận bảng đơn hàng gồm các cột `Region` (vùng), Mức ưu tiên (thấp, vừa, cao), `Order Date` (ngày đặt hàng) và `Sales` (doanh thu).
+
+**Bước 1. Xác định kiểu biến.** `Region` và Mức ưu tiên cho biết đơn hàng thuộc nhóm nào, nên là biến phân loại. `Order Date` và `Sales` cho biết thời điểm và số tiền, nên trong bảng này được xem là biến định lượng.
+
+**Bước 2. Xác định thang đo.** `Region` không có thứ tự nên thuộc thang định danh. Mức ưu tiên có thứ tự nên thuộc thang thứ bậc. `Order Date` tính theo lịch, mốc bắt đầu của lịch là quy ước, nên thuộc thang khoảng. `Sales` bằng 0 nghĩa là không có doanh thu, nên thuộc thang tỷ lệ.
+
+**Bước 3. Chọn phép tính.** Bạn đếm số đơn theo `Region`, tính tỷ lệ đơn có mức ưu tiên cao, tính số ngày giữa hai ngày đặt hàng và tính phần trăm tăng của `Sales`.
+
+</Concept>
+
 <Concept id="c-nominal" title="Thang đo nominal (định danh)" summary="Các giá trị là nhãn dùng để phân biệt nhóm hoặc đối tượng. Bản thân các nhãn không có thứ tự cao thấp.">
 
 #### Khái niệm
 
-**Thang đo định danh** (nominal) dùng để phân biệt các đối tượng hoặc nhóm mà không xếp chúng theo thứ bậc. Ví dụ, tên tỉnh cho biết một địa chỉ thuộc tỉnh nào.
+**Thang đo định danh** (nominal) dùng để phân biệt các đối tượng hoặc nhóm mà không xếp chúng theo thứ bậc. Ví dụ, tên tỉnh cho biết một địa chỉ thuộc tỉnh nào. Đây là thang đo của những **biến phân loại** mà các nhóm không có thứ tự cao thấp.
 
 #### Mô tả
 
@@ -829,6 +885,8 @@ Trong Superstore, `Region` có 4 giá trị là `East`, `West`, `Central` và `S
 #### Khái niệm
 
 **Thang đo thứ bậc** (ordinal) dùng các mức có thứ tự rõ ràng. Chỉ biết thứ tự thì chưa đủ để đo mức chênh lệch giữa hai bậc.
+
+Giống thang định danh, thang thứ bậc dùng cho **biến phân loại**. Điểm khác là các nhóm có thứ tự, nên ngoài việc đếm, bạn còn xếp được cao thấp và tìm được trung vị.
 
 #### Mô tả
 
@@ -881,6 +939,8 @@ Hai cửa hàng đều nhận 10 phiếu. Cửa hàng A có cả 10 khách chọ
 
 **Thang đo khoảng** (interval) có hai đặc điểm. Mỗi đơn vị biểu thị cùng một mức thay đổi ở mọi vị trí trên thang. Mốc 0 được chọn theo quy ước.
 
+Từ thang này trở đi, bạn làm việc với **biến định lượng**. So với thang thứ bậc, bạn biết thêm hai mức cách nhau bao nhiêu, nên tính được chênh lệch và trung bình.
+
 #### Mô tả
 
 **Tìm hiểu thang đo khoảng qua nhiệt độ hiển thị trên điều hoà.**
@@ -916,6 +976,8 @@ Trong Superstore, lấy `Ship Date` (ngày gửi hàng) trừ `Order Date` (ngà
 #### Khái niệm
 
 **Thang đo tỷ lệ** (ratio) có đơn vị đo đều nhau và **mốc 0 thực**. Mốc này cho biết lượng đang đo bằng 0. Ví dụ, quãng đường đã đi là 0 km khi bạn chưa di chuyển.
+
+Thang tỷ lệ cũng dùng cho **biến định lượng**, giống thang khoảng. Nhờ có mốc 0 thực, bạn làm thêm được một việc mà thang khoảng không làm được, đó là nói giá trị này gấp mấy lần giá trị kia.
 
 #### Mô tả
 
@@ -962,7 +1024,7 @@ Chi phí vận chuyển quý 2 là 50 triệu đồng. Quý 3 là 80 triệu đ�
 
 #### Khái niệm
 
-**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị.
+**Phân loại một cột** là xác định kiểu biến và thang đo dựa trên ý nghĩa của các giá trị. Nếu cột dừng ở câu hỏi 2 hoặc 3 dưới đây, đó là biến phân loại. Nếu đi tới câu hỏi 4, đó là biến định lượng.
 
 #### Mô tả
 
@@ -1000,6 +1062,7 @@ Với `Sales`, doanh thu bằng 0 cho biết số tiền ghi nhận bằng 0. Ch
 </Concept>
 
 <Quiz client:visible id="w01-q-scales" questions={[
+  { q: "Số khách đến cửa hàng mỗi ngày thuộc kiểu biến và thang đo nào?", options: ["Biến phân loại, thang định danh", "Biến định lượng rời rạc, thang tỷ lệ", "Biến định lượng liên tục, thang khoảng"], answer: 1, explain: "Số khách là số đếm nên là biến định lượng rời rạc. 0 khách nghĩa là không có khách nào, nên thang đo là tỷ lệ và bạn nói được ngày này đông gấp mấy lần ngày kia." },
   { q: "Đồng nghiệp mã hoá Region thành East=1, West=2, Central=3, South=4 rồi tính trung bình được 2,4. Con số này có ý nghĩa không?", options: ["Có, nghĩa là khách tập trung ở West", "Không, Region là nominal, mã số chỉ là nhãn", "Có, nếu số khách mỗi vùng bằng nhau"], answer: 1, explain: "Region là biến định danh. Đổi mã có thể làm số trung bình thay đổi dù khách vẫn ở nguyên vùng cũ. Muốn tìm vùng có nhiều khách nhất, hãy đếm số mã khách khác nhau trong từng vùng." },
   { q: "Mức độ hài lòng được hỏi theo thang 1 (rất tệ) đến 5 (rất tốt). Thống kê nào an toàn nhất để mô tả?", options: ["Trung bình", "Median và tỷ lệ chọn 4–5", "Tổng điểm"], answer: 1, explain: "Đây là ordinal: có thứ tự nhưng khoảng cách giữa các mức không chắc đều. Median và tỷ lệ theo mức an toàn hơn trung bình." },
   { q: "Câu nào đúng?", options: ["Ngày 20 'gấp đôi' ngày 10", "Doanh thu 200 triệu gấp đôi 100 triệu", "Nhiệt độ 20 °C nóng gấp đôi 10 °C"], answer: 1, explain: "Khi cùng đơn vị tiền và cùng cách tính, 200 triệu gấp đôi 100 triệu. Ngày trên lịch và nhiệt độ theo độ C có mốc quy ước nên cách so sánh này không áp dụng được." },
