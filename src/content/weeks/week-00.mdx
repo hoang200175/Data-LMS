@@ -1,7 +1,7 @@
 ---
 week: 0
 title: Kiểm tra đầu vào và bài mở đầu
-minutes: 85
+minutes: 100
 goals:
   - "Ghi lại cách bạn đang nghĩ về 12 tình huống data hay gặp, trước khi học."
   - "Có mốc để so sánh ở Tuần 16: bạn đã thay đổi cách suy nghĩ thế nào."
@@ -79,7 +79,7 @@ Nhờ những lần quét mã được lưu lại, bạn có căn cứ cụ th�
 
 #### Khái niệm
 
-Câu **“Dữ liệu là dầu mỏ mới”** (data is the new oil) được cho là của nhà toán học người Anh Clive Humby, nói năm 2006. Câu nói này muốn nhấn mạnh rằng dữ liệu là một nguồn tài nguyên quý, nhưng giống như dầu thô, dữ liệu chỉ thực sự có giá trị sau khi được xử lý.
+Câu **“Dữ liệu là dầu mỏ mới”** (data is the new oil) được cho là của nhà toán học người Anh Clive Humby, nói năm 2006. Câu nói này muốn nhấn mạnh rằng dữ liệu là một nguồn tài nguyên quý, nhưng giống như dầu thô, dữ liệu chỉ thực sự có giá trị sau khi được xử lý. Khoá Big Data của BKACAD cũng coi dữ liệu là **tài sản chiến lược** của mỗi tổ chức và nhấn mạnh rằng giá trị của dữ liệu nằm ở cách chúng ta sử dụng nó.
 
 #### Mô tả
 
@@ -119,9 +119,106 @@ Google cũng có cách kiếm tiền tương tự, với quảng cáo chiếm kh
 #### Ví dụ nghiệp vụ
 
 - **Bán lẻ:** chuỗi siêu thị Tesco ở Anh ra mắt thẻ khách hàng Clubcard năm 1995. Dữ liệu từ thẻ cho biết ai hay mua gì, nhờ đó siêu thị gửi phiếu giảm giá hợp với từng nhóm khách.
-- **Gọi xe:** Uber và Grab lớn lên từ dịch vụ chở khách, dù phần lớn xe là của tài xế. Hai công ty này sử dụng dữ liệu về vị trí và nhu cầu đi lại để ghép khách với tài xế ở gần, đồng thời ước tính giá cước và thời gian đến nơi.
+- **Gọi xe:** Uber và Grab lớn lên từ dịch vụ chở khách, dù phần lớn xe là của tài xế. Theo tài liệu của BKACAD, Uber thành lập năm 2009, đã có mặt tại 63 quốc gia với hơn 110 triệu hành khách và được định giá 80 tỷ USD vào năm 2020. Hai công ty này sử dụng dữ liệu về vị trí và nhu cầu đi lại để ghép khách với tài xế ở gần, đồng thời ước tính giá cước và thời gian đến nơi.
 - **AI (trí tuệ nhân tạo):** các công cụ như ChatGPT hay Gemini học từ lượng văn bản khổng lồ. Tài liệu khoá Big Data ví dữ liệu như dầu mỏ, còn AI như động cơ chạy bằng nguồn dầu đó.
 - **Cả nền kinh tế:** theo cơ quan thống kê quốc gia, kinh tế số ước đạt **14,02% GDP** của Việt Nam năm 2025, tăng từ 12,87% năm 2021. GDP là tổng giá trị hàng hoá và dịch vụ cuối cùng làm ra trong nước. Kinh tế số rộng hơn dữ liệu, vì còn gồm cả thiết bị, phần mềm và viễn thông.
+
+</Concept>
+
+<Concept id="c-intro-bigdata" title="Dữ liệu lớn (Big Data) là gì" summary="Dữ liệu lớn là những tập dữ liệu quá lớn, tăng quá nhanh hoặc quá đa dạng đến mức các công cụ quen thuộc như Excel khó xử lý được, nên cần đến những cách lưu trữ và phân tích mới.">
+
+#### Khái niệm
+
+**Dữ liệu lớn** (Big Data) là thuật ngữ dùng cho những tập dữ liệu quá lớn và phức tạp, khiến các kỹ thuật truyền thống khó xử lý được. Theo cách định nghĩa của hãng nghiên cứu Gartner năm 2012, dữ liệu lớn có khối lượng lớn, tốc độ cao và loại hình đa dạng, vì vậy cần những phương thức xử lý mới để hỗ trợ ra quyết định, khám phá thông tin và tối ưu quy trình.
+
+#### Mô tả
+
+**Tìm hiểu dữ liệu lớn qua sổ bán hàng của một quán cà phê.**
+
+Một quán cà phê nhỏ bán khoảng 200 ly mỗi ngày, nên chủ quán có thể ghi mọi thứ vào một tệp Excel. Nếu quán phát triển thành chuỗi 500 cửa hàng, mỗi cửa hàng vẫn bán 200 ly mỗi ngày, thì mỗi ngày chuỗi có 500 × 200 = **100.000 ly**. Một trang tính Excel chứa tối đa 1.048.576 dòng, vì vậy nếu mỗi ly được ghi thành một dòng thì sau khoảng 10 ngày trang tính đã đầy. Ngoài ra, chuỗi còn có thêm bình luận trên mạng xã hội, ảnh khách chụp và hình ảnh từ camera, là những thứ không thể xếp gọn vào hàng và cột.
+
+Khoá Big Data của BKACAD mô tả dữ liệu lớn qua năm đặc trưng, thường gọi là **5V** vì tên tiếng Anh của cả năm đều bắt đầu bằng chữ V.
+
+| Đặc trưng | Ý nghĩa | Ở chuỗi cà phê |
+| --- | --- | --- |
+| **Dung lượng** (Volume) | Lượng dữ liệu rất lớn | 100.000 dòng bán hàng mỗi ngày |
+| **Tốc độ** (Velocity) | Dữ liệu được sinh ra liên tục và cần xử lý nhanh | Đơn đặt qua ứng dụng đổ về từng giây |
+| **Đa dạng** (Variety) | Có nhiều loại dữ liệu khác nhau | Bảng số, bình luận, ảnh, video |
+| **Chính xác** (Veracity) | Mức độ đáng tin của dữ liệu | Có đơn bị nhập trùng hoặc nhập nhầm món |
+| **Giá trị** (Value) | Lợi ích thu được sau khi phân tích | Biết cửa hàng nào cần thêm nhân viên vào giờ nào |
+
+#### Đặc điểm
+
+- **Dữ liệu được sinh ra không ngừng.** Tài liệu của BKACAD gọi hiện tượng này là “Dữ liệu không bao giờ ngủ” (Data Never Sleeps), vì trong mỗi phút trôi qua, trên khắp thế giới luôn có người đang nhắn tin, xem video, tìm kiếm và mua hàng.
+- **Dữ liệu lớn không chỉ có nghĩa là nhiều dòng.** Một tập dữ liệu không quá nhiều dòng nhưng gồm cả ảnh, âm thanh và văn bản, lại thay đổi từng giây, cũng khó xử lý bằng công cụ thông thường.
+- **Dữ liệu nhiều hơn không tự động cho kết quả đúng hơn.** Nếu dữ liệu bị nhập sai hoặc chỉ thu thập từ một nhóm người, việc có thêm hàng triệu dòng tương tự vẫn dẫn đến kết luận sai.
+
+#### Ví dụ minh hoạ
+
+Khoá Big Data của BKACAD dẫn một ước tính cho biết mỗi ngày thế giới sinh ra khoảng **463 exabyte** dữ liệu. Exabyte là đơn vị rất ít gặp, vì vậy bạn có thể đổi sang gigabyte (GB), đơn vị quen thuộc trên điện thoại, để dễ hình dung hơn.
+
+**Bước 1. Đổi đơn vị.** Một exabyte bằng 1 tỷ GB, nên 463 exabyte bằng **463 tỷ GB**.
+
+**Bước 2. Chia cho số người.** Thế giới có khoảng 8,2 tỷ người. Lấy 463 tỷ GB chia cho 8,2 tỷ người, ta được 463 / 8,2 ≈ **56 GB mỗi người mỗi ngày**.
+
+**Bước 3. So sánh với vật quen thuộc.** Một chiếc điện thoại có bộ nhớ 128 GB sẽ đầy sau khoảng 128 / 56 ≈ 2,3 ngày nếu phải chứa toàn bộ lượng dữ liệu bình quân này.
+
+**Bước 4. Đọc kết quả cho đúng.** Con số 56 GB chỉ là mức bình quân để dễ hình dung, không có nghĩa là mỗi người đều tự tạo ra từng ấy dữ liệu. Một phần rất lớn đến từ camera, cảm biến, máy chủ và các hệ thống tự động. Bản thân con số 463 exabyte cũng là ước tính chứ không phải kết quả đo chính xác.
+
+#### Ví dụ nghiệp vụ
+
+- Hãng hàng không vừa có dữ liệu đặt chỗ ở dạng bảng, vừa có email khiếu nại của khách và dữ liệu cảm biến gửi về từ động cơ máy bay.
+- Ngân hàng phải kiểm tra từng giao dịch thẻ trong thời gian rất ngắn để kịp chặn giao dịch đáng ngờ, vì vậy tốc độ xử lý cũng quan trọng như dung lượng.
+- Phần lớn công việc hằng ngày của bạn có thể vẫn dùng những bảng dữ liệu nhỏ. Cách suy nghĩ học được trong 16 tuần tới áp dụng được cho cả dữ liệu nhỏ lẫn dữ liệu lớn.
+
+</Concept>
+
+<Concept id="c-intro-apply" title="Các ngành đang dùng dữ liệu như thế nào" summary="Ngân hàng, bệnh viện, cửa hàng, giao thông và nhà máy đều dùng dữ liệu để nhận ra vấn đề sớm hơn, phục vụ từng khách hàng phù hợp hơn và giảm chi phí vận hành.">
+
+#### Khái niệm
+
+**Ứng dụng dữ liệu** là dùng kết quả phân tích để thay đổi một việc cụ thể trong công việc, chẳng hạn chặn một giao dịch, đổi một tuyến đường hoặc nhập thêm một mặt hàng. Nếu phân tích xong mà không có việc gì thay đổi thì dữ liệu chưa thực sự được ứng dụng.
+
+#### Mô tả
+
+**Tìm hiểu ứng dụng của dữ liệu qua năm ngành quen thuộc.**
+
+Bảng dưới đây tóm tắt phần ứng dụng trong khoá Big Data của BKACAD. Ở mỗi ngành, bạn hãy để ý dữ liệu nào được sử dụng và công việc nào thay đổi nhờ dữ liệu đó.
+
+| Ngành | Dữ liệu được dùng | Công việc thay đổi |
+| --- | --- | --- |
+| Tài chính | Giao dịch, lịch sử vay và trả nợ | Phát hiện gian lận và rửa tiền, đánh giá rủi ro trước khi cho vay |
+| Y tế | Ảnh X-quang, MRI, hồ sơ bệnh án, dữ liệu gen | Hỗ trợ bác sĩ chẩn đoán, chọn cách điều trị hợp với từng bệnh nhân |
+| Bán lẻ | Lịch sử mua sắm, thẻ khách hàng, lượt xem hàng | Gợi ý món hàng phù hợp, dự báo nhu cầu để nhập hàng vừa đủ |
+| Giao thông vận tải | Cảm biến đường, camera, GPS, dữ liệu di động | Dự báo tắc đường, điều chỉnh lịch xe buýt và tàu điện |
+| Sản xuất | Cảm biến gắn trên máy móc | Dự đoán máy sắp hỏng để bảo trì trước khi dây chuyền phải dừng |
+
+#### Đặc điểm
+
+Dữ liệu mang lại nhiều lợi ích, nhưng việc sử dụng dữ liệu ở quy mô lớn cũng đi kèm bốn khó khăn mà doanh nghiệp nào cũng phải giải quyết.
+
+- **Lưu trữ và quản lý:** dữ liệu tăng rất nhanh cả về kích thước lẫn độ phức tạp, nên chi phí và công sức quản lý cũng tăng theo.
+- **Chất lượng:** để dữ liệu luôn đáng tin cậy và được cập nhật, doanh nghiệp phải bỏ ra nhiều thời gian kiểm tra và làm sạch.
+- **Bảo mật:** dữ liệu càng nhiều và càng tập trung thì càng dễ trở thành mục tiêu của tin tặc, vì vậy cần quy định rõ ai được xem phần dữ liệu nào.
+- **Công cụ và con người:** doanh nghiệp phải chọn được công cụ phù hợp, đồng thời cần những nhân sự biết vận hành công cụ và đọc đúng kết quả.
+
+#### Ví dụ minh hoạ
+
+**Hãng chuyển phát UPS tiết kiệm nhiên liệu bằng dữ liệu như thế nào?** UPS xây dựng hệ thống ORION để tính lộ trình giao hàng cho tài xế, dựa trên địa chỉ giao, thời gian hẹn và bản đồ đường đi. Theo tài liệu của BKACAD, mỗi năm hệ thống giúp công ty cắt giảm hơn 100 triệu dặm đường và tiết kiệm khoảng 10 triệu gallon nhiên liệu.
+
+**Bước 1. Đổi sang đơn vị quen thuộc.** Một dặm bằng khoảng 1,609 km, nên 100 triệu dặm tương đương khoảng **161 triệu km**. Một gallon Mỹ bằng khoảng 3,785 lít, nên 10 triệu gallon tương đương khoảng **37,9 triệu lít** nhiên liệu.
+
+**Bước 2. Kiểm tra hai con số có hợp lý với nhau không.** Lấy 37,9 triệu lít chia cho 161 triệu km, ta được khoảng 0,235 lít cho mỗi km, tức là **khoảng 23,5 lít cho 100 km**. Mức này hợp lý với một chiếc xe tải giao hàng thường xuyên phải dừng và chạy lại.
+
+**Bước 3. Rút ra bài học.** Mỗi lộ trình chỉ ngắn đi một chút, nhưng khi áp dụng cho hàng chục nghìn tài xế trong cả năm, tổng số tiết kiệm trở nên rất lớn. Đây là lý do những công việc lặp lại nhiều lần thường là nơi dữ liệu mang lại hiệu quả rõ nhất.
+
+#### Ví dụ nghiệp vụ
+
+- **Starbucks** phân tích dữ liệu từ thẻ khách hàng thân thiết và ứng dụng di động để gợi ý món phù hợp với từng khách. Tài liệu của BKACAD cho biết doanh thu từ nhóm khách dùng ứng dụng tăng 5 đến 10%.
+- **Singapore** thu phí đường bộ theo thời điểm và tình hình giao thông, nhờ đó khuyến khích người dân chọn tuyến đường hoặc giờ đi ít tắc hơn. Theo tài liệu của BKACAD, thời gian di chuyển vào giờ cao điểm giảm 8 đến 12%.
+- **Macy's**, một chuỗi cửa hàng ở Mỹ, dùng dữ liệu từ camera và thiết bị di động để biết khách hay dừng lại ở khu vực nào, rồi sắp xếp lại vị trí trưng bày hàng hoá.
+
+Khi đọc những con số như “doanh thu tăng 5 đến 10%”, bạn nên hỏi thêm con số được so với thời điểm nào và trong thời gian đó còn thay đổi nào khác hay không. Doanh thu có thể tăng một phần nhờ mở thêm cửa hàng hoặc có chương trình khuyến mãi. Tuần 9 và Tuần 10 sẽ giúp bạn trả lời loại câu hỏi này kỹ hơn.
 
 </Concept>
 
@@ -303,5 +400,7 @@ Khi bạn đi khám vì bị sốt, bác sĩ cũng lần lượt trả lời b�
 <li><a href="https://www.nso.gov.vn/tin-tuc-thong-ke/2026/01/thong-cao-bao-chi-ty-trong-gia-tri-tang-them-cua-kinh-te-so-trong-gdp-grdp-giai-doan-2021-2025/" target="_blank" rel="noopener">Thông cáo báo chí về tỷ trọng kinh tế số trong GDP, 2021–2025</a> (nso.gov.vn).</li>
 <li><a href="https://papers.ssrn.com/abstract=1819486" target="_blank" rel="noopener">Brynjolfsson, Hitt và Kim (2011), Strength in Numbers</a> (tiếng Anh): nghiên cứu trên 179 công ty.</li>
 <li><a href="https://en.wikipedia.org/wiki/Clive_Humby" target="_blank" rel="noopener">Wikipedia: Clive Humby</a> (tiếng Anh): nguồn gốc câu “data is the new oil” và thẻ Clubcard của Tesco.</li>
-<li>Số liệu máy ATM, danh sách 500 người giàu nhất và ví dụ Uber: khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, 2026. Xem tệp <code>atm_viet_nam.csv</code> ở trang Dữ liệu.</li>
+<li><a href="https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Optimizing-Delivery-Routes" target="_blank" rel="noopener">INFORMS: hệ thống ORION của UPS</a> (tiếng Anh).</li>
+<li><a href="https://www.weforum.org/stories/all/how-much-data-is-generated-each-day-cf4bddf29f/" target="_blank" rel="noopener">Diễn đàn Kinh tế Thế giới: mỗi ngày có bao nhiêu dữ liệu được tạo ra</a> (tiếng Anh): nguồn của ước tính 463 exabyte.</li>
+<li>Phần dữ liệu lớn, 5V, ứng dụng theo ngành, khó khăn khi dùng dữ liệu, cùng số liệu máy ATM, danh sách 500 người giàu nhất và ví dụ Uber: khoá Phân tích dữ liệu lớn (Big Data) của BKACAD, 2026. Xem tệp <code>atm_viet_nam.csv</code> ở trang Dữ liệu.</li>
 </ul>
