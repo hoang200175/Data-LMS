@@ -18,5 +18,10 @@ Không lưu token ở đâu khác. Nếu cần giữ bản sao trên máy, chỉ
 
 ## Tổ trưởng dùng thế nào
 
-Mở bản dev, mở một khối khái niệm, bấm **"💬 Góp ý cho khối này"**, ghi tên và nội dung rồi gửi. Góp ý chung cho cả tuần ở cuối trang.
+Mở bản dev, mở trang bài học cần góp ý, kéo xuống ô **"Góp ý cho trang này"** (hoặc bấm nút nổi **💬 Góp ý**), ghi tên và nội dung rồi gửi.
+Mỗi trang chỉ hiện góp ý của chính trang đó. Mục lục ghi số góp ý bên cạnh từng trang. Góp ý luôn hiện, kể cả khi đã xử lý.
+Phần trả lời nằm trong nút **Xem trả lời**; bấm ra ngoài hoặc phím Esc thì tự đóng.
 Trạng thái: *Chờ Claude xử lý* → *Claude đã trả lời, chờ anh/chị xem* (khi Claude hỏi lại hoặc giải thích) → *Đã xử lý*.
+
+Dấu ẩn đầu issue `<!-- gop-y page=tuan-01 block=c-semi name=... -->` quyết định góp ý hiện ở đâu: `page` là tuần, `block` là mã trang
+(phần sau dấu # trên địa chỉ, bỏ dấu, tối đa 40 ký tự). `block` rỗng, hoặc trang không còn tồn tại, thì góp ý hiện ở trang đầu tuần.
