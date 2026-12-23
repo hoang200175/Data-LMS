@@ -15,7 +15,7 @@ export const GLOSSARY: Term[] = [
   { en: 'Ordinal', vi: 'Thang thứ bậc', def: 'Có thứ tự nhưng khoảng cách giữa các mức không đều.', week: 1 },
   { en: 'Interval', vi: 'Thang khoảng', def: 'Khoảng cách đều nhưng điểm 0 không có nghĩa thật, ví dụ °C.', week: 1 },
   { en: 'Ratio', vi: 'Thang tỷ lệ', def: 'Khoảng cách đều và điểm 0 là "không có gì", ví dụ doanh thu.', week: 1 },
-  { en: 'Grain', vi: 'Độ hạt / mức chi tiết', def: 'Một dòng trong bảng đại diện cho cái gì.', week: 2 },
+  { en: 'Grain (granularity)', vi: 'Độ hạt / mức chi tiết', def: 'Một dòng trong bảng đại diện cho cái gì.', week: 2 },
   { en: 'Measure', vi: 'Chỉ tiêu đo lường', def: 'Con số để cộng, lấy trung bình: Sales, Profit.', week: 2 },
   { en: 'Dimension', vi: 'Chiều phân tích', def: 'Thuộc tính để chia nhóm, lọc: Region, Category, ngày.', week: 2 },
   { en: 'Roll-up', vi: 'Gộp lên', def: 'Tổng hợp từ mức chi tiết lên mức tổng.', week: 2 },

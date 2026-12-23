@@ -73,19 +73,10 @@ export function buildLessons(root: HTMLElement): Lesson[] {
 
   lessons.push({ title: 'Tổng quan', pages: [] });
   startPage('tong-quan', 'Tổng quan');
-  // Tên tuần (h1) và nhãn thời lượng/duyệt luôn hiện ở trang đầu tiên của tuần.
   const intro = root.querySelector<HTMLElement>(':scope > .week-intro');
-  const head = intro ? [...intro.querySelectorAll<HTMLElement>(':scope > h1, :scope > .lesson-meta')] : [];
   for (const el of [...root.children]) {
     if (el === intro) for (const c of [...intro.children]) page!.els.push(c as HTMLElement);
     else visit(el as HTMLElement);
-  }
-  // "Cách học tuần này" đứng trước "Tổng quan": người học đọc cách học trước rồi mới xem video, slide.
-  const how = lessons.findIndex((l) => /^cách học tuần này$/i.test(l.title.normalize('NFC')));
-  if (how > 0) {
-    const [l] = lessons.splice(how, 1);
-    l.pages[0].els.unshift(...head);
-    lessons.unshift(l);
   }
   return lessons;
 }
